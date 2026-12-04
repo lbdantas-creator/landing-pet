@@ -1,0 +1,1029 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dengo de Pata - Cuidado, carinho e bem-estar para o seu melhor amigo.">
+    <title>Dengo de Pata | Cuidado que abraça</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <a href="#" class="logo" aria-label="Dengo de Pata - Página inicial">
+            <img src="img/logo.png" alt="Dengo de Pata" class="imagem-logo">
+            <span class="texto-logo">
+                <strong>dengo de pata<span>.</span></strong>
+                <small>CUIDADO QUE ABRAÇA.</small>
+            </span>
+        </a>
+
+        <nav class="navegacao">
+            <a href="#sobre">Nossa essência</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#loja">Lojinha</a>
+            <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="acoes-header">
+            <button type="button" class="carrinho" id="abrir-carrinho" aria-label="Abrir sacola">
+                <img src="img/carrinho.png" alt="">
+                <span class="quantidade-carrinho" id="quantidade-carrinho">0</span>
+            </button>
+
+            <a href="#agendamento" class="botao-principal" id="abrir-agendamento">
+                        Agendar um cuidado
+                        <img src="img/seta-off.png" alt="">
+                    </a>
+        </div>
+    </header>
+    <!-- Painel do carrinho -->
+    <div class="fundo-carrinho" id="fundo-carrinho" aria-hidden="true">
+        <aside class="painel-carrinho" role="dialog" aria-modal="true" aria-labelledby="titulo-carrinho">
+
+            <div class="cabecalho-carrinho">
+                <h2 id="titulo-carrinho">Sua sacola</h2>
+
+                <button type="button" id="fechar-carrinho" aria-label="Fechar carrinho">
+                    ×
+                </button>
+            </div>
+
+            <div class="itens-carrinho" id="itens-carrinho">
+                <p class="carrinho-vazio">Sua sacola ainda está vazia.</p>
+            </div>
+
+            <div class="rodape-carrinho">
+                <div class="total-carrinho">
+                    <span>Total</span>
+                    <strong id="total-carrinho">R$ 0,00</strong>
+                </div>
+
+                <button type="button" class="botao-finalizar" disabled>
+                    Finalizar pedido
+                </button>
+
+                <small>Catálogo demonstrativo. Nenhuma compra será realizada.</small>
+            </div>
+        </aside>
+    </div>
+    <div class="janela-confirmacao" id="janela-confirmacao">
+        <div class="conteudo-confirmacao">
+            <h2>Sua sacola de dengos</h2>
+
+            <div id="resumo-confirmacao"></div>
+
+            <button type="button" id="fechar-confirmacao">
+                OK
+            </button>
+        </div>
+    </div>
+    <!-- Janela de agendamento -->
+    <div class="janela-agendamento" id="janela-agendamento" aria-hidden="true">
+        <div class="conteudo-agendamento" role="dialog" aria-modal="true" aria-labelledby="titulo-agendamento">
+
+            <div class="cabecalho-agendamento">
+                <div>
+                    <span class="eyebrow">UM CUIDADO ESPECIAL</span>
+                    <h2 id="titulo-agendamento">Agende um momento de cuidado</h2>
+                    <p>
+                        Demonstração • dados temporários, não armazenados.
+                        Use informações fictícias. Nenhuma reserva será feita.
+                    </p>
+                </div>
+
+                <button type="button" id="fechar-agendamento" aria-label="Fechar janela">
+                    ×
+                </button>
+            </div>
+
+            <form id="formulario-agendamento">
+
+                <div class="campo-agendamento">
+                    <label for="servico-agendamento">Serviço</label>
+                    <select id="servico-agendamento" required>
+                        <option value="">Selecione um serviço</option>
+                        <option>Banho e tosa</option>
+                        <option>Tosa higiênica</option>
+                        <option>Hidratação e estética</option>
+                        <option>Atendimento veterinário</option>
+                        <option>Vacinação</option>
+                        <option>Hospedagem</option>
+                        <option>Creche / Day care</option>
+                        <option>Adestramento</option>
+                        <option>Táxi pet</option>
+                    </select>
+                </div>
+
+                <div class="divisao-agendamento">
+                    <span>DADOS DO TUTOR E DO PET</span>
+                </div>
+
+                <div class="grade-agendamento">
+                    <div class="campo-agendamento">
+                        <label for="nome-tutor">Tutor</label>
+                        <input type="text" id="nome-tutor" placeholder="Nome do tutor" required>
+                    </div>
+
+                    <div class="campo-agendamento">
+                        <label for="nome-pet">Pet</label>
+                        <input type="text" id="nome-pet" placeholder="Nome do pet" required>
+                    </div>
+
+                    <div class="campo-agendamento">
+                        <label for="raca-pet">Raça</label>
+                        <input type="text" id="raca-pet" placeholder="Ex.: Shih-tzu">
+                    </div>
+
+                    <div class="campo-agendamento">
+                        <label for="especie-pet">Espécie</label>
+                        <select id="especie-pet" required>
+                            <option value="">Selecione</option>
+                            <option>Cão</option>
+                            <option>Gato</option>
+                            <option>Outro (avaliação prévia)</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-agendamento">
+                        <label for="porte-pet">Porte</label>
+                        <select id="porte-pet" required>
+                            <option value="">Selecione</option>
+                            <option>Pequeno</option>
+                            <option>Médio</option>
+                            <option>Grande</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-agendamento">
+                        <label for="idade-pet">Idade (anos)</label>
+                        <input type="number" id="idade-pet" min="0" max="100" placeholder="Ex.: 3" required>
+                    </div>
+                </div>
+
+                <div class="divisao-agendamento">
+                    <span>PREFERÊNCIA DE ATENDIMENTO</span>
+                </div>
+
+                <div class="grade-agendamento">
+                    <div class="campo-agendamento">
+                        <label for="data-agendamento">Data</label>
+                        <input type="date" id="data-agendamento" required>
+                    </div>
+
+                    <div class="campo-agendamento">
+                        <label for="horario-agendamento">Horário</label>
+                        <select id="horario-agendamento" required>
+                            <option value="">Selecione</option>
+                            <option>09:00</option>
+                            <option>10:00</option>
+                            <option>11:00</option>
+                            <option>14:00</option>
+                            <option>15:00</option>
+                            <option>16:00</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="campo-agendamento">
+                    <label for="observacoes-agendamento">Observações</label>
+                    <textarea id="observacoes-agendamento" rows="3" placeholder="Conte algo importante sobre seu pet..."></textarea>
+                </div>
+
+                <label class="autorizacao-agendamento">
+                    <input type="checkbox" id="autorizacao-agendamento" required>
+                    <span>
+                        Entendo que é uma simulação e que, ao compartilhar,
+                        enviarei o resumo ao destinatário escolhido no WhatsApp.
+                    </span>
+                </label>
+
+                <button type="submit" class="botao-revisar-agendamento">
+                    Revisar solicitação →
+                </button>
+                <!-- Resumo da solicitação -->
+                <div class="resumo-agendamento" id="resumo-agendamento" hidden>
+
+                    <div class="cabecalho-resumo">
+                        <span class="eyebrow">QUASE LÁ!</span>
+                        <h3>Revise sua solicitação</h3>
+                        <p>Confira se todas as informações estão corretas.</p>
+                    </div>
+
+                    <div class="informacoes-resumo" id="informacoes-resumo"></div>
+
+                    <div class="acoes-resumo">
+                        <button type="button" id="confirmar-agendamento">
+                            Confirmar solicitação→
+                        </button>
+
+                        <button type="button" id="editar-agendamento">
+                            ← Editar solicitação
+                        </button>
+                    </div>
+
+                    <p class="aviso-resumo">
+                        A reserva será confirmada pelo WhatsApp.
+                    </p>
+
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Primeiro container -->
+    <main>
+        <section class="destaque">
+            <div class="conteudo-destaque">
+                <p class="texto-destaque">
+                    UM NOVO JEITO DE CUIDAR, EM SALVADOR
+                </p>
+
+                <h1>
+                    Para quem é <br>família.
+                    <span>Para quem é dengo.</span>
+                </h1>
+
+                <p class="descricao-destaque">
+                    Mais que um pet shop. Um lugar de afeto, cuidado
+                    e bem-estar para o seu melhor amigo.
+                </p>
+
+                <div class="botoes-destaque">
+                    <a href="#agendamento" class="botao-principal" id="abrir-agendamento">
+                        Agendar um cuidado
+                        <img src="img/seta-off.png" alt="">
+                    </a>
+
+                    <a href="#servicos" class="botao-secundario">
+                        Conheça nossos serviços
+                    </a>
+                </div>
+
+                <div class="beneficios-destaque">
+                    <span><div class="icone-coracao">♡</div> Cuidado com afeto</span>
+                    <span><img src="img/folha.png" alt=""> Bem-estar em primeiro lugar</span>
+                </div>
+            </div>
+            
+        </section>
+        <!-- Informações na parte inferior do destaque -->
+            <div class="rodape-destaque">
+                <span class="localizacao-destaque">
+                    SALVADOR, BAHIA
+                </span>
+                <span class="frase-destaque">
+                    CUIDADO DE VERDADE. UM CARINHO EM CADA DETALHE.
+                </span>
+
+                <a href="#essencia" class="link-deslizar">
+                    DESLIZE PARA DESCOBRIR ↓
+                </a>
+
+            </div>
+        <section id="sobre" class="section about">
+            <div class="section-index">
+                01 / NOSSA ESSÊNCIA
+            </div>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img
+                        src="img/carinho-dengo.png"
+                        alt="Profissional cuidando delicadamente de um cão"
+                        width="996"
+                        height="1152"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="about-copy">
+                    <span class="eyebrow">
+                        TEM UM POUQUINHO DE BAHIA EM CADA CUIDADO.
+                    </span>
+
+                    <h2>
+                        O carinho tem casa.<br>
+                        E tem <em>nome.</em>
+                    </h2>
+
+                    <p>
+                        A Dengo de Pata nasceu de uma ideia simples:
+                        cuidar de um pet é também cuidar de quem o ama.
+                        Inspirada no acolhimento baiano, nossa loja une
+                        técnica, carinho e dedicação em cada atendimento.
+                    </p>
+                    <br>
+                    <p>
+                        Nosso propósito é transformar a rotina de cuidados
+                        em momentos de confiança. Sem pressa. Sem fórmulas
+                        prontas. Com respeito ao jeitinho de cada animal.
+                    </p>
+
+                    <div class="values">
+                            <span>♡ Afeto que acolhe</span>
+                            <span>♡ Cuidado responsável</span>
+                            <span>♡ Respeito à natureza</span>
+                        </div>
+
+                        <a class="text-link" href="#servicos">
+                            Descubra o que podemos fazer por vocês →
+                        </a>
+                </div>
+            </div>
+        </section> 
+        <!-- Seção de serviços -->
+        <section id="servicos" class="secao servicos">
+            <div class="indice-secao">
+                02 / UM UNIVERSO DE CUIDADOS
+            </div>
+
+            <div class="cabecalho-secao">
+
+                <h2>
+                    Cada necessidade.<br>
+                    <em>Um cuidado especial.</em>
+                </h2>
+
+                <p>
+                    Do banho à brincadeira, da prevenção ao descanso.<br>
+                    Tudo pensado para o bem-estar do seu pet.
+                    <br>
+                    <small>
+                        Valores variam conforme o cuidado desejado
+                    </small>
+                </p>
+
+            </div>
+
+            <div class="grade-servicos">
+
+                <div class="lista-servicos">
+                    <!-- Os serviços serão inseridos aqui pelo JavaScript -->
+                </div>
+
+                <div class="destaque-servico">
+                    <!-- Imagem, nome, descrição e preço do serviço selecionado -->
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Faixa de diferenciais -->
+        <section class="faixa-diferenciais">
+
+            <span class="texto-superior">
+                O QUE FAZ A GENTE SER DIFERENTE
+            </span>
+
+            <div class="lista-diferenciais">
+
+                <span>
+                    <img src="img/icone1.png" alt="" width="20px">
+                    Olhar individual
+                </span>
+
+                <span>
+                    <img src="img/icone2.png" alt="" width="20px">
+                    Segurança e higiene
+                </span>
+
+                <span>
+                    <img src="img/icone3.png" alt="" width="25px">
+                    Equipe qualificada
+                </span>
+
+                <span>
+                    <img src="img/icone-cora.png" alt="" width="23px">
+                    Ambiente acolhedor
+                </span>
+
+                <span>
+                    <img src="img/folha.png" alt="" width="17px">
+                    Respeito ao bem-estar
+                </span>
+            </div>
+        </section>  
+        <!-- Seção da loja -->
+        <section id="loja" class="secao loja">
+            <div class="indice-secao">
+                03 / CURADORIA COM CARINHO
+            </div>
+
+            <div class="cabecalho-secao">
+                <h2>
+                    Pequenos mimos.<br>
+                    <em>Grandes alegrias.</em>
+                </h2>
+
+                <p>
+                    Escolhidos com o mesmo cuidado que a gente dedica ao seu pet.
+                    <br>
+                    <small>Catálogo de compras</small>
+                </p>
+            </div>
+
+            <!-- Ferramentas de pesquisa e filtragem -->
+            <div class="ferramentas-loja">
+
+                <div class="filtros-loja">
+                    <button class="filtro ativo" data-categoria="todos">
+                        Todos
+                    </button>
+
+                    <button class="filtro" data-categoria="Alimentação">
+                        Alimentação
+                    </button>
+
+                    <button class="filtro" data-categoria="Brinquedos">
+                        Brinquedos
+                    </button>
+
+                    <button class="filtro" data-categoria="Acessórios">
+                        Acessórios
+                    </button>
+                </div>
+
+                <label class="campo-busca">
+                    <span aria-hidden="true">⌕</span>
+                    <input
+                        type="search"
+                        id="busca-produtos"
+                        placeholder="Encontre um mimo..."
+                        aria-label="Buscar produtos"
+                    >
+                </label>
+
+            </div>
+
+            <!-- Produtos inseridos pelo JavaScript -->
+            <div class="grade-produtos" id="grade-produtos"></div>
+
+            <p class="mensagem-vazia" id="mensagem-vazia" hidden>
+                Nenhum mimo encontrado.
+                <button class="link-texto" id="limpar-filtros">
+                    Limpar filtros
+                </button>
+            </p>
+
+            <p class="mensagem-carrinho" id="mensagem-carrinho" aria-live="polite"></p>
+
+        </section>
+        <!-- Seção de preços -->
+        <section id="precos" class="secao precos">
+
+            <div class="indice-secao">
+                04 / CUIDADO SEM SURPRESAS
+            </div>
+
+            <div class="cabecalho-secao">
+                <h2>
+                    Transparência também<br>
+                    é uma forma de <em>carinho.</em>
+                </h2>
+
+                <p>
+                    Valores ilustrativos por porte.
+                    <small>Não constituem uma oferta comercial.</small>
+                </p>
+            </div>
+
+            <div class="tabela-precos">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Serviço</th>
+                            <th>Pequeno</th>
+                            <th>Médio</th>
+                            <th>Grande</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-precos">
+                        <!-- Linhas inseridas pelo JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="observacao-precos">
+                Vacinas e consultas: valores ilustrativos, não são orientação médica.
+                Táxi: valor base sem distância.
+            </p>
+
+        </section>
+
+
+        <!-- Seção de hospedagem -->
+        <section id="hospedagem" class="secao hospedagem">
+
+            <div class="conteudo-hospedagem">
+
+                <span class="indice-secao">
+                    05 / UMA SEGUNDA CASA
+                </span>
+
+                <h2>
+                    Você segue seu caminho.<br>
+                    A gente cuida do <em>dengo.</em>
+                </h2>
+
+                <p>
+                    Hospedagem com cantinhos de descanso. Creche com brincadeiras
+                    supervisionadas. Uma rotina respeitosa, no tempo de cada pet.
+                </p>
+
+                <ul>
+                    <li>Adaptação individual e rotina personalizada</li>
+                    <li>Espaços de descanso e atividades supervisionadas</li>
+                    <li>Vacinação atualizada como requisito da proposta</li>
+                </ul>
+
+                <button class="botao-principal" id="consultar-hospedagem" type="button">
+                    Consultar datas
+                    <span aria-hidden="true">↗</span>
+                </button>
+
+                <small>
+                    Consultar disponibilidade.
+                </small>
+
+                <p class="mensagem-hospedagem" id="mensagem-hospedagem" aria-live="polite"></p>
+
+            </div>
+
+            <div class="imagem-hospedagem">
+                <img
+                    src="img/hospedagem.png"
+                    alt="Espaço ilustrativo da creche com cães brincando"
+                    loading="lazy"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- Seção da galeria -->
+        <section id="galeria" class="secao galeria">
+
+            <div class="indice-secao">
+                06 / RETRATOS DE UM CUIDADO
+            </div>
+
+            <div class="cabecalho-secao">
+                <h2>
+                    A vida fica melhor<br>
+                    <em>com eles por perto.</em>
+                </h2>
+
+                <p>
+                    Um olhar sobre o universo Dengo.
+                    <br>
+                    <small>Fotografias ilustrativas.</small>
+                </p>
+            </div>
+
+            <div class="grade-galeria">
+
+                <button class="item-galeria" type="button"
+                    data-imagem="img/galeria-companhia.jpg"
+                    data-descricao="Cão e gato juntos">
+
+                    <img src="img/galeria-companhia.jpg"
+                        alt="Cão e gato juntos" loading="lazy">
+
+                    <span>01 / COMPANHIA ↗</span>
+                </button>
+
+                <button class="item-galeria" type="button"
+                    data-imagem="img/galeria-cuidado.jpg"
+                    data-descricao="Cuidado e banho">
+
+                    <img src="img/galeria-cuidado.jpg"
+                        alt="Cuidado e banho" loading="lazy">
+
+                    <span>02 / CUIDADO ↗</span>
+                </button>
+
+                <button class="item-galeria" type="button"
+                    data-imagem="img/galeria-produtos.jpg"
+                    data-descricao="Pequenos mimos">
+
+                    <img src="img/galeria-produtos.jpg"
+                        alt="Curadoria de produtos" loading="lazy">
+
+                    <span>03 / PEQUENOS MIMOS ↗</span>
+                </button>
+
+                <button class="item-galeria" type="button"
+                    data-imagem="img/galeria-brincadeira.jpg"
+                    data-descricao="Brincadeira">
+
+                    <img src="img/galeria-brincadeira.jpg"
+                        alt="Cães brincando" loading="lazy">
+
+                    <span>04 / BRINCADEIRA ↗</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Ampliação da fotografia -->
+        <div class="ampliacao-foto" id="ampliacao-foto" aria-hidden="true">
+
+            <div class="conteudo-ampliacao" role="dialog"
+                aria-modal="true" aria-label="Fotografia ampliada">
+
+                <button class="fechar-ampliacao" id="fechar-ampliacao"
+                    type="button" aria-label="Fechar fotografia">
+                    ×
+                </button>
+
+                <p>UNIVERSO DENGO • FOTOGRAFIA ILUSTRATIVA</p>
+
+                <img id="foto-ampliada" src="" alt="">
+
+            </div>
+
+        </div>
+
+
+        <!-- Seção de avaliações -->
+        <section class="secao avaliacoes">
+
+            <div class="conteudo-avaliacoes">
+
+                <span class="indice-secao">
+                    07 / HISTÓRIAS DE AFETO
+                </span>
+
+                <h2>
+                    Quem ama,<br>
+                    <em>reconhece o cuidado.</em>
+                </h2>
+
+                <small>
+                    Avaliações de clientes que <br>aprovaram o nosso cuidado.
+                </small>
+
+            </div>
+
+            <article class="cartao-avaliacao">
+
+                <div class="estrelas" aria-label="Cinco estrelas">
+                    ★★★★★
+                </div>
+
+                <blockquote id="texto-avaliacao">
+                    <!-- Depoimento inserido pelo JavaScript -->
+                </blockquote>
+
+                <div class="pessoa-avaliacao">
+
+                    <img id="imagem-avaliacao" src="" alt="Pet ilustrativo">
+
+                    <div>
+                        <strong id="nome-avaliacao"></strong>
+                        <small id="pet-avaliacao"></small>
+                    </div>
+
+                    <div class="acoes-carrossel">
+                        <button class="botao-redondo" id="avaliacao-anterior"
+                            type="button" aria-label="Depoimento anterior">
+                            ←
+                        </button>
+
+                        <button class="botao-redondo" id="proxima-avaliacao"
+                            type="button" aria-label="Próximo depoimento">
+                            →
+                        </button>
+                    </div>
+
+                </div>
+
+                <small class="contador-avaliacoes" id="contador-avaliacoes"></small>
+
+            </article>
+
+        </section>
+
+
+        <!-- Seção de perguntas frequentes -->
+        <section id="faq" class="secao faq">
+
+            <div class="indice-secao">
+                08 / TIRE SUAS DÚVIDAS
+            </div>
+
+            <div class="organizacao-faq">
+
+                <h2>
+                    Antes de chegar,<br>
+                    <em>vamos conversar?</em>
+                </h2>
+
+                <div class="lista-perguntas">
+
+                    <details>
+                        <summary>
+                            Quais serviços a Dengo de Pata oferece?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            Escolha o serviço, informe os dados do pet e revise a solicitação. Oferecemos serviços de banho e tosa, cuidados veterinários,
+                            hospedagem, creche, adestramento e produtos para pets.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Como faço para agendar um atendimento?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            Entre em contato com nossa equipe para consultar os
+                            serviços e combinar o atendimento.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Vocês atendem cães e gatos?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            A proposta contempla cães e gatos, com cuidados individualizados. 
+                            Outros animais exigiriam avaliação prévia de uma equipe especializada.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            É necessário apresentar a carteira de vacinação?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            Para a proposta de hospedagem e creche, a vacinação
+                            atualizada é considerada um requisito.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Como funciona o táxi pet?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                           Você pode simular uma solicitação com origem, destino e dados do animal. 
+                           O resumo pode ser compartilhado no WhatsApp, a confirmação do transporte 
+                           só é feita pelo WhatsApp, após ser aprovada.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            O valor muda conforme o porte?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            Sim. A tabela varia por porte. 
+                            Pelagem, comportamento e necessidades específicas também influenciam uma avaliação.
+                        </p>
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- Seção de newsletter -->
+        <section class="secao newsletter">
+
+            <div class="conteudo-newsletter">
+
+                <span class="eyebrow">
+                    09 / UM DENGO NA SUA CAIXA DE ENTRADA
+                </span>
+
+                <h2>
+                    Boas ideias.<br>
+                    <em>Mais cuidado.</em>
+                </h2>
+
+                <p>
+                    Cadastre suas preferências de conteúdo neste projeto.
+                </p>
+
+            </div>
+
+            <form class="formulario-newsletter" id="formulario-newsletter">
+
+                <div class="campos-newsletter">
+
+                    <div class="campo-newsletter">
+                        <label for="nome-newsletter">Seu nome</label>
+                        <input
+                            type="text"
+                            id="nome-newsletter"
+                            name="nome"
+                            placeholder="Como podemos te chamar?"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-newsletter">
+                        <label for="email-newsletter">Seu e-mail</label>
+                        <input
+                            type="email"
+                            id="email-newsletter"
+                            name="email"
+                            placeholder="seuemail@exemplo.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-newsletter">
+                        <label for="whatsapp-newsletter">Seu WhatsApp</label>
+                        <input
+                            type="tel"
+                            id="whatsapp-newsletter"
+                            name="whatsapp"
+                            placeholder="(00) 00000-0000"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-newsletter">
+                        <label for="preferencia-newsletter">Quero saber sobre:</label>
+
+                        <select
+                            id="preferencia-newsletter"
+                            name="preferencia"
+                            required
+                        >
+                            <option value="" disabled selected>Escolha uma opção</option>
+                            <option value="bem-estar-e-cuidados">Bem-estar e cuidados</option>
+                            <option value="novidades-da-marca">Novidades da marca</option>
+                            <option value="conteudos">Todos os conteúdos</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <label class="opcao-newsletter">
+                    <input type="checkbox" id="autorizacao-newsletter" required>
+                    Autorizo o armazenamento privado destes dados para cadastro de conteúdo.
+                </label>
+
+                <button type="submit" class="botao-principal">
+                    Quero receber um dengo
+                    <span aria-hidden="true">↗</span>
+                </button>
+
+                <p id="mensagem-newsletter" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+        <!-- Seção de contato -->
+        <section id="contato" class="secao contato">
+
+            <div class="indice-secao">
+                10 / VAMOS CONVERSAR?
+            </div>
+
+            <div class="grade-contato">
+
+                <!-- Informações de contato -->
+                <div class="informacoes-contato">
+
+                    <h2>
+                        Tem sempre espaço<br>
+                        para mais um <em>dengo.</em>
+                    </h2>
+
+                    <div class="dados-contato">
+
+                        <div class="item-contato">
+                            <span>ENDEREÇO</span>
+                            <p>
+                                Salvador, Bahia<br>
+                                Rua do Dengo, 100 — Bairro Jardim das Patas
+                            </p>
+                        </div>
+
+                        <div class="item-contato">
+                            <span>HORÁRIO DE FUNCIONAMENTO</span>
+                            <p>
+                                Segunda a sexta: 8h às 18h<br>
+                                Sábado: 8h às 14h
+                            </p>
+                        </div>
+
+                        <div class="item-contato">
+                            <span>CONTATO</span>
+                            <p>
+                                (71) 00000-0000<br>
+                                oi@dengodepata.example
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <a
+                        class="link-texto"
+                        href="https://wa.me/?text=Ol%C3%A1%21%20Quero%20conhecer%20este%20projeto%20fict%C3%ADcio."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Conversar no WhatsApp ↗
+                    </a>
+
+                    <small class="observacao-contato">
+                        Endereço e contatos fictícios para fins demonstrativos.
+                    </small>
+
+                </div>
+
+                <!-- Mapa ilustrativo -->
+                <div class="mapa-localizacao">
+                    <iframe
+                        src="https://www.google.com/maps?q=Ba%C3%ADa%20de%20Todos-os-Santos%2C%20Salvador%2C%20Bahia&output=embed"
+                        width="100%"
+                        height="430"
+                        style="border:0;"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Localização da Dengo de Pata em Salvador">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Rodapé -->
+    <footer class="rodape">
+        <div class="conteudo-rodape">
+
+            <!-- Identidade da marca -->
+            <div class="marca-rodape">
+                <a href="#" class="logo" aria-label="Dengo de Pata - Página inicial">
+                    <img src="img/logo.png" alt="Dengo de Pata" class="imagem-logo">
+
+                    <span class="texto-logo">
+                        <strong>dengo de pata<span>.</span></strong>
+                        <small>CUIDADO QUE ABRAÇA.</small>
+                    </span>
+                </a>
+
+                <p>
+                    De patas dadas com o bem-estar.<br>
+                    Uma marca fictícia, inspirada em Salvador.
+                </p>
+
+            </div>
+
+            <!-- Navegação do rodapé -->
+            <nav class="navegacao-rodape" aria-label="Navegação do rodapé">
+
+                <a href="#sobre">Nossa essência</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#loja">Lojinha</a>
+                <a href="#contato">Contato</a>
+
+
+                <button type="button" id="preferencias-cookies">
+                    Preferências de cookies
+                </button>
+
+            </nav>
+
+            <!-- Informações do projeto -->
+            <div class="informacoes-rodape">
+
+                <strong>PROJETO CONCEITUAL</strong>
+
+                <p>
+                    Instagram: @dengodepata.conceito<br>
+                    Perfil demonstrativo, sem conta vinculada.<br>
+                    oi@dengodepata.example
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Direitos autorais -->
+        <div class="rodape-inferior">
+
+            © 2026 Dengo de Pata. Projeto de portfólio.
+            Todos os preços, contatos e avaliações são demonstrativos.
+            Fotografias geradas por IA.
+
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

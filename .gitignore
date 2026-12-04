@@ -1,0 +1,9 @@
+# Dependências do projeto
+node_modules/
+
+# Arquivos de ambiente e informações privadas
+.env
+.env.*
+
+# Exemplo de configuração
+!.env.example
