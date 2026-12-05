@@ -2213,3 +2213,728 @@ a {
 [hidden] {
     display: none !important;
 }
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+/* ========================================
+   TABLETS E TELAS MENORES
+======================================== */
+
+@media (max-width: 1024px) {
+
+    /* Cabeçalho */
+    .header {
+        padding: 0 3%;
+    }
+
+    .navegacao {
+        gap: 16px;
+    }
+
+    .navegacao a {
+        font-size: 11px;
+    }
+
+    .acoes-header {
+        gap: 15px;
+    }
+
+    /* Seção principal */
+    .conteudo-destaque {
+        width: 60%;
+    }
+
+    /* Seção Nossa Essência */
+    .about-grid {
+        gap: 45px;
+    }
+
+    .about-image img {
+        height: 400px;
+    }
+
+    /* Serviços */
+    .grade-servicos {
+        gap: 35px;
+    }
+
+    .destaque-servico img {
+        height: 350px;
+    }
+
+    /* Loja */
+    .grade-produtos {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    /* Hospedagem */
+    .hospedagem {
+        gap: 40px;
+    }
+
+    .imagem-hospedagem img {
+        height: 380px;
+    }
+
+    /* Avaliações */
+    .avaliacoes,
+    .organizacao-faq {
+        gap: 45px;
+    }
+
+    /* Newsletter */
+    .newsletter {
+        gap: 40px;
+    }
+
+    /* Contato */
+    .grade-contato {
+        gap: 45px;
+    }
+
+    /* Rodapé */
+    .conteudo-rodape {
+        gap: 35px;
+    }
+}
+
+
+/* ========================================
+   TABLETS PEQUENOS E CELULARES
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Cabeçalho */
+    .header {
+        height: auto;
+        min-height: 85px;
+        padding: 12px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .logo {
+        gap: 7px;
+    }
+
+    .imagem-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .texto-logo strong {
+        font-size: 25px;
+    }
+
+    .texto-logo small {
+        font-size: 7px;
+    }
+
+    .acoes-header {
+        margin-left: auto;
+    }
+
+    .navegacao {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+        padding: 5px 0;
+    }
+
+    .navegacao a {
+        font-size: 11px;
+    }
+
+    /* Seção principal */
+    .destaque {
+        min-height: 650px;
+        height: auto;
+        padding: 170px 6% 60px;
+        background-position: 65% center;
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(248, 245, 237, .97) 0%,
+                rgba(248, 245, 237, .91) 45%,
+                rgba(248, 245, 237, .65) 100%
+            ),
+            url("img/hero-pets.png");
+    }
+
+    .conteudo-destaque {
+        width: 100%;
+        max-width: 550px;
+    }
+
+    .destaque h1 {
+        font-size: clamp(42px, 8vw, 58px);
+    }
+
+    .descricao-destaque {
+        font-size: 13px;
+    }
+
+    .rodape-destaque {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 20px 6%;
+        font-size: 8px;
+    }
+
+    /* Espaçamento geral das seções */
+    .section,
+    .secao {
+        padding: 70px 6%;
+    }
+
+    .loja {
+        padding: 70px 6%;
+    }
+
+    /* Nossa Essência */
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-image img {
+        height: 350px;
+    }
+
+    .about-copy h2 {
+        font-size: 35px;
+    }
+
+    /* Serviços */
+    .cabecalho-secao {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .cabecalho-secao h2 {
+        font-size: 46px;
+    }
+
+    .grade-servicos {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .lista-servicos {
+        gap: 5px;
+    }
+
+    .destaque-servico img {
+        height: 350px;
+    }
+
+    /* Diferenciais */
+    .lista-diferenciais {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .lista-diferenciais span {
+        flex: 1 1 40%;
+    }
+
+    /* Loja */
+    .ferramentas-loja {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .filtros-loja {
+        justify-content: flex-start;
+    }
+
+    .campo-busca {
+        width: 100%;
+    }
+
+    .grade-produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 15px;
+    }
+
+    .imagem-produto {
+        height: 220px;
+    }
+
+    /* Tabela de preços */
+    .tabela-precos {
+        overflow-x: auto;
+    }
+
+    .tabela-precos table {
+        min-width: 550px;
+    }
+
+    /* Hospedagem */
+    .hospedagem {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .imagem-hospedagem img {
+        height: 350px;
+    }
+
+    /* Galeria */
+    .grade-galeria {
+        gap: 15px;
+    }
+
+    .item-galeria img {
+        height: 230px;
+    }
+
+    /* Avaliações */
+    .avaliacoes {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .cartao-avaliacao {
+        padding: 25px;
+    }
+
+    /* Perguntas frequentes */
+    .organizacao-faq {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* Newsletter */
+    .newsletter {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .campos-newsletter {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Contato */
+    .grade-contato {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .mapa-localizacao {
+        height: 350px;
+    }
+
+    /* Rodapé */
+    .rodape {
+        padding: 50px 6% 25px;
+    }
+
+    .conteudo-rodape {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    .marca-rodape {
+        grid-column: 1 / -1;
+    }
+
+    /* Janela de agendamento */
+    .conteudo-agendamento {
+        padding: 30px;
+    }
+
+    .grade-agendamento {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* ========================================
+   CELULARES
+======================================== */
+
+@media (max-width: 480px) {
+
+    /* Cabeçalho */
+    .header {
+        padding: 10px 4%;
+        gap: 10px;
+    }
+
+    .imagem-logo {
+        width: 35px;
+        height: 35px;
+    }
+
+    .texto-logo strong {
+        font-size: 22px;
+    }
+
+    .texto-logo small {
+        font-size: 6px;
+        letter-spacing: 1.5px;
+    }
+
+    .navegacao {
+        gap: 10px 14px;
+    }
+
+    .navegacao a {
+        font-size: 10px;
+    }
+
+    .carrinho img {
+        width: 21px;
+    }
+
+    /* Seção principal */
+    .destaque {
+        min-height: 680px;
+        padding: 160px 6% 45px;
+        background-position: 62% center;
+    }
+
+    .texto-destaque {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+        margin-bottom: 25px;
+    }
+
+    .destaque h1 {
+        font-size: 43px;
+        margin-bottom: 18px;
+    }
+
+    .descricao-destaque {
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    .botoes-destaque {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .botoes-destaque a {
+        width: 100%;
+    }
+
+    .beneficios-destaque {
+        gap: 13px;
+        font-size: 10px;
+    }
+
+    .rodape-destaque {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px 6%;
+        font-size: 8px;
+    }
+
+    /* Espaçamento das seções */
+    .section,
+    .secao,
+    .loja {
+        padding: 60px 6%;
+    }
+
+    .section-index,
+    .indice-secao {
+        margin-bottom: 25px;
+        font-size: 9px;
+    }
+
+    /* Nossa Essência */
+    .about-image {
+        padding: 9px;
+    }
+
+    .about-image img {
+        height: 280px;
+    }
+
+    .about-copy h2 {
+        font-size: 32px;
+    }
+
+    .about-copy p {
+        font-size: 12px;
+    }
+
+    .values span {
+        font-size: 12px;
+    }
+
+    /* Serviços */
+    .cabecalho-secao h2 {
+        font-size: 40px;
+    }
+
+    .cabecalho-secao p {
+        font-size: 11px;
+    }
+
+    .lista-servicos button {
+        gap: 12px;
+        padding: 15px 5px;
+        font-size: 13px;
+    }
+
+    .destaque-servico {
+        padding: 9px;
+    }
+
+    .destaque-servico img {
+        height: 260px;
+    }
+
+    .destaque-servico > div {
+        padding: 20px 10px;
+    }
+
+    .destaque-servico h3 {
+        font-size: 19px;
+    }
+
+    .destaque-servico p {
+        font-size: 12px;
+    }
+
+    /* Diferenciais */
+    .faixa-diferenciais {
+        padding: 40px 6%;
+    }
+
+    .lista-diferenciais {
+        gap: 25px 12px;
+    }
+
+    .lista-diferenciais span {
+        flex: 1 1 40%;
+        font-size: 10px;
+    }
+
+    /* Loja */
+    .filtros-loja {
+        gap: 8px;
+    }
+
+    .filtro {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .grade-produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 12px;
+    }
+
+    .imagem-produto {
+        height: 170px;
+    }
+
+    .categoria-produto {
+        font-size: 8px;
+    }
+
+    .produto h3 {
+        font-size: 13px;
+    }
+
+    .preco-produto {
+        font-size: 12px;
+    }
+
+    .botao-adicionar {
+        width: 34px;
+        height: 34px;
+        font-size: 19px;
+    }
+
+    /* Tabela de preços */
+    .tabela-precos th,
+    .tabela-precos td {
+        padding: 14px;
+        font-size: 11px;
+    }
+
+    /* Hospedagem */
+    .conteudo-hospedagem h2,
+    .conteudo-avaliacoes h2,
+    .organizacao-faq h2,
+    .conteudo-newsletter h2,
+    .informacoes-contato h2 {
+        font-size: 40px;
+    }
+
+    .conteudo-hospedagem p {
+        font-size: 12px;
+    }
+
+    .imagem-hospedagem {
+        padding: 9px;
+    }
+
+    .imagem-hospedagem img {
+        height: 270px;
+    }
+
+    /* Galeria */
+    .grade-galeria {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .item-galeria img {
+        height: 240px;
+    }
+
+    .conteudo-ampliacao {
+        padding: 18px;
+    }
+
+    .ampliacao-foto {
+        padding: 15px;
+    }
+
+    /* Avaliações */
+    .cartao-avaliacao {
+        padding: 20px;
+    }
+
+    .cartao-avaliacao blockquote {
+        font-size: 22px;
+    }
+
+    .pessoa-avaliacao {
+        flex-wrap: wrap;
+    }
+
+    /* Perguntas frequentes */
+    .lista-perguntas summary {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .lista-perguntas details p {
+        font-size: 11px;
+    }
+
+    /* Newsletter */
+    .newsletter .eyebrow {
+        font-size: 9px;
+        margin-bottom: 25px;
+    }
+
+    .campos-newsletter {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .formulario-newsletter .botao-principal {
+        width: 100%;
+    }
+
+    /* Contato */
+    .mapa-localizacao {
+        height: 280px;
+    }
+
+    /* Rodapé */
+    .rodape {
+        padding: 45px 6% 20px;
+    }
+
+    .conteudo-rodape {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-bottom: 35px;
+    }
+
+    .marca-rodape {
+        grid-column: auto;
+    }
+
+    .rodape-inferior {
+        font-size: 9px;
+    }
+
+    /* Carrinho */
+    .painel-carrinho {
+        width: 100%;
+        padding: 25px 18px;
+    }
+
+    .item-carrinho {
+        grid-template-columns: 60px minmax(0, 1fr) auto;
+        gap: 10px;
+    }
+
+    .imagem-item-carrinho {
+        width: 60px;
+        height: 70px;
+    }
+
+    .informacoes-item-carrinho h3 {
+        font-size: 11px;
+    }
+
+    /* Confirmação do carrinho */
+    .conteudo-confirmacao {
+        padding: 22px 18px;
+    }
+
+    .item-confirmacao {
+        gap: 10px;
+    }
+
+    /* Agendamento */
+    .janela-agendamento {
+        padding: 10px;
+        align-items: flex-start;
+    }
+
+    .conteudo-agendamento {
+        max-height: 95vh;
+        padding: 22px 16px;
+        margin: auto 0;
+    }
+
+    .cabecalho-agendamento {
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .cabecalho-agendamento h2 {
+        font-size: 29px;
+    }
+
+    .cabecalho-agendamento p {
+        font-size: 11px;
+    }
+
+    .grade-agendamento {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .campo-agendamento {
+        margin-bottom: 15px;
+    }
+
+    .informacoes-resumo {
+        padding: 16px;
+    }
+}
