@@ -816,7 +816,7 @@ if (formularioNewsletter && mensagemNewsletter) {
 
         try {
             // Envia os dados para a API
-            const resposta = await fetch('http://localhost:3000/api/newsletter', {
+            const resposta = await fetch('https://landing-pet.onrender.com/api/newsletter', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -836,11 +836,14 @@ if (formularioNewsletter && mensagemNewsletter) {
             formularioNewsletter.reset();
 
         } catch (erro) {
-            mensagemNewsletter.textContent = 'Não foi possível enviar seus dados. Tente novamente.';
+            // Exibe a mensagem de erro enviada pelo backend
+            mensagemNewsletter.textContent = erro.message;
             mensagemNewsletter.style.color = '#b34b4b';
 
+            // Mostra os detalhes do erro no terminal do navegador para facilitar a identificação de problemas
             console.error('Erro ao enviar newsletter:', erro);
         }
+
     });
 }
 
