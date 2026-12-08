@@ -872,6 +872,13 @@ const fecharAgendamento = document.querySelector('#fechar-agendamento');
 
 const servicoAgendamento = document.querySelector('#servico-agendamento');
 
+const formularioAgendamento = document.querySelector('#formulario-agendamento');
+const resumoAgendamento = document.querySelector('#resumo-agendamento');
+const informacoesResumo = document.querySelector('#informacoes-resumo');
+const botaoEditarAgendamento = document.querySelector('#editar-agendamento');
+const botaoConfirmarAgendamento = document.querySelector('#confirmar-agendamento');
+
+
 /* Abre a janela de agendamento */
 function abrirJanelaAgendamento(servico = '') {
     janelaAgendamento.classList.add('aberta');
