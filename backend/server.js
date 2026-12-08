@@ -13,6 +13,7 @@ const { rateLimit } = require('express-rate-limit');
 
 // Importa a conexão com o PostgreSQL
 const pool = require('./database');
+const { router: authRouter } = require('./routes/auth');
 
 // Cria o servidor da nossa aplicação
 const app = express();
@@ -28,7 +29,8 @@ app.use(helmet());
 
 // Permite que somente o site oficial envie solicitações pelo navegador
 app.use(cors({
-    origin: 'https://landing-pet-kappa.vercel.app'
+    origin: 'https://landing-pet-kappa.vercel.app',
+    credentials: true
 }));
 
 // Informa em qual porta o servidor ficará disponível
@@ -36,6 +38,9 @@ const PORT = process.env.PORT || 3000;
 
 // Limita o tamanho dos dados JSON recebidos pelo servidor
 app.use(express.json({ limit: '10kb' }));
+
+// Conecta as rotas de cadastro, login e sessão dos clientes
+app.use('/api/auth', authRouter);
 
 // Cria um limitador para evitar excesso de tentativas de cadastro na newsletter
 const limitarNewsletter = rateLimit({

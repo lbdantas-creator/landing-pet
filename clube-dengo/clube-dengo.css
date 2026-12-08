@@ -1,0 +1,1615 @@
+
+/* ========================================
+   CLUBE DENGO - VISUAL STYLES
+======================================== */
+
+:root {
+    --cream: #f9f6ef;
+    --cream-dark: #eee9df;
+    --sage: #485e4d;
+    --sage-light: #e8eee7;
+    --brown: #473b32;
+    --brown-light: #75685d;
+    --terracotta: #a56851;
+    --white: #ffffff;
+    --border: #e6e0d6;
+    --success: #52775a;
+    --danger: #a94f45;
+    --shadow: 0 5px 20px rgba(71, 59, 50, 0.07);
+    --radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--brown);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(165, 104, 81, 0.35);
+    outline-offset: 3px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Main layout */
+
+.clube-container {
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 100px;
+}
+
+.clube-main {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding: 30px 35px;
+}
+
+.content-section[hidden] {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+/* Header */
+
+.clube-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    min-height: 82px;
+    padding: 12px max(35px, calc((100% - 1100px) / 2));
+    background: rgba(249, 246, 239, 0.96);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    backdrop-filter: blur(12px);
+}
+
+.clube-logo {
+    display: flex;
+    align-items: center;
+}
+
+.clube-logo img {
+    display: block;
+    width: 145px;
+    max-height: 60px;
+    object-fit: contain;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.premium-button {
+    border: none;
+    border-radius: 30px;
+    padding: 11px 19px;
+    background: var(--terracotta);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.premium-button:hover {
+    background: var(--brown);
+    transform: translateY(-2px);
+}
+
+.premium-label {
+    color: var(--terracotta);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.notification-button {
+    position: relative;
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--brown);
+    font-size: 22px;
+    transition: 0.2s ease;
+}
+
+.notification-button:hover {
+    background: var(--sage-light);
+}
+
+.notification-count {
+    position: absolute;
+    top: -4px;
+    right: -3px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: var(--terracotta);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Welcome */
+
+.welcome-area {
+    margin-bottom: 28px;
+}
+
+.welcome-area h1 {
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 500;
+}
+
+.welcome-subtitle {
+    margin-bottom: 5px;
+    color: var(--brown-light);
+    font-size: 14px;
+}
+
+/* General headings */
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    margin-bottom: 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(27px, 4vw, 35px);
+    font-weight: 500;
+}
+
+.page-heading p {
+    color: var(--brown-light);
+    font-size: 14px;
+}
+
+.home-block {
+    margin-top: 35px;
+}
+
+.home-block h2,
+.section-heading h2,
+.profile-menu-section h2 {
+    margin-bottom: 16px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.section-heading button {
+    border: none;
+    background: none;
+    color: var(--sage);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Points cards */
+
+.points-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 190px;
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--sage);
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.points-card::after {
+    content: "✧";
+    position: absolute;
+    right: 25px;
+    bottom: -40px;
+    color: rgba(255, 255, 255, 0.10);
+    font-size: 170px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.points-card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.points-card span {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.points-card h2 {
+    margin: 8px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    font-weight: 500;
+}
+
+.points-card p {
+    font-size: 14px;
+}
+
+.points-card button {
+    margin-top: 17px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 25px;
+    padding: 8px 15px;
+    background: transparent;
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.points-card button:hover {
+    background: rgba(255, 255, 255, 0.13);
+}
+
+/* Quick access */
+
+.quick-access-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.quick-access-card {
+    min-height: 115px;
+    padding: 18px 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--white);
+    color: var(--brown);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.quick-access-card:hover {
+    border-color: var(--sage);
+    background: var(--sage-light);
+    transform: translateY(-3px);
+}
+
+.quick-icon {
+    font-size: 27px;
+}
+
+/* Empty states */
+
+.empty-state {
+    min-height: 130px;
+    padding: 25px;
+    border: 1px dashed #d7d0c5;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--brown-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.empty-state > span {
+    font-size: 30px;
+}
+
+.empty-state a,
+.empty-state button {
+    border: none;
+    background: none;
+    color: var(--sage);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* News */
+
+.news-block {
+    padding: 25px;
+    border-radius: var(--radius);
+    background: var(--cream-dark);
+}
+
+.news-block > p {
+    color: var(--brown-light);
+    font-size: 14px;
+}
+
+.news-list {
+    margin-top: 18px;
+}
+
+/* Buttons */
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.primary-button {
+    border: 1px solid var(--sage);
+    background: var(--sage);
+    color: var(--white);
+}
+
+.primary-button:hover {
+    background: #354a3a;
+}
+
+.secondary-button {
+    border: 1px solid var(--sage);
+    background: transparent;
+    color: var(--sage);
+}
+
+.secondary-button:hover {
+    background: var(--sage-light);
+}
+
+.danger-button,
+.logout-button {
+    border: 1px solid var(--danger);
+    background: transparent;
+    color: var(--danger);
+}
+
+.danger-button:hover,
+.logout-button:hover {
+    background: #faeeec;
+}
+
+/* Forms */
+
+.form-card {
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.form-card h2 {
+    margin-bottom: 20px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    margin-top: 8px;
+    color: var(--brown);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fffefa;
+    color: var(--brown);
+    font-size: 14px;
+}
+
+input[readonly] {
+    background: #f0ede7;
+    color: var(--brown-light);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="checkbox"] {
+    width: 17px;
+    min-height: 17px;
+    accent-color: var(--sage);
+}
+
+input[type="file"] {
+    padding: 9px;
+}
+
+.form-actions {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Pets */
+
+.pets-list,
+.appointments-list,
+.purchases-list,
+.veterinarians-list,
+.support-tickets,
+.notifications-list {
+    margin-top: 20px;
+    display: grid;
+    gap: 15px;
+}
+
+.pet-health-section {
+    margin-top: 30px;
+}
+
+.pet-health-section h2 {
+    margin-bottom: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+}
+
+.health-records {
+    margin: 20px 0;
+}
+
+/* Filters */
+
+.filter-area {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--white);
+}
+
+/* Consultation */
+
+.consultation-card,
+.consultation-benefit {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: var(--radius);
+    background: var(--sage-light);
+}
+
+.consultation-card > span {
+    font-size: 30px;
+}
+
+.consultation-card h2 {
+    margin: 8px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+}
+
+.consultation-card p,
+.consultation-benefit p {
+    margin-bottom: 15px;
+    color: var(--brown-light);
+    font-size: 14px;
+}
+
+.consultation-booking {
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.consultation-booking h2 {
+    margin-bottom: 20px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+}
+
+.available-times {
+    margin: 15px 0;
+}
+
+.available-times h3 {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.consultation-price,
+.cancellation-policy {
+    margin: 20px 0;
+    padding: 18px;
+    border-radius: 12px;
+    background: var(--cream);
+}
+
+.consultation-price strong {
+    color: var(--sage);
+    font-size: 25px;
+}
+
+.cancellation-policy h3 {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.cancellation-policy p {
+    margin-top: 8px;
+    color: var(--brown-light);
+    font-size: 13px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 400;
+}
+
+.checkbox-label input {
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+/* Points */
+
+.points-rules {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.points-rules h2 {
+    margin-bottom: 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+}
+
+.rule-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 13px;
+}
+
+.rule-item > span {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--sage-light);
+    color: var(--sage);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.rule-item p {
+    font-size: 14px;
+}
+
+/* Profile */
+
+.profile-menu-section {
+    margin-top: 25px;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.profile-menu-section button {
+    width: 100%;
+    min-height: 55px;
+    padding: 12px 5px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: var(--brown);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.profile-menu-section button:last-child {
+    border-bottom: none;
+}
+
+.profile-menu-section button span:last-child {
+    margin-left: auto;
+    color: var(--sage);
+}
+
+.profile-menu-section button:hover {
+    color: var(--sage);
+}
+
+.logout-button {
+    margin-top: 30px;
+}
+
+/* Membership */
+
+.membership-card {
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--sage-light);
+}
+
+.membership-card h2 {
+    margin: 10px 0 20px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+}
+
+.membership-card ul {
+    margin: 15px 0 20px;
+    padding-left: 22px;
+}
+
+.membership-card li {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+/* Support */
+
+.whatsapp-support {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: var(--radius);
+    background: var(--sage-light);
+}
+
+.whatsapp-support h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+}
+
+.whatsapp-button {
+    display: inline-flex;
+    margin-top: 15px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: var(--sage);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.support-conversation {
+    margin-top: 25px;
+}
+
+.support-rating {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--cream-dark);
+}
+
+/* Notifications */
+
+.notification-preferences {
+    margin-top: 30px;
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.notification-preferences h2 {
+    margin-bottom: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+}
+
+.notification-preferences label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Delete account */
+
+.delete-account-area {
+    margin-top: 35px;
+    padding: 22px;
+    border: 1px solid #e9c9c4;
+    border-radius: var(--radius);
+}
+
+.delete-account-area h2 {
+    margin-bottom: 8px;
+    color: var(--danger);
+    font-size: 17px;
+}
+
+.delete-account-area p {
+    margin-bottom: 15px;
+    color: var(--brown-light);
+    font-size: 13px;
+}
+
+/* Back button */
+
+.back-button {
+    margin-bottom: 20px;
+    border: none;
+    background: none;
+    color: var(--sage);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Bottom navigation */
+
+.bottom-navigation {
+    position: fixed;
+    z-index: 200;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    min-height: 75px;
+    padding: 8px max(12px, calc((100% - 700px) / 2));
+    border-top: 1px solid var(--border);
+    background: rgba(255, 254, 250, 0.97);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    backdrop-filter: blur(12px);
+}
+
+.nav-item {
+    min-width: 0;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--brown-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.nav-icon {
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.nav-item.active {
+    background: var(--sage-light);
+    color: var(--sage);
+    font-weight: 700;
+}
+
+/* ========================================
+   DESTAQUE DE TELECONSULTA VETERINÁRIA
+======================================== */
+
+.teleconsulta-destaque {
+    position: relative;
+    overflow: hidden;
+    margin-top: 30px;
+    padding: 30px;
+    border: 1px solid #dce5da;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #edf2e9, #f9f6ef);
+    box-shadow: 0 5px 20px rgba(71, 59, 50, 0.06);
+}
+
+.teleconsulta-texto {
+    max-width: 650px;
+}
+
+.teleconsulta-etiqueta {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--sage);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.teleconsulta-texto h2 {
+    max-width: 550px;
+    margin-bottom: 10px;
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.teleconsulta-texto p {
+    max-width: 540px;
+    margin-bottom: 20px;
+    color: var(--brown-light);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.teleconsulta-texto .primary-button {
+    min-height: 46px;
+    padding: 12px 22px;
+}
+
+/* Cartões dos veterinários */
+
+.teleconsulta-profissionais {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.teleconsulta-profissionais article {
+    min-height: 125px;
+    padding: 18px 12px;
+    border: 1px solid rgba(72, 94, 77, 0.13);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.teleconsulta-profissionais article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(71, 59, 50, 0.08);
+}
+
+.teleconsulta-avatar {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 5px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.teleconsulta-profissionais strong {
+    color: var(--brown);
+    font-size: 13px;
+}
+
+.teleconsulta-profissionais article span:last-child {
+    color: var(--brown-light);
+    font-size: 12px;
+}
+
+.teleconsulta-destaque > small {
+    display: block;
+    margin-top: 15px;
+    color: var(--brown-light);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* Adaptação para celulares */
+
+@media (max-width: 600px) {
+
+    .teleconsulta-destaque {
+        padding: 22px 17px;
+    }
+
+    .teleconsulta-texto h2 {
+        font-size: 26px;
+    }
+
+    .teleconsulta-profissionais {
+        gap: 8px;
+    }
+
+    .teleconsulta-profissionais article {
+        min-height: 125px;
+        padding: 12px 5px;
+    }
+
+    .teleconsulta-avatar {
+        width: 43px;
+        height: 43px;
+        font-size: 14px;
+    }
+
+    .teleconsulta-profissionais strong {
+        font-size: 11px;
+    }
+
+    .teleconsulta-profissionais article span:last-child {
+        font-size: 10px;
+    }
+
+}
+
+/* Cartões dos veterinários cadastrados */
+
+.veterinarian-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: var(--shadow);
+}
+
+.veterinarian-avatar {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--sage-light);
+    color: var(--sage);
+    display: grid;
+    place-items: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.veterinarian-information {
+    flex: 1;
+}
+
+.veterinarian-information h3 {
+    margin-bottom: 4px;
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.veterinarian-information p {
+    color: var(--brown-light);
+    font-size: 13px;
+}
+
+.veterinarian-information .veterinarian-price {
+    margin-top: 7px;
+    color: var(--sage);
+    font-weight: 700;
+}
+
+#veterinarianProfile {
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+#veterinarianProfileContent {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+#veterinarianProfileContent h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+}
+
+#veterinarianProfileContent p {
+    color: var(--brown-light);
+    font-size: 14px;
+}
+
+#veterinarianReviews {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    color: var(--brown-light);
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+
+    .veterinarian-card {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .veterinarian-information {
+        min-width: 0;
+    }
+
+    .veterinarian-card > button {
+        width: 100%;
+    }
+
+}
+/* PERFIL DO VETERINÁRIO NA PÁGINA INICIAL */
+.teleconsulta-profissionais article {
+    cursor: pointer;
+}
+
+.teleconsulta-profissionais article:hover {
+    border-color: var(--sage);
+    transform: translateY(-4px);
+}
+
+.teleconsulta-perfil {
+    display: none;
+    margin-top: 20px;
+    padding: 22px;
+    border: 1px solid #dce5da;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.teleconsulta-perfil.ativo {
+    display: block;
+    animation: aparecerPerfil .3s ease;
+}
+
+.teleconsulta-perfil-conteudo h3 {
+    margin: 8px 0;
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+}
+
+.teleconsulta-perfil-conteudo strong {
+    color: var(--sage);
+    font-size: 14px;
+}
+
+.teleconsulta-perfil-conteudo p {
+    margin: 12px 0;
+    color: var(--brown-light);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.teleconsulta-perfil-conteudo > span:last-child {
+    color: var(--sage);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.teleconsulta-perfil-etiqueta {
+    color: var(--terracotta);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+@keyframes aparecerPerfil {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   Janela de apresentação do Clube Dengo Premium
+======================================== */
+
+.premium-modal[hidden] {
+    display: none !important;
+}
+
+.premium-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.premium-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(39, 33, 28, 0.68);
+    backdrop-filter: blur(5px);
+}
+
+.premium-modal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 38px;
+    background: var(--cream, #f9f6ef);
+    border: 1px solid rgba(165, 104, 81, 0.25);
+    border-radius: 24px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+    animation: premiumModalEnter 0.3s ease;
+}
+
+@keyframes premiumModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.premium-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(72, 94, 77, 0.09);
+    color: var(--brown, #473b32);
+    font-size: 25px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.premium-modal-close:hover {
+    background: rgba(72, 94, 77, 0.18);
+}
+
+.premium-modal-header {
+    text-align: center;
+    padding: 8px 12px 24px;
+}
+
+.premium-modal-eyebrow {
+    color: var(--terracotta, #a56851);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.premium-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin: 18px auto;
+    border-radius: 50%;
+    background: #e9dfcc;
+    color: #a56851;
+    font-size: 30px;
+}
+
+.premium-modal-header h2 {
+    margin: 0 0 12px;
+    color: var(--brown, #473b32);
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 5vw, 34px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.premium-modal-header p {
+    max-width: 390px;
+    margin: 0 auto;
+    color: #766b61;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.premium-modal-price {
+    padding: 22px;
+    text-align: center;
+    background: #ece8dc;
+    border: 1px solid #dfd5c2;
+    border-radius: 16px;
+}
+
+.premium-modal-price > span {
+    color: #83766a;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.premium-modal-price div {
+    margin: 8px 0;
+}
+
+.premium-modal-price strong {
+    color: var(--sage, #485e4d);
+    font-family: Georgia, serif;
+    font-size: 36px;
+}
+
+.premium-modal-price small {
+    color: #766b61;
+    font-size: 14px;
+}
+
+.premium-modal-price p {
+    margin: 0;
+    color: #766b61;
+    font-size: 12px;
+}
+
+.premium-modal-benefits {
+    padding: 26px 0 10px;
+}
+
+.premium-modal-benefits h3 {
+    margin: 0 0 18px;
+    color: var(--brown, #473b32);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.premium-modal-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(71, 59, 50, 0.10);
+}
+
+.benefit-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e9dfcc;
+    color: var(--terracotta, #a56851);
+    font-size: 18px;
+}
+
+.premium-modal-benefit strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--brown, #473b32);
+    font-size: 14px;
+}
+
+.premium-modal-benefit p {
+    margin: 0;
+    color: #766b61;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.premium-modal-example {
+    margin-top: 18px;
+    padding: 20px;
+    background: #f0ebe1;
+    border-radius: 14px;
+}
+
+.premium-modal-example > strong {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--brown, #473b32);
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+.premium-modal-example div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    color: #766b61;
+    font-size: 13px;
+}
+
+.premium-modal-example .premium-modal-total {
+    margin-top: 8px;
+    padding-top: 13px;
+    border-top: 1px solid #d8cdbb;
+    color: var(--sage, #485e4d);
+    font-size: 15px;
+}
+
+.premium-modal-terms {
+    padding: 16px 0;
+}
+
+.premium-modal-terms p {
+    margin: 0;
+    color: #82776c;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.premium-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.premium-modal-join {
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 30px;
+    background: var(--sage, #485e4d);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.premium-modal-join:hover {
+    background: #354a3a;
+    transform: translateY(-2px);
+}
+
+.premium-modal-later {
+    padding: 12px;
+    border: none;
+    background: transparent;
+    color: #82776c;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.premium-modal-later:hover {
+    color: var(--brown, #473b32);
+}
+
+/* Ajustes para telas menores */
+@media (max-width: 600px) {
+    .premium-modal {
+        align-items: flex-end;
+        padding: 10px;
+    }
+
+    .premium-modal-content {
+        max-height: 92vh;
+        padding: 28px 20px;
+        border-radius: 22px;
+    }
+
+    .premium-modal-header h2 {
+        font-size: 27px;
+    }
+
+    .premium-modal-price strong {
+        font-size: 32px;
+    }
+}
+/* Impede a rolagem da página enquanto a janela estiver aberta */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+
+    .clube-main {
+        padding: 25px 22px;
+    }
+
+    .clube-header {
+        min-height: 72px;
+        padding: 10px 22px;
+    }
+
+    .clube-logo img {
+        width: 125px;
+    }
+
+    .quick-access-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-area {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    .clube-container {
+        padding-bottom: 85px;
+    }
+
+    .clube-main {
+        padding: 23px 16px;
+    }
+
+    .clube-header {
+        min-height: 67px;
+        padding: 9px 15px;
+        gap: 8px;
+    }
+
+    .clube-logo img {
+        width: 105px;
+        max-height: 48px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .premium-button {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
+    .premium-label {
+        max-width: 110px;
+        font-size: 10px;
+        text-align: right;
+    }
+
+    .notification-button {
+        width: 37px;
+        height: 37px;
+        font-size: 19px;
+    }
+
+    .welcome-area h1 {
+        font-size: 28px;
+    }
+
+    .points-card {
+        min-height: 175px;
+        padding: 22px;
+    }
+
+    .points-card h2 {
+        font-size: 29px;
+    }
+
+    .quick-access-grid {
+        gap: 10px;
+    }
+
+    .quick-access-card {
+        min-height: 100px;
+        font-size: 12px;
+    }
+
+    .home-block {
+        margin-top: 28px;
+    }
+
+    .home-block h2,
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .form-card,
+    .consultation-booking,
+    .membership-card {
+        padding: 19px;
+    }
+
+    .bottom-navigation {
+        min-height: 68px;
+        padding: 6px 5px;
+    }
+
+    .nav-item {
+        font-size: 10px;
+    }
+
+    .nav-icon {
+        font-size: 20px;
+    }
+
+}

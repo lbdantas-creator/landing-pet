@@ -1,0 +1,1740 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Clube Dengo - Sua área exclusiva de cuidado, carinho e benefícios para seu pet."
+    >
+
+    <title>Clube Dengo | Dengo de Pata</title>
+
+    <link rel="icon" href="../img/favicon.png">
+    <link rel="stylesheet" href="clube-dengo.css">
+
+    <script src="clube-dengo.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Main customer area -->
+    <div class="clube-container">
+
+        <!-- Header -->
+        <header class="clube-header">
+
+            <a href="../index.html" class="clube-logo">
+                <img src="../img/logo.png" alt="Dengo de Pata">
+            </a>
+
+            <div class="header-actions">
+
+                <!-- Visible only for free members -->
+                <button
+                    class="premium-button"
+                    id="premiumButton"
+                    type="button"
+                    data-action="open-premium"
+                >
+                    <span>✦</span>
+                    Tornar-se Premium
+                </button>
+
+                <!-- Visible only for Premium members -->
+                <span class="premium-label" id="premiumLabel" hidden>
+                    ✦ Clube Dengo Premium
+                </span>
+
+                <!-- Notifications -->
+                <button
+                    class="notification-button"
+                    id="notificationButton"
+                    type="button"
+                    aria-label="Notificações"
+                >
+                    ♡
+                    <span class="notification-count" id="notificationCount">
+                        2
+                    </span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Conteúdo principal -->
+        <main class="clube-main">
+
+            <!-- Seção inicial -->
+            <section
+                class="content-section active"
+                id="inicio"
+                data-section="inicio"
+            >
+
+                <div class="welcome-area">
+
+                    <p class="welcome-subtitle">
+                        Seu cantinho de cuidado e carinho está aqui.
+                    </p>
+
+                    <h1>
+                        Olá, <span id="customerName">Cliente</span>! ♡
+                    </h1>
+
+                </div>
+
+
+                <!-- Resumo de pontos -->
+                <article class="points-card">
+
+                    <div class="points-card-content">
+
+                        <span>SEUS PONTOS</span>
+
+                        <h2>
+                            <span id="homePoints">0</span>
+                            pontos
+                        </h2>
+
+                        <p>
+                            Equivalentes a
+                            <strong id="homePointsValue">R$ 0,00</strong>
+                            em descontos.
+                        </p>
+
+                        <button
+                            type="button"
+                            data-navigate="pontos"
+                        >
+                            Ver meus pontos →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Destaque para as consultas veterinárias online -->
+                <section class="teleconsulta-destaque">
+
+                    <div class="teleconsulta-texto">
+                        <span class="teleconsulta-etiqueta">CLUBE DENGO • CUIDADO ONLINE</span>
+
+                        <h2>Cuidado veterinário sem sair de casa.</h2>
+
+                        <p>
+                            Conte com veterinários parceiros para cuidar da saúde
+                            do seu pet com praticidade, carinho e atenção.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="primary-button"
+                            data-navigate="consultas">
+                            Conhecer os veterinários
+                        </button>
+                    </div>
+
+                    <div class="teleconsulta-profissionais">
+                        <article>
+                            <div class="teleconsulta-avatar">MA</div>
+                            <strong>Dra. Marina Alves</strong>
+                            <span>Clínica geral</span>
+                        </article>
+
+                        <article>
+                            <div class="teleconsulta-avatar">RM</div>
+                            <strong>Dr. Rafael Martins</strong>
+                            <span>Dermatologia</span>
+                        </article>
+
+                        <article>
+                            <div class="teleconsulta-avatar">CR</div>
+                            <strong>Dra. Camila Rocha</strong>
+                            <span>Nutrição animal</span>
+                        </article>
+                    </div>
+                    <!-- Informações do veterinário selecionado -->
+                    <div class="teleconsulta-perfil" id="teleconsultaPerfil">
+                        <p>Selecione um veterinário para conhecer seu perfil.</p>
+                    </div>
+
+                    <small>Profissionais fictícios para demonstração da plataforma.</small>
+
+                </section>
+
+
+
+                <!-- Acesso rápido -->
+                <section class="home-block">
+
+                    <h2>Acesse rapidamente</h2>
+
+                    <div class="quick-access-grid">
+
+                        <button
+                            class="quick-access-card"
+                            type="button"
+                            data-navigate="pets"
+                        >
+                            <span class="quick-icon">🐾</span>
+                            <span>Meus pets</span>
+                        </button>
+
+                        <button
+                            class="quick-access-card"
+                            type="button"
+                            data-navigate="agenda"
+                        >
+                            <span class="quick-icon">📅</span>
+                            <span>Agendamentos</span>
+                        </button>
+
+                        <button
+                            class="quick-access-card"
+                            type="button"
+                            data-navigate="compras"
+                        >
+                            <img src="../img/carrinho.png" alt="" width="30px">
+                            <span>Minhas compras</span>
+                        </button>
+
+                        <button
+                            class="quick-access-card"
+                            type="button"
+                            data-navigate="meu-clube"
+                        >
+                            <span class="quick-icon">✦</span>
+                            <span>Meu Clube</span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Próximos agendamentos -->
+                <section class="home-block">
+
+                    <div class="section-heading">
+
+                        <h2>Próximos agendamentos</h2>
+
+                        <button
+                            type="button"
+                            data-navigate="agenda"
+                        >
+                            Ver todos
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="appointments-preview"
+                        id="homeAppointments"
+                    >
+
+                        <div class="empty-state">
+                            <span>🐾</span>
+                            <p>Você ainda não tem agendamentos.</p>
+                            <a href="../index.html#servicos">
+                                Conhecer nossos serviços
+                            </a>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Pets cadastrados -->
+                <section class="home-block">
+
+                    <div class="section-heading">
+
+                        <h2>Minha família de quatro patas</h2>
+
+                        <button
+                            type="button"
+                            data-navigate="pets"
+                        >
+                            Ver todos
+                        </button>
+
+                    </div>
+
+                    <div class="pets-preview" id="homePets">
+
+                        <div class="empty-state">
+                            <span>🐶</span>
+                            <p>Cadastre seu primeiro pet!</p>
+                            <button
+                                type="button"
+                                data-navigate="pets"
+                            >
+                                Cadastrar pet
+                            </button>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Compras recentes -->
+                <section class="home-block">
+
+                    <div class="section-heading">
+
+                        <h2>Minhas compras</h2>
+
+                        <button
+                            type="button"
+                            data-navigate="compras"
+                        >
+                            Ver histórico
+                        </button>
+
+                    </div>
+
+                    <div id="homePurchases">
+
+                        <div class="empty-state">
+                            <img src="../img/carrinho.png" alt="" width="30px">
+                            <p>Suas compras aparecerão aqui.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Novidades e ofertas -->
+                <section class="home-block news-block">
+
+                    <h2>Novidades e ofertas da Dengo</h2>
+
+                    <p>
+                        Fique por dentro das novidades, campanhas,
+                        lançamentos e benefícios do Clube Dengo.
+                    </p>
+
+                    <div class="news-list" id="newsList">
+
+                        <!-- As campanhas promocionais serão carregadas aqui -->
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- Seção dos pets -->
+            <section
+                class="content-section"
+                id="pets"
+                data-section="pets"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Meus pets 🐾</h1>
+
+                    <p>
+                        Cada pet tem seu próprio espaço de cuidado.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-button"
+                    type="button"
+                    id="addPetButton"
+                >
+                    + Adicionar pet
+                </button>
+
+
+                <!-- Cadastro de pet -->
+                <div class="form-card" id="petFormContainer" hidden>
+
+                    <h2>Cadastrar novo pet</h2>
+
+                    <form id="petForm">
+
+                        <label for="petName">Nome do pet</label>
+                        <input
+                            type="text"
+                            id="petName"
+                            name="petName"
+                            required
+                        >
+
+                        <label for="petSpecies">Espécie</label>
+                        <select
+                            id="petSpecies"
+                            name="petSpecies"
+                            required
+                        >
+                            <option value="">Selecione</option>
+                            <option value="Cachorro">Cachorro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+
+                        <label for="petBreed">Raça</label>
+                        <input
+                            type="text"
+                            id="petBreed"
+                            name="petBreed"
+                        >
+
+                        <label for="petSex">Sexo</label>
+                        <select id="petSex" name="petSex">
+                            <option value="">Selecione</option>
+                            <option value="Macho">Macho</option>
+                            <option value="Fêmea">Fêmea</option>
+                        </select>
+
+                        <label for="petBirth">Data de nascimento</label>
+                        <input
+                            type="date"
+                            id="petBirth"
+                            name="petBirth"
+                        >
+
+                        <label for="petWeight">Peso (kg)</label>
+                        <input
+                            type="number"
+                            id="petWeight"
+                            name="petWeight"
+                            step="0.1"
+                            min="0"
+                        >
+
+                        <label for="petHealth">Informações importantes</label>
+                        <textarea
+                            id="petHealth"
+                            name="petHealth"
+                            placeholder="Alergias, condições de saúde, comportamento e outras observações..."
+                        ></textarea>
+
+                        <div class="form-actions">
+
+                            <button
+                                type="button"
+                                class="secondary-button"
+                                id="cancelPetButton"
+                            >
+                                Cancelar
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="primary-button"
+                            >
+                                Salvar pet
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Cartões dos pets -->
+                <div class="pets-list" id="petsList">
+
+                    <div class="empty-state">
+                        <span>🐾</span>
+                        <p>Nenhum pet cadastrado ainda.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Histórico de saúde do pet selecionado -->
+                <section
+                    class="pet-health-section"
+                    id="petHealthSection"
+                    hidden
+                >
+
+                    <h2>Histórico de saúde</h2>
+
+                    <p>
+                        Acompanhe os registros e documentos do seu pet.
+                    </p>
+
+                    <div class="health-records" id="healthRecords">
+
+                        <!-- Os registros de saúde do pet serão carregados aqui -->
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="addHealthRecordButton"
+                    >
+                        + Adicionar registro
+                    </button>
+
+                </section>
+
+            </section>
+
+
+            <!-- Seção de agendamentos -->
+            <section
+                class="content-section"
+                id="agenda"
+                data-section="agenda"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Minha agenda</h1>
+
+                    <p>
+                        Todos os cuidados do seu pet em um só lugar.
+                    </p>
+
+                </div>
+
+
+                <!-- Filtros de agendamentos -->
+                <div class="filter-area">
+
+                    <label for="appointmentPetFilter">
+                        Filtrar por pet
+                    </label>
+
+                    <select id="appointmentPetFilter">
+                        <option value="">Todos os pets</option>
+                    </select>
+
+                    <label for="appointmentServiceFilter">
+                        Filtrar por serviço
+                    </label>
+
+                    <select id="appointmentServiceFilter">
+                        <option value="">Todos os serviços</option>
+                        <option value="Banho">Banho</option>
+                        <option value="Tosa">Tosa</option>
+                        <option value="Consulta veterinária">
+                            Consulta veterinária
+                        </option>
+                        <option value="Outros">Outros</option>
+                    </select>
+
+                    <label for="appointmentStatusFilter">
+                        Filtrar por situação
+                    </label>
+
+                    <select id="appointmentStatusFilter">
+                        <option value="">Todas</option>
+                        <option value="Aguardando confirmação">
+                            Aguardando confirmação
+                        </option>
+                        <option value="Confirmado">Confirmado</option>
+                        <option value="Concluído">Concluído</option>
+                        <option value="Cancelado">Cancelado</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Lista de agendamentos -->
+                <div
+                    class="appointments-list"
+                    id="appointmentsList"
+                >
+
+                    <div class="empty-state">
+                        <span>📅</span>
+                        <p>Você ainda não tem agendamentos.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Atalho para consultas veterinárias -->
+                <section class="consultation-card">
+
+                    <span>🩺</span>
+
+                    <h2>Consultas veterinárias on-line</h2>
+
+                    <p>
+                        Cuide da saúde do seu pet com profissionais
+                        veterinários parceiros.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        data-navigate="consultas"
+                    >
+                        Conhecer veterinários
+                    </button>
+
+                </section>
+
+            </section>
+
+
+            <!-- Seção de consultas veterinárias -->
+            <section
+                class="content-section"
+                id="consultas"
+                data-section="consultas"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Consultas veterinárias</h1>
+
+                    <p>
+                        Encontre profissionais para cuidar de quem
+                        faz parte da sua família.
+                    </p>
+
+                </div>
+
+
+                <!-- Aviso de desconto Premium -->
+                <div class="consultation-benefit" id="consultationBenefit">
+
+                    <p>
+                        ✦ Assinantes Premium têm 15% de desconto
+                        nas consultas elegíveis.
+                    </p>
+
+                </div>
+
+
+                <!-- Lista de veterinários -->
+                <div
+                    class="veterinarians-list"
+                    id="veterinariansList"
+                >
+
+                    <!-- Os cartões dos veterinários serão carregados aqui -->
+
+                </div>
+
+
+                <!-- Veterinário selecionado -->
+                <div
+                    class="veterinarian-profile"
+                    id="veterinarianProfile"
+                    hidden
+                >
+
+                    <button
+                        type="button"
+                        class="back-button"
+                        data-action="back-to-veterinarians"
+                    >
+                        ← Voltar aos veterinários
+                    </button>
+
+                    <div id="veterinarianProfileContent">
+
+                        <!-- Informações do veterinário selecionado -->
+
+                    </div>
+
+                    <div class="veterinarian-reviews" id="veterinarianReviews">
+
+                        <!-- Avaliações publicadas -->
+
+                    </div>
+
+                </div>
+
+
+                <!-- Agendamento de consulta -->
+                <section
+                    class="consultation-booking"
+                    id="consultationBooking"
+                    hidden
+                >
+
+                    <h2>Agendar consulta</h2>
+
+                    <form id="consultationForm">
+
+                        <label for="consultationPet">
+                            Qual pet será atendido?
+                        </label>
+
+                        <select
+                            id="consultationPet"
+                            name="consultationPet"
+                            required
+                        >
+                            <option value="">Selecione seu pet</option>
+                        </select>
+
+                        <label for="consultationDate">
+                            Escolha a data
+                        </label>
+
+                        <input
+                            type="date"
+                            id="consultationDate"
+                            name="consultationDate"
+                            required
+                        >
+
+                        <div class="available-times">
+
+                            <h3>Horários disponíveis</h3>
+
+                            <div id="availableTimes">
+
+                                <!-- Os horários disponíveis serão carregados aqui -->
+
+                            </div>
+
+                        </div>
+
+                        <div class="consultation-price">
+
+                            <p>Valor da consulta</p>
+
+                            <strong id="consultationPrice">
+                                R$ 0,00
+                            </strong>
+
+                            <p id="consultationDiscount"></p>
+
+                            <p>
+                                O pagamento será realizado antes da
+                                confirmação do agendamento.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Política de cancelamento -->
+                        <div class="cancellation-policy">
+
+                            <h3>Política de cancelamento</h3>
+
+                            <p>
+                                Cancelamentos realizados com pelo menos
+                                24 horas de antecedência terão reembolso
+                                integral, conforme as condições aplicáveis.
+                            </p>
+
+                            <p>
+                                Para cancelamentos com menos de 24 horas
+                                ou não comparecimento, poderá haver retenção
+                                de 50% do valor pago, conforme os termos
+                                previamente informados.
+                            </p>
+
+                        </div>
+
+                        <label class="checkbox-label">
+                            <input
+                                type="checkbox"
+                                id="acceptConsultationPolicy"
+                                required
+                            >
+
+                            Li e compreendi as condições de agendamento
+                            e cancelamento.
+                        </label>
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
+                            Continuar para pagamento
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </section>
+
+
+            <!-- Seção de pontos -->
+            <section
+                class="content-section"
+                id="pontos"
+                data-section="pontos"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Meus pontos</h1>
+
+                    <p>
+                        Quanto mais você cuida, mais pontos acumula!
+                    </p>
+
+                </div>
+
+
+                <article class="points-card">
+
+                    <span>SEU SALDO DISPONÍVEL</span>
+
+                    <h2>
+                        <span id="pointsBalance">0</span>
+                        pontos
+                    </h2>
+
+                    <p>
+                        Equivalentes a
+                        <strong id="pointsDiscountValue">R$ 0,00</strong>
+                        em descontos.
+                    </p>
+
+                </article>
+
+
+                <!-- Regras dos pontos -->
+                <section class="points-rules">
+
+                    <h2>Como funcionam os pontos?</h2>
+
+                    <div class="rule-item">
+                        <span>1</span>
+                        <p>Você ganha 1 ponto a cada R$ 1 elegível gasto.</p>
+                    </div>
+
+                    <div class="rule-item">
+                        <span>2</span>
+                        <p>100 pontos equivalem a R$ 10 de desconto.</p>
+                    </div>
+
+                    <div class="rule-item">
+                        <span>3</span>
+                        <p>Use seus pontos diretamente na finalização da compra.</p>
+                    </div>
+
+                </section>
+
+
+                <!-- Pontos pendentes -->
+                <section class="home-block">
+
+                    <h2>Pontos pendentes</h2>
+
+                    <p>
+                        Pontos aguardando a confirmação da compra
+                        ou conclusão do serviço.
+                    </p>
+
+                    <strong id="pendingPoints">0 pontos</strong>
+
+                </section>
+
+
+                <!-- Histórico de pontos -->
+                <section class="home-block">
+
+                    <h2>Histórico de pontos</h2>
+
+                    <div id="pointsHistory">
+
+                        <div class="empty-state">
+                            <p>Seu histórico de pontos aparecerá aqui.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- Seção do perfil -->
+            <section
+                class="content-section"
+                id="perfil"
+                data-section="perfil"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Meu perfil</h1>
+
+                    <p>
+                        Gerencie sua conta e suas preferências.
+                    </p>
+
+                </div>
+
+
+                <!-- Dados pessoais -->
+                <section class="profile-menu-section">
+
+                    <h2>Minha conta</h2>
+
+                    <button
+                        type="button"
+                        data-navigate="meus-dados"
+                    >
+                        <span>👤</span>
+                        Meus dados
+                        <span>→</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        data-navigate="meu-clube"
+                    >
+                        <span>✦</span>
+                        Meu Clube
+                        <span>→</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        data-navigate="compras"
+                    >
+                        <span>🛍️</span>
+                        Minhas compras
+                        <span>→</span>
+                    </button>
+
+                </section>
+
+
+                <!-- Atendimento ao cliente -->
+                <section class="profile-menu-section">
+
+                    <h2>Atendimento</h2>
+
+                    <button
+                        type="button"
+                        data-navigate="central-ajuda"
+                    >
+                        <span>💬</span>
+                        Central de ajuda
+                        <span>→</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        data-navigate="meus-atendimentos"
+                    >
+                        <span>📋</span>
+                        Meus atendimentos
+                        <span>→</span>
+                    </button>
+
+                </section>
+
+
+                <!-- Configurações -->
+                <section class="profile-menu-section">
+
+                    <h2>Configurações</h2>
+
+                    <button
+                        type="button"
+                        data-navigate="notificacoes"
+                    >
+                        <span>🔔</span>
+                        Preferências de notificações
+                        <span>→</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        data-navigate="seguranca"
+                    >
+                        <span>🔒</span>
+                        Segurança da conta
+                        <span>→</span>
+                    </button>
+
+                </section>
+
+
+                <button
+                    type="button"
+                    class="logout-button"
+                    id="logoutButton"
+                >
+                    Sair da conta
+                </button>
+
+            </section>
+
+
+            <!-- Subseção de dados pessoais -->
+            <section
+                class="content-section"
+                id="meus-dados"
+                data-section="meus-dados"
+                hidden
+            >
+
+                <button
+                    type="button"
+                    class="back-button"
+                    data-navigate="perfil"
+                >
+                    ← Voltar ao perfil
+                </button>
+
+                <h1>Meus dados</h1>
+
+                <form id="personalDataForm">
+
+                    <label for="customerFullName">Nome completo</label>
+                    <input
+                        type="text"
+                        id="customerFullName"
+                        readonly
+                    >
+
+                    <label for="customerEmail">E-mail</label>
+                    <input
+                        type="email"
+                        id="customerEmail"
+                        readonly
+                    >
+
+                    <button
+                        type="button"
+                        data-action="change-email"
+                    >
+                        Alterar e-mail
+                    </button>
+
+                    <label for="customerPhone">WhatsApp</label>
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        readonly
+                    >
+
+                    <button
+                        type="button"
+                        data-action="change-phone"
+                    >
+                        Alterar WhatsApp
+                    </button>
+
+                    <label for="customerCPF">CPF</label>
+                    <input
+                        type="text"
+                        id="customerCPF"
+                        readonly
+                    >
+
+                    <label for="customerBirth">
+                        Data de nascimento
+                    </label>
+
+                    <input
+                        type="date"
+                        id="customerBirth"
+                    >
+
+                    <label for="customerAddress">
+                        Endereço
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerAddress"
+                    >
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Salvar alterações
+                    </button>
+
+                </form>
+
+                <div class="delete-account-area">
+
+                    <h2>Excluir minha conta</h2>
+
+                    <p>
+                        Você poderá solicitar a exclusão da sua conta,
+                        observadas as obrigações legais de conservação
+                        de determinados registros.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="danger-button"
+                        id="deleteAccountButton"
+                    >
+                        Solicitar exclusão da conta
+                    </button>
+
+                </div>
+
+            </section>
+           
+            <!-- Seção do Clube Dengo -->
+            <section
+                class="content-section"
+                id="meu-clube"
+                data-section="meu-clube"
+                hidden
+            >
+                <div class="page-heading">
+                    <h1>Meu Clube Dengo</h1>
+                    <p>Mais carinho, vantagens e cuidado para o seu pet.</p>
+                </div>
+
+                <div class="membership-plans">
+
+                    <!-- Plano gratuito -->
+                    <article class="membership-plan free-plan">
+                        <div class="plan-heading">
+                            <span class="plan-eyebrow">PARA COMEÇAR</span>
+                            <h2>Clube Dengo</h2>
+                            <p>Seu cuidado começa aqui.</p>
+                            <div class="plan-price">
+                                <strong>Grátis</strong>
+                                <span>para sempre</span>
+                            </div>
+                        </div>
+
+                        <div id="freeMembershipContent">
+                            <h3>O que está incluído</h3>
+
+                            <ul class="plan-benefits">
+                                <li>Cadastro de múltiplos pets.</li>
+                                <li>Histórico de compras e agendamentos.</li>
+                                <li>1 ponto a cada R$ 1 elegível.</li>
+                                <li>Resgate de pontos em compras.</li>
+                                <li>Acesso às consultas veterinárias on-line.</li>
+                            </ul>
+
+                            <div class="plan-current" id="freePlanCurrent">
+                                <span>✓</span> Você está neste plano
+                            </div>
+
+                            <button
+                                type="button"
+                                class="premium-button"
+                                data-action="open-premium"
+                            >
+                                Conhecer o Premium
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Plano Premium -->
+                    <article class="membership-plan premium-plan">
+                        <div class="premium-plan-ribbon">MAIS VANTAGENS PARA SEU PET</div>
+
+                        <div class="plan-heading">
+                            <span class="plan-eyebrow">CLUBE DENGO</span>
+                            <h2>✦ Premium</h2>
+                            <p>Um cuidado especial em cada detalhe.</p>
+
+                            <div class="plan-price">
+                                <strong>R$ 29,90</strong>
+                                <span>/ mês</span>
+                            </div>
+                        </div>
+
+                        <div id="premiumMembershipContent" hidden>
+                            <div class="plan-current">
+                                <span>✓</span> Você já é Premium
+                            </div>
+                        </div>
+
+                        <div class="premium-benefits">
+                            <h3>Seus benefícios Premium</h3>
+
+                            <ul class="plan-benefits">
+                                <li>Todos os benefícios do plano gratuito.</li>
+                                <li>29 pontos após cada mensalidade paga e confirmada.</li>
+                                <li>15% de desconto em teleconsultas elegíveis.</li>
+                                <li>R$ 10 de crédito mensal para banho e tosa.</li>
+                                <li>Prioridade nas solicitações de agendamento, sujeita à disponibilidade.</li>
+                                <li>Condições especiais em produtos e serviços elegíveis.</li>
+                            </ul>
+
+                            <div class="premium-credit-note">
+                                <strong>Seu crédito de banho e tosa</strong>
+                                <p>
+                                    R$ 10 de desconto por mês, exclusivamente em banho e tosa.
+                                    Não acumula, não é transferível e expira ao final do mês
+                                    se não for utilizado.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="premium-button premium-join-button"
+                            data-action="open-premium"
+                            id="premiumJoinButton"
+                        >
+                            Tornar-se Premium
+                        </button>
+                    </article>
+
+                </div>
+
+                <p class="membership-footer-note">
+                    Você pode cancelar sua assinatura a qualquer momento.
+                    Os benefícios Premium permanecem disponíveis até o fim do período pago.
+                </p>
+            </section>
+
+            <!-- Seção de compras -->
+            <section
+                class="content-section"
+                id="compras"
+                data-section="compras"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Minhas compras</h1>
+
+                    <p>
+                        Acompanhe seus pedidos e histórico de compras.
+                    </p>
+
+                </div>
+
+
+                <label for="purchaseStatusFilter">
+                    Filtrar pedidos
+                </label>
+
+                <select id="purchaseStatusFilter">
+                    <option value="">Todos os pedidos</option>
+                    <option value="Em andamento">Em andamento</option>
+                    <option value="Concluído">Concluídos</option>
+                    <option value="Cancelado">Cancelados</option>
+                </select>
+
+
+                <div class="purchases-list" id="purchasesList">
+
+                    <div class="empty-state">
+                        <span>🛍️</span>
+                        <p>Você ainda não realizou compras.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Detalhes do pedido selecionado -->
+                <div
+                    class="purchase-details"
+                    id="purchaseDetails"
+                    hidden
+                >
+
+                    <button
+                        type="button"
+                        data-action="back-to-purchases"
+                    >
+                        ← Voltar às compras
+                    </button>
+
+                    <h2>Detalhes do pedido</h2>
+
+                    <div id="purchaseTimeline">
+
+                        <!-- A linha do tempo do pedido será carregada aqui -->
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Seção de atendimento ao cliente -->
+            <section
+                class="content-section"
+                id="central-ajuda"
+                data-section="central-ajuda"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Central de ajuda</h1>
+
+                    <p>
+                        Estamos aqui para ajudar você.
+                    </p>
+
+                </div>
+
+
+                <!-- Perguntas frequentes -->
+                <section class="home-block">
+
+                    <h2>Perguntas frequentes</h2>
+
+                    <div class="faq-list" id="faqList">
+
+                        <!-- As perguntas frequentes serão carregadas aqui -->
+
+                    </div>
+
+                </section>
+
+
+                <!-- Formulário de contato -->
+                <section class="form-card">
+
+                    <h2>Envie sua solicitação</h2>
+
+                    <form id="supportForm">
+
+                        <label for="supportSubject">
+                            Assunto
+                        </label>
+
+                        <select
+                            id="supportSubject"
+                            name="subject"
+                            required
+                        >
+                            <option value="">Selecione</option>
+                            <option value="Compras">Compras</option>
+                            <option value="Agendamentos">Agendamentos</option>
+                            <option value="Pagamentos">Pagamentos</option>
+                            <option value="Clube Dengo">Clube Dengo</option>
+                            <option value="Pets">Pets</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+
+                        <label for="supportDescription">
+                            Como podemos ajudar?
+                        </label>
+
+                        <textarea
+                            id="supportDescription"
+                            name="description"
+                            required
+                        ></textarea>
+
+                        <label for="supportAttachments">
+                            Anexar arquivos
+                        </label>
+
+                        <input
+                            type="file"
+                            id="supportAttachments"
+                            name="attachments"
+                            accept=".jpg,.jpeg,.png,.webp,.pdf"
+                            multiple
+                        >
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
+                            Enviar solicitação
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- Atendimento pelo WhatsApp -->
+                <section class="whatsapp-support">
+
+                    <h2>Prefere conversar?</h2>
+
+                    <p>
+                        Entre em contato diretamente com nossa equipe.
+                    </p>
+
+                    <a
+                        href="https://wa.me/SEUNUMERO"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="whatsapp-button"
+                    >
+                        Falar pelo WhatsApp
+                    </a>
+
+                </section>
+
+            </section>
+
+
+            <!-- Solicitações de atendimento -->
+            <section
+                class="content-section"
+                id="meus-atendimentos"
+                data-section="meus-atendimentos"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Meus atendimentos</h1>
+
+                    <p>
+                        Acompanhe suas solicitações e conversas.
+                    </p>
+
+                </div>
+
+                <div class="support-tickets" id="supportTickets">
+
+                    <div class="empty-state">
+                        <p>Você ainda não possui solicitações.</p>
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="support-conversation"
+                    id="supportConversation"
+                    hidden
+                >
+
+                    <div id="supportMessages">
+
+                        <!-- As mensagens da conversa serão carregadas aqui -->
+
+                    </div>
+
+                    <form id="supportReplyForm">
+
+                        <textarea
+                            id="supportReply"
+                            placeholder="Digite sua mensagem..."
+                            required
+                        ></textarea>
+
+                        <input
+                            type="file"
+                            id="supportReplyAttachments"
+                            accept=".jpg,.jpeg,.png,.webp,.pdf"
+                            multiple
+                        >
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
+                            Enviar resposta
+                        </button>
+
+                    </form>
+
+                    <div class="support-rating">
+
+                        <h3>Avalie seu atendimento</h3>
+
+                        <div id="supportRatingStars">
+
+                            <!-- Os controles de avaliação serão carregados aqui -->
+
+                        </div>
+
+                        <textarea
+                            id="supportRatingComment"
+                            placeholder="Deixe um comentário opcional..."
+                        ></textarea>
+
+                        <button
+                            type="button"
+                            id="submitSupportRating"
+                        >
+                            Enviar avaliação
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Seção de notificações -->
+            <section
+                class="content-section"
+                id="notificacoes"
+                data-section="notificacoes"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Notificações</h1>
+
+                    <p>
+                        Acompanhe as novidades da sua conta.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="markAllNotificationsRead"
+                >
+                    Marcar todas como lidas
+                </button>
+
+                <div
+                    class="notifications-list"
+                    id="notificationsList"
+                >
+
+                    <!-- As notificações serão carregadas aqui -->
+
+                </div>
+
+                <section class="notification-preferences">
+
+                    <h2>Preferências de comunicação</h2>
+
+                    <p>
+                        Escolha onde deseja receber novidades e ofertas.
+                    </p>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="emailPromotions"
+                        >
+                        Receber ofertas por e-mail
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="whatsappPromotions"
+                        >
+                        Receber ofertas por WhatsApp
+                    </label>
+
+                    <button
+                        type="button"
+                        id="saveNotificationPreferences"
+                    >
+                        Salvar preferências
+                    </button>
+
+                </section>
+
+            </section>
+
+
+            <!-- Segurança da conta -->
+            <section
+                class="content-section"
+                id="seguranca"
+                data-section="seguranca"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Segurança da conta</h1>
+
+                    <p>
+                        Gerencie o acesso à sua conta.
+                    </p>
+
+                </div>
+
+                <div class="profile-menu-section">
+
+                    <button
+                        type="button"
+                        data-action="change-password"
+                    >
+                        Alterar senha →
+                    </button>
+
+                    <button
+                        type="button"
+                        id="logoutAllButton"
+                    >
+                        Sair da conta →
+                    </button>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+        <!-- Janela de apresentação do Clube Dengo Premium -->
+            <div
+                class="premium-modal"
+                id="premiumModal"
+                hidden
+                aria-hidden="true">
+                <div class="premium-modal-overlay" data-action="close-premium"></div>
+
+                <div
+                    class="premium-modal-content"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="premiumModalTitle"
+                >
+                    <button
+                        type="button"
+                        class="premium-modal-close"
+                        data-action="close-premium"
+                        aria-label="Fechar janela"
+                    >
+                        &times;
+                    </button>
+
+                    <div class="premium-modal-header">
+                            <span class="premium-modal-eyebrow">UM CUIDADO AINDA MAIS ESPECIAL</span>
+
+                            <div class="premium-modal-icon">✦</div>
+
+                            <h2 id="premiumModalTitle">
+                                Faça parte do Clube Dengo Premium
+                            </h2>
+
+                            <p>
+                                Mais vantagens, carinho e cuidado em todos os momentos
+                                da vida do seu pet.
+                            </p>
+                        </div>
+
+                        <div class="premium-modal-price">
+                            <span>INVESTIMENTO MENSAL</span>
+
+                            <div>
+                                <strong>R$ 29,90</strong>
+                                <small>/ mês</small>
+                            </div>
+
+                            <p>Uma assinatura para cuidar de quem faz parte da família.</p>
+                        </div>
+
+                        <div class="premium-modal-benefits">
+                            <h3>Seus benefícios exclusivos</h3>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon">✧</span>
+                                <div>
+                                    <strong>29 pontos todo mês</strong>
+                                    <p>Receba 29 pontos após a confirmação do pagamento de cada mensalidade.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon">♡</span>
+                                <div>
+                                    <strong>15% de desconto em teleconsultas</strong>
+                                    <p>Economize em consultas veterinárias on-line elegíveis enquanto sua assinatura estiver ativa.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon">✿</span>
+                                <div>
+                                    <strong>R$ 10 de crédito para banho e tosa</strong>
+                                    <p>Ganhe R$ 10 de desconto por mês, exclusivamente em banho e tosa. O crédito não acumula e expira ao final do mês.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon">🐾</span>
+                                <div>
+                                    <strong>Todos os benefícios do Clube Dengo</strong>
+                                    <p>Continue aproveitando seus pontos, histórico, agendamentos e acompanhamento dos seus pets.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon">✦</span>
+                                <div>
+                                    <strong>Prioridade nos agendamentos</strong>
+                                    <p>Tenha prioridade nas solicitações, conforme a disponibilidade dos horários.</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="premium-modal-example">
+                            <strong>Veja como funciona seu crédito</strong>
+                            <div>
+                                <span>Banho e tosa</span>
+                                <span>R$ 60,00</span>
+                            </div>
+                            <div>
+                                <span>Crédito Premium</span>
+                                <span>− R$ 10,00</span>
+                            </div>
+                            <div class="premium-modal-total">
+                                <strong>Você paga</strong>
+                                <strong>R$ 50,00</strong>
+                            </div>
+                        </div>
+
+                        <div class="premium-modal-terms">
+                            <p>
+                                Você pode cancelar sua assinatura a qualquer momento.
+                                Os benefícios permanecem disponíveis até o fim do período pago.
+                            </p>
+                        </div>
+
+                        <div class="premium-modal-actions">
+                            <button
+                                type="button"
+                                class="premium-modal-join"
+                                id="confirmPremiumButton"
+                            >
+                                Quero ser Premium — R$ 29,90/mês
+                            </button>
+
+                            <button
+                                type="button"
+                                class="premium-modal-later"
+                                data-action="close-premium"
+                            >
+                                Talvez mais tarde
+                            </button>
+                        </div>
+
+                </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

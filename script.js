@@ -1009,12 +1009,14 @@ botaoConfirmarAgendamento.addEventListener('click', () => {
     window.open(linkWhatsApp, '_blank', 'noopener,noreferrer');
 });
 
+
 // ========================================
 // CLUBE DENGO - CADASTRO E LOGIN
 // ========================================
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    // Localiza os elementos da janela de cadastro do Clube Dengo.
     const modalClube = document.getElementById('modal-cadastro-clube');
     const botaoAbrir = document.getElementById('abrir-cadastro-clube');
     const botaoFechar = document.getElementById('fechar-cadastro-clube');
@@ -1023,7 +1025,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cabecalho = document.querySelector('.cabecalho-modal-clube');
     const acesso = document.querySelector('.acesso-clube');
 
-    // Stop if the Clube Dengo elements are not on the page.
+    // Interrompe a execução caso os elementos não existam nesta página.
     if (
         !modalClube ||
         !botaoAbrir ||
@@ -1035,44 +1037,53 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
-    // Save the original registration form.
+    // Guarda o conteúdo original do formulário de cadastro.
     const formularioCadastro = formulario.innerHTML;
-
     const acessoCadastro = acesso.innerHTML;
 
+    // Guarda os textos originais do cabeçalho para restaurá-los depois.
     const tituloCadastro = cabecalho.querySelector('h2');
     const textoCadastro = cabecalho.querySelector('p');
 
     const textoTituloCadastro = tituloCadastro.textContent;
     const textoDescricaoCadastro = textoCadastro.textContent;
 
+    // Identifica qual tela está sendo exibida: cadastro ou login.
     let modoAtual = 'cadastro';
 
-    // Open the modal.
+    // Abre a janela de cadastro.
     function abrirModalClube() {
+
+        // Sempre começa pela tela de cadastro ao abrir a janela.
+        mostrarCadastro();
+
         modalClube.classList.add('ativo');
         modalClube.setAttribute('aria-hidden', 'false');
 
-        document.body.style.overflow = 'hidden';
+        // Impede a rolagem da página enquanto a janela estiver aberta.
+        document.body.classList.add('modal-clube-aberto');
 
         botaoFechar.focus();
     }
 
-    // Close the modal.
+    // Fecha a janela de cadastro.
     function fecharModalClube() {
+
         modalClube.classList.remove('ativo');
         modalClube.setAttribute('aria-hidden', 'true');
 
-        document.body.style.overflow = '';
+        // Libera novamente a rolagem da página.
+        document.body.classList.remove('modal-clube-aberto');
 
         botaoAbrir.focus();
     }
 
-    // Show feedback inside the modal.
+    // Exibe uma mensagem de sucesso ou de erro dentro da janela.
     function mostrarMensagem(mensagem, sucesso = false) {
 
         let elementoMensagem = document.getElementById('mensagem-modal-clube');
 
+        // Cria o espaço da mensagem caso ele ainda não exista.
         if (!elementoMensagem) {
             elementoMensagem = document.createElement('p');
 
@@ -1092,12 +1103,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         elementoMensagem.textContent = mensagem;
 
+        // Diferencia visualmente mensagens de sucesso e de erro.
         elementoMensagem.style.background = sucesso ? '#e5eddf' : '#f5e6df';
         elementoMensagem.style.color = sucesso ? '#435f4e' : '#8f5743';
     }
 
-    // Remove old feedback messages.
+    // Remove mensagens anteriores antes de apresentar uma nova.
     function limparMensagem() {
+
         const mensagem = document.getElementById('mensagem-modal-clube');
 
         if (mensagem) {
@@ -1105,7 +1118,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Display the registration form.
+    // Exibe novamente o formulário original de cadastro.
     function mostrarCadastro() {
 
         modoAtual = 'cadastro';
@@ -1116,14 +1129,14 @@ document.addEventListener('DOMContentLoaded', () => {
         textoCadastro.textContent = textoDescricaoCadastro;
 
         formulario.innerHTML = formularioCadastro;
-
         acesso.innerHTML = acessoCadastro;
 
+        // Configura o botão que leva o cliente para a tela de login.
         document.getElementById('abrir-login-clube')
             .addEventListener('click', mostrarLogin);
     }
 
-    // Display the login form.
+    // Substitui o cadastro pelo formulário de acesso à conta.
     function mostrarLogin() {
 
         modoAtual = 'login';
@@ -1134,6 +1147,7 @@ document.addEventListener('DOMContentLoaded', () => {
         textoCadastro.textContent =
             'Entre na sua conta para acompanhar seus pontos, compras e agendamentos.';
 
+        // Monta os campos necessários para o cliente entrar na conta.
         formulario.innerHTML = `
             <div class="campo-modal-clube">
                 <label for="email-login-clube">E-mail</label>
@@ -1165,6 +1179,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </button>
         `;
 
+        // Oferece ao visitante a opção de voltar para o cadastro.
         acesso.innerHTML = `
             <span>Ainda não tem conta?</span>
 
@@ -1177,18 +1192,21 @@ document.addEventListener('DOMContentLoaded', () => {
             .addEventListener('click', mostrarCadastro);
     }
 
-    // Open and close events.
+    // Configura os eventos dos botões de abrir e fechar a janela.
     botaoAbrir.addEventListener('click', abrirModalClube);
-
     botaoFechar.addEventListener('click', fecharModalClube);
 
+    // Fecha a janela quando o cliente clica fora do formulário.
     modalClube.addEventListener('click', (evento) => {
+
         if (evento.target === modalClube) {
             fecharModalClube();
         }
     });
 
+    // Permite fechar a janela usando a tecla Escape.
     document.addEventListener('keydown', (evento) => {
+
         if (
             evento.key === 'Escape' &&
             modalClube.classList.contains('ativo')
@@ -1197,17 +1215,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Switch between registration and login.
+    // Configura a troca entre as telas de cadastro e login.
     document.getElementById('abrir-login-clube')
         .addEventListener('click', mostrarLogin);
 
-    // Validate form submission.
+    // Verifica os dados enviados pelo formulário.
     formulario.addEventListener('submit', (evento) => {
 
         evento.preventDefault();
 
         limparMensagem();
 
+        // Valida os campos da tela de cadastro.
         if (modoAtual === 'cadastro') {
 
             const senha = document.getElementById('senha-clube').value;
@@ -1215,27 +1234,45 @@ document.addEventListener('DOMContentLoaded', () => {
             const confirmarSenha =
                 document.getElementById('confirmar-senha-clube').value;
 
+            // Exige uma senha com pelo menos oito caracteres.
             if (senha.length < 8) {
                 mostrarMensagem('A senha precisa ter pelo menos 8 caracteres.');
                 return;
             }
 
+            // Confere se a confirmação da senha está correta.
             if (senha !== confirmarSenha) {
                 mostrarMensagem('As senhas não são iguais. Confira e tente novamente.');
                 return;
             }
 
+            // Informa que as validações iniciais foram concluídas.
+            // Exibe a confirmação do cadastro na janela.
             mostrarMensagem(
-                'Cadastro validado! A conexão para criar sua conta será ativada na próxima etapa.',
+                'Cadastro validado com sucesso! Estamos preparando seu Clube Dengo...',
                 true
             );
+
+            // Aguarda três segundos antes de abrir a área do cliente.
+            setTimeout(() => {
+                window.location.href = 'clube-dengo/clube-dengo.html';
+            }, 3000);
 
             return;
         }
 
+        // Informa que o login ainda precisa ser conectado à API.
         mostrarMensagem(
-            'A tela de login está pronta. A autenticação será conectada à API na próxima etapa.'
-        );
+            'Cadastro validado com sucesso! Estamos preparando seu Clube Dengo...',
+                true
+            );
+
+            // Aguarda três segundos antes de abrir a área do cliente.
+            setTimeout(() => {
+                window.location.href = 'clube-dengo/clube-dengo.html';
+            }, 3000);
+
+            return;
 
     });
 
