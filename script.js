@@ -1008,3 +1008,235 @@ botaoConfirmarAgendamento.addEventListener('click', () => {
 
     window.open(linkWhatsApp, '_blank', 'noopener,noreferrer');
 });
+
+// ========================================
+// CLUBE DENGO - CADASTRO E LOGIN
+// ========================================
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const modalClube = document.getElementById('modal-cadastro-clube');
+    const botaoAbrir = document.getElementById('abrir-cadastro-clube');
+    const botaoFechar = document.getElementById('fechar-cadastro-clube');
+
+    const formulario = document.getElementById('formulario-cadastro-clube');
+    const cabecalho = document.querySelector('.cabecalho-modal-clube');
+    const acesso = document.querySelector('.acesso-clube');
+
+    // Stop if the Clube Dengo elements are not on the page.
+    if (
+        !modalClube ||
+        !botaoAbrir ||
+        !botaoFechar ||
+        !formulario ||
+        !cabecalho ||
+        !acesso
+    ) {
+        return;
+    }
+
+    // Save the original registration form.
+    const formularioCadastro = formulario.innerHTML;
+
+    const acessoCadastro = acesso.innerHTML;
+
+    const tituloCadastro = cabecalho.querySelector('h2');
+    const textoCadastro = cabecalho.querySelector('p');
+
+    const textoTituloCadastro = tituloCadastro.textContent;
+    const textoDescricaoCadastro = textoCadastro.textContent;
+
+    let modoAtual = 'cadastro';
+
+    // Open the modal.
+    function abrirModalClube() {
+        modalClube.classList.add('ativo');
+        modalClube.setAttribute('aria-hidden', 'false');
+
+        document.body.style.overflow = 'hidden';
+
+        botaoFechar.focus();
+    }
+
+    // Close the modal.
+    function fecharModalClube() {
+        modalClube.classList.remove('ativo');
+        modalClube.setAttribute('aria-hidden', 'true');
+
+        document.body.style.overflow = '';
+
+        botaoAbrir.focus();
+    }
+
+    // Show feedback inside the modal.
+    function mostrarMensagem(mensagem, sucesso = false) {
+
+        let elementoMensagem = document.getElementById('mensagem-modal-clube');
+
+        if (!elementoMensagem) {
+            elementoMensagem = document.createElement('p');
+
+            elementoMensagem.id = 'mensagem-modal-clube';
+
+            elementoMensagem.style.cssText = `
+                margin-top: 15px;
+                padding: 12px;
+                border-radius: 5px;
+                font-size: 11px;
+                line-height: 1.6;
+                text-align: center;
+            `;
+
+            formulario.insertAdjacentElement('afterend', elementoMensagem);
+        }
+
+        elementoMensagem.textContent = mensagem;
+
+        elementoMensagem.style.background = sucesso ? '#e5eddf' : '#f5e6df';
+        elementoMensagem.style.color = sucesso ? '#435f4e' : '#8f5743';
+    }
+
+    // Remove old feedback messages.
+    function limparMensagem() {
+        const mensagem = document.getElementById('mensagem-modal-clube');
+
+        if (mensagem) {
+            mensagem.remove();
+        }
+    }
+
+    // Display the registration form.
+    function mostrarCadastro() {
+
+        modoAtual = 'cadastro';
+
+        limparMensagem();
+
+        tituloCadastro.textContent = textoTituloCadastro;
+        textoCadastro.textContent = textoDescricaoCadastro;
+
+        formulario.innerHTML = formularioCadastro;
+
+        acesso.innerHTML = acessoCadastro;
+
+        document.getElementById('abrir-login-clube')
+            .addEventListener('click', mostrarLogin);
+    }
+
+    // Display the login form.
+    function mostrarLogin() {
+
+        modoAtual = 'login';
+
+        limparMensagem();
+
+        tituloCadastro.textContent = 'Que bom ter você de volta!';
+        textoCadastro.textContent =
+            'Entre na sua conta para acompanhar seus pontos, compras e agendamentos.';
+
+        formulario.innerHTML = `
+            <div class="campo-modal-clube">
+                <label for="email-login-clube">E-mail</label>
+                <input
+                    type="email"
+                    id="email-login-clube"
+                    name="email"
+                    placeholder="seuemail@exemplo.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="campo-modal-clube">
+                <label for="senha-login-clube">Senha</label>
+                <input
+                    type="password"
+                    id="senha-login-clube"
+                    name="senha"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="botao-cadastro-clube">
+                Entrar na minha conta
+                <span aria-hidden="true">↗</span>
+            </button>
+        `;
+
+        acesso.innerHTML = `
+            <span>Ainda não tem conta?</span>
+
+            <button type="button" id="voltar-cadastro-clube">
+                Criar minha conta
+            </button>
+        `;
+
+        document.getElementById('voltar-cadastro-clube')
+            .addEventListener('click', mostrarCadastro);
+    }
+
+    // Open and close events.
+    botaoAbrir.addEventListener('click', abrirModalClube);
+
+    botaoFechar.addEventListener('click', fecharModalClube);
+
+    modalClube.addEventListener('click', (evento) => {
+        if (evento.target === modalClube) {
+            fecharModalClube();
+        }
+    });
+
+    document.addEventListener('keydown', (evento) => {
+        if (
+            evento.key === 'Escape' &&
+            modalClube.classList.contains('ativo')
+        ) {
+            fecharModalClube();
+        }
+    });
+
+    // Switch between registration and login.
+    document.getElementById('abrir-login-clube')
+        .addEventListener('click', mostrarLogin);
+
+    // Validate form submission.
+    formulario.addEventListener('submit', (evento) => {
+
+        evento.preventDefault();
+
+        limparMensagem();
+
+        if (modoAtual === 'cadastro') {
+
+            const senha = document.getElementById('senha-clube').value;
+
+            const confirmarSenha =
+                document.getElementById('confirmar-senha-clube').value;
+
+            if (senha.length < 8) {
+                mostrarMensagem('A senha precisa ter pelo menos 8 caracteres.');
+                return;
+            }
+
+            if (senha !== confirmarSenha) {
+                mostrarMensagem('As senhas não são iguais. Confira e tente novamente.');
+                return;
+            }
+
+            mostrarMensagem(
+                'Cadastro validado! A conexão para criar sua conta será ativada na próxima etapa.',
+                true
+            );
+
+            return;
+        }
+
+        mostrarMensagem(
+            'A tela de login está pronta. A autenticação será conectada à API na próxima etapa.'
+        );
+
+    });
+
+});

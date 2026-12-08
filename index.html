@@ -24,6 +24,7 @@
             <a href="#sobre">Nossa essência</a>
             <a href="#servicos">Serviços</a>
             <a href="#loja">Lojinha</a>
+            <a href="#clube-dengo">Clube Dengo</a>
             <a href="#contato">Contato</a>
         </nav>
 
@@ -471,11 +472,230 @@
             <p class="mensagem-carrinho" id="mensagem-carrinho" aria-live="polite"></p>
 
         </section>
+
+        <!-- Clube Dengo -->
+        <section id="clube-dengo" class="secao clube-dengo">
+
+            <div class="indice-secao">
+                04 / UM CARINHO QUE VOLTA
+            </div>
+
+            <div class="conteudo-clube">
+
+                <div class="apresentacao-clube">
+
+                    <span class="eyebrow">
+                        UM CLUBE FEITO DE CARINHO
+                    </span>
+
+                    <h2>
+                        Seu pet merece<br>
+                        todos os <em>dengos.</em>
+                    </h2>
+
+                    <p>
+                        No Clube Dengo, cada compra vira uma oportunidade
+                        de ganhar benefícios. Cuide, acumule pontos e
+                        troque por momentos especiais para seu melhor amigo.
+                    </p>
+
+                    <button type="button" class="botao-principal" id="abrir-cadastro-clube">
+                        Quero fazer parte
+                        <span aria-hidden="true">↗</span>
+                    </button>
+
+                </div>
+
+                <div class="cartao-clube">
+
+                    <span class="identificacao-clube">
+                        DENGO DE PATA
+                    </span>
+
+                    <div class="simbolo-clube">♡</div>
+
+                    <h3>Clube Dengo</h3>
+
+                    <p>O carinho que você oferece volta em benefícios.</p>
+
+                    <div class="pontuacao-clube">
+                        <strong>1 ponto</strong>
+                        <span>a cada R$ 1 pago</span>
+                    </div>
+
+                    <div class="resgate-clube">
+                        <div>
+                            <strong>100 pontos</strong>
+                            <span>valem R$ 10 de desconto</span>
+                        </div>
+
+                        <span class="selo-clube">♡</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="beneficios-clube">
+
+                <article class="beneficio-clube">
+                    <span>01</span>
+                    <h3>Acumule carinho</h3>
+                    <p>
+                        Ganhe 1 ponto a cada R$ 1 efetivamente pago.
+                    </p>
+                </article>
+
+                <article class="beneficio-clube">
+                    <span>02</span>
+                    <h3>Troque por dengos</h3>
+                    <p>
+                        Junte 100 pontos e ganhe R$ 10 de desconto
+                        em compras a partir de R$ 20.
+                    </p>
+                </article>
+
+                <article class="beneficio-clube">
+                    <span>03</span>
+                    <h3>Acompanhe tudo</h3>
+                    <p>
+                        Consulte seu saldo, histórico e benefícios
+                        na sua conta.
+                    </p>
+                </article>
+
+            </div>
+
+            <p class="observacao-clube">
+                Os pontos são creditados após a confirmação do pagamento
+                ou conclusão do serviço. Consulte as condições de resgate.
+            </p>
+
+        </section>
+
+        <!-- Janela de cadastro do Clube Dengo -->
+        <div class="modal-clube" id="modal-cadastro-clube" aria-hidden="true">
+
+            <div class="conteudo-modal-clube" role="dialog" aria-modal="true" aria-labelledby="titulo-cadastro-clube">
+
+                <button
+                    type="button"
+                    class="fechar-modal-clube"
+                    id="fechar-cadastro-clube"
+                    aria-label="Fechar janela"
+                >
+                    &times;
+                </button>
+
+                <div class="cabecalho-modal-clube">
+
+                    <span class="identificacao-modal-clube">
+                        CLUBE DENGO
+                    </span>
+
+                    <h2 id="titulo-cadastro-clube">
+                        Faça parte da família!
+                    </h2>
+
+                    <p>
+                        Crie sua conta e comece a aproveitar todos os
+                        dengos e benefícios exclusivos para você e seu pet.
+                    </p>
+
+                </div>
+
+                <form id="formulario-cadastro-clube">
+
+                    <div class="campo-modal-clube">
+                        <label for="nome-clube">Nome completo</label>
+                        <input
+                            type="text"
+                            id="nome-clube"
+                            name="nome"
+                            placeholder="Como podemos te chamar?"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-modal-clube">
+                        <label for="email-clube">E-mail</label>
+                        <input
+                            type="email"
+                            id="email-clube"
+                            name="email"
+                            placeholder="seuemail@exemplo.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-modal-clube">
+                        <label for="whatsapp-clube">WhatsApp</label>
+                        <input
+                            type="tel"
+                            id="whatsapp-clube"
+                            name="whatsapp"
+                            placeholder="(00) 00000-0000"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-modal-clube">
+                        <label for="senha-clube">Senha</label>
+                        <input
+                            type="password"
+                            id="senha-clube"
+                            name="senha"
+                            placeholder="Crie uma senha"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-modal-clube">
+                        <label for="confirmar-senha-clube">Confirmar senha</label>
+                        <input
+                            type="password"
+                            id="confirmar-senha-clube"
+                            name="confirmar-senha"
+                            placeholder="Digite novamente sua senha"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="botao-cadastro-clube">
+                        Criar minha conta
+                        <span aria-hidden="true">↗</span>
+                    </button>
+
+                </form>
+
+                <div class="acesso-clube">
+                    <span>Já é cliente?</span>
+
+                    <button type="button" id="abrir-login-clube">
+                        Entrar na minha conta
+                    </button>
+                </div>
+
+                <p class="rodape-modal-clube">
+                    É um prazer ter você e seu melhor amigo na nossa família.
+                </p>
+
+            </div>
+
+        </div>
+
         <!-- Seção de preços -->
         <section id="precos" class="secao precos">
 
             <div class="indice-secao">
-                04 / CUIDADO SEM SURPRESAS
+                05 / CUIDADO SEM SURPRESAS
             </div>
 
             <div class="cabecalho-secao">
@@ -521,7 +741,7 @@
             <div class="conteudo-hospedagem">
 
                 <span class="indice-secao">
-                    05 / UMA SEGUNDA CASA
+                    06 / UMA SEGUNDA CASA
                 </span>
 
                 <h2>
@@ -568,7 +788,7 @@
         <section id="galeria" class="secao galeria">
 
             <div class="indice-secao">
-                06 / RETRATOS DE UM CUIDADO
+                07 / RETRATOS DE UM CUIDADO
             </div>
 
             <div class="cabecalho-secao">
@@ -656,7 +876,7 @@
             <div class="conteudo-avaliacoes">
 
                 <span class="indice-secao">
-                    07 / HISTÓRIAS DE AFETO
+                    08 / HISTÓRIAS DE AFETO
                 </span>
 
                 <h2>
@@ -714,7 +934,7 @@
         <section id="faq" class="secao faq">
 
             <div class="indice-secao">
-                08 / TIRE SUAS DÚVIDAS
+                09 / TIRE SUAS DÚVIDAS
             </div>
 
             <div class="organizacao-faq">
@@ -804,7 +1024,7 @@
             <div class="conteudo-newsletter">
 
                 <span class="eyebrow">
-                    09 / UM DENGO NA SUA CAIXA DE ENTRADA
+                    10 / UM DENGO NA SUA CAIXA DE ENTRADA
                 </span>
 
                 <h2>
@@ -891,7 +1111,7 @@
         <section id="contato" class="secao contato">
 
             <div class="indice-secao">
-                10 / VAMOS CONVERSAR?
+                11 / VAMOS CONVERSAR?
             </div>
 
             <div class="grade-contato">
@@ -991,6 +1211,7 @@
                 <a href="#sobre">Nossa essência</a>
                 <a href="#servicos">Serviços</a>
                 <a href="#loja">Lojinha</a>
+                <a href="#clube-dengo">Clube Dengo</a>
                 <a href="#contato">Contato</a>
 
 
