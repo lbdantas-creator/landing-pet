@@ -2214,228 +2214,588 @@ a {
     display: none !important;
 }
 
-/* ========================================
-   CLUBE DENGO
-======================================== */
+
+/* =========================================
+   SEÇÃO CLUBE DENGO — COMPARAÇÃO DE PLANOS
+========================================= */
 
 .clube-dengo {
-    background: var(--color-green);
-    color: var(--color-cream);
+    background: #45604e;
+    color: #f9f6ef;
+    padding: 75px max(35px, calc((100% - 1100px) / 2));
 }
 
+/* Identificação da seção */
 .clube-dengo .indice-secao {
-    color: var(--color-cream);
+    color: rgba(249, 246, 239, 0.65);
+    border-color: rgba(249, 246, 239, 0.2);
 }
 
-.conteudo-clube {
-    display: grid;
-    grid-template-columns: 1fr 0.9fr;
-    align-items: center;
-    gap: 80px;
+/* Apresentação dos planos */
+.apresentacao-planos {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 0 35px;
+    text-align: left;
 }
 
-.apresentacao-clube .eyebrow {
-    color: var(--color-cream);
-}
-
-.apresentacao-clube h2 {
-    margin: 20px 0 25px;
-    color: var(--color-cream);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(40px, 4vw, 56px);
-    font-weight: 500;
-    line-height: 1.05;
-}
-
-.apresentacao-clube h2 em {
-    color: #e4c6a5;
-    font-style: normal;
-}
-
-.apresentacao-clube p {
-    max-width: 440px;
-    margin-bottom: 28px;
-    color: #eee8dc;
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-/* Cartão principal */
-
-.cartao-clube {
-    position: relative;
-    padding: 35px;
-    overflow: hidden;
-    background: var(--color-cream);
-    border: 1px solid rgba(255,255,255,0.4);
-    border-radius: 8px;
-    box-shadow: 0 18px 45px rgba(35, 45, 34, 0.18);
-}
-
-.identificacao-clube {
-    color: var(--color-green);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
-}
-
-.simbolo-clube {
-    display: none;
-}
-
-.cartao-clube h3 {
-    margin: 25px 0 10px;
-    color: var(--color-brown);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 34px;
-    font-weight: 500;
-    line-height: 1.1;
-}
-
-.cartao-clube > p {
-    max-width: 340px;
-    color: #75685d;
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-/* Pontuação */
-
-.pontuacao-clube {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 15px;
-    margin-top: 28px;
-    padding: 22px;
-    background: #e9e7dc;
-    border-radius: 6px;
-}
-
-.pontuacao-clube strong {
-    color: var(--color-green);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 38px;
+.apresentacao-planos .eyebrow {
+    display: block;
+    margin-bottom: 16px;
+    color: #e5d7b8;
+    font-size: 11px;
     font-weight: 600;
-    white-space: nowrap;
-}
-
-.pontuacao-clube span {
-    max-width: 115px;
-    color: var(--color-brown);
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-/* Resgate de pontos */
-
-.resgate-clube {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    margin-top: 14px;
-    padding: 22px;
-    background: var(--color-green);
-    border-radius: 6px;
-}
-
-.resgate-clube div {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.resgate-clube strong {
-    color: #fffaf0;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 25px;
-    font-weight: 500;
-}
-
-.resgate-clube div span {
-    color: #e9dfc9;
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-.selo-clube {
-    color: #e4c6a5;
-    font-size: 28px;
-}
-
-/* Benefícios */
-
-.beneficios-clube {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 35px;
-    margin-top: 75px;
-}
-
-.beneficio-clube {
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,255,255,0.35);
-}
-
-.beneficio-clube > span {
-    color: #e4c6a5;
-    font-size: 11px;
     letter-spacing: 2px;
 }
 
-.beneficio-clube h3 {
-    margin: 15px 0 10px;
-    color: #fffaf0;
+.apresentacao-planos h2 {
+    margin: 20px 0 25px;
+    color: var(--color-cream);
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 23px;
+    font-size: 56px !important;
     font-weight: 500;
+    line-height: 1.05;
+    text-align: left;
 }
 
-.beneficio-clube p {
-    color: #e9dfc9;
-    font-size: 12px;
-    line-height: 1.8;
+.apresentacao-planos h2 em {
+    color: #e4c6a5;
+    font-style: normal;
+    font-weight: 500;
+
 }
 
-.observacao-clube {
-    margin-top: 35px;
-    color: #e9dfc9;
-    font-size: 10px;
+.apresentacao-planos p {
+    max-width: 560px;
+    margin: 0;
+    color: rgba(249, 246, 239, 0.9);
+    font-size: 15px;
     line-height: 1.7;
 }
 
-/* Botão do Clube Dengo */
-.apresentacao-clube a,
-.apresentacao-clube button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: 48px;
-    padding: 0 24px;
-    background: #a56851;
-    border: 1px solid #a56851;
-    border-radius: 5px;
-    color: #fffaf0;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.3s ease;
+/* Organização dos dois cartões */
+.planos-clube {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 18px;
+    max-width: 1160px;
+    margin: 0 auto;
 }
 
-.apresentacao-clube a:hover,
-.apresentacao-clube button:hover {
-    background: #8f5743;
-    border-color: #8f5743;
+/* Estrutura compartilhada dos cartões */
+.plano-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: 395px;
+    height: 100%;
+    padding: 38px;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+/* Cartão gratuito */
+.plano-gratis {
+    background: #f9f6ef;
+    color: #344b39;
+    border: 1px solid rgba(71, 59, 50, 0.12);
+}
+
+/* Cartão Premium */
+.plano-premium {
+    background: #344a35;
+    color: #f9f6ef;
+    border: 1px solid rgba(249, 246, 239, 0.08);
+}
+
+/* Conteúdo interno dos cartões */
+.plano-conteudo {
+    flex: 1;
+}
+
+.plano-identificacao {
+    display: block;
+    margin-bottom: 13px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.plano-gratis .plano-identificacao {
+    color: #80664b;
+}
+
+.plano-premium .plano-identificacao {
+    color: #e5d7b8;
+}
+
+/* Títulos dos planos */
+.plano-card h3 {
+    margin: 0 0 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.plano-status {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: #f1dfc5;
+    color: #604b35;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Preços */
+.plano-preco {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin: 12px 0 18px;
+}
+
+.plano-preco strong {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.plano-preco span {
+    font-size: 14px;
+}
+
+/* Lista de benefícios */
+.plano-beneficios {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding-left: 19px;
+}
+
+.plano-beneficios li {
+    padding-left: 2px;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.plano-gratis .plano-beneficios li::marker {
+    color: #526b51;
+}
+
+.plano-premium .plano-beneficios li::marker {
+    color: #e5d7b8;
+}
+
+/* Botões dos planos */
+.plano-botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 28px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.plano-botao:hover {
     transform: translateY(-2px);
 }
 
-/* Observação sobre os pontos */
+.plano-botao-gratis {
+    background: #40583b;
+    color: #f9f6ef;
+}
+
+.plano-botao-gratis:hover {
+    background: #30452f;
+}
+
+.plano-botao-premium {
+    background: #f9f6ef;
+    color: #344a35;
+}
+
+.plano-botao-premium:hover {
+    background: #e9e3d5;
+}
+
+/* Observação abaixo dos cartões */
 .observacao-clube {
-    margin-top: 55px;
-    line-height: 1.9;
+    max-width: 1160px;
+    margin: 18px auto 0;
+    color: rgba(249, 246, 239, 0.85);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   Janela de apresentação do Clube Dengo Premium
+======================================== */
+
+.premium-modal[hidden] {
+    display: none !important;
+}
+
+.premium-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.premium-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(39, 33, 28, 0.68);
+    backdrop-filter: blur(5px);
+}
+
+.premium-modal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 38px;
+    background: var(--cream, #f9f6ef);
+    border: 1px solid rgba(165, 104, 81, 0.25);
+    border-radius: 24px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+    animation: premiumModalEnter 0.3s ease;
+}
+
+@keyframes premiumModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.premium-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(72, 94, 77, 0.09);
+    color: var(--brown, #473b32);
+    font-size: 25px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.premium-modal-close:hover {
+    background: rgba(72, 94, 77, 0.18);
+}
+
+.premium-modal-header {
+    text-align: center;
+    padding: 8px 12px 24px;
+}
+
+.premium-modal-eyebrow {
+    color: var(--terracotta, #a56851);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.premium-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin: 18px auto;
+    border-radius: 50%;
+    background: #e9dfcc;
+    color: #a56851;
+    font-size: 30px;
+}
+
+.premium-modal-header h2 {
+    margin: 0 0 12px;
+    color: var(--brown, #473b32);
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 5vw, 34px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.premium-modal-header p {
+    max-width: 390px;
+    margin: 0 auto;
+    color: #766b61;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.premium-modal-price {
+    padding: 22px;
+    text-align: center;
+    background: #ece8dc;
+    border: 1px solid #dfd5c2;
+    border-radius: 16px;
+}
+
+.premium-modal-price > span {
+    color: #83766a;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.premium-modal-price div {
+    margin: 8px 0;
+}
+
+.premium-modal-price strong {
+    color: var(--sage, #485e4d);
+    font-family: Georgia, serif;
+    font-size: 36px;
+}
+
+.premium-modal-price small {
+    color: #766b61;
+    font-size: 14px;
+}
+
+.premium-modal-price p {
+    margin: 0;
+    color: #766b61;
+    font-size: 12px;
+}
+
+.premium-modal-benefits {
+    padding: 26px 0 10px;
+}
+
+.premium-modal-benefits h3 {
+    margin: 0 0 18px;
+    color: var(--brown, #473b32);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.premium-modal-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(71, 59, 50, 0.10);
+}
+
+.benefit-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e9dfcc;
+    color: var(--terracotta, #a56851);
+    font-size: 18px;
+}
+
+.premium-modal-benefit strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--brown, #473b32);
+    font-size: 14px;
+}
+
+.premium-modal-benefit p {
+    margin: 0;
+    color: #766b61;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.premium-modal-example {
+    margin-top: 18px;
+    padding: 20px;
+    background: #f0ebe1;
+    border-radius: 14px;
+}
+
+.premium-modal-example > strong {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--brown, #473b32);
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+.premium-modal-example div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    color: #766b61;
+    font-size: 13px;
+}
+
+.premium-modal-example .premium-modal-total {
+    margin-top: 8px;
+    padding-top: 13px;
+    border-top: 1px solid #d8cdbb;
+    color: var(--sage, #485e4d);
+    font-size: 15px;
+}
+
+.premium-modal-terms {
+    padding: 16px 0;
+}
+
+.premium-modal-terms p {
+    margin: 0;
+    color: #82776c;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.premium-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.premium-modal-join {
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 30px;
+    background: var(--sage, #485e4d);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.premium-modal-join:hover {
+    background: #354a3a;
+    transform: translateY(-2px);
+}
+
+.premium-modal-later {
+    padding: 12px;
+    border: none;
+    background: transparent;
+    color: #82776c;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.premium-modal-later:hover {
+    color: var(--brown, #473b32);
+}
+
+/* Ajustes para telas menores */
+@media (max-width: 600px) {
+    .premium-modal {
+        align-items: flex-end;
+        padding: 10px;
+    }
+
+    .premium-modal-content {
+        max-height: 92vh;
+        padding: 28px 20px;
+        border-radius: 22px;
+    }
+
+    .premium-modal-header h2 {
+        font-size: 27px;
+    }
+
+    .premium-modal-price strong {
+        font-size: 32px;
+    }
+}
+/* Impede a rolagem da página enquanto a janela estiver aberta */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .clube-dengo {
+        padding: 55px 22px;
+    }
+
+    .apresentacao-planos {
+        margin-bottom: 28px;
+    }
+
+    .apresentacao-planos h2 {
+    font-size: 40px !important;
+    }
+
+    .planos-clube {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .plano-card {
+        min-height: 395px;
+        padding: 28px 24px;
+    }
+
+    .plano-card h3 {
+        font-size: 32px;
+    }
+
+    .plano-beneficios li {
+        font-size: 13px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .clube-dengo {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .plano-card {
+        padding: 25px 20px;
+    }
+
+    .plano-card h3 {
+        font-size: 29px;
+    }
+
 }
 
 /* ========================================

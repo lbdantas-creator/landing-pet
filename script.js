@@ -1196,6 +1196,18 @@ document.addEventListener('DOMContentLoaded', () => {
     botaoAbrir.addEventListener('click', abrirModalClube);
     botaoFechar.addEventListener('click', fecharModalClube);
 
+    // Abre a janela do Clube Dengo diretamente na tela de login.
+        const botaoEntrarHeader = document.getElementById('abrir-login-header');
+
+        if (botaoEntrarHeader) {
+            botaoEntrarHeader.addEventListener('click', () => {
+                abrirModalClube();
+
+                // Troca o formulário de cadastro pela tela de login.
+                document.getElementById('abrir-login-clube').click();
+            });
+        }
+
     // Fecha a janela quando o cliente clica fora do formulário.
     modalClube.addEventListener('click', (evento) => {
 
@@ -1276,4 +1288,57 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
+});
+
+
+// ========================================
+// CLUBE DENGO - JANELA PREMIUM
+// ========================================
+
+// Localiza os elementos da janela Premium.
+const premiumModal = document.getElementById('premiumModal');
+const botaoAbrirPremium = document.getElementById('abrir-detalhes-premium');
+const botaoConfirmarPremium = document.getElementById('confirmPremiumButton');
+
+// Abre a janela com a apresentação dos benefícios Premium.
+function abrirModalPremium() {
+    if (!premiumModal) return;
+
+    premiumModal.hidden = false;
+    premiumModal.setAttribute('aria-hidden', 'false');
+
+    // Impede a rolagem da página enquanto a janela estiver aberta.
+    document.body.classList.add('modal-open');
+}
+
+// Fecha a janela Premium.
+function fecharModalPremium() {
+    if (!premiumModal) return;
+
+    premiumModal.hidden = true;
+    premiumModal.setAttribute('aria-hidden', 'true');
+
+    // Libera a rolagem da página novamente.
+    document.body.classList.remove('modal-open');
+}
+
+// Configura o botão que abre a apresentação do Premium.
+if (botaoAbrirPremium && premiumModal) {
+    botaoAbrirPremium.addEventListener('click', abrirModalPremium);
+}
+
+// Configura os elementos que fecham a janela.
+if (premiumModal) {
+    premiumModal.addEventListener('click', (evento) => {
+        if (evento.target.closest('[data-action="close-premium"]')) {
+            fecharModalPremium();
+        }
+    });
+}
+
+// Permite fechar a janela pressionando a tecla Escape.
+document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && premiumModal && !premiumModal.hidden) {
+        fecharModalPremium();
+    }
 });

@@ -33,6 +33,9 @@
                 <img src="img/carrinho.png" alt="">
                 <span class="quantidade-carrinho" id="quantidade-carrinho">0</span>
             </button>
+            <button type="button" class="botao-principal botao-entrar" id="abrir-login-header">
+                Entrar
+            </button>
 
             <a href="#agendamento" class="botao-principal" id="abrir-agendamento">
                         Agendar um cuidado
@@ -473,6 +476,7 @@
 
         </section>
 
+
         <!-- Clube Dengo -->
         <section id="clube-dengo" class="secao clube-dengo">
 
@@ -480,98 +484,240 @@
                 04 / UM CARINHO QUE VOLTA
             </div>
 
-            <div class="conteudo-clube">
+            <div class="apresentacao-planos">
 
-                <div class="apresentacao-clube">
+                <span class="eyebrow">UM CLUBE FEITO DE CARINHO</span>
 
-                    <span class="eyebrow">
-                        UM CLUBE FEITO DE CARINHO
-                    </span>
+                <h2>
+                    Mais cuidado,<br>
+                    mais <em>vantagens.</em>
+                </h2>
 
-                    <h2>
-                        Seu pet merece<br>
-                        todos os <em>dengos.</em>
-                    </h2>
-
-                    <p>
-                        No Clube Dengo, cada compra vira uma oportunidade
-                        de ganhar benefícios. Cuide, acumule pontos e
-                        troque por momentos especiais para seu melhor amigo.
-                    </p>
-
-                    <button type="button" class="botao-principal" id="abrir-cadastro-clube">
-                        Quero fazer parte
-                        <img src="img/seta-off.png" alt="" width="10px">
-                    </button>
-
-                </div>
-
-                <div class="cartao-clube">
-
-                    <span class="identificacao-clube">
-                        DENGO DE PATA
-                    </span>
-
-                    <div class="simbolo-clube">♡</div>
-
-                    <h3>Clube Dengo</h3>
-
-                    <p>O carinho que você oferece volta em benefícios.</p>
-
-                    <div class="pontuacao-clube">
-                        <strong>1 ponto</strong>
-                        <span>a cada R$ 1 pago</span>
-                    </div>
-
-                    <div class="resgate-clube">
-                        <div>
-                            <strong>100 pontos</strong>
-                            <span>valem R$ 10 de desconto</span>
-                        </div>
-
-                        <span class="selo-clube">♡</span>
-                    </div>
-
-                </div>
+                <p>
+                    Compare os benefícios sem precisar criar conta.
+                    Escolha como deseja cuidar ainda mais do seu melhor amigo.
+                </p>
 
             </div>
 
-            <div class="beneficios-clube">
+            <div class="planos-clube">
 
-                <article class="beneficio-clube">
-                    <span>01</span>
-                    <h3>Acumule carinho</h3>
-                    <p>
-                        Ganhe 1 ponto a cada R$ 1 efetivamente pago.
-                    </p>
+                <!-- Plano gratuito -->
+                <article class="plano-card plano-gratis">
+
+                    <div class="plano-conteudo">
+
+                        <span class="plano-identificacao">PRA COMEÇAR</span>
+
+                        <h3>Clube Dengo Grátis</h3>
+
+                        <span class="plano-status">Seu plano para começar</span>
+
+                        <div class="plano-preco">
+                            <strong>R$ 0</strong>
+                            <span>/ mês</span>
+                        </div>
+
+                        <ul class="plano-beneficios">
+                            <li>Perfil do tutor e cadastro dos pets.</li>
+                            <li>Pedidos e serviços em um só lugar.</li>
+                            <li>1 ponto a cada R$ 1 efetivamente pago.</li>
+                            <li>100 pontos valem R$ 10 de desconto em compras a partir de R$ 20.</li>
+                        </ul>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="plano-botao plano-botao-gratis"
+                        id="abrir-cadastro-clube"
+                    >
+                        Experimentar o Clube Grátis
+                    </button>
+
                 </article>
 
-                <article class="beneficio-clube">
-                    <span>02</span>
-                    <h3>Troque por dengos</h3>
-                    <p>
-                        Junte 100 pontos e ganhe R$ 10 de desconto
-                        em compras a partir de R$ 20.
-                    </p>
-                </article>
+                <!-- Plano Premium -->
+                <article class="plano-card plano-premium">
 
-                <article class="beneficio-clube">
-                    <span>03</span>
-                    <h3>Acompanhe tudo</h3>
-                    <p>
-                        Consulte seu saldo, histórico e benefícios
-                        na sua conta.
-                    </p>
+                    <div class="plano-conteudo">
+
+                        <span class="plano-identificacao">PARA A ROTINA DE CUIDADO</span>
+
+                        <h3>Dengo Premium</h3>
+
+                        <div class="plano-preco">
+                            <strong>R$ 29,90</strong>
+                            <span>/ mês</span>
+                        </div>
+
+                        <ul class="plano-beneficios">
+
+                            <li>29 pontos a cada mensalidade paga e confirmada.</li>
+                            <li>R$ 10 de crédito mensal em banho e tosa, sem acúmulo.</li>
+                            <li>Prioridade nos agendamentos de banho e tosa, conforme disponibilidade.</li>
+                            <li>15% de desconto em teleconsultas veterinárias elegíveis.</li>
+                            <li>Desconto em rações e areias selecionadas.</li>
+                        </ul>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="plano-botao plano-botao-premium"
+                        id="abrir-detalhes-premium"
+                    >
+                        Ver detalhes do Premium
+                    </button>
+
                 </article>
 
             </div>
 
             <p class="observacao-clube">
                 Os pontos são creditados após a confirmação do pagamento
-                ou conclusão do serviço. Consulte as condições de resgate.
+                ou conclusão do serviço. O crédito Premium de banho e tosa
+                não acumula e expira ao final do mês.
             </p>
 
         </section>
+        <!-- Janela de apresentação do Clube Dengo Premium -->
+            <div
+                class="premium-modal"
+                id="premiumModal"
+                hidden
+                aria-hidden="true">
+                <div class="premium-modal-overlay" data-action="close-premium"></div>
+
+                <div
+                    class="premium-modal-content"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="premiumModalTitle"
+                >
+                    <button
+                        type="button"
+                        class="premium-modal-close"
+                        data-action="close-premium"
+                        aria-label="Fechar janela"
+                    >
+                        &times;
+                    </button>
+
+                    <div class="premium-modal-header">
+                            <span class="premium-modal-eyebrow">UM CUIDADO AINDA MAIS ESPECIAL</span>
+
+                            <div class="premium-modal-icon">✦</div>
+
+                            <h2 id="premiumModalTitle">
+                                Faça parte do Clube Dengo Premium
+                            </h2>
+
+                            <p>
+                                Mais vantagens, carinho e cuidado em todos os momentos
+                                da vida do seu pet.
+                            </p>
+                        </div>
+
+                        <div class="premium-modal-price">
+                            <span>INVESTIMENTO MENSAL</span>
+
+                            <div>
+                                <strong>R$ 29,90</strong>
+                                <small>/ mês</small>
+                            </div>
+
+                            <p>Uma assinatura para cuidar de quem faz parte da família.</p>
+                        </div>
+
+                        <div class="premium-modal-benefits">
+                            <h3>Seus benefícios exclusivos</h3>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon">✧</span>
+                                <div>
+                                    <strong>29 pontos todo mês</strong>
+                                    <p>Receba 29 pontos após a confirmação do pagamento de cada mensalidade.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon">♡</span>
+                                <div>
+                                    <strong>15% de desconto em teleconsultas</strong>
+                                    <p>Economize em consultas veterinárias on-line elegíveis enquanto sua assinatura estiver ativa.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon">✿</span>
+                                <div>
+                                    <strong>R$ 10 de crédito para banho e tosa</strong>
+                                    <p>Ganhe R$ 10 de desconto por mês, exclusivamente em banho e tosa. O crédito não acumula e expira ao final do mês.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon">🐾</span>
+                                <div>
+                                    <strong>Todos os benefícios do Clube Dengo</strong>
+                                    <p>Continue aproveitando seus pontos, histórico, agendamentos e acompanhamento dos seus pets.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon">✦</span>
+                                <div>
+                                    <strong>Prioridade nos agendamentos</strong>
+                                    <p>Tenha prioridade nas solicitações, conforme a disponibilidade dos horários.</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="premium-modal-example">
+                            <strong>Veja como funciona seu crédito</strong>
+                            <div>
+                                <span>Banho e tosa</span>
+                                <span>R$ 60,00</span>
+                            </div>
+                            <div>
+                                <span>Crédito Premium</span>
+                                <span>− R$ 10,00</span>
+                            </div>
+                            <div class="premium-modal-total">
+                                <strong>Você paga</strong>
+                                <strong>R$ 50,00</strong>
+                            </div>
+                        </div>
+
+                        <div class="premium-modal-terms">
+                            <p>
+                                Você pode cancelar sua assinatura a qualquer momento.
+                                Os benefícios permanecem disponíveis até o fim do período pago.
+                            </p>
+                        </div>
+
+                        <div class="premium-modal-actions">
+                            <button
+                                type="button"
+                                class="premium-modal-join"
+                                id="confirmPremiumButton"
+                            >
+                                Quero ser Premium — R$ 29,90/mês
+                            </button>
+
+                            <button
+                                type="button"
+                                class="premium-modal-later"
+                                data-action="close-premium"
+                            >
+                                Talvez mais tarde
+                            </button>
+                        </div>
+
+                </div>
+        </div>
+
 
         <!-- Janela de cadastro do Clube Dengo -->
         <div class="modal-clube" id="modal-cadastro-clube" aria-hidden="true">

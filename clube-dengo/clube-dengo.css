@@ -2,6 +2,8 @@
 /* ========================================
    CLUBE DENGO - VISUAL STYLES
 ======================================== */
+/* Importação das fontes do Google */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 :root {
     --cream: #f9f6ef;
@@ -13,7 +15,7 @@
     --terracotta: #a56851;
     --white: #ffffff;
     --border: #e6e0d6;
-    --success: #52775a;
+    --success: #465f4e;
     --danger: #a94f45;
     --shadow: 0 5px 20px rgba(71, 59, 50, 0.07);
     --radius: 16px;
@@ -66,6 +68,7 @@ button:disabled {
     cursor: not-allowed;
     opacity: 0.6;
 }
+
 
 [hidden] {
     display: none !important;
@@ -128,6 +131,43 @@ button:disabled {
     align-items: center;
     justify-content: flex-end;
     gap: 15px;
+}
+
+/* Identidade visual do Clube Dengo */
+/* Agrupa o ícone e o nome do Clube Dengo à esquerda */
+.clube-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.clube-logo img {
+    display: block;
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+/* Nome e identificação do Clube */
+.texto-logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.texto-logo strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--success);
+}
+
+.texto-logo small {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 6px;
+    color: var(--brown);
 }
 
 .premium-button {
