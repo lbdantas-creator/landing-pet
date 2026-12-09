@@ -397,6 +397,13 @@ button:disabled {
     font-size: 27px;
 }
 
+.consultation-card .quick-icon {
+    width: 33px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
 /* ========================================
    NOTIFICAÇÕES
 ======================================== */
