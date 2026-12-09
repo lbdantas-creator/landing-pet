@@ -1196,17 +1196,65 @@ document.addEventListener('DOMContentLoaded', () => {
     botaoAbrir.addEventListener('click', abrirModalClube);
     botaoFechar.addEventListener('click', fecharModalClube);
 
-    // Abre a janela do Clube Dengo diretamente na tela de login.
-        const botaoEntrarHeader = document.getElementById('abrir-login-header');
+    // Localiza o botão de acesso ao Clube Dengo no cabeçalho.
+const botaoEntrarHeader = document.getElementById('abrir-login-header');
 
-        if (botaoEntrarHeader) {
-            botaoEntrarHeader.addEventListener('click', () => {
-                abrirModalClube();
+// Guarda o estado de autenticação do cliente.
+let clienteAutenticado = false;
 
-                // Troca o formulário de cadastro pela tela de login.
-                document.getElementById('abrir-login-clube').click();
-            });
+// Consulta se existe uma sessão válida ao abrir a página.
+async function verificarSessaoCliente() {
+
+    try {
+        const resposta = await fetch('http://localhost:3000/api/auth/me', {
+            method: 'GET',
+            credentials: 'include'
+        });
+
+        // Se não houver sessão, mantém o botão como Entrar.
+        if (!resposta.ok) {
+            clienteAutenticado = false;
+            return;
         }
+
+        const resultado = await resposta.json();
+
+        // Obtém o primeiro nome do cliente autenticado.
+        const nomeCompleto = resultado.cliente.full_name;
+        const primeiroNome = nomeCompleto.trim().split(/\s+/)[0];
+
+        const nomeExibido =
+            primeiroNome.charAt(0).toLocaleUpperCase('pt-BR') +
+            primeiroNome.slice(1);
+
+        // Atualiza o estado e o texto do botão.
+        clienteAutenticado = true;
+        botaoEntrarHeader.textContent = `Olá, ${nomeExibido}`;
+
+    } catch (erro) {
+        console.error('Erro ao verificar a sessão do cliente:', erro);
+    }
+}
+
+// Define o comportamento do botão do cabeçalho.
+if (botaoEntrarHeader) {
+
+    botaoEntrarHeader.addEventListener('click', () => {
+
+        // Se estiver autenticado, abre diretamente o Clube.
+        if (clienteAutenticado) {
+            window.location.href = 'clube-dengo/clube-dengo.html';
+            return;
+        }
+
+        // Se não estiver autenticado, abre a tela de login.
+        abrirModalClube();
+        document.getElementById('abrir-login-clube').click();
+    });
+
+    // Verifica a sessão assim que a página é carregada.
+    verificarSessaoCliente();
+}
 
     // Fecha a janela quando o cliente clica fora do formulário.
     modalClube.addEventListener('click', (evento) => {
@@ -1231,61 +1279,96 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('abrir-login-clube')
         .addEventListener('click', mostrarLogin);
 
-    // Verifica os dados enviados pelo formulário.
-    formulario.addEventListener('submit', (evento) => {
+    // Envia os dados do cadastro ou login para a API.
+    formulario.addEventListener('submit', async (evento) => {
 
         evento.preventDefault();
 
         limparMensagem();
 
-        // Valida os campos da tela de cadastro.
-        if (modoAtual === 'cadastro') {
+        // Identifica se o cliente está criando uma conta ou entrando nela.
+        const cadastrando = modoAtual === 'cadastro';
 
+        let dados;
+
+        // Prepara os dados para criar uma nova conta.
+        if (cadastrando) {
+
+            const nome = document.getElementById('nome-clube').value.trim();
+            const cpf = document.getElementById('cpf-clube').value.replace(/\D/g, '');
+            const email = document.getElementById('email-clube').value.trim();
+            const whatsapp = document.getElementById('whatsapp-clube').value.trim();
             const senha = document.getElementById('senha-clube').value;
+            const confirmarSenha = document.getElementById('confirmar-senha-clube').value;
 
-            const confirmarSenha =
-                document.getElementById('confirmar-senha-clube').value;
-
-            // Exige uma senha com pelo menos oito caracteres.
             if (senha.length < 8) {
                 mostrarMensagem('A senha precisa ter pelo menos 8 caracteres.');
                 return;
             }
 
-            // Confere se a confirmação da senha está correta.
             if (senha !== confirmarSenha) {
                 mostrarMensagem('As senhas não são iguais. Confira e tente novamente.');
                 return;
             }
 
-            // Informa que as validações iniciais foram concluídas.
-            // Exibe a confirmação do cadastro na janela.
-            mostrarMensagem(
-                'Cadastro validado com sucesso! Estamos preparando seu Clube Dengo...',
-                true
-            );
+            dados = { nome, cpf, email, whatsapp, senha };
 
-            // Aguarda três segundos antes de abrir a área do cliente.
-            setTimeout(() => {
-                window.location.href = 'clube-dengo/clube-dengo.html';
-            }, 3000);
+        } else {
 
-            return;
+            // Prepara os dados para entrar em uma conta existente.
+            const email = document.getElementById('email-login-clube').value.trim();
+            const senha = document.getElementById('senha-login-clube').value;
+
+            dados = { email, senha };
         }
 
-        // Informa que o login ainda precisa ser conectado à API.
-        mostrarMensagem(
-            'Cadastro validado com sucesso! Estamos preparando seu Clube Dengo...',
+        try {
+
+            // Escolhe a rota correspondente à operação solicitada.
+            const rota = cadastrando ? '/api/auth/register' : '/api/auth/login';
+
+            // Envia os dados para o servidor e permite o uso do cookie de sessão.
+            const resposta = await fetch(`http://localhost:3000${rota}`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify(dados)
+                }
+            );
+
+            const resultado = await resposta.json();
+
+            // Apresenta a mensagem retornada pela API caso ocorra algum problema.
+            if (!resposta.ok) {
+                mostrarMensagem(
+                    resultado.mensagem || 'Não foi possível concluir a operação.'
+                );
+                return;
+            }
+
+            // Confirma que a conta foi criada ou que o acesso foi realizado.
+            mostrarMensagem(
+                cadastrando
+                    ? 'Conta criada com sucesso! Estamos preparando seu Clube Dengo...'
+                    : 'Login realizado com sucesso! Estamos preparando seu Clube Dengo...',
                 true
             );
 
-            // Aguarda três segundos antes de abrir a área do cliente.
-            setTimeout(() => {
-                window.location.href = 'clube-dengo/clube-dengo.html';
-            }, 3000);
+            // Redireciona o cliente para sua área após o login.
+            window.location.href = 'clube-dengo/clube-dengo.html';
 
-            return;
+            } catch (erro) {
 
+            // Informa quando o navegador não consegue se comunicar com a API.
+            mostrarMensagem(
+                'Não foi possível conectar ao servidor. Tente novamente em instantes.'
+            );
+
+            console.error('Erro na autenticação:', erro);
+        }
     });
 
 });

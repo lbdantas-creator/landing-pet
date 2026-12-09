@@ -324,6 +324,14 @@ button:disabled {
     letter-spacing: 1px;
 }
 
+.points-card h2 #homePoints {
+    display: inline-block;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
 .points-card h2 {
     margin: 8px 0;
     font-family: Georgia, "Times New Roman", serif;
@@ -382,9 +390,218 @@ button:disabled {
 }
 
 .quick-icon {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    display: block;
     font-size: 27px;
 }
 
+/* ========================================
+   NOTIFICAÇÕES
+======================================== */
+
+#notificacoes {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho da página */
+#notificacoes .page-heading {
+    margin-bottom: 25px;
+}
+
+#notificacoes .page-heading h1 {
+    margin-bottom: 8px;
+    color: var(--brown);
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 500;
+}
+
+#notificacoes .page-heading p {
+    color: var(--brown-light);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Botão marcar notificações como lidas */
+#markAllNotificationsRead {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 17px;
+    margin-bottom: 20px;
+    border: 1px solid #d9c9ba;
+    border-radius: 30px;
+    background: transparent;
+    color: var(--brown);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#markAllNotificationsRead:hover {
+    background: var(--sage-light);
+    border-color: var(--sage);
+}
+
+/* Lista de notificações */
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 28px;
+}
+
+/* Estado vazio das notificações */
+.notifications-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 38px 20px;
+    margin-bottom: 25px;
+    background: #fff;
+    border: 1px solid #eee8dd;
+    border-radius: 16px;
+}
+
+.notifications-empty-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    background: var(--sage-light);
+    color: var(--sage);
+    font-size: 30px;
+}
+
+.notifications-empty h3 {
+    margin: 0 0 8px;
+    color: var(--brown);
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.notifications-empty p {
+    max-width: 390px;
+    margin: 0;
+    color: var(--brown-light);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Cartão de preferências */
+.notification-preferences {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 28px;
+    margin-top: 20px;
+    background: #fff;
+    border: 1px solid #eee8dd;
+    border-radius: 18px;
+}
+
+.notification-preferences h2 {
+    margin: 0 0 9px;
+    color: var(--brown);
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.notification-preferences > p {
+    margin: 0 0 22px;
+    color: var(--brown-light);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Opções de comunicação */
+.notification-preferences label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 14px;
+    margin-bottom: 10px;
+    border: 1px solid #eee8dd;
+    border-radius: 11px;
+    background: #fcfaf6;
+    color: var(--brown);
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.notification-preferences label:hover {
+    border-color: var(--sage);
+    background: #f7f8f3;
+}
+
+/* Checkbox */
+.notification-preferences input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--sage);
+    cursor: pointer;
+}
+
+/* Botão salvar */
+#saveNotificationPreferences {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 0 25px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 30px;
+    background: var(--sage);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#saveNotificationPreferences:hover {
+    background: var(--brown);
+    transform: translateY(-1px);
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    #notificacoes .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .notification-preferences {
+        padding: 20px 16px;
+    }
+
+    .notification-preferences h2 {
+        font-size: 20px;
+    }
+
+    #saveNotificationPreferences {
+        width: 100%;
+    }
+}
 /* Empty states */
 
 .empty-state {
@@ -903,6 +1120,7 @@ input[type="file"] {
 .nav-icon {
     font-size: 22px;
     line-height: 1.2;
+    
 }
 
 .nav-item.active {
@@ -1395,6 +1613,40 @@ input[type="file"] {
     gap: 14px;
     padding: 15px 0;
     border-bottom: 1px solid rgba(71, 59, 50, 0.10);
+}
+
+.nav-item {
+    min-width: 0;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--brown-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 4px;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.nav-icon {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.nav-item.active {
+    background: var(--sage-light);
+    color: var(--sage);
+    font-weight: 700;
+}
+
+.nav-item.active .nav-icon {
+    transform: scale(1.08);
 }
 
 .benefit-icon {

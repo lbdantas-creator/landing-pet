@@ -88,18 +88,59 @@ const pendingPoints = document.getElementById("pendingPoints");
    evitando interpretar informações como código HTML.
 ========================================================= */
 
-function loadCustomerInformation() {
+// Busca os dados do cliente autenticado no backend.
+async function loadCustomerInformation() {
 
-    // Exibe o nome do cliente no cabeçalho, se o elemento existir.
-    if (customerNameElement) {
-        customerNameElement.textContent = clubeConfig.customerName;
+    try {
+        // Consulta a conta usando o cookie de sessão do cliente.
+        const resposta = await fetch('http://localhost:3000/api/auth/me', {
+            method: 'GET',
+            credentials: 'include'
+        });
+
+        // Se não houver sessão válida, retorna o cliente para a página inicial.
+        if (resposta.status === 401) {
+            window.location.href = '../index.html';
+            return false;
+        }
+
+        // Verifica se ocorreu algum outro erro na consulta.
+        if (!resposta.ok) {
+            throw new Error('Não foi possível carregar os dados do cliente.');
+        }
+
+        // Recebe os dados enviados pelo backend.
+        const resultado = await resposta.json();
+
+        // Obtém o nome completo da conta autenticada.
+        const nomeCompleto = resultado.cliente.full_name;
+
+        // Separa o primeiro nome e coloca a inicial em maiúscula.
+        const primeiroNome = nomeCompleto.trim().split(/\s+/)[0];
+        clubeConfig.customerName =
+            primeiroNome.charAt(0).toLocaleUpperCase('pt-BR') +
+            primeiroNome.slice(1);
+
+        // Atualiza a saudação com o nome verdadeiro do cliente.
+        if (customerNameElement) {
+            customerNameElement.textContent = clubeConfig.customerName;
+        }
+
+        // Atualiza as informações do plano e dos pontos.
+        updateMembershipDisplay();
+        updatePointsDisplay();
+
+        return true;
+
+    } catch (erro) {
+
+        // Registra o erro para facilitar a identificação de problemas.
+        console.error('Erro ao carregar os dados do cliente:', erro);
+
+        alert('Não foi possível verificar sua conta. Tente novamente.');
+
+        return false;
     }
-
-    // Atualiza as informações relacionadas ao plano contratado.
-    updateMembershipDisplay();
-
-    // Atualiza o saldo de pontos e seu valor equivalente em reais.
-    updatePointsDisplay();
 }
 
 
@@ -404,7 +445,24 @@ navigationButtons.forEach(button => {
     });
 });
 
+// Abre o formulário de cadastro de pet pela página inicial.
+const addFirstPetButton = document.getElementById("addFirstPetButton");
 
+if (addFirstPetButton) {
+
+    addFirstPetButton.addEventListener("click", () => {
+
+        // Primeiro, abre a seção Pets.
+        navigateToSection("pets");
+
+        // Depois, mostra o formulário de cadastro.
+        requestAnimationFrame(() => {
+            openPetForm();
+        });
+
+    });
+
+}
 /* =========================================================
    9. ACESSO À ÁREA PREMIUM
 
@@ -542,6 +600,18 @@ function openPetForm() {
     });
 }
 
+// Abre o formulário de cadastro de pet a partir da página inicial.
+document.getElementById("addFirstPetButton")?.addEventListener("click", () => {
+
+    // Abre a aba Pets.
+    document.querySelector('[data-navigate="pets"]')?.click();
+
+    // Aguarda a abertura da aba para exibir o formulário.
+    setTimeout(() => {
+        openPetForm();
+    }, 100);
+
+});
 
 /* Fecha o formulário e limpa os campos preenchidos. */
 
@@ -694,13 +764,44 @@ function renderPets() {
 
 
         // Orienta o cliente a cadastrar seu primeiro pet.
+        // Exibe o convite para cadastrar o primeiro pet.
         if (registeredPets.length === 0) {
 
             const emptyMessage = document.createElement("div");
 
             emptyMessage.className = "empty-state";
 
-            emptyMessage.textContent = "Cadastre seu primeiro pet!";
+            // Adiciona o ícone dos pets.
+            const icon = document.createElement("img");
+
+            icon.className = "quick-icon";
+            icon.src = "../img/pets.png";
+            icon.alt = "";
+
+            // Adiciona a mensagem.
+            const message = document.createElement("p");
+
+            message.textContent = "Cadastre seu primeiro pet!";
+
+            // Cria o botão de cadastro.
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.textContent = "Cadastrar pet";
+
+            // Abre a aba Pets e mostra o formulário.
+            button.addEventListener("click", () => {
+
+                navigateToSection("pets");
+
+                requestAnimationFrame(() => {
+                    openPetForm();
+                });
+
+            });
+
+            // Organiza os elementos.
+            emptyMessage.append(icon, message, button);
 
             homePets.appendChild(emptyMessage);
 

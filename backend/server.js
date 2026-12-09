@@ -27,9 +27,13 @@ app.disable('x-powered-by');
 // Adiciona cabeçalhos HTTP de segurança
 app.use(helmet());
 
-// Permite que somente o site oficial envie solicitações pelo navegador
+// Permite solicitações do site oficial e dos endereços locais de desenvolvimento.
 app.use(cors({
-    origin: 'https://landing-pet-kappa.vercel.app',
+    origin: [
+        'https://landing-pet-kappa.vercel.app',
+        'http://127.0.0.1:5500',
+        'http://localhost:5500'
+    ],
     credentials: true
 }));
 
