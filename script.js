@@ -1,3 +1,9 @@
+// Define o endereço da API conforme o ambiente utilizado.
+const API_BASE_URL =
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1'
+        ? 'http://localhost:3000'
+        : 'https://landing-pet.onrender.com';
 
 /* Efeito de rolagem do cabeçalho */
 const header = document.querySelector('.header');
@@ -806,7 +812,7 @@ if (formularioNewsletter && mensagemNewsletter) {
     formularioNewsletter.addEventListener('submit', async event => {
         event.preventDefault();
 
-        // Captura os dados preenchidos no formulário
+        // Captura os dados preenchidos no formulário.
         const dadosNewsletter = {
             nome: document.querySelector('#nome-newsletter').value.trim(),
             email: document.querySelector('#email-newsletter').value.trim(),
@@ -815,8 +821,8 @@ if (formularioNewsletter && mensagemNewsletter) {
         };
 
         try {
-            // Envia os dados para a API
-            const resposta = await fetch('https://landing-pet.onrender.com/api/newsletter', {
+            // Envia os dados para a rota de cadastro da newsletter.
+            const resposta = await fetch(`${API_BASE_URL}/api/newsletter`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -827,7 +833,9 @@ if (formularioNewsletter && mensagemNewsletter) {
             const resultado = await resposta.json();
 
             if (!resposta.ok) {
-                throw new Error(resultado.mensagem || 'Não foi possível realizar o cadastro.');
+                throw new Error(
+                    resultado.mensagem || 'Não foi possível realizar o cadastro.'
+                );
             }
 
             mensagemNewsletter.textContent = resultado.mensagem;
@@ -836,17 +844,14 @@ if (formularioNewsletter && mensagemNewsletter) {
             formularioNewsletter.reset();
 
         } catch (erro) {
-            // Exibe a mensagem de erro enviada pelo backend
+            // Exibe a mensagem de erro enviada pelo backend.
             mensagemNewsletter.textContent = erro.message;
             mensagemNewsletter.style.color = '#b34b4b';
 
-            // Mostra os detalhes do erro no terminal do navegador para facilitar a identificação de problemas
             console.error('Erro ao enviar newsletter:', erro);
         }
-
     });
 }
-
 
 /* Formulário de contato */
 const formularioContato = document.querySelector('#formulario-contato');
@@ -1010,6 +1015,7 @@ botaoConfirmarAgendamento.addEventListener('click', () => {
 });
 
 
+
 // ========================================
 // CLUBE DENGO - CADASTRO E LOGIN
 // ========================================
@@ -1020,10 +1026,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalClube = document.getElementById('modal-cadastro-clube');
     const botaoAbrir = document.getElementById('abrir-cadastro-clube');
     const botaoFechar = document.getElementById('fechar-cadastro-clube');
-
     const formulario = document.getElementById('formulario-cadastro-clube');
     const cabecalho = document.querySelector('.cabecalho-modal-clube');
     const acesso = document.querySelector('.acesso-clube');
+    const botaoEntrarHeader = document.getElementById('abrir-login-header');
 
     // Interrompe a execução caso os elementos não existam nesta página.
     if (
@@ -1041,52 +1047,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const formularioCadastro = formulario.innerHTML;
     const acessoCadastro = acesso.innerHTML;
 
-    // Guarda os textos originais do cabeçalho para restaurá-los depois.
+    // Guarda os textos originais do cabeçalho.
     const tituloCadastro = cabecalho.querySelector('h2');
     const textoCadastro = cabecalho.querySelector('p');
+
+    if (!tituloCadastro || !textoCadastro) return;
 
     const textoTituloCadastro = tituloCadastro.textContent;
     const textoDescricaoCadastro = textoCadastro.textContent;
 
-    // Identifica qual tela está sendo exibida: cadastro ou login.
+    // Identifica qual tela está sendo exibida.
     let modoAtual = 'cadastro';
 
-    // Abre a janela de cadastro.
-    function abrirModalClube() {
+    // Guarda o estado de autenticação do cliente.
+    let clienteAutenticado = false;
 
-        // Sempre começa pela tela de cadastro ao abrir a janela.
-        mostrarCadastro();
-
-        modalClube.classList.add('ativo');
-        modalClube.setAttribute('aria-hidden', 'false');
-
-        // Impede a rolagem da página enquanto a janela estiver aberta.
-        document.body.classList.add('modal-clube-aberto');
-
-        botaoFechar.focus();
-    }
-
-    // Fecha a janela de cadastro.
-    function fecharModalClube() {
-
-        modalClube.classList.remove('ativo');
-        modalClube.setAttribute('aria-hidden', 'true');
-
-        // Libera novamente a rolagem da página.
-        document.body.classList.remove('modal-clube-aberto');
-
-        botaoAbrir.focus();
-    }
-
-    // Exibe uma mensagem de sucesso ou de erro dentro da janela.
+    // Exibe uma mensagem de sucesso ou erro.
     function mostrarMensagem(mensagem, sucesso = false) {
-
         let elementoMensagem = document.getElementById('mensagem-modal-clube');
 
-        // Cria o espaço da mensagem caso ele ainda não exista.
         if (!elementoMensagem) {
             elementoMensagem = document.createElement('p');
-
             elementoMensagem.id = 'mensagem-modal-clube';
 
             elementoMensagem.style.cssText = `
@@ -1102,15 +1083,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         elementoMensagem.textContent = mensagem;
-
-        // Diferencia visualmente mensagens de sucesso e de erro.
         elementoMensagem.style.background = sucesso ? '#e5eddf' : '#f5e6df';
         elementoMensagem.style.color = sucesso ? '#435f4e' : '#8f5743';
     }
 
-    // Remove mensagens anteriores antes de apresentar uma nova.
+    // Remove mensagens anteriores.
     function limparMensagem() {
-
         const mensagem = document.getElementById('mensagem-modal-clube');
 
         if (mensagem) {
@@ -1118,11 +1096,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Exibe novamente o formulário original de cadastro.
+    // Exibe o formulário de cadastro.
     function mostrarCadastro() {
-
         modoAtual = 'cadastro';
-
         limparMensagem();
 
         tituloCadastro.textContent = textoTituloCadastro;
@@ -1131,23 +1107,22 @@ document.addEventListener('DOMContentLoaded', () => {
         formulario.innerHTML = formularioCadastro;
         acesso.innerHTML = acessoCadastro;
 
-        // Configura o botão que leva o cliente para a tela de login.
-        document.getElementById('abrir-login-clube')
-            .addEventListener('click', mostrarLogin);
+        const botaoLogin = document.getElementById('abrir-login-clube');
+
+        if (botaoLogin) {
+            botaoLogin.addEventListener('click', mostrarLogin);
+        }
     }
 
-    // Substitui o cadastro pelo formulário de acesso à conta.
+    // Exibe o formulário de login.
     function mostrarLogin() {
-
         modoAtual = 'login';
-
         limparMensagem();
 
         tituloCadastro.textContent = 'Que bom ter você de volta!';
         textoCadastro.textContent =
             'Entre na sua conta para acompanhar seus pontos, compras e agendamentos.';
 
-        // Monta os campos necessários para o cliente entrar na conta.
         formulario.innerHTML = `
             <div class="campo-modal-clube">
                 <label for="email-login-clube">E-mail</label>
@@ -1179,7 +1154,6 @@ document.addEventListener('DOMContentLoaded', () => {
             </button>
         `;
 
-        // Oferece ao visitante a opção de voltar para o cadastro.
         acesso.innerHTML = `
             <span>Ainda não tem conta?</span>
 
@@ -1192,81 +1166,99 @@ document.addEventListener('DOMContentLoaded', () => {
             .addEventListener('click', mostrarCadastro);
     }
 
-    // Configura os eventos dos botões de abrir e fechar a janela.
+    // Abre a janela de cadastro.
+    function abrirModalClube() {
+        mostrarCadastro();
+
+        modalClube.classList.add('ativo');
+        modalClube.setAttribute('aria-hidden', 'false');
+
+        document.body.classList.add('modal-clube-aberto');
+
+        botaoFechar.focus();
+    }
+
+    // Fecha a janela.
+    function fecharModalClube() {
+        modalClube.classList.remove('ativo');
+        modalClube.setAttribute('aria-hidden', 'true');
+
+        document.body.classList.remove('modal-clube-aberto');
+
+        botaoAbrir.focus();
+    }
+
+    // Consulta se existe uma sessão válida.
+    async function verificarSessaoCliente() {
+        try {
+            const resposta = await fetch(`${API_BASE_URL}/api/auth/me`, {
+                method: 'GET',
+                credentials: 'include'
+            });
+
+            if (!resposta.ok) {
+                clienteAutenticado = false;
+                return;
+            }
+
+            const resultado = await resposta.json();
+
+            // Obtém o nome retornado pela API.
+            const nomeCompleto =
+                resultado.cliente?.full_name ||
+                resultado.cliente?.nome;
+
+            if (!nomeCompleto) {
+                clienteAutenticado = false;
+                return;
+            }
+
+            const primeiroNome = nomeCompleto.trim().split(/\s+/)[0];
+
+            const nomeExibido =
+                primeiroNome.charAt(0).toLocaleUpperCase('pt-BR') +
+                primeiroNome.slice(1);
+
+            clienteAutenticado = true;
+
+            if (botaoEntrarHeader) {
+                botaoEntrarHeader.textContent = `Olá, ${nomeExibido}`;
+            }
+
+        } catch (erro) {
+            clienteAutenticado = false;
+            console.error('Erro ao verificar a sessão do cliente:', erro);
+        }
+    }
+
+    // Configura os botões de abertura e fechamento.
     botaoAbrir.addEventListener('click', abrirModalClube);
     botaoFechar.addEventListener('click', fecharModalClube);
 
-    // Localiza o botão de acesso ao Clube Dengo no cabeçalho.
-const botaoEntrarHeader = document.getElementById('abrir-login-header');
+    // Configura o botão de acesso no cabeçalho.
+    if (botaoEntrarHeader) {
+        botaoEntrarHeader.addEventListener('click', () => {
+            if (clienteAutenticado) {
+                window.location.href = 'clube-dengo/clube-dengo.html';
+                return;
+            }
 
-// Guarda o estado de autenticação do cliente.
-let clienteAutenticado = false;
-
-// Consulta se existe uma sessão válida ao abrir a página.
-async function verificarSessaoCliente() {
-
-    try {
-        const resposta = await fetch('http://localhost:3000/api/auth/me', {
-            method: 'GET',
-            credentials: 'include'
+            abrirModalClube();
+            mostrarLogin();
         });
 
-        // Se não houver sessão, mantém o botão como Entrar.
-        if (!resposta.ok) {
-            clienteAutenticado = false;
-            return;
-        }
-
-        const resultado = await resposta.json();
-
-        // Obtém o primeiro nome do cliente autenticado.
-        const nomeCompleto = resultado.cliente.full_name;
-        const primeiroNome = nomeCompleto.trim().split(/\s+/)[0];
-
-        const nomeExibido =
-            primeiroNome.charAt(0).toLocaleUpperCase('pt-BR') +
-            primeiroNome.slice(1);
-
-        // Atualiza o estado e o texto do botão.
-        clienteAutenticado = true;
-        botaoEntrarHeader.textContent = `Olá, ${nomeExibido}`;
-
-    } catch (erro) {
-        console.error('Erro ao verificar a sessão do cliente:', erro);
+        verificarSessaoCliente();
     }
-}
 
-// Define o comportamento do botão do cabeçalho.
-if (botaoEntrarHeader) {
-
-    botaoEntrarHeader.addEventListener('click', () => {
-
-        // Se estiver autenticado, abre diretamente o Clube.
-        if (clienteAutenticado) {
-            window.location.href = 'clube-dengo/clube-dengo.html';
-            return;
-        }
-
-        // Se não estiver autenticado, abre a tela de login.
-        abrirModalClube();
-        document.getElementById('abrir-login-clube').click();
-    });
-
-    // Verifica a sessão assim que a página é carregada.
-    verificarSessaoCliente();
-}
-
-    // Fecha a janela quando o cliente clica fora do formulário.
-    modalClube.addEventListener('click', (evento) => {
-
+    // Fecha a janela ao clicar fora dela.
+    modalClube.addEventListener('click', evento => {
         if (evento.target === modalClube) {
             fecharModalClube();
         }
     });
 
-    // Permite fechar a janela usando a tecla Escape.
-    document.addEventListener('keydown', (evento) => {
-
+    // Permite fechar a janela com a tecla Escape.
+    document.addEventListener('keydown', evento => {
         if (
             evento.key === 'Escape' &&
             modalClube.classList.contains('ativo')
@@ -1275,25 +1267,23 @@ if (botaoEntrarHeader) {
         }
     });
 
-    // Configura a troca entre as telas de cadastro e login.
-    document.getElementById('abrir-login-clube')
-        .addEventListener('click', mostrarLogin);
+    // Configura o botão de login da tela inicial.
+    const botaoLoginInicial = document.getElementById('abrir-login-clube');
+
+    if (botaoLoginInicial) {
+        botaoLoginInicial.addEventListener('click', mostrarLogin);
+    }
 
     // Envia os dados do cadastro ou login para a API.
-    formulario.addEventListener('submit', async (evento) => {
-
+    formulario.addEventListener('submit', async evento => {
         evento.preventDefault();
-
         limparMensagem();
 
-        // Identifica se o cliente está criando uma conta ou entrando nela.
         const cadastrando = modoAtual === 'cadastro';
 
         let dados;
 
-        // Prepara os dados para criar uma nova conta.
         if (cadastrando) {
-
             const nome = document.getElementById('nome-clube').value.trim();
             const cpf = document.getElementById('cpf-clube').value.replace(/\D/g, '');
             const email = document.getElementById('email-clube').value.trim();
@@ -1314,8 +1304,6 @@ if (botaoEntrarHeader) {
             dados = { nome, cpf, email, whatsapp, senha };
 
         } else {
-
-            // Prepara os dados para entrar em uma conta existente.
             const email = document.getElementById('email-login-clube').value.trim();
             const senha = document.getElementById('senha-login-clube').value;
 
@@ -1323,25 +1311,23 @@ if (botaoEntrarHeader) {
         }
 
         try {
+            // Escolhe a rota correspondente à operação.
+            const rota = cadastrando
+                ? '/api/auth/register'
+                : '/api/auth/login';
 
-            // Escolhe a rota correspondente à operação solicitada.
-            const rota = cadastrando ? '/api/auth/register' : '/api/auth/login';
-
-            // Envia os dados para o servidor e permite o uso do cookie de sessão.
-            const resposta = await fetch(`http://localhost:3000${rota}`,
-                {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    credentials: 'include',
-                    body: JSON.stringify(dados)
-                }
-            );
+            // Envia os dados e permite o uso do cookie de sessão.
+            const resposta = await fetch(`${API_BASE_URL}${rota}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include',
+                body: JSON.stringify(dados)
+            });
 
             const resultado = await resposta.json();
 
-            // Apresenta a mensagem retornada pela API caso ocorra algum problema.
             if (!resposta.ok) {
                 mostrarMensagem(
                     resultado.mensagem || 'Não foi possível concluir a operação.'
@@ -1349,7 +1335,6 @@ if (botaoEntrarHeader) {
                 return;
             }
 
-            // Confirma que a conta foi criada ou que o acesso foi realizado.
             mostrarMensagem(
                 cadastrando
                     ? 'Conta criada com sucesso! Estamos preparando seu Clube Dengo...'
@@ -1357,12 +1342,13 @@ if (botaoEntrarHeader) {
                 true
             );
 
-            // Redireciona o cliente para sua área após o login.
+            // Atualiza o estado de autenticação.
+            clienteAutenticado = true;
+
+            // Redireciona o cliente para sua área.
             window.location.href = 'clube-dengo/clube-dengo.html';
 
-            } catch (erro) {
-
-            // Informa quando o navegador não consegue se comunicar com a API.
+        } catch (erro) {
             mostrarMensagem(
                 'Não foi possível conectar ao servidor. Tente novamente em instantes.'
             );
@@ -1372,7 +1358,6 @@ if (botaoEntrarHeader) {
     });
 
 });
-
 
 // ========================================
 // CLUBE DENGO - JANELA PREMIUM

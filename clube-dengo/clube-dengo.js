@@ -27,6 +27,12 @@
 
    Não coloque senhas, tokens ou dados pessoais reais aqui.
 ========================================================= */
+// Define o endereço da API conforme o ambiente utilizado.
+const API_BASE_URL_CLUBE =
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1'
+        ? 'http://localhost:3000'
+        : 'https://landing-pet.onrender.com';
 
 const clubeConfig = {
     customerName: "Cliente",
@@ -93,7 +99,7 @@ async function loadCustomerInformation() {
 
     try {
         // Consulta a conta usando o cookie de sessão do cliente.
-        const resposta = await fetch('http://localhost:3000/api/auth/me', {
+        const resposta = await fetch(`${API_BASE_URL_CLUBE}/api/auth/me`, {
             method: 'GET',
             credentials: 'include'
         });
