@@ -143,8 +143,20 @@ if (header && botaoMenuMovel && navegacaoPrincipal) {
 /* Lista de serviços da Dengo de Pata */
 const servicos = [
     {
+        nome: 'Banho',
+        imagem: 'img/banho.jpg',
+        descricao: 'Banho cuidadoso para manter a pelagem limpa, saudável e confortável, respeitando as características de cada pet.',
+        orientacao: 'Informe alergias e sensibilidades da pele nas observações.'
+    },
+    {
+        nome: 'Tosa',
+        imagem: 'img/tosa.jpg',
+        descricao: 'Tosa para deixar seu pet confortável e bem cuidado, com o acabamento combinado com a equipe.',
+        orientacao: 'Conte sua preferência de tosa e informe sensibilidades da pele.'
+    },
+    {
         nome: 'Banho e tosa',
-        imagem: 'img/inicio-banho-tosa.png',
+        imagem: 'img/banho.jpg',
         descricao: 'Limpeza da pelagem e tosa para deixar seu pet confortável e bem cuidado. O tipo de acabamento deve ser combinado com a equipe, considerando a raça, o porte, a pelagem e as necessidades do animal.',
         orientacao: 'Informe alergias, sensibilidades da pele e preferências de tosa nas observações.'
     },
@@ -214,7 +226,7 @@ console.log('Destaque do serviço:', destaqueServico);
 console.log('Quantidade de serviços:', servicos.length);
 
 /* Exibição dos serviços do Universo de cuidados.
-   Os dez itens fixos acima terminam em "Rações e acessórios".
+   Os itens fixos acima terminam em "Rações e acessórios".
    Serviço ativo cadastrado pela dona na Central que ainda não tem
    item fixo entra depois deles, na ordem cadastrada — assim, o
    serviço novo aparece por último, abaixo de Rações e acessórios.
@@ -474,6 +486,10 @@ function mostrarServicoUniverso(indice) {
    das fontes existentes. Serviços novos recebem o ícone da marca. */
 function apresentacaoServico(nome) {
     const opcoes = {
+        'banho': ['M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-3ZM6 12V5a2 2 0 0 1 4 0M6 22v-2m12 2v-2', 'Pelagem limpa e muito conforto.'],
+        'tosa': ['m4 18 12-12 4 4L8 22Zm2-2 4 4m-1-7 4 4', 'Acabamento com calma e carinho.'],
+        'consulta veterinaria': ['M5 3v6a5 5 0 0 0 10 0V3M3 3h4m6 0h4M10 14v3a4 4 0 0 0 8 0v-3m0-6a3 3 0 1 0 0 6 3 3 0 0 0 0-6', 'Atenção à saúde em cada fase da vida.'],
+        'passeio': ['M4 20c4-1 5-5 8-5s4 3 8 2M7 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 1a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z', 'Um passeio com cuidado e alegria.'],
         'banho e tosa': ['M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-3ZM6 12V5a2 2 0 0 1 4 0M6 22v-2m12 2v-2M14 5v2m4 0v2', 'Higiene, conforto e muito carinho.'],
         'tosa higienica': ['M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Zm0 5v8m-4-4h8', 'Mais higiene e conforto no dia a dia.'],
         'hidratacao e estetica': ['m4 18 12-12 4 4L8 22Zm2-2 4 4m-1-7 4 4m-1-7 4 4m-1-7 4 4', 'Pelagem macia, saudável e bem cuidada.'],
@@ -549,12 +565,10 @@ function atualizarServicosUniverso(servicosDaApi) {
     const nomesFixos = new Set(servicos.map(servico =>
         normalizarNomeServico(servico.nome)));
     /* Apelidos e serviços já cobertos por um item fixo:
-       Atendimento veterinário é a Consulta veterinária da API,
-       e Banho/Tosa avulsos já estão no item fixo "Banho e
-       tosa" — não entram de novo como serviço dinâmico. */
+       Atendimento veterinário é a Consulta veterinária da API.
+       Banho e Tosa avulsos têm item fixo próprio, como todos
+       os serviços: nenhum serviço ativo some da vitrine. */
     nomesFixos.add('consulta veterinaria');
-    nomesFixos.add('banho');
-    nomesFixos.add('tosa');
 
     const nomesNovosVistos = new Set();
     const novos = servicosDaApi
@@ -3300,31 +3314,10 @@ function elementoSvg(tag, atributos) {
    (orelha pontuda de Pinscher/Husky/Pastor não vira orelha
    de gato); gato tem orelha triangular, narizinho rosa e
    bigodes (British Shorthair sem orelha redonda de rato). */
-/* Retratos por raça em uma única imagem local, com o desenho original
-   como alternativa caso o arquivo de retratos não carregue. */
+/* Retratos por raça: modelos ilustrados antigos da loja,
+   desenhados em SVG, sem imagem nova. */
 function svgModeloPet(modelo) {
-    const indice = MODELOS_PET.findIndex(item => item.id === modelo.id);
-    if (indice < 0) return svgModeloPetIlustrado(modelo);
-    const coluna = indice % 6;
-    const linha = Math.floor(indice / 6);
-    const svg = elementoSvg('svg', {
-        viewBox: (coluna * 100) + ' ' + (linha * 100) + ' 100 100',
-        role: 'img',
-        'aria-label': 'Retrato ilustrativo de ' + modelo.raca + ' (' + modelo.especie + ')',
-        class: 'retrato-modelo-pet',
-        overflow: 'hidden'
-    });
-    const imagem = elementoSvg('image', {
-        x: 0, y: 0, width: 600, height: 400, preserveAspectRatio: 'none'
-    });
-    imagem.addEventListener('error', () => {
-        const alternativa = svgModeloPetIlustrado(modelo);
-        svg.setAttribute('viewBox', '0 0 100 100');
-        svg.replaceChildren(...Array.from(alternativa.children));
-    }, { once: true });
-    imagem.setAttribute('href', 'img/retratos-pets.png');
-    svg.appendChild(imagem);
-    return svg;
+    return svgModeloPetIlustrado(modelo);
 }
 
 function svgModeloPetIlustrado(modelo) {
