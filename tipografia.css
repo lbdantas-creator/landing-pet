@@ -208,3 +208,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pagina-inicial #clube-dengo .plano-gratis { background: #ffffff; color: #493e35; }
 .pagina-inicial #clube-dengo .plano-premium { background: #354d3e; color: #f8f5ed; }
 .pagina-inicial #clube-dengo .clube-selo-premium { top: -18px; right: 18px; width: 54px; height: 68px; transform: none; filter: drop-shadow(0 3px 5px #493e3533); }
+
+/* Ajuste Ellen: cartão de depoimento um pouco menor na altura */
+.pagina-inicial .cartao-avaliacao { padding: 20px 24px; }
+.pagina-inicial .cartao-avaliacao::before { height: 26px; font-size: 56px; }
+.pagina-inicial .cartao-avaliacao blockquote { margin: 8px 0 14px; font-size: 20px; line-height: 1.45; }
