@@ -116,7 +116,21 @@ const DESCRICOES_AUDITORIA = {
     receita_criada: 'Receita criada',
     receita_editada: 'Receita atualizada',
     receita_arquivo_criado: 'Receita em arquivo enviada',
-    arquivo_clinico_criado: 'Arquivo clínico enviado'
+    arquivo_clinico_criado: 'Arquivo clínico enviado',
+    crm_etapa_alterada: 'Etapa do cliente no CRM alterada',
+    crm_etiqueta_criada: 'Etiqueta do CRM criada',
+    crm_etiqueta_editada: 'Etiqueta do CRM atualizada',
+    crm_etiqueta_excluida: 'Etiqueta do CRM excluída',
+    crm_etiqueta_aplicada: 'Etiqueta aplicada ao cliente',
+    crm_etiqueta_removida: 'Etiqueta removida do cliente',
+    crm_nota_criada: 'Nota do CRM criada',
+    crm_nota_editada: 'Nota do CRM atualizada',
+    crm_nota_excluida: 'Nota do CRM excluída',
+    crm_tarefa_criada: 'Tarefa do CRM criada',
+    crm_tarefa_editada: 'Tarefa do CRM atualizada',
+    crm_tarefa_excluida: 'Tarefa do CRM excluída',
+    crm_campanha_preparada: 'Campanha preparada (sem envio)',
+    crm_campanha_excluida: 'Campanha preparada excluída'
 };
 
 const ROTULOS_CAMPO_AUDITORIA = {

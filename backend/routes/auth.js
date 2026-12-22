@@ -25,6 +25,7 @@ const {
 const {
     registrarAuditoriaNaTransacao
 } = require('../utils/auditoria');
+const { sessaoAnalyticsValida } = require('./crm');
 
 // Define a duração da sessão: 7 dias
 const DURACAO_SESSAO = 7 * 24 * 60 * 60 * 1000;
@@ -102,6 +103,58 @@ function gerarHashToken(token) {
         .createHash('sha256')
         .update(token)
         .digest('hex');
+}
+
+
+// Vínculo cadastro <-> sessão anônima de acessos (migração 020):
+// se o front manda sessao_analytics_id válido no cadastro, as
+// visitas daquela sessão passam a apontar para a conta nova e a
+// origem fica fotografada em customers — é assim que o CRM da
+// dona sabe de onde o cliente veio. Melhor-esforço com savepoint,
+// igual ao token de verificação: sem a migração 020, ou com
+// sessão inválida/inexistente, o cadastro segue normal e nada é
+// vinculado. Sessão já vinculada a outra conta não é roubada
+// (customer_id IS NULL no UPDATE).
+async function vincularSessaoAnalytics(client, clienteId, sessaoId) {
+    if (!sessaoAnalyticsValida(sessaoId)) {
+        return;
+    }
+    try {
+        await client.query('SAVEPOINT vinculo_analytics');
+        try {
+            const visitas = await client.query(
+                `UPDATE analytics_events
+                    SET customer_id = $1
+                  WHERE sessao_id = $2 AND customer_id IS NULL
+                  RETURNING origem, created_at`,
+                [clienteId, sessaoId]
+            );
+            const primeira = [...visitas.rows].sort(
+                (a, b) => new Date(a.created_at) -
+                    new Date(b.created_at)
+            )[0];
+            await client.query(
+                `UPDATE customers
+                    SET analytics_sessao_id = $2,
+                        analytics_origem = $3
+                  WHERE id = $1`,
+                [clienteId, sessaoId,
+                    primeira ? primeira.origem : null]
+            );
+            await client.query('RELEASE SAVEPOINT vinculo_analytics');
+        } catch (erro) {
+            await client.query(
+                'ROLLBACK TO SAVEPOINT vinculo_analytics'
+            );
+            await client.query('RELEASE SAVEPOINT vinculo_analytics');
+            throw erro;
+        }
+    } catch (erro) {
+        console.error(
+            'Não foi possível vincular a sessão de acessos ' +
+            'ao cadastro:', erro.message
+        );
+    }
 }
 
 // Cria as rotas de autenticação usando o conjunto de conexões informado.
@@ -466,7 +519,10 @@ function criarRotasAuth({
 
         try {
             // Recebe os dados enviados pelo formulário de cadastro.
-            const { nome, cpf, email, whatsapp, senha } = req.body || {};
+            const {
+                nome, cpf, email, whatsapp, senha,
+                sessao_analytics_id
+            } = req.body || {};
 
             if (
                 typeof nome !== 'string' ||
@@ -557,6 +613,13 @@ function criarRotasAuth({
             // pela migração 015.
             const tokenVerificacao = await criarTokenVerificacao(
                 cliente.id, client
+            );
+
+            // Vínculo com a sessão anônima de acessos, se o
+            // front mandou uma válida (migração 020). Nunca
+            // quebra o cadastro: ver vincularSessaoAnalytics.
+            await vincularSessaoAnalytics(
+                client, cliente.id, sessao_analytics_id
             );
 
             // Cria a sessão usando a mesma conexão

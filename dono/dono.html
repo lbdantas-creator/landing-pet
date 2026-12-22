@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../equipe/equipe.css">
+    <link rel="stylesheet" href="crm.css">
 </head>
 <body data-area="dono">
     <!-- Central do lojista: mesmo desenho para dono e funcionário;
@@ -43,6 +44,8 @@
                 <button type="button" data-secao-alvo="equipe" aria-pressed="false"><span class="numero" aria-hidden="true">07</span> Equipe e acessos</button>
                 <button type="button" data-secao-alvo="config" aria-pressed="false"><span class="numero" aria-hidden="true">08</span> Configurações</button>
                 <button type="button" data-secao-alvo="auditoria" aria-pressed="false"><span class="numero" aria-hidden="true">09</span> Auditoria</button>
+                <!-- CRM: só existe nesta página da proprietária; funcionário nem recebe o botão/seção e o backend também bloqueia as rotas /api/crm/*. -->
+                <button type="button" data-secao-alvo="crm" aria-pressed="false"><span class="numero" aria-hidden="true">10</span> CRM e acessos</button>
             </div>
             </div>
             <!-- Nome e selo ficam fora do painel recolhível:
@@ -801,6 +804,13 @@
                     <nav class="paginacao" id="paginacao-auditoria" aria-label="Páginas da auditoria"></nav>
                 </div>
             </section>
+
+            <!-- 10 · CRM e acessos (só proprietária; montado por dono/crm.js) -->
+            <section data-secao="crm" hidden>
+                <div id="crm-raiz" aria-live="polite">
+                    <div class="cartao"><p class="estado">Carregando CRM…</p></div>
+                </div>
+            </section>
             </div>
         </main>
     </div>
@@ -808,5 +818,6 @@
     <script src="../loja/cep.js"></script>
     <script src="../loja/identidade.js"></script>
     <script src="../equipe/equipe.js"></script>
+    <script src="crm.js"></script>
 </body>
 </html>
