@@ -35,6 +35,7 @@ textarea{min-height:88px;resize:vertical}.dupla{display:grid;grid-template-colum
 <div class="campo"><label for="pet">Nome do pet</label><input id="pet" required placeholder="Nome do pet"></div>
 <div class="dupla"><div class="campo"><label for="especie">Espécie</label><select id="especie" required><option value="">Selecione</option><option>Cachorro</option><option>Gato</option><option>Outro</option></select></div>
 <div class="campo"><label for="porte">Porte</label><select id="porte" required><option value="">Selecione</option><option value="pequeno">Pequeno</option><option value="medio">Médio</option><option value="grande">Grande</option></select></div></div>
+<div class="campo"><label for="peso">Peso do pet em kg (opcional)</label><input id="peso" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="Ex.: 8,5"></div>
 <div class="dupla"><div class="campo"><label for="data">Data</label><input id="data" type="date" required></div>
 <div class="campo"><label for="horario">Horário</label><select id="horario" required><option value="">Escolha serviço e data</option></select></div></div>
 <p class="ajuda" id="aviso-horario"></p>
@@ -87,8 +88,8 @@ $('form').onsubmit=async e=>{e.preventDefault();const aviso=$('aviso');aviso.cla
 try{if(!sessao){const dados=criando?{nome:$('tutor').value.trim(),cpf:$('cpf').value.replace(/\D/g,''),email:$('email').value.trim(),whatsapp:$('whatsapp').value.trim(),senha:$('senha').value}:{email:$('email').value.trim(),senha:$('senha').value};
 const c=await api(criando?'/api/auth/register':'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)});sessao=c.cliente||c;$('conta').hidden=true}
 let petId=null;try{const c=await api('/api/pets');const existente=(c.pets||[]).find(p=>p.nome.toLowerCase()===$('pet').value.trim().toLowerCase());if(existente)petId=existente.id}catch(e){}
-if(!petId){const peso={pequeno:8,medio:18,grande:30}[$('porte').value];const c=await api('/api/pets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('pet').value.trim(),especie:$('especie').value,peso_kg:peso})});petId=c.pet.id}
-const corpo={pet_id:Number(petId),servico:$('servico').value,data_hora:$('data').value+'T'+$('horario').value+':00',observacoes:$('obs').value.trim()||null};
+if(!petId){const peso=$('peso').value?Number($('peso').value):null;const c=await api('/api/pets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('pet').value.trim(),especie:$('especie').value,peso_kg:peso})});petId=c.pet.id}
+const corpo={pet_id:Number(petId),servico:$('servico').value,data_hora:$('data').value+'T'+$('horario').value+':00',observacoes:['Tutor: '+$('tutor').value.trim(),'WhatsApp: '+$('whatsapp').value.trim(),'Porte informado: '+$('porte').selectedOptions[0].textContent,$('obs').value.trim()].filter(Boolean).join(' | ')};
 if(ehConsulta()&&$('vet').value){corpo.veterinario_id=Number($('vet').value);const vet=vets.find(v=>String(v.id)===$('vet').value);if(vet&&vet.modalidade==='ambos')corpo.modalidade_consulta=$('modalidade').value}
 await api('/api/agendamentos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)});
 aviso.className='aviso sucesso';aviso.textContent='Agendamento solicitado! Ele está aguardando a confirmação da loja. Você acompanha no Clube Dengo.';$('enviar').textContent='Agendamento solicitado'}
