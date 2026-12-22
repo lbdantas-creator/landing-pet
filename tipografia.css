@@ -352,3 +352,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     .pagina-inicial .faixa-diferenciais .lista-diferenciais > span + span { border-left: none; }
     .pagina-inicial .faixa-diferenciais .lista-diferenciais > span:last-child { grid-column: 1 / -1; }
 }
+
+/* Ajuste Ellen: título da faixa bem menor (vence o h2 de 56px !important do style.css) */
+.pagina-inicial .faixa-diferenciais #titulo-diferenciais { font-size: 14px !important; line-height: 1.5; margin: 0 0 26px; }
