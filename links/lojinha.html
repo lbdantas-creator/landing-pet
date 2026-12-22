@@ -9,7 +9,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.
 .marca{width:58px;height:58px;margin:0 auto 8px;border-radius:50%;background:var(--bege);border:1px solid var(--borda);display:grid;place-items:center;overflow:hidden}.marca img{width:43px;height:43px;object-fit:contain}
 h1{font-family:'Barlow Condensed',sans-serif;font-size:2.25rem;line-height:1;color:var(--escuro)}h1 span{color:var(--terra)}
 .chamada{margin-top:7px;font-weight:600}.ajuda{font-size:.88rem;color:var(--verde);margin-top:4px;line-height:1.4}
-form,.lista{display:grid;gap:14px}.campo{display:grid;gap:6px}label,.rotulo{font-weight:700;color:var(--escuro)}
+form{display:grid;gap:14px}.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.campo{display:grid;gap:6px}label,.rotulo{font-weight:700;color:var(--escuro)}
 input,select,textarea{width:100%;min-height:54px;padding:13px 15px;border:1px solid var(--borda);border-radius:14px;background:#fff;color:var(--marrom);font-size:16px}
 textarea{min-height:88px;resize:vertical}.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .conta{background:var(--bege);border:1px solid var(--borda);border-radius:16px;padding:15px;display:grid;gap:12px}
@@ -18,14 +18,14 @@ textarea{min-height:88px;resize:vertical}.dupla{display:grid;grid-template-colum
 .enviar{min-height:56px;border:0;border-radius:14px;background:var(--escuro);color:#fff;font-weight:700;font-size:1.02rem}
 .whats{display:grid;place-items:center;min-height:52px;border:1px solid var(--verde);border-radius:14px;background:#fff;color:var(--escuro);font-weight:700;text-align:center;padding:10px}
 .aviso{border-radius:14px;padding:13px 15px;line-height:1.45;background:#fff;border:1px solid var(--borda)}.aviso:empty{display:none}.erro{border-color:#c98a7d;color:#7c3527}.sucesso{border-color:var(--verde);color:var(--escuro)}
-.cartao{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:15px;display:grid;gap:7px}.cartao h2{font-size:1.05rem;color:var(--escuro)}
-.preco{font-weight:700;color:var(--verde)}.meta{font-size:.9rem;color:#6d6156;line-height:1.4}.acao{display:inline-flex;justify-content:center;padding:11px 14px;border-radius:12px;background:var(--escuro);color:#fff;font-weight:700}
-.foto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--bege)}[hidden]{display:none!important}
+.cartao{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:10px;display:grid;gap:6px;align-content:start}.cartao h2{font-size:.92rem;line-height:1.25;color:var(--escuro)}
+.preco{font-weight:700;color:var(--verde);font-size:.94rem}.meta{font-size:.8rem;color:#6d6156;line-height:1.35}.acao{display:inline-flex;justify-content:center;align-items:center;padding:9px 10px;border-radius:11px;background:var(--escuro);color:#fff;font-weight:700;font-size:.88rem;border:0;cursor:pointer}.acao:disabled{opacity:.5}.sacola{position:sticky;bottom:10px;margin-top:14px;background:#fff;border:1px solid var(--borda);border-radius:16px;padding:13px;display:grid;gap:9px;box-shadow:0 8px 24px rgba(53,77,62,.14)}.sacola h2{font-size:1rem;color:var(--escuro)}.sacola-item{display:flex;align-items:center;gap:8px;font-size:.88rem}.sacola-item .nome{flex:1;line-height:1.3}.qtd{display:inline-flex;align-items:center;gap:6px}.qtd button{width:28px;height:28px;border:1px solid var(--borda);border-radius:50%;background:var(--creme);font-weight:700;cursor:pointer}.total{font-weight:700;color:var(--escuro);display:flex;justify-content:space-between}
+.foto{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:var(--bege)}[hidden]{display:none!important}
 @media(max-width:380px){.dupla{grid-template-columns:1fr}.pagina{padding:12px 13px 24px}}
 </style></head><body><main class="pagina">
 <div class="topo"><a class="voltar" href="/links">‹ Voltar</a><button class="compartilhar" id="compartilhar" aria-label="Compartilhar">↗</button></div>
 <header class="cabecalho"><div class="marca"><img src="/img/logo.png" alt="Logo da Dengo de Pata"></div><h1>Dengo <span>de Pata</span></h1>
 <p class="chamada">Lojinha e catálogo</p><p class="ajuda">Produtos reais da Dengo de Pata. Toque em pedir para falar com a loja.</p></header>
 <div class="campo"><label for="busca">Buscar produto</label><input id="busca" placeholder="Ração, brinquedo, shampoo…"></div>
-<p class="aviso" id="aviso">Carregando produtos…</p><section class="lista" id="lista" style="margin-top:14px"></section>
+<p class="aviso" id="aviso">Carregando produtos…</p><section class="lista" id="lista" style="margin-top:14px"></section><section class="sacola" id="sacola" hidden><h2>Sua sacola</h2><div id="sacola-itens"></div><p class="total"><span>Total</span><span id="sacola-total"></span></p><a class="acao" id="finalizar" target="_blank" rel="noopener">Finalizar pelo WhatsApp</a><p class="ajuda">O pedido é confirmado pela loja no WhatsApp, com entrega ou retirada combinadas. Para pedido salvo no site, finalize no checkout da página inicial logado no Clube.</p></section>
 <script src="/links/lojinha.js"></script></main></body></html>
