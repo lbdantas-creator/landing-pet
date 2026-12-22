@@ -311,3 +311,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pagina-inicial .dengo-atalhos__rotulo::before { content: ''; width: 32px; height: 1px; background: currentColor; flex: none; }
 .pagina-inicial #clube-dengo .indice-secao { display: flex; align-items: center; gap: 12px; }
 .pagina-inicial #clube-dengo .indice-secao::before { content: ''; width: 32px; height: 1px; background: currentColor; flex: none; }
+
+/* Correção Ellen: rótulos sem números, mesma fonte/tamanho; serviços ao lado direito da foto */
+.pagina-inicial :is(.indice-secao, .dengo-atalhos__rotulo, #sobre .about-rotulo, #loja .loja-rotulo, #novidades .eyebrow) { display: flex; align-items: center; gap: 12px; font-family: 'DM Sans', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; line-height: 1.6; text-transform: none; }
+.pagina-inicial :is(.indice-secao, .dengo-atalhos__rotulo, #sobre .about-rotulo, #loja .loja-rotulo, #novidades .eyebrow)::before { content: ''; width: 32px; height: 1px; background: currentColor; flex: none; }
+.pagina-inicial #servicos .grade-servicos { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); gap: 48px; align-items: start; }
+.pagina-inicial #servicos .destaque-servico { grid-column: 1; grid-row: 1; order: 1; margin: 0; min-width: 0; }
+.pagina-inicial #servicos .lista-servicos { grid-column: 2; grid-row: 1; order: 2; min-width: 0; }
+@media (max-width: 900px) {
+    .pagina-inicial #servicos .grade-servicos { grid-template-columns: 1fr; gap: 24px; }
+    .pagina-inicial #servicos .destaque-servico { grid-column: 1; grid-row: 1; }
+    .pagina-inicial #servicos .lista-servicos { grid-column: 1; grid-row: 2; }
+}
