@@ -72,7 +72,7 @@ resposta com objeto `paginacao` (padrão da casa).
 | `GET /api/admin/crm/acessos?dias=&pagina=&por_pagina=` | `resumo {sessoes, visitas, por_pagina[], por_origem[], por_dispositivo[]}`, `recentes[]` (sessão truncada em `sessao_ref`), `paginacao`, `sem_dados` |
 | `GET /api/admin/crm/clientes?busca=&segmento=&etiqueta_id=&etapa=&ordenar=valor\|recente\|nome&pagina=&por_pagina=` | `clientes[]`, `segmentos`, `etapas`, `paginacao`, `sem_dados` |
 | `GET /api/admin/crm/clientes/:id` | `cliente`, `resumo {valor_total_centavos, conclusoes, ticket_medio_centavos, pontos_creditados}`, `pets[]`, `historico {pedidos[], agendamentos[]}` (últimos 50), `notas[]`, `tarefas[]` |
-| `GET /api/admin/crm/relatorios?dias=` | `valor {top_clientes[], receita_pedidos_por_dia[]}`, `frequencia`, `servicos_top[]`, `produtos_top[]`, `origem[]`, `sem_dados` |
+| `GET /api/admin/crm/relatorios?dias=` | `valor {top_clientes[], receita_pedidos_por_dia[]}`, `frequencia`, `servicos_top[]` e `produtos_top[]` (cada item com `nome` do serviço/produto, `quantidade` e `receita_centavos`, ordenados do maior para o menor), `receita`, `clientes_recorrentes`, `pontos_emitidos`, `origem[]`, `sem_dados` |
 
 `funil`: `acessos_sessoes`, `visitas`, `cadastros`,
 `agendamentos` (criados no período, sem cancelados),

@@ -1123,6 +1123,14 @@ function criarRotasCrm({ pool, exigirAutenticacao }) {
                   LIMIT 20`,
                 params
             );
+            const pontos = await pool.query(
+                `SELECT COALESCE(SUM(pontos) FILTER (
+                            WHERE pontos > 0), 0)::int AS emitidos
+                   FROM pontos_movimentos
+                  WHERE created_at >= $1 AND created_at < $2`,
+                params
+            );
+            const funil = await montarFunil(periodo);
             const origem = await pool.query(
                 `SELECT origem,
                         COUNT(DISTINCT sessao_id)::int AS sessoes,
@@ -1166,16 +1174,28 @@ function criarRotasCrm({ pool, exigirAutenticacao }) {
                     duas_tres_conclusoes: numero(f.duas_tres),
                     quatro_ou_mais: numero(f.quatro_mais)
                 },
+                // Nome sempre explícito: a tela mostra o nome do
+                // produto/serviço, nunca id ou categoria.
                 servicos_top: servicos.rows.map(l => ({
+                    nome: l.servico,
                     servico: l.servico,
+                    quantidade: numero(l.concluidos),
                     concluidos: numero(l.concluidos),
+                    receita_centavos: numero(l.valor_centavos),
                     valor_centavos: numero(l.valor_centavos)
                 })),
                 produtos_top: produtos.rows.map(l => ({
+                    nome: l.produto,
                     produto: l.produto,
                     quantidade: numero(l.quantidade),
+                    receita_centavos: numero(l.valor_centavos),
                     valor_centavos: numero(l.valor_centavos)
                 })),
+                receita: funil.receita,
+                clientes_recorrentes:
+                    numero(f.duas_tres) + numero(f.quatro_mais),
+                pontos_emitidos:
+                    numero((pontos.rows[0] || {}).emitidos),
                 origem: origem.rows.map(l => ({
                     origem: l.origem,
                     sessoes: numero(l.sessoes),

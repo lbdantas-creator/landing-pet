@@ -207,3 +207,52 @@
     .crm-funil-etapa { grid-template-columns: minmax(80px, 130px) minmax(0, 1fr) auto; }
     .crm-topo h2 { font-size: 1.6rem; }
 }
+
+/* Explicação de cada área e período sempre visível */
+.crm-intro {
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+}
+.crm-intro h3 { margin: 0 0 4px; font-size: 1.35rem; }
+.crm-intro p { margin: 0; color: var(--color-brown); max-width: 78ch; }
+.crm-intro .crm-periodo { margin-top: 7px; font-weight: 700; color: var(--color-dark-green); }
+
+/* Ranking com nome completo do produto/serviço */
+.crm-ranking { list-style: none; display: grid; gap: 10px; margin: 10px 0 0; padding: 0; }
+.crm-ranking-item {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-cream);
+}
+.crm-ranking-posicao {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-green);
+    color: var(--color-cream);
+    font-weight: 800;
+}
+.crm-ranking-textos { display: grid; gap: 3px; min-width: 0; }
+.crm-ranking-textos strong { overflow-wrap: anywhere; color: var(--color-dark-green); }
+.crm-ranking-textos small { color: var(--color-brown); }
+.crm-ranking-textos .crm-barra-trilho { height: 9px; margin-top: 4px; }
+
+@media (max-width: 620px) {
+    .crm-abas { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .crm-abas button { flex: none; }
+    .crm-barra-linha,
+    .crm-funil-etapa { grid-template-columns: minmax(0, 1fr) auto; }
+    .crm-barra-linha .crm-barra-trilho,
+    .crm-funil-etapa .crm-barra-trilho { grid-column: 1 / -1; order: 3; }
+    .crm-ranking-item { grid-template-columns: 26px minmax(0, 1fr); padding: 9px; }
+}

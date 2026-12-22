@@ -266,7 +266,7 @@ class PoolCrmFake {
             }]);
         }
         if (q.startsWith('SELECT COALESCE(SUM(pontos)')) {
-            return rows([{ saldo: 385 }]);
+            return rows([{ saldo: 385, emitidos: 385 }]);
         }
         if (q.startsWith('SELECT etapa FROM crm_clientes')) {
             const c = this.clientes.find(
@@ -770,8 +770,14 @@ test('resumo, funil, acessos e relatórios com taxas e estado vazio',
         assert.equal(relatorios.valor.top_clientes[0].nome,
             'Ana Cliente');
         assert.equal(relatorios.frequencia.sem_conclusao, 1);
-        assert.equal(relatorios.servicos_top[0].servico, 'Banho');
+        assert.equal(relatorios.servicos_top[0].nome, 'Banho');
+        assert.equal(relatorios.servicos_top[0].quantidade, 1);
+        assert.equal(relatorios.produtos_top[0].nome, 'Ração');
+        assert.equal(relatorios.produtos_top[0].produto, 'Ração');
         assert.equal(relatorios.produtos_top[0].quantidade, 2);
+        assert.equal(relatorios.produtos_top[0].receita_centavos, 20000);
+        assert.equal(relatorios.pontos_emitidos, 385);
+        assert.equal(relatorios.clientes_recorrentes, 1);
         assert.equal(relatorios.sem_dados, false);
 
         const diasRuim = await get(
