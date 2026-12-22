@@ -45,6 +45,8 @@ class PoolFake {
         this.alertasInternos = [];
         this.whatsappMensagens = [];
         this.whatsappEventos = [];
+        // Migração 020: visitas anônimas do CRM/analytics.
+        this.analyticsEventos = [];
         // Linha única de configurações; null simula banco sem a linha
         // (a API usa o padrão: retirada ativa, WhatsApp da dona e
         // frete R$ 8,00 + R$ 1,50/km do Shopping Barra).
@@ -77,7 +79,8 @@ class PoolFake {
             arquivosClinicos: 1,
             alertasInternos: 1,
             whatsappMensagens: 1,
-            whatsappEventos: 1
+            whatsappEventos: 1,
+            analyticsEventos: 1
         };
     }
 
@@ -246,6 +249,46 @@ class PoolFake {
             return { rows: [] };
         }
 
+
+
+        // ---------- CRM/analytics (020) ----------
+        // Só o vínculo cadastro<->sessão e a gravação da visita;
+        // as consultas do CRM têm fake próprio em crm.test.js.
+        if (consulta.startsWith('INSERT INTO analytics_events')) {
+            const evento = {
+                id: this.novoId('analyticsEventos'),
+                sessao_id: params[0], evento: params[1],
+                pagina: params[2], origem: params[3],
+                dispositivo: params[4], customer_id: null,
+                created_at: new Date()
+            };
+            this.analyticsEventos.push(evento);
+            return { rows: [] };
+        }
+        if (consulta.startsWith('UPDATE analytics_events')) {
+            const vinculados = [];
+            for (const evento of this.analyticsEventos) {
+                if (evento.sessao_id === params[1] &&
+                    !evento.customer_id) {
+                    evento.customer_id = params[0];
+                    vinculados.push({
+                        origem: evento.origem,
+                        created_at: evento.created_at
+                    });
+                }
+            }
+            return { rows: vinculados };
+        }
+        if (consulta.startsWith(
+            'UPDATE customers SET analytics_sessao_id')) {
+            const conta = this.clientes.find(
+                item => mesmoId(item.id, params[0]));
+            if (conta) {
+                conta.analytics_sessao_id = params[1];
+                conta.analytics_origem = params[2];
+            }
+            return { rows: [] };
+        }
 
         // ---------- serviços/identidade/equipe/clientes (017) ----------
         // Consultas novas têm marcadores próprios e são tratadas

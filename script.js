@@ -6154,7 +6154,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            dados = { nome, cpf, email, whatsapp, senha };
+            dados = { nome, cpf, email, whatsapp, senha,
+                // Sessão anônima do tracker (loja/analytics.js),
+                // para ligar a visita ao cadastro no CRM.
+                // Sem tracker, vai undefined e some do JSON.
+                sessao_analytics_id: (window.DengoAnalytics &&
+                    window.DengoAnalytics.sessaoId()) || undefined };
 
         } else {
             const email = document.getElementById('email-login-clube').value.trim();

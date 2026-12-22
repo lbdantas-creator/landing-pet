@@ -1,0 +1,209 @@
+/* ==========================================================
+   DENGO DE PATA — CRM DA PROPRIETÁRIA (Central, seção 10)
+   Mesma identidade da Central (equipe.css): creme/bege/verde/
+   marrom, Barlow Condensed nos títulos, DM Sans no texto.
+   Compacto e profissional; sem texto em caixa alta nova.
+   ========================================================== */
+
+.crm-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.crm-topo h2 { font-size: 1.9rem; margin: 0; }
+.crm-topo p { margin: 2px 0 0; color: var(--color-brown); max-width: 62ch; }
+
+.crm-acoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.crm-acoes label { display: grid; gap: 3px; font-size: .85rem; font-weight: 700; color: var(--color-brown); }
+
+.crm-abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+}
+
+.crm-abas button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+    color: var(--color-dark-green);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font: inherit;
+    font-weight: 700;
+    font-size: .92rem;
+    cursor: pointer;
+}
+
+.crm-abas button:hover { background: var(--color-beige); }
+.crm-abas button[aria-pressed="true"] {
+    background: var(--color-green);
+    border-color: var(--color-green);
+    color: var(--color-cream);
+}
+.crm-abas .icone-svg { width: 16px; height: 16px; flex: none; }
+
+.crm-aviso {
+    border: 1px solid var(--color-border);
+    border-left: 5px solid var(--color-accent);
+    background: var(--color-beige);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin: 0 0 14px;
+    color: var(--color-brown);
+}
+.crm-aviso strong { color: var(--color-dark-green); }
+
+.crm-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.crm-grade .cartao { margin-bottom: 0; }
+.crm-inteiro { grid-column: 1 / -1; }
+
+/* Barras simples (por dia, páginas, origens, dispositivos) */
+.crm-barras { display: grid; gap: 7px; margin-top: 8px; }
+.crm-barra-linha {
+    display: grid;
+    grid-template-columns: minmax(90px, 180px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    font-size: .9rem;
+}
+.crm-barra-rotulo { overflow-wrap: anywhere; color: var(--color-brown); }
+.crm-barra-trilho {
+    height: 14px;
+    background: var(--color-beige);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.crm-barra-preenche {
+    height: 100%;
+    min-width: 2px;
+    background: var(--color-green);
+    border-radius: 999px;
+}
+.crm-barra-valor { font-weight: 700; white-space: nowrap; }
+
+/* Funil de conversão */
+.crm-funil { display: grid; gap: 8px; margin-top: 8px; }
+.crm-funil-etapa {
+    display: grid;
+    grid-template-columns: minmax(110px, 190px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    font-size: .95rem;
+}
+.crm-funil-etapa .crm-barra-trilho { height: 26px; }
+.crm-funil-etapa .crm-barra-preenche { background: var(--color-accent); }
+.crm-funil-etapa:first-child .crm-barra-preenche { background: var(--color-green); }
+.crm-funil-taxa { color: var(--color-brown); font-size: .85rem; white-space: nowrap; }
+
+/* Filtros e busca de clientes */
+.crm-filtros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.crm-filtros label { display: grid; gap: 3px; font-size: .85rem; font-weight: 700; color: var(--color-brown); }
+.crm-filtros input,
+.crm-filtros select,
+.crm-acoes select,
+.crm-form input,
+.crm-form select,
+.crm-form textarea {
+    font: inherit;
+    color: var(--color-dark-green);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    min-width: 0;
+    width: 100%;
+}
+
+/* Tabela de clientes (rola de lado no celular, sem estourar) */
+.crm-tabela-caixa { overflow-x: auto; }
+.crm-tabela { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.crm-tabela th,
+.crm-tabela td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+}
+.crm-tabela th { color: var(--color-brown); font-size: .82rem; }
+.crm-tabela tbody tr { cursor: pointer; }
+.crm-tabela tbody tr:hover { background: var(--color-cream); }
+.crm-tabela .crm-sub { display: block; color: var(--color-brown); font-size: .82rem; overflow-wrap: anywhere; }
+
+/* Etiquetas e selos */
+.crm-etiquetas { display: flex; flex-wrap: wrap; gap: 5px; }
+.crm-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--color-beige);
+    color: var(--color-dark-green);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: .8rem;
+    font-weight: 700;
+}
+.crm-etiqueta button {
+    border: 0;
+    background: none;
+    color: var(--color-danger);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 1px;
+    line-height: 1;
+}
+.crm-selo-ok { color: var(--color-green); font-weight: 700; }
+.crm-selo-nao { color: var(--color-brown); }
+
+/* Detalhe do cliente */
+.crm-detalhe { margin-top: 14px; }
+.crm-detalhe-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.crm-linha-tempo { display: grid; gap: 8px; margin-top: 8px; }
+.crm-evento {
+    border-left: 3px solid var(--color-border);
+    padding: 2px 0 2px 12px;
+}
+.crm-evento strong { display: block; }
+.crm-evento small { color: var(--color-brown); }
+.crm-evento p { margin: 2px 0 0; }
+
+.crm-form { display: grid; gap: 9px; margin-top: 10px; }
+.crm-form label { display: grid; gap: 3px; font-size: .85rem; font-weight: 700; color: var(--color-brown); }
+.crm-form .crm-linha { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.crm-form .crm-linha > label { flex: 1 1 180px; }
+.crm-retorno { min-height: 1.2em; font-size: .9rem; }
+.crm-retorno.erro { color: var(--color-danger); font-weight: 700; }
+.crm-retorno.ok { color: var(--color-green); font-weight: 700; }
+
+.crm-tarefa { display: flex; gap: 9px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid var(--color-border); }
+.crm-tarefa input { margin-top: 4px; flex: none; }
+.crm-tarefa .crm-feita { text-decoration: line-through; color: var(--color-brown); }
+.crm-tarefa small { display: block; color: var(--color-brown); }
+
+.crm-campanha { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 12px 14px; background: var(--color-white); }
+.crm-campanha h4 { margin-bottom: 2px; }
+.crm-campanha .crm-acoes { margin-top: 8px; }
+
+.crm-paginacao { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+    .crm-grade,
+    .crm-detalhe-grade { grid-template-columns: minmax(0, 1fr); }
+    .crm-barra-linha,
+    .crm-funil-etapa { grid-template-columns: minmax(80px, 130px) minmax(0, 1fr) auto; }
+    .crm-topo h2 { font-size: 1.6rem; }
+}

@@ -54,6 +54,10 @@ const {
 } = require('./routes/loja');
 const { criarRotasPerfil } = require('./routes/perfil');
 const { criarRotasCep } = require('./routes/cep');
+const {
+    criarRotasAnalytics,
+    criarRotasCrm
+} = require('./routes/crm');
 const { criarCotadorFrete } = require('./utils/frete-km');
 
 // buscarJson é injetável para os testes mockarem as APIs externas do
@@ -260,6 +264,10 @@ function criarApp({
     // Consulta pública de CEP (existência, cidade e UF reais)
     app.use('/api/cep', criarRotasCep({ buscarJson }));
 
+    // Medição de acessos anônima (migração 020): visita sem IP,
+    // sem dado pessoal; quem lê é só a dona, no CRM abaixo.
+    app.use('/api/analytics', criarRotasAnalytics({ pool }));
+
     // Serviços com preços por porte (vitrine pública)
     app.use('/api/servicos', criarRotasServicos({ pool }));
 
@@ -299,6 +307,14 @@ function criarApp({
     app.use(
         '/api/admin/loja',
         criarRotasAdminLoja({ pool, exigirAutenticacao })
+    );
+    // CRM da dona (migração 020): resumo/funil, acessos,
+    // clientes, etiquetas, notas, tarefas e campanhas apenas
+    // preparadas. Só papel dono; funcionário/veterinário/
+    // cliente recebem 403 na própria rota.
+    app.use(
+        '/api/admin/crm',
+        criarRotasCrm({ pool, exigirAutenticacao })
     );
     app.use(
         '/api/admin',
