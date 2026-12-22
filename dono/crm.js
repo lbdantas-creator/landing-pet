@@ -344,14 +344,61 @@
     }
 
 
+    // Nome compreensível de cada página, sem perder o caminho
+    // real: "/" sozinho não diz onde a pessoa visitou.
+    function nomePagina(caminhoBruto) {
+        var caminho = String(caminhoBruto || '/').split('?')[0];
+        try { caminho = decodeURIComponent(caminho); } catch (e) {}
+        if (caminho.length > 1) caminho = caminho.replace(/\/+$/, '');
+        var nomes = {
+            '/': 'Página principal',
+            '/index.html': 'Página principal',
+            '/clube-dengo': 'Clube Dengo (área do cliente)',
+            '/clube-dengo/clube-dengo.html':
+                'Clube Dengo (área do cliente)',
+            '/dono': 'Central da proprietária',
+            '/dono/dono.html': 'Central da proprietária',
+            '/funcionario': 'Área do funcionário',
+            '/funcionario/funcionario.html': 'Área do funcionário',
+            '/veterinario': 'Área do veterinário',
+            '/veterinario/veterinario.html': 'Área do veterinário',
+            '/privacidade.html': 'Política de privacidade',
+            '/termos.html': 'Termos de uso'
+        };
+        if (nomes[caminho]) return nomes[caminho];
+        if (caminho.indexOf('/clube-dengo/') === 0) {
+            return 'Clube Dengo (área do cliente)';
+        }
+        if (caminho.indexOf('/dono/') === 0) {
+            return 'Central da proprietária';
+        }
+        if (caminho.indexOf('/funcionario/') === 0) {
+            return 'Área do funcionário';
+        }
+        if (caminho.indexOf('/veterinario/') === 0) {
+            return 'Área do veterinário';
+        }
+        var ultimo = caminho.split('/').filter(Boolean).pop() || '';
+        ultimo = ultimo.replace(/\.html$/, '').replace(/[-_]+/g, ' ');
+        if (!ultimo) return 'Página principal';
+        return ultimo.charAt(0).toUpperCase() + ultimo.slice(1);
+    }
+
+    function rotuloPagina(caminhoBruto) {
+        var caminho = String(caminhoBruto || '/').split('?')[0];
+        return nomePagina(caminho) + ' (' + caminho + ')';
+    }
+
     function textoPeriodo() {
         var periodo = (estado.resumo || {}).periodo || {};
         if (periodo.de && periodo.ate) {
             return 'Período analisado: ' + formatarData(periodo.de) +
                 ' a ' + formatarData(periodo.ate) + ' (últimos ' +
-                estado.dias + ' dias).';
+                estado.dias + ' dias). Funil contando a partir de ' +
+                '22/12/2026.';
         }
-        return 'Período analisado: últimos ' + estado.dias + ' dias.';
+        return 'Período analisado: últimos ' + estado.dias +
+            ' dias. Funil contando a partir de 22/12/2026.';
     }
 
     function introducao(titulo, texto) {
@@ -431,7 +478,7 @@
         rotuloPeriodo.appendChild(seletor);
         acoes.appendChild(rotuloPeriodo);
 
-        var atualizar = el('button', 'botao secundario');
+        var atualizar = el('button', 'botao secundario crm-atualizar');
         atualizar.type = 'button';
         atualizar.appendChild(icone('atualizar'));
         atualizar.appendChild(document.createTextNode(' Atualizar'));
@@ -525,9 +572,8 @@
                 acessosResumo.unicos != null ? acessosResumo.unicos
                     : (estado.acessos || {}).unicos),
                 'Sessões diferentes no período'],
-            ['Cadastros novos', formatarNumero(
-                clientesResumo.novos != null ? clientesResumo.novos
-                    : funil.cadastros), 'Contas criadas no período'],
+            ['Cadastros novos', formatarNumero(funil.cadastros),
+                'Contas criadas no funil, contando a partir de 22/12/2026'],
             ['Clientes na base', formatarNumero(clientesResumo.total),
                 'Total de clientes cadastrados'],
             ['Agendamentos', formatarNumero(funil.agendamentos),
@@ -548,8 +594,9 @@
         var grade = el('div', 'crm-grade');
 
         var cartaoFunil = cartao('Funil de conversão',
-            'Do primeiro acesso até a compra, nos últimos ' +
-            estado.dias + ' dias. A taxa ao lado compara com a etapa anterior.');
+            'Do primeiro acesso até a compra, contando a partir de ' +
+            '22/12/2026 dentro dos últimos ' + estado.dias +
+            ' dias. A taxa ao lado compara com a etapa anterior.');
         var etapas = [
             ['Acessos', funil.acessos, null],
             ['Cadastros', funil.cadastros, funil.acessos],
@@ -616,7 +663,7 @@
         if (!funil.acessos) caixa.appendChild(avisoAcessosNovos());
         var grade = el('div', 'crm-grade');
         var cartaoFunil = cartao('Etapas do caminho do cliente',
-            'As contagens são do período escolhido. Quem comprou pode ter visitado o site antes dele, por isso uma taxa pode passar de 100% no começo da medição.');
+            'Funil contando a partir de 22/12/2026, dentro do período escolhido: acessos, cadastros, agendamentos e pedidos anteriores a essa data não entram. Quem comprou pode ter visitado o site antes, por isso uma taxa pode passar de 100% no começo.');
         var etapas = [
             ['1. Visitaram o site', funil.acessos, null, 'sessões registradas'],
             ['2. Criaram cadastro', funil.cadastros, funil.acessos, 'contas novas'],
@@ -698,9 +745,12 @@
         }), 'Nenhum acesso registrado neste período ainda.'));
         grade.appendChild(porDia);
 
-        var paginas = cartao('Páginas mais visitadas', 'Páginas que receberam mais visitas no período.');
+        var paginas = cartao('Páginas mais visitadas',
+            'Onde as pessoas visitaram, com o nome da página e o caminho dela. A contagem mostra visitas e visitantes.');
         paginas.appendChild(barras((acessos.paginas || []).map(function (p) {
-            return { rotulo: p.pagina || p.nome || '/', valor: p.total, detalhe: p.unicos ? formatarNumero(p.unicos) + ' visitante(s)' : '' };
+            return { rotulo: rotuloPagina(p.pagina || p.nome || '/'),
+                valor: p.total,
+                detalhe: p.unicos ? formatarNumero(p.unicos) + ' visitante(s)' : '' };
         }), 'Nenhuma página registrada neste período ainda.'));
         grade.appendChild(paginas);
 
@@ -752,7 +802,7 @@
                 var linha = el('tr');
                 linha.appendChild(el('td', null,
                     formatarDataHora(acesso.criado_em || acesso.quando)));
-                linha.appendChild(el('td', null, acesso.pagina || '/'));
+                linha.appendChild(el('td', null, rotuloPagina(acesso.pagina || '/')));
                 linha.appendChild(el('td', null,
                     acesso.origem || acesso.referrer || 'Direto'));
                 linha.appendChild(el('td', null,
@@ -1770,9 +1820,10 @@
         csvFunil.type = 'button';
         csvFunil.addEventListener('click', function () {
             baixarCsv('dengo-funil-' + estado.dias + 'dias.csv', [
-                ['periodo_dias', 'acessos', 'cadastros', 'agendamentos',
+                ['periodo_dias', 'funil_contando_a_partir_de',
+                 'acessos', 'cadastros', 'agendamentos',
                  'compras', 'taxa_cadastro', 'taxa_compra'],
-                [estado.dias, funil.acessos, funil.cadastros,
+                [estado.dias, '22/12/2026', funil.acessos, funil.cadastros,
                  funil.agendamentos, funil.compras,
                  taxa(funil.cadastros, funil.acessos),
                  taxa(funil.compras, funil.acessos)]

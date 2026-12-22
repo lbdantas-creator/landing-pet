@@ -20,6 +20,27 @@
 .crm-acoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
 .crm-acoes label { display: grid; gap: 3px; font-size: .85rem; font-weight: 700; color: var(--color-brown); }
 
+/* Seletor de período e Atualizar no mesmo tamanho padrão */
+.crm-topo .crm-acoes select,
+.crm-topo .crm-acoes .crm-atualizar {
+    box-sizing: border-box;
+    height: 38px;
+    min-height: 38px;
+    padding: 7px 12px;
+    font-size: .92rem;
+    line-height: 1.2;
+}
+.crm-topo .crm-acoes .crm-atualizar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.crm-topo .crm-acoes .crm-atualizar .icone-svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
 .crm-abas {
     display: flex;
     flex-wrap: wrap;
