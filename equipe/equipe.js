@@ -4838,13 +4838,16 @@
             document.getElementById('formulario-funcionario');
         if (!formulario) return;
         formulario.reset();
+        // Fechado por padrão: só abre ao clicar em
+        // Novo funcionário ou em Editar um funcionário.
+        formulario.hidden = true;
         document.getElementById('funcionario-id').value = '';
         document.getElementById('titulo-formulario-funcionario')
             .textContent = 'Novo funcionário';
         document.getElementById('botao-cadastrar-funcionario')
             .textContent = 'Cadastrar funcionário';
         document.getElementById('botao-cancelar-funcionario')
-            .hidden = true;
+            .hidden = false;
         const senha = document.getElementById('funcionario-senha');
         senha.required = true;
         document.getElementById('funcionario-senha-ajuda')
@@ -4925,6 +4928,7 @@
         fotoFuncionarioAtual =
             imagemServicoValida(funcionario.foto_url);
         atualizarPreviaFotoFuncionario();
+        formulario.hidden = false;
         formulario.scrollIntoView({ behavior: 'smooth', block: 'start' });
         document.getElementById('funcionario-nome').focus();
     }
@@ -5163,6 +5167,17 @@
             .addEventListener('input', atualizarPreviaFotoFuncionario);
         document.getElementById('botao-cancelar-funcionario')
             .addEventListener('click', limparFormularioFuncionario);
+        const botaoNovoFuncionario = document.getElementById(
+            'botao-novo-funcionario');
+        if (botaoNovoFuncionario) {
+            botaoNovoFuncionario.addEventListener('click', () => {
+                limparFormularioFuncionario();
+                formularioFuncionario.hidden = false;
+                formularioFuncionario.scrollIntoView(
+                    { behavior: 'smooth', block: 'start' });
+                document.getElementById('funcionario-nome').focus();
+            });
+        }
 
         /* Máscaras de digitação: WhatsApp, CPF e CEP. */
         ['funcionario-whatsapp',
