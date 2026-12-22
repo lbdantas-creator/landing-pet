@@ -7,7 +7,9 @@
 //   consulta e ver o valor de cada um;
 // - a equipe (dono e funcionário) vê todos, inclusive os inativos,
 //   em GET /api/admin/veterinarios;
-// - veterinário é do dono: só ele cadastra, edita e desativa
+// - veterinário é do dono: só ele cadastra, edita cadastro e desativa;
+//   o próprio veterinário altera disponibilidade/modalidade na
+//   área dele (routes/veterinario.js), sem mexer no cadastro
 //   (POST/PATCH/DELETE /api/admin/veterinarios). Funcionário recebe
 //   403 e quem não está logado, 401 — esconder o botão no front não
 //   protege nada;
@@ -57,7 +59,11 @@ const {
 } = require('../utils/clinico');
 const {
     MODALIDADES_VETERINARIO,
-    validarHorariosVeterinario
+    validarHorariosVeterinario,
+    validarDisponibilidadeDatas,
+    buscarConflitosDisponibilidade,
+    mensagemConflitosDisponibilidade,
+    objetoJson
 } = require('../utils/veterinarios');
 const { registrarAuditoria } = require('../utils/auditoria');
 
@@ -65,7 +71,8 @@ const { registrarAuditoria } = require('../utils/auditoria');
 // ficam no banco, fora da resposta.
 const COLUNAS_VETERINARIO = `
     id, nome, especialidade, valor_consulta_centavos, ativo, ordem,
-    modalidade, horarios, whatsapp, crmv, link_teleconsulta_padrao
+    modalidade, horarios, disponibilidade_datas, whatsapp, crmv,
+    link_teleconsulta_padrao
 `;
 
 function horariosObjeto(valor) {
@@ -95,6 +102,7 @@ function serializarVeterinarioOperacional(linha) {
 function serializarVeterinarioDono(linha) {
     return {
         ...serializarVeterinarioOperacional(linha),
+        disponibilidade_datas: objetoJson(linha.disponibilidade_datas),
         whatsapp: linha.whatsapp ?? null,
         link_teleconsulta_padrao:
             linha.link_teleconsulta_padrao ?? null,
@@ -181,6 +189,15 @@ function validarVeterinario(corpo, { criacao = false } = {}) {
         // JSONB: grava o texto JSON normalizado (dias 1-6, horas
         // sem repetir e em ordem); a leitura devolve o objeto.
         dados.horarios = JSON.stringify(grade.valor);
+    }
+
+    if (corpo.disponibilidade_datas !== undefined) {
+        const datas = validarDisponibilidadeDatas(
+            corpo.disponibilidade_datas);
+        if (datas.erro) {
+            return { erro: datas.erro };
+        }
+        dados.disponibilidade_datas = JSON.stringify(datas.valor);
     }
 
     if (corpo.whatsapp !== undefined) {
@@ -316,6 +333,7 @@ function criarRotasAdminVeterinarios({ pool, exigirAutenticacao }) {
                             veterinarians.ordem,
                             veterinarians.modalidade,
                             veterinarians.horarios,
+                            veterinarians.disponibilidade_datas,
                             veterinarians.whatsapp,
                             veterinarians.crmv,
                             veterinarians.link_teleconsulta_padrao,
@@ -378,9 +396,10 @@ function criarRotasAdminVeterinarios({ pool, exigirAutenticacao }) {
                     `INSERT INTO veterinarians
                         (nome, especialidade, valor_consulta_centavos,
                          ativo, ordem, modalidade, horarios,
-                         whatsapp, crmv, link_teleconsulta_padrao)
+                         disponibilidade_datas, whatsapp, crmv,
+                         link_teleconsulta_padrao)
                      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9,
-                             $10)
+                             $10, $11)
                      RETURNING ${COLUNAS_VETERINARIO}`,
                     [
                         dados.nome,
@@ -390,6 +409,7 @@ function criarRotasAdminVeterinarios({ pool, exigirAutenticacao }) {
                         dados.ordem ?? 0,
                         dados.modalidade ?? 'presencial',
                         dados.horarios ?? '{}',
+                        dados.disponibilidade_datas ?? '{}',
                         dados.whatsapp ?? null,
                         dados.crmv ?? null,
                         dados.link_teleconsulta_padrao ?? null
@@ -464,6 +484,39 @@ function criarRotasAdminVeterinarios({ pool, exigirAutenticacao }) {
             }
 
             try {
+                if (campos.some(campo => [
+                    'modalidade', 'horarios', 'disponibilidade_datas'
+                ].includes(campo))) {
+                    const atualResultado = await pool.query(
+                        `SELECT ${COLUNAS_VETERINARIO}
+                         FROM veterinarians WHERE id = $1`, [id]);
+                    if (!atualResultado.rows.length) {
+                        return res.status(404).json({
+                            mensagem: 'Veterinário não encontrado.'
+                        });
+                    }
+                    const atual = atualResultado.rows[0];
+                    const proposta = {
+                        modalidade: dados.modalidade ?? atual.modalidade,
+                        horarios: dados.horarios !== undefined
+                            ? objetoJson(dados.horarios)
+                            : objetoJson(atual.horarios),
+                        disponibilidade_datas:
+                            dados.disponibilidade_datas !== undefined
+                                ? objetoJson(dados.disponibilidade_datas)
+                                : objetoJson(atual.disponibilidade_datas)
+                    };
+                    const conflitos =
+                        await buscarConflitosDisponibilidade(
+                            pool, id, proposta);
+                    if (conflitos.length) {
+                        return res.status(409).json({
+                            mensagem: mensagemConflitosDisponibilidade(
+                                conflitos),
+                            conflitos
+                        });
+                    }
+                }
                 const atribuicoes = campos
                     .map((campo, indice) => `${campo} = $${indice + 2}`)
                     .join(', ');
