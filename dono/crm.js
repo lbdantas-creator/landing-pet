@@ -74,6 +74,7 @@
         clienteAberto: null,   // detalhe completo do cliente
         campanhas: null,
         relatorios: null,
+        funilSerie: [],
         erroRelatorios: ''
     };
 
@@ -84,9 +85,9 @@
         ['sem_compra', 'Ainda não compraram'],
         ['inativos_90d', 'Inativos há 90 dias ou mais'],
         ['alto_valor', 'Alto valor'],
-        ['optin_whatsapp', 'Aceitam WhatsApp (opt-in)'],
-        ['optin_email', 'Aceitam e-mail (opt-in)'],
-        ['optin_qualquer', 'Aceitam ofertas (opt-in)']
+        ['optin_whatsapp', 'Autorizaram ofertas no WhatsApp'],
+        ['optin_email', 'Autorizaram ofertas por e-mail'],
+        ['optin_qualquer', 'Autorizaram receber ofertas']
     ];
 
     var ETAPAS_FUNIL = [
@@ -108,6 +109,7 @@
 
     var ICONES = {
         visao: '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+        conversao: '<path d="M4 5h16l-6 7v5l-4 2v-7Z"/>',
         acessos: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/>',
         clientes: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 5.6"/><path d="M18.5 15.4c1.6.7 2.5 2.2 2.5 4.6"/>',
         campanhas: '<path d="m3 11 14-5v12L3 13v-2Z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5"/><path d="M20 9a4 4 0 0 1 0 6"/>',
@@ -157,9 +159,9 @@
             var a = r.resumo;
             return { total: a.visitas || 0, unicos: a.sessoes || 0,
                 por_dia: (r.por_dia || []).map(function (d) { return { dia: d.dia, total: d.visitas || d.total || 0, unicos: d.sessoes }; }),
-                paginas: (a.por_pagina || []).map(function (x) { return { pagina: x.pagina, total: x.visitas || x.total || 0 }; }),
-                origens: (a.por_origem || []).map(function (x) { return { origem: x.origem, total: x.visitas || x.total || 0 }; }),
-                dispositivos: (a.por_dispositivo || []).map(function (x) { return { dispositivo: x.dispositivo, total: x.visitas || x.total || 0 }; }),
+                paginas: (a.por_pagina || []).map(function (x) { return { pagina: x.pagina, total: x.visitas || x.total || 0, unicos: x.sessoes || 0 }; }),
+                origens: (a.por_origem || []).map(function (x) { return { origem: x.origem, total: x.visitas || x.total || 0, unicos: x.sessoes || 0 }; }),
+                dispositivos: (a.por_dispositivo || []).map(function (x) { return { dispositivo: x.dispositivo, total: x.visitas || x.total || 0, unicos: x.sessoes || 0 }; }),
                 recentes: (r.recentes || []).map(function (x) { return Object.assign({}, x, { criado_em: x.criado_em || x.quando }); }) };
         }
         if (Array.isArray(r.clientes)) {
@@ -181,10 +183,26 @@
             return Object.assign({}, c, { publico_estimado: c.total_destinatarios || 0 });
         });
         if (caminho.indexOf('/relatorios') >= 0 && r.valor) {
-            r.receita = ((r.valor || {}).receita_total_centavos || 0) / 100;
-            r.top_servicos = (r.servicos_top || []).map(function (x) { return { nome: x.nome, total: x.total || x.quantidade || 0, receita: (x.receita_centavos || 0) / 100 }; });
-            r.top_produtos = (r.produtos_top || []).map(function (x) { return { nome: x.nome, total: x.total || x.quantidade || 0, receita: (x.receita_centavos || 0) / 100 }; });
-            r.origens_conversao = (r.origem || []).map(function (x) { return { origem: x.origem, cadastros: x.cadastros || 0, compras: x.pedidos_concluidos || x.compras || 0 }; });
+            var receitaRel = r.receita || {};
+            r.receita = (receitaRel.total_centavos || 0) / 100;
+            r.receita_pedidos = (receitaRel.pedidos_concluidos_centavos || 0) / 100;
+            r.receita_servicos = (receitaRel.servicos_concluidos_centavos || 0) / 100;
+            r.ticket_medio = receitaRel.ticket_medio_pedido_centavos == null
+                ? null : receitaRel.ticket_medio_pedido_centavos / 100;
+            r.top_servicos = (r.servicos_top || []).map(function (x) {
+                return { nome: x.nome || x.servico || 'Serviço sem nome',
+                    total: x.quantidade != null ? x.quantidade : (x.concluidos || x.total || 0),
+                    receita: (x.receita_centavos != null ? x.receita_centavos : (x.valor_centavos || 0)) / 100 };
+            });
+            r.top_produtos = (r.produtos_top || []).map(function (x) {
+                return { nome: x.nome || x.produto || 'Produto sem nome',
+                    total: x.quantidade != null ? x.quantidade : (x.total || 0),
+                    receita: (x.receita_centavos != null ? x.receita_centavos : (x.valor_centavos || 0)) / 100 };
+            });
+            r.origens_conversao = (r.origem || []).map(function (x) {
+                return { origem: x.origem, acessos: x.sessoes || 0,
+                    cadastros: x.cadastros_vinculados || x.cadastros || 0 };
+            });
         }
         return r;
     }
@@ -325,11 +343,58 @@
         return aviso;
     }
 
+
+    function textoPeriodo() {
+        var periodo = (estado.resumo || {}).periodo || {};
+        if (periodo.de && periodo.ate) {
+            return 'Período analisado: ' + formatarData(periodo.de) +
+                ' a ' + formatarData(periodo.ate) + ' (últimos ' +
+                estado.dias + ' dias).';
+        }
+        return 'Período analisado: últimos ' + estado.dias + ' dias.';
+    }
+
+    function introducao(titulo, texto) {
+        var caixa = el('section', 'crm-intro');
+        caixa.appendChild(el('h3', null, titulo));
+        caixa.appendChild(el('p', null, texto));
+        caixa.appendChild(el('p', 'crm-periodo', textoPeriodo()));
+        return caixa;
+    }
+
+    function ranking(itens, unidade, vazioTexto) {
+        if (!itens.length) return estadoVazio(vazioTexto);
+        var maior = Math.max.apply(null, itens.map(function (i) {
+            return numero(i.total);
+        }).concat([1]));
+        var lista = el('ol', 'crm-ranking');
+        itens.forEach(function (item, indice) {
+            var linha = el('li', 'crm-ranking-item');
+            linha.appendChild(el('span', 'crm-ranking-posicao',
+                String(indice + 1)));
+            var textos = el('div', 'crm-ranking-textos');
+            textos.appendChild(el('strong', null, item.nome));
+            textos.appendChild(el('small', null,
+                formatarNumero(item.total) + ' ' + unidade +
+                ' · ' + formatarMoeda(item.receita) + ' em vendas'));
+            var trilho = el('div', 'crm-barra-trilho');
+            var preenche = el('div', 'crm-barra-preenche');
+            preenche.style.width =
+                Math.max(2, numero(item.total) / maior * 100) + '%';
+            trilho.appendChild(preenche);
+            textos.appendChild(trilho);
+            linha.appendChild(textos);
+            lista.appendChild(linha);
+        });
+        return lista;
+    }
+
     // ---------- Casca da seção ----------
 
     var ABAS = [
-        ['visao', 'Visão geral e funil'],
+        ['visao', 'Visão geral'],
         ['acessos', 'Acessos'],
+        ['conversao', 'Conversão'],
         ['clientes', 'Clientes'],
         ['campanhas', 'Campanhas'],
         ['relatorios', 'Relatórios']
@@ -342,8 +407,8 @@
         var textos = el('div');
         textos.appendChild(el('h2', null, 'CRM e acessos'));
         textos.appendChild(el('p', null,
-            'Quem visita a loja, quem vira cliente e como cuidar de ' +
-            'cada relacionamento. Área só da proprietária.'));
+            'Acompanhe visitas, cadastros, agendamentos, compras e o ' +
+            'relacionamento com cada cliente. Área só da proprietária.'));
         topo.appendChild(textos);
 
         var acoes = el('div', 'crm-acoes');
@@ -447,13 +512,15 @@
         var clientesResumo = resumo.clientes || {};
         var funil = dadosFunil();
 
+        caixa.appendChild(introducao('Resumo da loja',
+            'Os números principais do período. Acesso é uma visita ao site; visitante único é uma sessão diferente; cadastro é uma conta criada.'));
         if (!funil.acessos) caixa.appendChild(avisoAcessosNovos());
 
         var indicadores = el('div', 'indicadores');
         [
-            ['Acessos no período', formatarNumero(
+            ['Visitas ao site', formatarNumero(
                 acessosResumo.total != null ? acessosResumo.total
-                    : funil.acessos), 'Visitas às páginas públicas'],
+                    : funil.acessos), 'Total de páginas públicas abertas'],
             ['Visitantes únicos', formatarNumero(
                 acessosResumo.unicos != null ? acessosResumo.unicos
                     : (estado.acessos || {}).unicos),
@@ -465,10 +532,10 @@
                 'Total de clientes cadastrados'],
             ['Agendamentos', formatarNumero(funil.agendamentos),
                 'Serviços marcados no período'],
-            ['Compras', formatarNumero(funil.compras),
+            ['Pedidos concluídos', formatarNumero(funil.compras),
                 resumo.receita != null
-                    ? formatarMoeda(resumo.receita) + ' no período'
-                    : 'Pedidos no período']
+                    ? formatarMoeda(resumo.receita) + ' em pedidos e serviços concluídos'
+                    : 'Pedidos concluídos no período']
         ].forEach(function (item) {
             var artigo = el('article');
             artigo.appendChild(el('span', null, item[0]));
@@ -539,12 +606,64 @@
         caixa.appendChild(grade);
     }
 
+
+    // ---------- Conversão ----------
+
+    function renderizarConversao(caixa) {
+        var funil = dadosFunil();
+        caixa.appendChild(introducao('Da visita à compra',
+            'Veja quantas pessoas avançaram em cada etapa. A porcentagem compara uma etapa com a anterior; por exemplo, cadastro dividido pelas visitas.'));
+        if (!funil.acessos) caixa.appendChild(avisoAcessosNovos());
+        var grade = el('div', 'crm-grade');
+        var cartaoFunil = cartao('Etapas do caminho do cliente',
+            'As contagens são do período escolhido. Quem comprou pode ter visitado o site antes dele, por isso uma taxa pode passar de 100% no começo da medição.');
+        var etapas = [
+            ['1. Visitaram o site', funil.acessos, null, 'sessões registradas'],
+            ['2. Criaram cadastro', funil.cadastros, funil.acessos, 'contas novas'],
+            ['3. Fizeram agendamento', funil.agendamentos, funil.cadastros, 'serviços marcados, sem cancelados'],
+            ['4. Concluíram um pedido', funil.compras, funil.agendamentos, 'pedidos concluídos']
+        ];
+        var maior = Math.max(funil.acessos, funil.cadastros, funil.agendamentos, funil.compras, 1);
+        var lista = el('div', 'crm-funil');
+        etapas.forEach(function (etapa) {
+            var linha = el('div', 'crm-funil-etapa');
+            linha.appendChild(el('span', 'crm-barra-rotulo', etapa[0]));
+            var trilho = el('div', 'crm-barra-trilho');
+            var preenche = el('div', 'crm-barra-preenche');
+            preenche.style.width = Math.max(2, etapa[1] / maior * 100) + '%';
+            trilho.appendChild(preenche); linha.appendChild(trilho);
+            var valor = el('span', 'crm-barra-valor', formatarNumero(etapa[1]));
+            valor.appendChild(el('span', 'crm-funil-taxa', etapa[2] == null
+                ? '  ' + etapa[3]
+                : '  (' + taxa(etapa[1], etapa[2]) + ' da etapa anterior)'));
+            linha.appendChild(valor); lista.appendChild(linha);
+        });
+        cartaoFunil.appendChild(lista);
+        cartaoFunil.appendChild(el('p', null, funil.acessos
+            ? 'Leitura rápida: de cada 100 visitas, cerca de ' +
+              taxa(funil.cadastros, funil.acessos) + ' viraram cadastro e ' +
+              taxa(funil.compras, funil.acessos) + ' viraram pedido concluído.'
+            : 'Assim que as visitas forem registradas, esta leitura aparece aqui.'));
+        grade.appendChild(cartaoFunil);
+        var porDia = cartao('Movimento por dia',
+            'Visitas, cadastros, agendamentos e pedidos concluídos em cada dia.');
+        porDia.appendChild(barras((estado.funilSerie || []).map(function (d) {
+            return { rotulo: formatarData(d.dia), valor: d.acessos || 0,
+                detalhe: formatarNumero(d.cadastros || 0) + ' cadastro(s), ' +
+                    formatarNumero(d.agendamentos || 0) + ' agendamento(s), ' +
+                    formatarNumero(d.pedidos_concluidos || 0) + ' pedido(s)' };
+        }), 'Nenhum movimento registrado neste período ainda.'));
+        grade.appendChild(porDia);
+        caixa.appendChild(grade);
+    }
+
     // ---------- Acessos ----------
 
     function renderizarAcessos(caixa) {
         var acessos = estado.acessos || {};
         var total = numero(acessos.total);
-
+        caixa.appendChild(introducao('Quem visitou o site',
+            'Visita é cada página aberta. Visitante único é uma sessão diferente, mesmo que a pessoa abra várias páginas. A contagem é anônima e não mostra nome de quem só visitou.'));
         if (!total) caixa.appendChild(avisoAcessosNovos());
 
         var indicadores = el('div', 'indicadores');
@@ -569,34 +688,34 @@
 
         var grade = el('div', 'crm-grade');
 
-        var porDia = cartao('Acessos por dia');
-        porDia.appendChild(barras((acessos.por_dia || []).map(function (dia) {
+        var porDia = cartao('Visitas por dia', 'Quantidade de sessões em cada dia do período.');
+        porDia.appendChild(barras(((acessos.por_dia && acessos.por_dia.length ? acessos.por_dia : estado.funilSerie) || []).map(function (dia) {
             return {
                 rotulo: formatarData(dia.dia || dia.data),
-                valor: dia.total,
-                detalhe: dia.unicos != null
-                    ? formatarNumero(dia.unicos) + ' únicos' : ''
+                valor: dia.total != null ? dia.total : (dia.acessos || 0),
+                detalhe: dia.cadastros != null ? formatarNumero(dia.cadastros) + ' cadastro(s)' : (dia.unicos != null ? formatarNumero(dia.unicos) + ' visitante(s)' : '')
             };
         }), 'Nenhum acesso registrado neste período ainda.'));
         grade.appendChild(porDia);
 
-        var paginas = cartao('Páginas mais visitadas');
+        var paginas = cartao('Páginas mais visitadas', 'Páginas que receberam mais visitas no período.');
         paginas.appendChild(barras((acessos.paginas || []).map(function (p) {
-            return { rotulo: p.pagina || p.nome || '/', valor: p.total };
+            return { rotulo: p.pagina || p.nome || '/', valor: p.total, detalhe: p.unicos ? formatarNumero(p.unicos) + ' visitante(s)' : '' };
         }), 'Nenhuma página registrada neste período ainda.'));
         grade.appendChild(paginas);
 
         var origens = cartao('De onde vieram',
-            'Origem da visita: busca, rede social, link direto e afins.');
+            'De qual site ou aplicativo a pessoa veio. Direto significa que ela digitou o endereço ou o navegador não informou a origem.');
         origens.appendChild(barras((acessos.origens || []).map(function (o) {
             return {
                 rotulo: o.origem || o.nome || 'Direto / sem origem',
-                valor: o.total
+                valor: o.total,
+                detalhe: o.unicos ? formatarNumero(o.unicos) + ' visitante(s)' : ''
             };
         }), 'Nenhuma origem registrada neste período ainda.'));
         grade.appendChild(origens);
 
-        var dispositivos = cartao('Dispositivos');
+        var dispositivos = cartao('Aparelho usado na visita', 'Ajuda a saber se o site precisa funcionar melhor no celular ou no computador.');
         var nomesDispositivo = {
             movel: 'Celular', tablet: 'Tablet', desktop: 'Computador'
         };
@@ -611,7 +730,7 @@
             }), 'Nenhum dispositivo registrado neste período ainda.'));
         grade.appendChild(dispositivos);
 
-        var recentes = cartao('Acessos recentes');
+        var recentes = cartao('Últimas visitas registradas', 'As visitas mais recentes, sem identificar quem apenas navegou.');
         recentes.classList.add('crm-inteiro');
         var listaRecentes = acessos.recentes || [];
         if (!listaRecentes.length) {
@@ -674,6 +793,8 @@
     }
 
     function renderizarClientes(caixa) {
+        caixa.appendChild(introducao('Relacionamento com clientes',
+            'Encontre um cliente, veja compras, agendamentos, pets e pontos, organize etiquetas e tarefas e acompanhe em que etapa do atendimento ele está.'));
         var cartaoClientes = cartao('Clientes e relacionamento',
             'Busque, filtre por segmento, etiqueta ou etapa de ' +
             'atendimento e toque em um cliente para ver o histórico, ' +
@@ -772,7 +893,7 @@
 
         if (!estado.clientes.length) {
             listaCaixa.appendChild(estadoVazio(
-                'Nenhum cliente encontrado com esses filtros.'));
+                'Nenhum cliente encontrado. Limpe a busca ou escolha outro segmento, etiqueta ou etapa.'));
             return;
         }
 
@@ -1299,11 +1420,13 @@
     // ---------- Campanhas (preparar, sem envio automático) ----------
 
     function renderizarCampanhas(caixa) {
+        caixa.appendChild(introducao('Campanhas para clientes',
+            'Prepare uma mensagem para um grupo de clientes. Só entra quem autorizou receber ofertas no canal escolhido.'));
         var aviso = el('p', 'crm-aviso');
         aviso.appendChild(el('strong', null, 'Sem envio automático: '));
         aviso.appendChild(document.createTextNode(
             'aqui você prepara a campanha e escolhe quem pode receber ' +
-            '(só clientes com opt-in no canal escolhido). O disparo ' +
+            '(só clientes que autorizaram receber ofertas nesse canal). O disparo ' +
             'depende das integrações pendentes — domínio de e-mail ' +
             'verificado e WhatsApp oficial configurado — e só acontece ' +
             'depois da sua aprovação, fora desta tela.'));
@@ -1326,8 +1449,8 @@
         var linha = el('div', 'crm-linha');
         var rotuloCanal = el('label', null, 'Canal');
         var campoCanal = el('select');
-        [['whatsapp', 'WhatsApp (só opt-in)'],
-         ['email', 'E-mail (só opt-in)']].forEach(function (item) {
+        [['whatsapp', 'WhatsApp (só quem autorizou)'],
+         ['email', 'E-mail (só quem autorizou)']].forEach(function (item) {
             var opcao = el('option', null, item[1]);
             opcao.value = item[0];
             campoCanal.appendChild(opcao);
@@ -1339,7 +1462,7 @@
         var campoSegmento = el('select');
         segmentosDisponiveis()
             .filter(function (item) { return item[0] !== 'todos'; })
-            .concat([['todos_opt_in', 'Todos com opt-in no canal']])
+            .concat([['todos_opt_in', 'Todos que autorizaram nesse canal']])
             .forEach(function (item) {
                 var opcao = el('option', null, item[1]);
                 opcao.value = item[0];
@@ -1357,7 +1480,7 @@
         campoMensagem.required = true;
         campoMensagem.placeholder =
             'Escreva como falaria com a cliente. Use {nome} para o ' +
-            'primeiro nome e {pet} para o nome do pet, se o backend ' +
+            'primeiro nome e {pet} para o nome do pet, se o sistema ' +
             'substituir na hora do envio aprovado.';
         rotuloMensagem.appendChild(campoMensagem);
         formulario.appendChild(rotuloMensagem);
@@ -1414,7 +1537,7 @@
         }
         if (!estado.campanhas.length) {
             listaCaixa.appendChild(estadoVazio(
-                'Nenhuma campanha preparada ainda.'));
+                'Nenhuma campanha preparada ainda. Preencha o formulário ao lado para guardar a primeira.'));
             return;
         }
         var nomesCanal = { whatsapp: 'WhatsApp', email: 'E-mail' };
@@ -1429,12 +1552,12 @@
             caixa.appendChild(el('p', null,
                 (nomesCanal[campanha.canal] || campanha.canal || '') +
                 ' · ' + rotuloDe(segmentosDisponiveis()
-                    .concat([['todos_opt_in', 'Todos com opt-in no canal']]),
+                    .concat([['todos_opt_in', 'Todos que autorizaram nesse canal']]),
                     campanha.segmento) +
                 ' · ' + (nomesStatus[campanha.status] ||
                     campanha.status || 'Rascunho') +
                 (campanha.publico_estimado != null
-                    ? ' · público estimado com opt-in: ' +
+                    ? ' · pessoas que podem receber: ' +
                       formatarNumero(campanha.publico_estimado)
                     : '') +
                 ' · criada em ' + formatarData(campanha.criado_em)));
@@ -1541,31 +1664,33 @@
                 'exportação continua funcionando.'));
             caixa.appendChild(aviso);
         }
+        caixa.appendChild(introducao('Resultados da loja',
+            'Valores de pedidos e serviços concluídos, produtos e serviços que mais venderam e de onde vieram os cadastros. Confira o período acima antes de comparar.'));
         if (!funil.acessos) caixa.appendChild(avisoAcessosNovos());
 
         var indicadores = el('div', 'indicadores');
         [
-            ['Receita no período', formatarMoeda(
+            ['Valor vendido no período', formatarMoeda(
                 relatorios.receita != null ? relatorios.receita
-                    : resumo.receita), 'Compras confirmadas'],
-            ['Ticket médio', formatarMoeda(
+                    : resumo.receita), 'Pedidos e serviços concluídos'],
+            ['Valor médio por pedido', formatarMoeda(
                 relatorios.ticket_medio != null ? relatorios.ticket_medio
                     : (funil.compras && resumo.receita
                         ? numero(resumo.receita) / funil.compras : 0)),
-                'Por compra no período'],
-            ['Conversão acesso → cadastro',
+                'Total dos pedidos dividido pelos pedidos concluídos'],
+            ['Visitas que viraram cadastro',
                 taxa(funil.cadastros, funil.acessos),
                 'Nos últimos ' + estado.dias + ' dias'],
-            ['Conversão acesso → compra',
+            ['Visitas que viraram pedido',
                 taxa(funil.compras, funil.acessos),
                 'Nos últimos ' + estado.dias + ' dias'],
             ['Clientes recorrentes', formatarNumero(
                 relatorios.clientes_recorrentes),
-                'Compraram ou agendaram mais de uma vez'],
+                'Clientes com duas ou mais compras/serviços concluídos'],
             ['Pontos do Clube', formatarNumero(
                 relatorios.pontos_emitidos != null
                     ? relatorios.pontos_emitidos
-                    : resumo.pontos_emitidos), 'Emitidos no período']
+                    : resumo.pontos_emitidos), 'Pontos entregues no período']
         ].forEach(function (item) {
             var artigo = el('article');
             artigo.appendChild(el('span', null, item[0]));
@@ -1577,43 +1702,52 @@
 
         var grade = el('div', 'crm-grade');
 
-        var origensConversao = cartao('Origens que mais convertem',
-            'Cadastros e compras por origem da visita, quando o ' +
-            'cadastro foi ligado à sessão do acesso.');
+        var origensConversao = cartao('De onde vieram os cadastros',
+            'Mostra a origem da visita de quem se cadastrou na mesma sessão. Quem já era cliente não entra nesta ligação.');
         origensConversao.appendChild(barras(
             (relatorios.origens_conversao || []).map(function (o) {
                 return {
                     rotulo: o.origem || o.nome || 'Direto',
                     valor: o.cadastros != null ? o.cadastros : o.total,
-                    detalhe: o.compras != null
-                        ? formatarNumero(o.compras) + ' compra(s)' : ''
+                    detalhe: o.acessos != null ? formatarNumero(o.acessos) + ' visita(s)' : ''
                 };
-            }), 'Ainda sem conversão por origem neste período.'));
+            }), 'Ainda não há cadastro ligado a uma visita neste período. Isso aparece quando a pessoa visita e se cadastra na mesma sessão.'));
         grade.appendChild(origensConversao);
 
-        var servicos = cartao('Serviços mais procurados');
-        servicos.appendChild(barras(
-            (relatorios.top_servicos || []).map(function (s) {
-                return {
-                    rotulo: s.nome || s.servico || 'Serviço',
-                    valor: s.total,
-                    detalhe: s.receita != null
-                        ? formatarMoeda(s.receita) : ''
-                };
-            }), 'Nenhum agendamento neste período ainda.'));
+        var servicos = cartao('Serviços mais vendidos',
+            'Nome do serviço, quantidade concluída e valor vendido no período, do maior para o menor.');
+        servicos.appendChild(ranking(relatorios.top_servicos || [],
+            'atendimento(s) concluído(s)',
+            'Nenhum serviço concluído neste período ainda. Quando um atendimento for concluído, o nome dele aparece aqui.'));
         grade.appendChild(servicos);
 
-        var produtos = cartao('Produtos mais vendidos');
-        produtos.appendChild(barras(
-            (relatorios.top_produtos || []).map(function (p) {
-                return {
-                    rotulo: p.nome || p.produto || 'Produto',
-                    valor: p.total != null ? p.total : p.quantidade,
-                    detalhe: p.receita != null
-                        ? formatarMoeda(p.receita) : ''
-                };
-            }), 'Nenhuma compra neste período ainda.'));
+        var produtos = cartao('Produtos mais vendidos',
+            'Nome do produto, quantidade vendida e valor vendido no período, do maior para o menor. Só entram pedidos concluídos.');
+        produtos.appendChild(ranking(relatorios.top_produtos || [],
+            'unidade(s) vendida(s)',
+            'Nenhum produto vendido em pedido concluído neste período ainda. Quando um pedido for concluído, o nome do produto aparece aqui.'));
         grade.appendChild(produtos);
+
+        var melhoresClientes = cartao('Clientes que mais compraram',
+            'Valor total de pedidos e serviços concluídos de cada cliente.');
+        melhoresClientes.appendChild(barras(
+            (((relatorios.valor || {}).top_clientes) || []).map(function (c) {
+                return { rotulo: c.nome || 'Cliente sem nome',
+                    valor: (c.valor_total_centavos || 0) / 100,
+                    detalhe: formatarNumero(c.conclusoes || 0) + ' compra(s)/serviço(s)' };
+            }), 'Ainda não há cliente com compra ou serviço concluído para mostrar.'));
+        grade.appendChild(melhoresClientes);
+
+        var frequencia = relatorios.frequencia || {};
+        var retorno = cartao('Quantas vezes os clientes voltaram',
+            'Conta compras e serviços concluídos de cada cliente cadastrado.');
+        retorno.appendChild(barras([
+            { rotulo: 'Ainda não concluíram nada', valor: frequencia.sem_conclusao || 0 },
+            { rotulo: 'Concluíram 1 vez', valor: frequencia.uma_conclusao || 0 },
+            { rotulo: 'Concluíram 2 ou 3 vezes', valor: frequencia.duas_tres_conclusoes || 0 },
+            { rotulo: 'Concluíram 4 vezes ou mais', valor: frequencia.quatro_ou_mais || 0 }
+        ], 'Ainda não há clientes para medir o retorno.'));
+        grade.appendChild(retorno);
 
         var exportar = cartao('Exportar',
             'Baixe os números em planilha (CSV) para guardar ou conferir.');
@@ -1645,6 +1779,21 @@
             ]);
         });
         acoes.appendChild(csvFunil);
+
+        var csvRanking = el('button', 'botao secundario',
+            'Produtos e serviços mais vendidos (CSV)');
+        csvRanking.type = 'button';
+        csvRanking.addEventListener('click', function () {
+            var linhas = [['tipo', 'posicao', 'nome', 'quantidade', 'valor_vendido']];
+            (relatorios.top_produtos || []).forEach(function (item, i) {
+                linhas.push(['produto', i + 1, item.nome, item.total, item.receita]);
+            });
+            (relatorios.top_servicos || []).forEach(function (item, i) {
+                linhas.push(['servico', i + 1, item.nome, item.total, item.receita]);
+            });
+            baixarCsv('dengo-mais-vendidos-' + estado.dias + 'dias.csv', linhas);
+        });
+        acoes.appendChild(csvRanking);
 
         var csvClientes = el('button', 'botao secundario',
             'Clientes do recorte atual (CSV)');
@@ -1701,6 +1850,7 @@
         caixa.replaceChildren();
         if (estado.aba === 'visao') renderizarVisao(caixa);
         else if (estado.aba === 'acessos') renderizarAcessos(caixa);
+        else if (estado.aba === 'conversao') renderizarConversao(caixa);
         else if (estado.aba === 'clientes') {
             renderizarClientes(caixa);
             if (!estado.clientesCarregados) carregarClientes();
@@ -1723,10 +1873,13 @@
                 chamarApi('/api/admin/crm/resumo?dias=' + estado.dias,
                     { method: 'GET' }),
                 chamarApi('/api/admin/crm/acessos?dias=' + estado.dias,
-                    { method: 'GET' })
+                    { method: 'GET' }),
+                chamarApi('/api/admin/crm/funil?dias=' + estado.dias,
+                    { method: 'GET' }).catch(function () { return {}; })
             ]);
             estado.resumo = resultados[0];
             estado.acessos = resultados[1];
+            estado.funilSerie = (resultados[2] || {}).por_dia || [];
             estado.carregado = true;
             renderizarAba();
         } catch (erro) {
