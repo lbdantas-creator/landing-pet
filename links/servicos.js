@@ -15,13 +15,24 @@ const ESPECIAIS=[
 function cartao(numero,nome){const card=document.createElement('article');card.className='cartao';const h=document.createElement('h2');h.textContent=String(numero).padStart(2,'0')+' · '+nome;card.appendChild(h);return card}
 function texto(card,classe,conteudo){if(!conteudo)return;const p=document.createElement('p');p.className=classe;p.textContent=conteudo;card.appendChild(p)}
 function botao(card,rotulo,href){const a=document.createElement('a');a.className='acao';a.textContent=rotulo;a.href=href;card.appendChild(a)}
+// Desenha a lista completa de imediato: os três especiais (incluindo o
+// Táxi pet) não dependem da API e ficam visíveis/clicáveis mesmo se ela
+// demorar ou falhar. Os oito primeiros entram como "carregando" e são
+// substituídos pelos dados reais da Central quando a API responde.
+const lista=$('lista');
+const placeholders=ORDEM.map((nome,i)=>{const card=cartao(i+1,nome);texto(card,'meta','Carregando informações do serviço…');lista.appendChild(card);return card});
+ESPECIAIS.forEach((s,i)=>{
+ const card=cartao(ORDEM.length+i+1,s.nome);
+ texto(card,'meta',s.descricao);texto(card,'preco',s.preco);botao(card,s.acao,s.href);
+ lista.appendChild(card);
+});
 api('/api/servicos').then(c=>{
- const lista=$('lista');const cadastrados=(c.servicos||[]).filter(s=>s.ativo!==false);
+ const cadastrados=(c.servicos||[]).filter(s=>s.ativo!==false);
  const porNome=new Map(cadastrados.map(s=>[s.nome,s]));
  $('aviso').textContent='';
  ORDEM.forEach((nome,i)=>{
   const s=porNome.get(nome);const card=cartao(i+1,nome);
-  if(!s){texto(card,'meta','Indisponível no momento. Fale com a loja para saber mais.');lista.appendChild(card);return}
+  if(!s){texto(card,'meta','Indisponível no momento. Fale com a loja para saber mais.');placeholders[i].replaceWith(card);return}
   if(s.imagem_url&&/^https:\/\//.test(s.imagem_url)){const img=document.createElement('img');img.className='foto';img.src=s.imagem_url;img.alt=s.nome;img.loading='lazy';img.onerror=()=>img.remove();card.insertBefore(img,card.firstChild)}
   texto(card,'meta',[s.especie==='caes'?'Cães':s.especie==='gatos'?'Gatos':s.especie==='caes_e_gatos'?'Cães e gatos':null,s.duracao_min?s.duracao_min+' min':null].filter(Boolean).join(' · '));
   texto(card,'meta',s.descricao);
@@ -30,11 +41,6 @@ api('/api/servicos').then(c=>{
   [['Pequeno','preco_pequeno_centavos'],['Médio','preco_medio_centavos'],['Grande','preco_grande_centavos']].forEach(([r,campo])=>{const v=dinheiro(s[campo]);if(v)partes.push(r+': '+v)});
   texto(card,'preco',(partes.join(' · ')||'Valor a confirmar pela loja')+(s.cobrado_por==='diaria'?' por diária':s.cobrado_por==='sessao'?' por sessão':''));
   botao(card,'Agendar este serviço','/links/agendar.html?servico='+encodeURIComponent(s.nome));
-  lista.appendChild(card);
+  placeholders[i].replaceWith(card);
  });
- ESPECIAIS.forEach((s,i)=>{
-  const card=cartao(ORDEM.length+i+1,s.nome);
-  texto(card,'meta',s.descricao);texto(card,'preco',s.preco);botao(card,s.acao,s.href);
-  lista.appendChild(card);
- });
-}).catch(e=>{$('aviso').textContent='Não foi possível carregar os serviços agora. Tente novamente em instantes. ';const b=document.createElement('button');b.type='button';b.className='acao';b.textContent='Tentar novamente';b.onclick=()=>location.reload();$('aviso').appendChild(b)});
+}).catch(e=>{placeholders.forEach((card,i)=>{const novo=cartao(i+1,ORDEM[i]);texto(novo,'meta','Não foi possível carregar este serviço agora.');card.replaceWith(novo)});$('aviso').textContent='Não foi possível carregar os serviços cadastrados agora. Hospedagem, Táxi pet e Rações e acessórios continuam disponíveis abaixo. ';const b=document.createElement('button');b.type='button';b.className='acao';b.textContent='Tentar novamente';b.onclick=()=>location.reload();$('aviso').appendChild(b)});
