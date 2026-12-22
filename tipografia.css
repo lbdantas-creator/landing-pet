@@ -174,7 +174,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 /* Ajuste Ellen: categorias pequenas em linha, sem faixa de benefícios */
 .pagina-inicial #loja .filtros-loja { display: flex; flex-wrap: wrap; gap: 8px; }
-.pagina-inicial #loja .filtro { flex-direction: row; min-height: 40px; padding: 6px 14px 6px 8px; gap: 8px; border-radius: 999px; font-size: 12px; }
+.pagina-inicial #loja .filtro { flex-direction: row; min-height: 40px; padding: 6px 14px; gap: 8px; border-radius: 999px; font-size: 12px; }
 .pagina-inicial #loja .filtro .icone-categoria-recortado { width: 26px; height: 26px; }
 .pagina-inicial #loja .loja-beneficios { display: none; }
 
@@ -268,7 +268,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pagina-inicial #loja .cabecalho-secao p { max-width: 380px; margin: 0; }
 .pagina-inicial #loja .ferramentas-loja { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
 .pagina-inicial #loja .filtros-loja { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-.pagina-inicial #loja .filtro { flex-direction: row; min-height: 36px; height: 36px; padding: 0 14px 0 8px; gap: 7px; border: 1px solid #d8d2c5; border-radius: 999px; background: #ffffff; box-shadow: none; font-size: 12px; font-weight: 600; }
+.pagina-inicial #loja .filtro { flex-direction: row; min-height: 36px; height: 36px; padding: 0 14px; gap: 7px; border: 1px solid #d8d2c5; border-radius: 999px; background: #ffffff; box-shadow: none; font-size: 12px; font-weight: 600; }
 .pagina-inicial #loja .filtro .icone-categoria-recortado { width: 20px; height: 20px; }
 .pagina-inicial #loja .filtro.ativo { background: #465f4e; border-color: #465f4e; color: #f8f5ed; }
 .pagina-inicial #loja .filtro:hover:not(.ativo) { background: #eeeade; }
