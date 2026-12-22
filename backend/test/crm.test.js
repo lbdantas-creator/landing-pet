@@ -745,13 +745,21 @@ test('resumo, funil, acessos e relatórios com taxas e estado vazio',
         assert.equal(
             resumo.funil.receita.ticket_medio_pedido_centavos,
             15000);
+        assert.equal(resumo.funil.contando_desde,
+            '2026-12-22T03:00:00.000Z');
+        assert.ok(resumo.funil.periodo.de >=
+            '2026-12-22T03:00:00.000Z');
         assert.equal(resumo.clientes.optin_email, 1);
         assert.equal(resumo.sem_dados, false);
 
         const funil = await (await get(
             base, '/api/admin/crm/funil?dias=7')).json();
         assert.ok(Array.isArray(funil.por_dia));
-        assert.ok(funil.por_dia.length >= 7);
+        assert.equal(funil.contando_desde,
+            '2026-12-22T03:00:00.000Z');
+        assert.ok(funil.periodo.de >=
+            '2026-12-22T03:00:00.000Z');
+        assert.ok(funil.por_dia.every(d => d.dia >= '2026-12-22'));
         assert.equal(
             funil.funil.taxas_percentual.acesso_para_cadastro, 200);
 

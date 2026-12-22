@@ -86,6 +86,15 @@ quando a base é zero — sem acesso medido não existe "0%"),
 servicos_concluidos_centavos, total_centavos,
 ticket_medio_pedido_centavos}` e `sem_dados`.
 
+**Data-base do funil:** a pedido da proprietária, o funil
+conta somente a partir de **22/12/2026** (meia-noite em
+Salvador, `2026-12-22T03:00:00.000Z`, campo
+`contando_desde`). Acessos, cadastros, agendamentos e pedidos
+concluídos anteriores não entram no funil nem na série por
+dia dele, mesmo em períodos de 90/365 dias; o período do
+funil é limitado a essa data. Clientes, acessos e relatórios
+de produtos/serviços seguem o período escolhido.
+
 **Leitura honesta do funil:** são contagens do período, não
 coorte — quem se cadastrou no período pode ter acessado antes
 dele (ou antes de a medição existir), então uma taxa pode

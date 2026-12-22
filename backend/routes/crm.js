@@ -280,6 +280,25 @@ function periodoJson(periodo) {
     };
 }
 
+// Data-base do funil pedida pela proprietária: acessos,
+// cadastros, agendamentos e pedidos concluídos anteriores a
+// 22/12/2026 (meia-noite em Salvador) não entram na contagem
+// do funil, mesmo em períodos longos. As demais áreas do CRM
+// (clientes, acessos, relatórios de produtos/serviços) seguem
+// o período escolhido, sem apagar histórico.
+const FUNIL_CONTANDO_DESDE =
+    new Date('2026-12-22T03:00:00.000Z');
+
+function periodoFunil(periodo) {
+    const inicio = periodo.inicio > FUNIL_CONTANDO_DESDE
+        ? periodo.inicio : FUNIL_CONTANDO_DESDE;
+    return {
+        dias: periodo.dias,
+        inicio: inicio < periodo.fim ? inicio : periodo.fim,
+        fim: periodo.fim
+    };
+}
+
 // Série por dia (fuso da loja) preenchendo dias sem movimento
 // com zero — gráfico honesto, sem buraco disfarçado.
 function seriePorDia(periodo, linhasPorFonte) {
@@ -545,7 +564,8 @@ function criarRotasCrm({ pool, exigirAutenticacao }) {
     // coorte: quem se cadastrou pode ter acessado antes do
     // período), por isso taxa pode passar de 100 — a tela mostra
     // a base junto. Ver CRM.md.
-    async function montarFunil(periodo) {
+    async function montarFunil(periodoOriginal) {
+        const periodo = periodoFunil(periodoOriginal);
         const params = [periodo.inicio, periodo.fim];
         const acessos = await pool.query(
             `SELECT COUNT(*)::int AS visitas,
@@ -594,6 +614,8 @@ function criarRotasCrm({ pool, exigirAutenticacao }) {
         const clientesAgendamento = numero(g.clientes);
         const clientesPedido = numero(p.clientes);
         return {
+            contando_desde: FUNIL_CONTANDO_DESDE.toISOString(),
+            periodo: periodoJson(periodo),
             acessos_sessoes: sessoes,
             visitas: numero(a.visitas),
             cadastros: totalCadastros,
@@ -705,10 +727,11 @@ function criarRotasCrm({ pool, exigirAutenticacao }) {
         }
         try {
             const funil = await montarFunil(periodo);
-            const params = [periodo.inicio, periodo.fim];
+            const periodoDoFunil = periodoFunil(periodo);
+            const params = [periodoDoFunil.inicio, periodoDoFunil.fim];
             const porDia = async (sql) =>
                 (await pool.query(sql, params)).rows;
-            const serie = seriePorDia(periodo, {
+            const serie = seriePorDia(periodoDoFunil, {
                 acessos: await porDia(
                     `SELECT ${DIA_SQL('created_at')} AS dia,
                             COUNT(DISTINCT sessao_id)::int AS total
@@ -737,7 +760,8 @@ function criarRotasCrm({ pool, exigirAutenticacao }) {
                       GROUP BY dia`)
             });
             return res.status(200).json({
-                periodo: periodoJson(periodo),
+                periodo: periodoJson(periodoDoFunil),
+                contando_desde: FUNIL_CONTANDO_DESDE.toISOString(),
                 funil,
                 por_dia: serie
             });
