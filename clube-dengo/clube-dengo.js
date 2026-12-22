@@ -69,6 +69,273 @@ function atualizarAvisoEmailClube(cliente) {
     aviso.hidden = !emailNaoVerificadoClube(cliente);
 }
 
+/* Chegada pela bio (?entrar=1): quem já está logado vê o
+   Clube normalmente; quem não está vê a página do Clube com
+   o formulário de cadastro ou login aberto por cima, sem
+   ser mandado de volta para a página inicial. */
+const chegouParaEntrarClube = (() => {
+    try {
+        return new URLSearchParams(window.location.search)
+            .get('entrar') === '1';
+    } catch (erro) {
+        return false;
+    }
+})();
+
+function mostrarFormularioEntradaClube(modoInicial, mensagemInicial) {
+    if (document.getElementById('clubeEntradaOverlay')) return;
+
+    let modo = modoInicial === 'login' ? 'login' : 'cadastro';
+
+    const overlay = document.createElement('div');
+    overlay.id = 'clubeEntradaOverlay';
+    overlay.className = 'clube-entrada-overlay';
+    overlay.innerHTML = `
+        <div class="clube-entrada-cartao" role="dialog"
+             aria-modal="true" aria-labelledby="clubeEntradaTitulo">
+            <button type="button" class="clube-entrada-fechar"
+                    aria-label="Voltar para a página inicial">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18"/>
+                </svg>
+            </button>
+            <span class="clube-entrada-selo">Clube Dengo</span>
+            <h2 id="clubeEntradaTitulo"></h2>
+            <p class="clube-entrada-texto"></p>
+            <form id="clubeEntradaFormulario" novalidate></form>
+            <p class="clube-entrada-mensagem" role="alert" hidden></p>
+            <p class="clube-entrada-alternar"></p>
+        </div>`;
+
+    document.body.appendChild(overlay);
+    document.body.style.overflow = 'hidden';
+
+    const titulo = overlay.querySelector('#clubeEntradaTitulo');
+    const texto = overlay.querySelector('.clube-entrada-texto');
+    const formulario = overlay.querySelector('#clubeEntradaFormulario');
+    const mensagem = overlay.querySelector('.clube-entrada-mensagem');
+    const alternar = overlay.querySelector('.clube-entrada-alternar');
+
+    function mostrarMensagemEntrada(textoMensagem, sucesso) {
+        mensagem.textContent = textoMensagem || '';
+        mensagem.hidden = !textoMensagem;
+        mensagem.classList.toggle('sucesso', Boolean(sucesso));
+    }
+
+    function campoEntrada(rotulo, id, tipo, atributos) {
+        return `
+            <div class="clube-entrada-campo">
+                <label for="${id}">${rotulo}</label>
+                <input type="${tipo}" id="${id}" ${atributos} required>
+            </div>`;
+    }
+
+    function renderizarEntrada(emailPreenchido) {
+        const cadastrando = modo === 'cadastro';
+        titulo.textContent = cadastrando
+            ? 'Faça parte da família!'
+            : 'Que bom ter você de volta!';
+        texto.textContent = cadastrando
+            ? 'Crie sua conta e comece a aproveitar os benefícios ' +
+              'do Clube Dengo para você e seu pet.'
+            : 'Entre na sua conta para acompanhar seus pontos, ' +
+              'compras e agendamentos.';
+
+        formulario.innerHTML = cadastrando ? `
+            ${campoEntrada('Nome completo', 'clubeEntradaNome', 'text',
+                'name="nome" placeholder="Como podemos te chamar?" autocomplete="name"')}
+            ${campoEntrada('CPF', 'clubeEntradaCpf', 'text',
+                'name="cpf" placeholder="000.000.000-00" inputmode="numeric" autocomplete="off" maxlength="14"')}
+            ${campoEntrada('E-mail', 'clubeEntradaEmail', 'email',
+                'name="email" placeholder="seuemail@exemplo.com" autocomplete="email"')}
+            ${campoEntrada('WhatsApp', 'clubeEntradaWhatsapp', 'tel',
+                'name="whatsapp" placeholder="(00) 00000-0000" autocomplete="tel"')}
+            ${campoEntrada('Senha', 'clubeEntradaSenha', 'password',
+                'name="senha" placeholder="Crie uma senha" autocomplete="new-password" minlength="8"')}
+            ${campoEntrada('Confirmar senha', 'clubeEntradaConfirmarSenha', 'password',
+                'name="confirmar-senha" placeholder="Digite novamente sua senha" autocomplete="new-password" minlength="8"')}
+            <p class="clube-entrada-aceite">
+                Ao criar sua conta, você concorda com os
+                <a href="../termos.html" target="_blank" rel="noopener noreferrer">Termos de uso</a>
+                e reconhece a
+                <a href="../privacidade.html" target="_blank" rel="noopener noreferrer">Política de privacidade</a>
+                da Dengo de Pata.
+            </p>
+            <button type="submit" class="clube-entrada-enviar">
+                Criar minha conta
+            </button>` : `
+            ${campoEntrada('E-mail', 'clubeEntradaEmail', 'email',
+                'name="email" placeholder="seuemail@exemplo.com" autocomplete="email"')}
+            ${campoEntrada('Senha', 'clubeEntradaSenha', 'password',
+                'name="senha" placeholder="Digite sua senha" autocomplete="current-password"')}
+            <button type="submit" class="clube-entrada-enviar">
+                Entrar na minha conta
+            </button>`;
+
+        if (emailPreenchido) {
+            const campoEmail =
+                formulario.querySelector('#clubeEntradaEmail');
+            if (campoEmail) campoEmail.value = emailPreenchido;
+        }
+
+        alternar.innerHTML = cadastrando
+            ? 'Já é cliente? <button type="button">Entrar na minha conta</button>'
+            : 'Ainda não tem conta? <button type="button">Criar minha conta</button>';
+        alternar.querySelector('button').addEventListener('click', () => {
+            modo = cadastrando ? 'login' : 'cadastro';
+            mostrarMensagemEntrada('');
+            renderizarEntrada();
+        });
+
+        const primeiroCampo = formulario.querySelector('input');
+        if (primeiroCampo) primeiroCampo.focus();
+    }
+
+    overlay.querySelector('.clube-entrada-fechar')
+        .addEventListener('click', () => {
+            window.location.href = '../index.html';
+        });
+    overlay.addEventListener('click', evento => {
+        if (evento.target === overlay) {
+            window.location.href = '../index.html';
+        }
+    });
+
+    formulario.addEventListener('submit', async evento => {
+        evento.preventDefault();
+        const cadastrando = modo === 'cadastro';
+        const valor = id => {
+            const campo = formulario.querySelector('#' + id);
+            return campo ? campo.value.trim() : '';
+        };
+
+        let dados;
+        if (cadastrando) {
+            const senha = valor('clubeEntradaSenha');
+            if (senha.length < 8) {
+                mostrarMensagemEntrada(
+                    'A senha precisa ter pelo menos 8 caracteres.');
+                return;
+            }
+            if (senha !== valor('clubeEntradaConfirmarSenha')) {
+                mostrarMensagemEntrada(
+                    'As senhas não são iguais. Confira e tente novamente.');
+                return;
+            }
+            dados = {
+                nome: valor('clubeEntradaNome'),
+                cpf: valor('clubeEntradaCpf').replace(/\D/g, ''),
+                email: valor('clubeEntradaEmail'),
+                whatsapp: valor('clubeEntradaWhatsapp'),
+                senha,
+                sessao_analytics_id: (window.DengoAnalytics &&
+                    window.DengoAnalytics.sessaoId()) || undefined
+            };
+            if (!dados.nome || !dados.cpf || !dados.email ||
+                !dados.whatsapp) {
+                mostrarMensagemEntrada(
+                    'Confira os campos do cadastro antes de enviar.');
+                return;
+            }
+        } else {
+            dados = {
+                email: valor('clubeEntradaEmail'),
+                senha: valor('clubeEntradaSenha')
+            };
+            if (!dados.email || !dados.senha) {
+                mostrarMensagemEntrada(
+                    'Informe seu e-mail e sua senha para entrar.');
+                return;
+            }
+        }
+
+        const botaoEnviar =
+            formulario.querySelector('button[type="submit"]');
+        if (botaoEnviar) botaoEnviar.disabled = true;
+
+        try {
+            const resposta = await fetch(
+                API_BASE_URL_CLUBE + (cadastrando
+                    ? '/api/auth/register'
+                    : '/api/auth/login'),
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(dados)
+                });
+            const resultado = await resposta.json().catch(() => ({}));
+
+            if (!resposta.ok) {
+                if (cadastrando && resposta.status === 409 &&
+                    resultado.codigo === 'cadastro_nao_concluido') {
+                    mostrarMensagemEntrada(
+                        'Não foi possível concluir com esses dados. ' +
+                        'Se você já tiver conta, entre com seu ' +
+                        'e-mail; se acabou de se cadastrar, confira ' +
+                        'sua caixa de entrada para verificar o e-mail.');
+                } else {
+                    mostrarMensagemEntrada(resultado.mensagem ||
+                        'Não foi possível concluir a operação.');
+                }
+                return;
+            }
+
+            if (cadastrando && !resultado.cliente) {
+                modo = 'login';
+                renderizarEntrada(dados.email);
+                mostrarMensagemEntrada(
+                    'Recebemos seu cadastro. Se os dados estiverem ' +
+                    'corretos, enviamos um link de verificação ' +
+                    'para o seu e-mail — confira também a caixa ' +
+                    'de spam. Depois de verificar, entre por aqui. ' +
+                    'Se você já tiver conta, é só entrar.', true);
+                return;
+            }
+
+            const sessao = await fetch(
+                API_BASE_URL_CLUBE + '/api/auth/me',
+                { credentials: 'include' });
+            if (!sessao.ok) {
+                mostrarMensagemEntrada(
+                    'Seu login foi aceito, mas o navegador não ' +
+                    'guardou a sessão. Tente pelo endereço oficial ' +
+                    'da loja ou permita os cookies deste site e ' +
+                    'entre novamente.');
+                return;
+            }
+
+            const papel = (resultado.cliente || {}).role || 'cliente';
+            mostrarMensagemEntrada(
+                cadastrando
+                    ? 'Conta criada com sucesso! Preparando seu Clube Dengo...'
+                    : 'Login realizado com sucesso! Preparando seu Clube Dengo...',
+                true);
+            if (papel === 'dono') {
+                window.location.href = '../dono/dono.html';
+            } else if (papel === 'funcionario') {
+                window.location.href = '../funcionario/funcionario.html';
+            } else if (papel === 'veterinario') {
+                window.location.href = '../veterinario/veterinario.html';
+            } else {
+                window.location.replace('clube-dengo.html');
+            }
+        } catch (erro) {
+            console.error('Erro na autenticação pelo Clube:', erro);
+            mostrarMensagemEntrada(
+                'Não foi possível conectar ao servidor. ' +
+                'Tente novamente em instantes.');
+        } finally {
+            if (botaoEnviar) botaoEnviar.disabled = false;
+        }
+    });
+
+    renderizarEntrada();
+    if (mensagemInicial) mostrarMensagemEntrada(mensagemInicial);
+}
+
 const clubeConfig = {
     customerName: "Cliente",
     customerFullName: "",
@@ -146,8 +413,14 @@ async function loadCustomerInformation() {
         });
 
         // Se não houver sessão válida, retorna o cliente para a página inicial.
+        // Vindo da bio (?entrar=1), fica na página do Clube com
+        // o formulário de cadastro ou login aberto.
         if (resposta.status === 401) {
-            window.location.href = '../index.html';
+            if (chegouParaEntrarClube) {
+                mostrarFormularioEntradaClube();
+            } else {
+                window.location.href = '../index.html';
+            }
             return false;
         }
 
@@ -203,6 +476,14 @@ async function loadCustomerInformation() {
         updateMembershipDisplay();
         updatePointsDisplay();
 
+        // Já logado vindo da bio: Clube normal, sem formulário
+        // e sem o parâmetro na barra de endereço.
+        if (chegouParaEntrarClube) {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('entrar');
+            window.history.replaceState(null, '', url);
+        }
+
         return true;
 
     } catch (erro) {
@@ -210,7 +491,13 @@ async function loadCustomerInformation() {
         // Registra o erro para facilitar a identificação de problemas.
         console.error('Erro ao carregar os dados do cliente:', erro);
 
-        alert('Não foi possível verificar sua conta. Tente novamente.');
+        if (chegouParaEntrarClube) {
+            mostrarFormularioEntradaClube('cadastro',
+                'Não foi possível verificar sua conta agora. ' +
+                'Você pode tentar entrar ou se cadastrar por aqui.');
+        } else {
+            alert('Não foi possível verificar sua conta. Tente novamente.');
+        }
 
         return false;
     }

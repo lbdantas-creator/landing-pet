@@ -3831,3 +3831,80 @@ textarea[aria-invalid="true"] {
     .nova-compra-acoes { flex-direction: column; }
     .nova-compra-acoes > * { width: 100%; flex-basis: auto; }
 }
+
+/* Entrada pela bio (?entrar=1): formulário de cadastro ou
+   login sobre a página do Clube para quem não está logado. */
+.clube-entrada-overlay {
+    position: fixed; inset: 0; z-index: 1200;
+    display: grid; place-items: center;
+    padding: 16px; overflow-y: auto;
+    background: rgba(53, 77, 62, .55);
+}
+.clube-entrada-cartao {
+    position: relative; width: min(440px, 100%);
+    max-height: calc(100dvh - 32px); overflow-y: auto;
+    background: #fff; border-radius: 18px;
+    padding: 28px 24px 22px; box-sizing: border-box;
+    font-family: "DM Sans", Arial, sans-serif; color: #493e35;
+}
+.clube-entrada-fechar {
+    position: absolute; top: 12px; right: 12px;
+    width: 38px; height: 38px; border: 0; border-radius: 50%;
+    background: #f8f5ed; color: #465f4e; cursor: pointer;
+    display: grid; place-items: center;
+}
+.clube-entrada-selo {
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    background: #eeeade; color: #465f4e;
+    font-size: .82rem; font-weight: 700;
+}
+.clube-entrada-cartao h2 {
+    margin: 12px 0 6px;
+    font-family: "Barlow Condensed", "DM Sans", sans-serif;
+    font-size: 2rem; line-height: 1.1; color: #354d3e;
+}
+.clube-entrada-texto { margin: 0 0 18px; line-height: 1.5; }
+.clube-entrada-campo { margin-bottom: 12px; }
+.clube-entrada-campo label {
+    display: block; margin-bottom: 5px; font-weight: 600;
+    font-size: .92rem;
+}
+.clube-entrada-campo input {
+    width: 100%; box-sizing: border-box; height: 46px;
+    padding: 0 14px; border: 1px solid #d8d2c5; border-radius: 10px;
+    font: inherit; font-size: 16px; color: #493e35; background: #fff;
+}
+.clube-entrada-campo input:focus {
+    outline: 2px solid #465f4e; outline-offset: 1px;
+}
+.clube-entrada-aceite { font-size: .85rem; line-height: 1.5; }
+.clube-entrada-aceite a { color: #465f4e; font-weight: 600; }
+.clube-entrada-enviar {
+    width: 100%; height: 50px; margin-top: 6px; border: 0;
+    border-radius: 12px; background: #465f4e; color: #fff;
+    font: inherit; font-weight: 700; cursor: pointer;
+}
+.clube-entrada-enviar:disabled { opacity: .55; cursor: not-allowed; }
+.clube-entrada-mensagem {
+    margin: 14px 0 0; padding: 12px; border-radius: 10px;
+    background: #f5e6df; color: #8f5743; line-height: 1.5;
+    font-size: .92rem; text-align: center;
+}
+.clube-entrada-mensagem.sucesso {
+    background: #e5eddf; color: #435f4e;
+}
+.clube-entrada-alternar {
+    margin: 16px 0 0; text-align: center; font-size: .95rem;
+}
+.clube-entrada-alternar button {
+    border: 0; background: none; padding: 0; font: inherit;
+    font-weight: 700; color: #465f4e; cursor: pointer;
+    text-decoration: underline;
+}
+@media (max-width: 480px) {
+    .clube-entrada-overlay { padding: 10px; }
+    .clube-entrada-cartao {
+        padding: 24px 18px 18px;
+        max-height: calc(100dvh - 20px);
+    }
+}
