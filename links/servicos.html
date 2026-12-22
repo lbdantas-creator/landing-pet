@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Serviços e preços | Dengo de Pata</title><link rel="icon" type="image/png" href="../img/favicon.png"><style>
+<title>Serviços e preços | Dengo de Pata</title><link rel="icon" type="image/png" href="/img/favicon.png"><style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 :root{--creme:#f8f5ed;--bege:#eeeade;--verde:#465f4e;--escuro:#354d3e;--marrom:#493e35;--terra:#b77d5b;--borda:#d8d2c5;--branco:#fff}
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',Arial,sans-serif;background:var(--creme);color:var(--marrom)}
@@ -23,8 +23,8 @@ textarea{min-height:88px;resize:vertical}.dupla{display:grid;grid-template-colum
 .foto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--bege)}[hidden]{display:none!important}
 @media(max-width:380px){.dupla{grid-template-columns:1fr}.pagina{padding:12px 13px 24px}}
 </style></head><body><main class="pagina">
-<div class="topo"><a class="voltar" href="./">‹ Voltar</a><button class="compartilhar" id="compartilhar" aria-label="Compartilhar">↗</button></div>
-<header class="cabecalho"><div class="marca"><img src="../img/logo.png" alt="Logo da Dengo de Pata"></div><h1>Dengo <span>de Pata</span></h1>
+<div class="topo"><a class="voltar" href="/links">‹ Voltar</a><button class="compartilhar" id="compartilhar" aria-label="Compartilhar">↗</button></div>
+<header class="cabecalho"><div class="marca"><img src="/img/logo.png" alt="Logo da Dengo de Pata"></div><h1>Dengo <span>de Pata</span></h1>
 <p class="chamada">Serviços e preços</p><p class="ajuda">Valores por porte quando o serviço depende do tamanho do pet.</p></header>
 <p class="aviso" id="aviso">Carregando serviços…</p><section class="lista" id="lista" style="margin-top:14px"></section>
 <script>document.querySelector('#compartilhar').onclick=async()=>{const d={title:document.title,url:location.href};try{if(navigator.share)await navigator.share(d);else await navigator.clipboard.writeText(location.href)}catch(e){}};
@@ -40,6 +40,6 @@ if(s.descricao){const d=document.createElement('p');d.className='meta';d.textCon
 const partes=[];const fixo=dinheiro(s.preco_fixo_centavos);
 if(fixo)partes.push((s.a_partir_de?'A partir de ':'')+fixo);else[['Pequeno','preco_pequeno_centavos'],['Médio','preco_medio_centavos'],['Grande','preco_grande_centavos']].forEach(([r,campo])=>{const v=dinheiro(s[campo]);if(v)partes.push(r+': '+v)});
 const p=document.createElement('p');p.className='preco';p.textContent=(partes.join(' · ')||'Valor a confirmar pela loja')+(s.cobrado_por==='diaria'?' por diária':s.cobrado_por==='sessao'?' por sessão':'');card.appendChild(p);
-const a=document.createElement('a');a.className='acao';a.textContent='Agendar este serviço';a.href='agendar.html?servico='+encodeURIComponent(s.nome);card.appendChild(a);lista.appendChild(card)})})
+const a=document.createElement('a');a.className='acao';a.textContent='Agendar este serviço';a.href='/links/agendar.html?servico='+encodeURIComponent(s.nome);card.appendChild(a);lista.appendChild(card)})})
 .catch(e=>{$('aviso').textContent='Não foi possível carregar os serviços agora. Tente novamente em instantes.'});
 </script></main></body></html>
