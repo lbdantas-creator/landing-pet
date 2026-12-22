@@ -486,6 +486,8 @@ CREATE TABLE IF NOT EXISTS products (
     -- Quantidade em estoque DESTA variação.
     estoque        INTEGER NOT NULL DEFAULT 0 CHECK (estoque >= 0),
     publicado      BOOLEAN NOT NULL DEFAULT FALSE,
+    -- Exclusão lógica (migração 019): some da loja, histórico fica.
+    excluido_em    TIMESTAMPTZ,
     -- Peso/dimensões de envio (migração 017), opcionais no
     -- cadastro e necessários para cotar PAC/SEDEX.
     peso_g         INTEGER,

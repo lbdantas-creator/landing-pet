@@ -252,6 +252,7 @@
                         <div class="inteiro acoes-form">
                             <button class="botao" type="submit" id="botao-salvar-produto">Cadastrar produto</button>
                             <button class="botao secundario" type="button" id="botao-cancelar-produto">Cancelar</button>
+                            <button class="botao perigo" type="button" id="botao-excluir-produto" hidden>Excluir produto</button>
                         </div>
                     </form>
 
@@ -544,7 +545,9 @@
                     <p>Ninguém vira funcionário pelo cadastro público: as contas são criadas aqui e só a proprietária ativa ou desativa. Os veterinários e o acesso de login deles também ficam nesta área, logo abaixo dos funcionários.</p>
                     <p class="nota">Perfis da Central: <strong>Proprietário</strong> vê e altera tudo (preços, serviços, entregas, clientes, equipe e configurações); <strong>Funcionário</strong> opera o dia a dia (agenda, pedidos, estoque e consultas), sem alterar preços nem regras da loja.</p>
 
-                    <form id="formulario-funcionario" class="grade-form caixa-form" novalidate>
+                    <p><button type="button" class="botao" id="botao-novo-funcionario"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Novo funcionário</button></p>
+
+                    <form id="formulario-funcionario" class="grade-form caixa-form" novalidate hidden>
                         <h4 class="inteiro" id="titulo-formulario-funcionario">Novo funcionário</h4>
                         <input type="hidden" id="funcionario-id">
 
@@ -655,7 +658,7 @@
                         <p class="servico-retorno inteiro" id="funcionario-retorno" aria-live="polite"></p>
                         <div class="inteiro acoes-form">
                             <button class="botao" type="submit" id="botao-cadastrar-funcionario">Cadastrar funcionário</button>
-                            <button class="botao secundario" type="button" id="botao-cancelar-funcionario" hidden>Cancelar edição</button>
+                            <button class="botao secundario" type="button" id="botao-cancelar-funcionario">Cancelar</button>
                         </div>
                     </form>
 

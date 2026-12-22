@@ -121,6 +121,7 @@
     let clientesPaginadosServidor = false;
     let totalClientesServidor = null;
     let produtosCarregados = false;
+    let produtoEmEdicaoId = null;
 
     const elementoMensagem = document.getElementById('mensagem');
 
@@ -1358,6 +1359,12 @@
         const situacao = document.getElementById('filtro-situacao-produto').value;
 
         const filtrados = produtosCache.filter(produto => {
+            // O produto em edição fica só no formulário acima:
+            // some da lista de cadastrados até salvar/cancelar.
+            if (produtoEmEdicaoId !== null &&
+                String(produto.id) === String(produtoEmEdicaoId)) {
+                return false;
+            }
             const texto = [produto.nome, produto.marca, produto.categoria]
                 .filter(Boolean).join(' ').toLowerCase();
             if (busca && !texto.includes(busca)) return false;
@@ -1372,9 +1379,12 @@
         });
 
         if (!filtrados.length) {
-            estadoVazio(lista, produtosCache.length
-                ? 'Nenhum produto encontrado para esta busca/filtro.'
-                : 'Nenhum produto cadastrado ainda.');
+            estadoVazio(lista, produtoEmEdicaoId !== null &&
+                    produtosCache.length === 1
+                ? 'O produto está em edição no formulário acima.'
+                : produtosCache.length
+                    ? 'Nenhum produto encontrado para esta busca/filtro.'
+                    : 'Nenhum produto cadastrado ainda.');
             return;
         }
         lista.replaceChildren(...filtrados.map(montarCartaoProduto));
@@ -1422,9 +1432,15 @@
             .forEach(opcao => opcao.remove());
         formulario.hidden = true;
         document.getElementById('produto-id').value = '';
+        produtoEmEdicaoId = null;
+        const botaoExcluir = document.getElementById(
+            'botao-excluir-produto');
+        if (botaoExcluir) botaoExcluir.hidden = true;
         document.getElementById('titulo-formulario-produto').textContent = 'Novo produto';
         document.getElementById('botao-salvar-produto').textContent = 'Cadastrar produto';
         atualizarPreviewFoto();
+        // Cancelar/salvar devolve o produto para a lista abaixo.
+        if (produtosCarregados) renderizarProdutos();
     }
 
     function preencherFormularioProduto(produto) {
@@ -1494,7 +1510,15 @@
         if (campoPublicado) campoPublicado.checked = Boolean(produto.publicado);
 
         document.getElementById('botao-salvar-produto').textContent = 'Salvar alterações';
+        produtoEmEdicaoId = produto.id;
+        const botaoExcluir = document.getElementById(
+            'botao-excluir-produto');
+        if (botaoExcluir) {
+            // Excluir é só da proprietária, como preço/publicação.
+            botaoExcluir.hidden = areaEsperada !== 'dono';
+        }
         atualizarPreviewFoto();
+        renderizarProdutos();
         formulario.scrollIntoView({ behavior: 'smooth', block: 'start' });
         document.getElementById('produto-nome').focus();
     }
@@ -1503,6 +1527,45 @@
     if (formularioProduto) {
         document.getElementById('botao-cancelar-produto')
             .addEventListener('click', limparFormularioProduto);
+        const botaoExcluirProduto = document.getElementById(
+            'botao-excluir-produto');
+        if (botaoExcluirProduto) {
+            botaoExcluirProduto.addEventListener('click', async () => {
+                const id = document.getElementById('produto-id').value;
+                const nome = document.getElementById(
+                    'produto-nome').value.trim() || 'este produto';
+                if (!id) return;
+                const confirmado = await confirmarDialogoEquipe({
+                    titulo: 'Excluir ' + nome + '?',
+                    paragrafos: [
+                        'O produto "' + nome + '" some da Central, ' +
+                        'da vitrine e da lojinha, e não pode ser ' +
+                        'comprado de novo.',
+                        'O histórico é preservado: pedidos antigos ' +
+                        'continuam guardados com nome e valor da época.'
+                    ],
+                    rotuloConfirmar: 'Excluir produto',
+                    perigo: true
+                });
+                if (!confirmado) return;
+                botaoExcluirProduto.disabled = true;
+                try {
+                    await chamarApi(
+                        '/api/produtos/' + encodeURIComponent(id),
+                        { method: 'DELETE' });
+                    mostrarMensagem(
+                        'Produto "' + nome + '" excluído.', 'sucesso');
+                    limparFormularioProduto();
+                    await carregarProdutos();
+                } catch (erro) {
+                    mostrarMensagem(
+                        'Não foi possível excluir "' + nome + '": ' +
+                        erro.message, 'erro');
+                } finally {
+                    botaoExcluirProduto.disabled = false;
+                }
+            });
+        }
         document.getElementById('botao-novo-produto')
             .addEventListener('click', () => {
                 limparFormularioProduto();
@@ -4775,13 +4838,16 @@
             document.getElementById('formulario-funcionario');
         if (!formulario) return;
         formulario.reset();
+        // Fechado por padrão: só abre ao clicar em
+        // Novo funcionário ou em Editar um funcionário.
+        formulario.hidden = true;
         document.getElementById('funcionario-id').value = '';
         document.getElementById('titulo-formulario-funcionario')
             .textContent = 'Novo funcionário';
         document.getElementById('botao-cadastrar-funcionario')
             .textContent = 'Cadastrar funcionário';
         document.getElementById('botao-cancelar-funcionario')
-            .hidden = true;
+            .hidden = false;
         const senha = document.getElementById('funcionario-senha');
         senha.required = true;
         document.getElementById('funcionario-senha-ajuda')
@@ -4862,6 +4928,7 @@
         fotoFuncionarioAtual =
             imagemServicoValida(funcionario.foto_url);
         atualizarPreviaFotoFuncionario();
+        formulario.hidden = false;
         formulario.scrollIntoView({ behavior: 'smooth', block: 'start' });
         document.getElementById('funcionario-nome').focus();
     }
@@ -5100,6 +5167,17 @@
             .addEventListener('input', atualizarPreviaFotoFuncionario);
         document.getElementById('botao-cancelar-funcionario')
             .addEventListener('click', limparFormularioFuncionario);
+        const botaoNovoFuncionario = document.getElementById(
+            'botao-novo-funcionario');
+        if (botaoNovoFuncionario) {
+            botaoNovoFuncionario.addEventListener('click', () => {
+                limparFormularioFuncionario();
+                formularioFuncionario.hidden = false;
+                formularioFuncionario.scrollIntoView(
+                    { behavior: 'smooth', block: 'start' });
+                document.getElementById('funcionario-nome').focus();
+            });
+        }
 
         /* Máscaras de digitação: WhatsApp, CPF e CEP. */
         ['funcionario-whatsapp',

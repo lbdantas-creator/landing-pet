@@ -706,7 +706,8 @@ async function cotarFreteNacional({
         `SELECT id, nome, preco_centavos, peso_g, altura_cm,
                 largura_cm, comprimento_cm
          FROM products
-         WHERE id = ANY($1::bigint[])`,
+         WHERE id = ANY($1::bigint[])
+           AND excluido_em IS NULL`,
         [itens.map(item => item.produto_id)]
     );
     const porId = new Map(
