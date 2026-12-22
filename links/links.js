@@ -70,7 +70,7 @@
         campo('WhatsApp', 'clubeWhatsapp', 'tel', 'name="whatsapp" placeholder="(00) 00000-0000" autocomplete="tel"') +
         campo('Senha', 'clubeSenha', 'password', 'name="senha" placeholder="Crie uma senha" autocomplete="new-password" minlength="8"') +
         campo('Confirmar senha', 'clubeConfirmar', 'password', 'name="confirmar-senha" placeholder="Digite novamente sua senha" autocomplete="new-password" minlength="8"') +
-        '<p class="clube-aceite">Ao criar sua conta, você concorda com os <a href="../termos.html" target="_blank" rel="noopener noreferrer">Termos de uso</a> e reconhece a <a href="../privacidade.html" target="_blank" rel="noopener noreferrer">Política de privacidade</a> da Dengo de Pata.</p>' +
+        '<p class="clube-aceite">Ao criar sua conta, você concorda com os <a href="/termos.html" target="_blank" rel="noopener noreferrer">Termos de uso</a> e reconhece a <a href="/privacidade.html" target="_blank" rel="noopener noreferrer">Política de privacidade</a> da Dengo de Pata.</p>' +
         '<button type="submit" class="clube-enviar">Criar minha conta</button>'
       : campo('E-mail', 'clubeEmail', 'email', 'name="email" placeholder="seuemail@exemplo.com" autocomplete="email"') +
         campo('Senha', 'clubeSenha', 'password', 'name="senha" placeholder="Digite sua senha" autocomplete="current-password"') +
@@ -165,10 +165,10 @@
       }
       var papel = (resultado.cliente || {}).role || 'cliente';
       mostrarMensagem(cadastrando ? 'Conta criada com sucesso! Preparando seu Clube Dengo...' : 'Login realizado com sucesso! Preparando seu Clube Dengo...', true);
-      var destino = papel === 'dono' ? '../dono/dono.html'
-        : papel === 'funcionario' ? '../funcionario/funcionario.html'
-        : papel === 'veterinario' ? '../veterinario/veterinario.html'
-        : '../clube-dengo/clube-dengo.html';
+      var destino = papel === 'dono' ? '/dono/dono.html'
+        : papel === 'funcionario' ? '/funcionario/funcionario.html'
+        : papel === 'veterinario' ? '/veterinario/veterinario.html'
+        : '/clube-dengo/clube-dengo.html';
       window.location.href = destino;
     } catch (erro) {
       mostrarMensagem('Não foi possível conectar ao servidor. Tente novamente em instantes.');
