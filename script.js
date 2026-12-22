@@ -231,7 +231,15 @@ console.log('Quantidade de serviços:', servicos.length);
    item fixo entra depois deles, na ordem cadastrada — assim, o
    serviço novo aparece por último, abaixo de Rações e acessórios.
    Sem resposta da API, ficam só os fixos: nenhum serviço inventado. */
-let servicosUniverso = servicos.map(servico => ({ ...servico, fixo: true }));
+/* Banho e Tosa separados não aparecem na lista do Universo
+   (pedido da Ellen): a lista começa por Banho e tosa. Eles
+   continuam existindo na Central e no agendamento; o filtro
+   é só da exibição desta seção. */
+const SERVICOS_FORA_DO_UNIVERSO = new Set(['banho', 'tosa']);
+let servicosUniverso = servicos
+    .filter(servico => !SERVICOS_FORA_DO_UNIVERSO.has(
+        normalizarNomeServico(servico.nome)))
+    .map(servico => ({ ...servico, fixo: true }));
 let servicoSelecionadoUniverso = 0;
 
 const SETA_SERVICO_SVG = '<svg class="icone-svg" viewBox="0 0 24 24" ' +
@@ -575,6 +583,7 @@ function atualizarServicosUniverso(servicosDaApi) {
             if (!servico || !servico.nome ||
                 servico.ativo === false) return false;
             const chave = normalizarNomeServico(servico.nome);
+            if (SERVICOS_FORA_DO_UNIVERSO.has(chave)) return false;
             if (vistos.has(chave)) return false;
             vistos.add(chave);
             return true;

@@ -323,3 +323,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     .pagina-inicial #servicos .destaque-servico { grid-column: 1; grid-row: 1; }
     .pagina-inicial #servicos .lista-servicos { grid-column: 1; grid-row: 2; }
 }
+
+/* Ajuste Ellen: lista do Universo proporcional à imagem lateral.
+   A grade estica as duas colunas para a mesma altura (a do painel
+   da foto) e os itens da lista dividem essa altura igualmente. */
+.pagina-inicial #servicos .grade-servicos { align-items: stretch; }
+.pagina-inicial #servicos .lista-servicos { display: flex; flex-direction: column; height: 100%; }
+.pagina-inicial #servicos .lista-servicos button { flex: 1 1 0; min-height: 44px; }
+@media (max-width: 900px) {
+    .pagina-inicial #servicos .lista-servicos { height: auto; }
+    .pagina-inicial #servicos .lista-servicos button { flex: none; min-height: 44px; }
+}
