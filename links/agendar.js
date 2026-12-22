@@ -21,7 +21,7 @@ catch(e){sel.innerHTML='<option value="">Selecione</option>';['08:00','09:00','1
 $('aviso-horario').textContent='Não foi possível consultar agora; a loja confirma se o horário está livre.'}}
 function atualizarWhats(){const linhas=['Olá! Quero agendar um cuidado na Dengo de Pata.','Serviço: '+($('servico').value||'-'),'Tutor: '+($('tutor').value||'-'),'Pet: '+($('pet').value||'-'),'Data: '+($('data').value||'-'),'Horário: '+($('horario').value||'-')];
 $('whats').href='https://wa.me/5574981119595?text='+encodeURIComponent(linhas.join('\n'))}
-async function carregar(){try{const c=await api('/api/servicos');servicos=(c.servicos||[]).filter(s=>s.ativo!==false);
+async function carregar(){try{const c=await api('/api/servicos');const ORDEM=['Banho e tosa','Tosa higiênica','Hidratação e estética','Consulta veterinária','Vacinação','Creche/Day Care','Adestramento','Passeio'];const cadastrados=(c.servicos||[]).filter(s=>s.ativo!==false);servicos=ORDEM.map(n=>cadastrados.find(s=>s.nome===n)).filter(Boolean);
 $('servico').innerHTML='<option value="">Selecione o serviço</option>';servicos.forEach(s=>$('servico').add(new Option(s.nome,s.nome)));
 const desejado=new URLSearchParams(location.search).get('servico');if(desejado&&servicos.some(s=>s.nome===desejado))$('servico').value=desejado}catch(e){$('servico').innerHTML='<option value="">Serviços indisponíveis agora</option>'}
 try{const c=await api('/api/veterinarios');vets=(c.veterinarios||[]).filter(v=>v.ativo!==false)}catch(e){}
