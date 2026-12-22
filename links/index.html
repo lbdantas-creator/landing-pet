@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    /* A bio abre em /links e /links/: fixa a base na pasta links/
+       para agendar.html, lojinha.html etc. nunca virarem /agendar.html (404). */
+    (function(){var c=window.location.pathname;var b=c;
+      if(/\/links$/.test(c))b=c+'/';
+      else if(/\/links\/index\.html$/.test(c))b=c.replace(/index\.html$/,'');
+      else if(!/\/links\/$/.test(c))b=c.replace(/[^/]*$/,'');
+      document.write('<base href="'+b+'">');})();
+  </script>
   <title>Dengo de Pata | Links</title>
   <meta name="description" content="Agende um cuidado, conheça a lojinha e o Clube Dengo, fale no WhatsApp e veja como chegar ao Shopping Barra, em Salvador.">
   <link rel="icon" type="image/png" href="../img/favicon.png">
@@ -39,9 +48,28 @@
     .seta{color:var(--terracota);font-size:1.25rem;line-height:1;flex:none}
     .cartao-destaque .seta{color:var(--bege)}
     .rodape{text-align:center;color:var(--verde);font-size:.84rem;padding-top:18px}
+    .clube-overlay{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:16px;overflow-y:auto;background:rgba(53,77,62,.55)}
+    .clube-overlay[hidden]{display:none}
+    .clube-cartao{position:relative;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:#fff;border-radius:18px;padding:28px 24px 22px;color:var(--marrom)}
+    .clube-voltar{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--verde);font-weight:700;font-size:.94rem;padding:0;margin-bottom:14px}
+    .clube-fechar{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:var(--creme);color:var(--verde);font-size:1.1rem;display:grid;place-items:center}
+    .clube-selo{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--bege);color:var(--verde);font-size:.82rem;font-weight:700}
+    .clube-cartao h2{margin:12px 0 6px;font-family:'Barlow Condensed','DM Sans',sans-serif;font-size:2rem;line-height:1.1;color:var(--verde-escuro)}
+    .clube-texto{margin:0 0 18px;line-height:1.5}
+    .clube-campo{margin-bottom:12px}
+    .clube-campo label{display:block;margin-bottom:5px;font-weight:600;font-size:.92rem}
+    .clube-campo input{width:100%;height:46px;padding:0 14px;border:1px solid var(--borda);border-radius:10px;font:inherit;font-size:16px;color:var(--marrom);background:#fff}
+    .clube-campo input:focus{outline:2px solid var(--verde);outline-offset:1px}
+    .clube-aceite{font-size:.85rem;line-height:1.5}
+    .clube-aceite a{color:var(--verde);font-weight:600}
+    .clube-enviar{width:100%;height:50px;margin-top:6px;border:0;border-radius:12px;background:var(--verde);color:#fff;font-weight:700}
+    .clube-enviar:disabled{opacity:.55}
+    .clube-mensagem{margin:14px 0 0;padding:12px;border-radius:10px;background:#f5e6df;color:#8f5743;line-height:1.5;font-size:.92rem;text-align:center}
+    .clube-mensagem.sucesso{background:#e5eddf;color:#435f4e}
+    .clube-alternar{margin:16px 0 0;text-align:center;font-size:.95rem}
+    .clube-alternar button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--verde);text-decoration:underline}
     @media (max-width:360px){.pagina{padding:12px 12px 18px}.cartao{min-height:54px}.logotipo{font-size:2.05rem}.cabecalho{padding:12px 0 16px}}
   </style>
-  <script src="links/links.js" defer></script>
   <script src="links.js" defer></script>
 </head>
 <body>
@@ -74,10 +102,10 @@
         <span class="icone"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></span>
         <span class="rotulo">Lojinha e catálogo</span><span class="seta" aria-hidden="true">›</span>
       </a>
-      <a class="cartao" href="../clube-dengo/clube-dengo.html?entrar=1">
+      <button class="cartao" type="button" id="abrirClube" style="width:100%;text-align:left;font:inherit;cursor:pointer">
         <span class="icone"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 8.8-2-5.3 5.5 2.5 5.5-2.5-2 5.3"/><path d="m9.8 14 1.6 1.6 3-3.2"/></svg></span>
         <span class="rotulo">Clube Dengo</span><span class="seta" aria-hidden="true">›</span>
-      </a>
+      </button>
       <a class="cartao" href="servicos.html">
         <span class="icone"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2.4"/><circle cx="12" cy="5.8" r="2.4"/><circle cx="17" cy="8" r="2.4"/><path d="M12 11c3.2 0 6 2.5 6 5.2 0 2-1.6 3.3-3.6 3.3-1 0-1.6-.4-2.4-.4s-1.4.4-2.4.4c-2 0-3.6-1.3-3.6-3.3C6 13.5 8.8 11 12 11Z"/></svg></span>
         <span class="rotulo">Serviços e preços</span><span class="seta" aria-hidden="true">›</span>
@@ -96,5 +124,18 @@
       <p>Dengo de Pata · Shopping Barra, Salvador</p>
     </footer>
   </main>
+
+  <div class="clube-overlay" id="clubeOverlay" hidden>
+    <div class="clube-cartao" role="dialog" aria-modal="true" aria-labelledby="clubeTitulo">
+      <button class="clube-voltar" type="button" id="clubeVoltar">‹ Voltar para os links</button>
+      <button class="clube-fechar" type="button" id="clubeFechar" aria-label="Fechar e voltar para os links">✕</button>
+      <br><span class="clube-selo">Clube Dengo</span>
+      <h2 id="clubeTitulo">Que bom ter você de volta!</h2>
+      <p class="clube-texto" id="clubeTexto">Entre na sua conta para acompanhar seus pontos, compras e agendamentos.</p>
+      <form id="clubeFormulario" novalidate></form>
+      <p class="clube-mensagem" id="clubeMensagem" role="alert" hidden></p>
+      <p class="clube-alternar" id="clubeAlternar"></p>
+    </div>
+  </div>
 </body>
 </html>
