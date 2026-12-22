@@ -224,3 +224,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pagina-inicial #faq summary { padding: 18px 4px; color: #354d3e; }
 .pagina-inicial #faq details p { padding: 0 4px 20px; color: #493e35; }
 @media (max-width: 900px) { .pagina-inicial #faq .organizacao-faq { grid-template-columns: 1fr; gap: 25px; } }
+
+/* Ajuste Ellen: newsletter mantém verde fechado da foto, formulário mais baixo */
+.pagina-inicial #novidades { background: linear-gradient(125deg, #174f35, #0f3d29); color: #fff8ee; padding-top: 52px; padding-bottom: 52px; }
+.pagina-inicial #novidades .eyebrow, .pagina-inicial #novidades h2 em { color: #d8e5b4; }
+.pagina-inicial #novidades h2 { color: #fff8ee; }
+.pagina-inicial #novidades .conteudo-newsletter p { color: #e6edd9; }
+.pagina-inicial #novidades .formulario-newsletter { padding: 20px; border-radius: 20px; }
+.pagina-inicial #novidades .campos-newsletter { gap: 12px 14px; }
+.pagina-inicial #novidades label { color: #e6edd9; }
+.pagina-inicial #novidades input:not([type=checkbox]), .pagina-inicial #novidades select { min-height: 42px; padding: 9px 12px; border-color: #d8e5b4; border-radius: 10px; background: #fff8ee; color: #174f35; }
+.pagina-inicial #novidades .opcao-newsletter { margin: 12px 0; }
+.pagina-inicial #novidades .botao-principal { width: 100%; background: #d8e5b4; color: #174f35; }
