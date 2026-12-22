@@ -173,7 +173,7 @@ const servicos = [
         orientacao: 'Informe produtos que seu pet já usa e qualquer histórico de reação ou alergia.'
     },
     {
-        nome: 'Atendimento veterinário',
+        nome: 'Consulta veterinária',
         imagem: 'img/atendimento.jpg',
         descricao: 'Avaliação da saúde e orientação para cada fase da vida do pet. Escolha um veterinário disponível e confira a modalidade e o valor da consulta no agendamento.',
         orientacao: 'Descreva o motivo da consulta e informe medicamentos em uso. Em uma emergência, procure atendimento veterinário imediato.'
@@ -191,7 +191,7 @@ const servicos = [
         orientacao: 'Informe o período desejado, alimentação, medicamentos e hábitos. A vacinação atualizada é um requisito.'
     },
     {
-        nome: 'Creche / Day Care',
+        nome: 'Creche/Day Care',
         imagem: 'img/creche.png',
         descricao: 'Companhia, brincadeiras e atividades ao longo do dia, respeitando o ritmo de cada pet. A equipe confirma a disponibilidade e os detalhes de adaptação e permanência.',
         orientacao: 'Conte como seu pet interage com outros animais. Para a creche, a vacinação deve estar atualizada.'
@@ -320,7 +320,8 @@ function mostrarServicoUniverso(indice) {
         const rodape = document.createElement('footer');
         const chaveServico = normalizarNomeServico(servico.nome);
         const ehAtendimento = chaveServico ===
-            'atendimento veterinario';
+            'consulta veterinaria' ||
+            chaveServico === 'atendimento veterinario';
         /* Consulta: o "a partir de" é o menor valor entre os
            veterinários ativos — o mesmo do modal, onde vale o
            valor do veterinário escolhido. Enquanto a lista de
@@ -342,7 +343,7 @@ function mostrarServicoUniverso(indice) {
         /* Condição honesta de cada item fixo, sem prometer
            escolha ou valor que o fluxo não tem. */
         const notasFixos = {
-            'atendimento veterinario': menorVetPainel
+            'consulta veterinaria': menorVetPainel
                 ? 'No agendamento, vale o valor do veterinário ' +
                   'escolhido.'
                 : 'A loja confirma quem vai atender e o valor ' +
@@ -409,7 +410,8 @@ function mostrarServicoUniverso(indice) {
                 /* Nome exato da opção no seletor do agendamento
                    (a caixa de "Creche / Day care" difere do item). */
                 const nomesAgendamento = {
-                    'Creche / Day Care': 'Creche / Day care'
+                    'Consulta veterinária': 'Atendimento veterinário',
+                    'Creche/Day Care': 'Creche / Day care'
                 };
                 abrirJanelaAgendamento(
                     nomesAgendamento[servico.nome] || servico.nome);
@@ -548,97 +550,61 @@ function renderizarListaServicosUniverso() {
     mostrarServicoUniverso(Math.max(indiceValido, 0));
 }
 
-/* Chamado quando GET /api/servicos responde: acrescenta, depois de
-   Rações e acessórios, os serviços ativos sem item fixo, na ordem
-   cadastrada (ordem 0 de cadastro antigo vai para o fim). */
+/* Chamado quando GET /api/servicos responde: a lista mostra
+   primeiro os serviços criados e ativos na Central, na ordem
+   cadastrada e com o nome exato de lá (ex.: "Banho e tosa",
+   "Consulta veterinária", "Creche/Day Care", Passeio), usando
+   foto/descrição/orientação do item fixo correspondente quando
+   houver. Hospedagem, Táxi pet e Rações e acessórios, que não
+   são serviços da API, fecham a lista. Inativar ou excluir na
+   Central tira o serviço daqui também. */
 function atualizarServicosUniverso(servicosDaApi) {
     if (!Array.isArray(servicosDaApi)) return;
 
-    const nomesFixos = new Set(servicos.map(servico =>
-        normalizarNomeServico(servico.nome)));
-    /* Apelidos e serviços já cobertos por um item fixo:
-       Atendimento veterinário é a Consulta veterinária da API.
-       Banho e Tosa avulsos têm item fixo próprio, como todos
-       os serviços: nenhum serviço ativo some da vitrine. */
-    nomesFixos.add('consulta veterinaria');
+    const fixosPorNome = {};
+    servicos.forEach(servico => {
+        fixosPorNome[normalizarNomeServico(servico.nome)] = servico;
+    });
+    /* Nome antigo do item fixo da consulta. */
+    fixosPorNome['atendimento veterinario'] =
+        fixosPorNome['consulta veterinaria'];
 
-    const nomesNovosVistos = new Set();
-    const novos = servicosDaApi
+    const vistos = new Set();
+    const criados = servicosDaApi
         .filter(servico => {
             if (!servico || !servico.nome ||
                 servico.ativo === false) return false;
             const chave = normalizarNomeServico(servico.nome);
-            if (nomesFixos.has(chave) ||
-                nomesNovosVistos.has(chave)) return false;
-            nomesNovosVistos.add(chave);
+            if (vistos.has(chave)) return false;
+            vistos.add(chave);
             return true;
         })
-        /* Serviço novo depois dos fixos; Passeio fecha a lista. */
         .sort((a, b) =>
-            (normalizarNomeServico(a.nome) === 'passeio') -
-                (normalizarNomeServico(b.nome) === 'passeio') ||
             ((Number(a.ordem) || 0) === 0) -
                 ((Number(b.ordem) || 0) === 0) ||
             (Number(a.ordem) || 0) - (Number(b.ordem) || 0) ||
             (Number(a.id) || 0) - (Number(b.id) || 0))
-        .map(servico => ({ ...servico, fixo: false }));
-
-    /* Serviço da Central com o nome de um item fixo e foto
-       válida troca a foto ilustrativa do item fixo pela foto
-       da loja (editar um serviço existente também vale). */
-    const fotosFixos = {};
-    servicosDaApi.forEach(servico => {
-        if (!servico || !servico.nome || servico.ativo === false) return;
-        const foto = imagemServicoValida(servico.imagem_url);
-        if (!foto) return;
-        let chave = normalizarNomeServico(servico.nome);
-        if (chave === 'consulta veterinaria') {
-            chave = normalizarNomeServico('Atendimento veterinário');
-        }
-        fotosFixos[chave] = foto;
-    });
-
-    /* Serviço da Central com o nome de um item fixo também
-       empresta o preço cadastrado ao painel desse item
-       (Atendimento veterinário = Consulta veterinária). */
-    const apiPorNomeFixo = {};
-    servicosDaApi.forEach(servico => {
-        if (!servico || !servico.nome || servico.ativo === false) return;
-        let chave = normalizarNomeServico(servico.nome);
-        if (chave === 'consulta veterinaria') {
-            chave = normalizarNomeServico('Atendimento veterinário');
-        }
-        apiPorNomeFixo[chave] = servico;
-    });
-
-    /* Item fixo que corresponde a um serviço da Central só
-       fica no Universo se o serviço estiver na lista pública
-       (ativos): inativar ou excluir na Central tira o item
-       daqui também. Hospedagem, Táxi pet e Rações e
-       acessórios não são serviços agendáveis da API (fluxo
-       direto/loja), então continuam. Sem resposta da API,
-       esta função nem é chamada e ficam os fixos. */
-    const fixosSemServicoApi = new Set([
-        'hospedagem', 'taxi pet', 'racoes e acessorios'
-    ]);
-    servicosUniverso = [
-        ...servicos
-            .filter(servico => {
-                const chave = normalizarNomeServico(servico.nome);
-                return fixosSemServicoApi.has(chave) ||
-                    Boolean(apiPorNomeFixo[chave]);
-            })
-            .map(servico => ({
-                ...servico,
+        .map(servicoApi => {
+            const fixo = fixosPorNome[
+                normalizarNomeServico(servicoApi.nome)];
+            if (!fixo) return { ...servicoApi, fixo: false };
+            return {
+                ...fixo,
+                nome: servicoApi.nome,
                 fixo: true,
-                api: apiPorNomeFixo[
-                    normalizarNomeServico(servico.nome)] || null,
-                imagem: fotosFixos[
-                    normalizarNomeServico(servico.nome)] ||
-                    servico.imagem
-            })),
-        ...novos
-    ];
+                api: servicoApi,
+                imagem: imagemServicoValida(servicoApi.imagem_url) ||
+                    fixo.imagem
+            };
+        });
+
+    const extras = servicos
+        .filter(servico => [
+            'hospedagem', 'taxi pet', 'racoes e acessorios'
+        ].includes(normalizarNomeServico(servico.nome)))
+        .map(servico => ({ ...servico, fixo: true, api: null }));
+
+    servicosUniverso = [...criados, ...extras];
     renderizarListaServicosUniverso();
 }
 
