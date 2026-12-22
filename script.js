@@ -1365,15 +1365,15 @@ function renderizarTabelaPrecos() {
             ? menorValorVeterinarioCentavos() : null;
         const veterinariosCarregandoTabela = ehConsulta &&
             veterinariosApi === null;
-        if (ehConsulta) {
-            const nota = document.createElement('small');
-            nota.textContent = menorVet
+        /* Nota da consulta fica ao lado do valor, depois dele,
+           na mesma linha da tabela (pedido da Ellen). */
+        const notaConsulta = ehConsulta
+            ? (menorVet
                 ? ' (valor conforme o veterinário escolhido)'
                 : veterinariosCarregandoTabela
                     ? ' (carregando os veterinários)'
-                    : ' (a loja confirma quem vai atender)';
-            nome.appendChild(nota);
-        }
+                    : ' (a loja confirma quem vai atender)')
+            : '';
         linha.appendChild(nome);
 
         let fixo = formatarPrecoServico(servico.preco_fixo_centavos, servico);
@@ -1386,6 +1386,11 @@ function renderizarTabelaPrecos() {
             const celula = document.createElement('td');
             celula.colSpan = 3;
             celula.textContent = fixo;
+            if (notaConsulta) {
+                const nota = document.createElement('small');
+                nota.textContent = notaConsulta;
+                celula.appendChild(nota);
+            }
             linha.appendChild(celula);
         } else {
             Object.keys(CAMPOS_PRECO_PORTE).forEach(chave => {
