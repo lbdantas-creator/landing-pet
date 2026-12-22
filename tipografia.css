@@ -200,7 +200,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* Ajuste Ellen: cores originais dela e Clube como o antigo, medalha Premium profissional */
 .pagina-inicial #clube-dengo { background: #f8f5ed; padding: 56px 7% 64px; }
-.pagina-inicial #clube-dengo .clube-visual, .pagina-inicial #clube-dengo .clube-onda { display: none; }
+.pagina-inicial #clube-dengo .clube-visual { display: none; }
 .pagina-inicial #clube-dengo .apresentacao-planos { width: auto; max-width: 720px; min-height: 0; margin-bottom: 24px; }
 .pagina-inicial #clube-dengo .planos-clube { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
 .pagina-inicial #clube-dengo .plano-card { min-height: 0; padding: 24px; border: 1px solid #d8d2c5; border-radius: 20px; box-shadow: none; }
@@ -235,3 +235,27 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pagina-inicial #novidades input:not([type=checkbox]), .pagina-inicial #novidades select { min-height: 42px; padding: 9px 12px; border-color: #d8e5b4; border-radius: 10px; background: #fff8ee; color: #174f35; }
 .pagina-inicial #novidades .opcao-newsletter { margin: 12px 0; }
 .pagina-inicial #novidades .botao-principal { width: 100%; background: #d8e5b4; color: #174f35; }
+
+/* Ajuste Ellen: sem ondas decorativas, fundos limpos */
+.pagina-inicial #sobre.about { padding-bottom: 64px; }
+.pagina-inicial #loja { padding-bottom: 64px; }
+.pagina-inicial .faixa-diferenciais { border-radius: 0; }
+
+/* Ajuste Ellen: Universo de cuidados na estrutura original, itens compactos */
+.pagina-inicial #servicos { display: block; padding: 56px 7% 64px; background: #eee9df; }
+.pagina-inicial #servicos .cabecalho-secao { display: flex; justify-content: space-between; align-items: end; gap: 50px; margin-bottom: 32px; }
+.pagina-inicial #servicos .cabecalho-secao p { max-width: 340px; margin: 0; }
+.pagina-inicial #servicos .grade-servicos { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.pagina-inicial #servicos .lista-servicos { display: flex; flex-direction: column; justify-content: flex-start; gap: 0; height: auto; }
+.pagina-inicial #servicos .lista-servicos button { min-height: 44px; height: auto; padding: 9px 10px; gap: 14px; border: none; border-bottom: 1px solid #bcb7a8; border-radius: 0; background: transparent; box-shadow: none; font-size: 15px; text-align: left; }
+.pagina-inicial #servicos .lista-servicos button:hover { background: transparent; color: #465f4e; }
+.pagina-inicial #servicos .lista-servicos button.ativo { background: #dce3d680; color: #465f4e; }
+.pagina-inicial #servicos .numero-item { font-size: 9px; color: #817c6c; }
+.pagina-inicial #servicos .seta-servico { margin-left: auto; flex-basis: 24px; height: 24px; background: transparent; }
+.pagina-inicial #servicos .destaque-servico { margin: 0; }
+.pagina-inicial #servicos .destaque-servico img { height: 420px; }
+@media (max-width: 900px) {
+    .pagina-inicial #servicos .cabecalho-secao { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .pagina-inicial #servicos .grade-servicos { grid-template-columns: 1fr; gap: 24px; }
+    .pagina-inicial #servicos .destaque-servico img { height: 300px; }
+}

@@ -18,7 +18,6 @@
     isolation: isolate;
 }
 .inicio-icone { width: 22px; height: 22px; flex-shrink: 0; }
-.inicio-onda { position: absolute; bottom: -1px; left: 0; width: 100%; height: 100px; z-index: 2; pointer-events: none; }
 @media (min-width: 901px) {
 }
 @media (min-width: 1600px) {
@@ -28,7 +27,6 @@
 @media (max-width: 900px) {
 }
 @media (max-width: 700px) {
-    .inicio-onda { height: 50px; }
 }
 
 /* Links do cabeçalho com maior legibilidade. */
@@ -144,9 +142,6 @@
 #sobre .about-botao > svg { width: 22px; height: 22px; flex-shrink: 0; }
 #sobre .about-botao:hover { background: #354d3e; box-shadow: 0 6px 16px #1b3f2b18; }
 #sobre .about-botao:focus-visible { outline: 3px solid #b77d5b; outline-offset: 5px; }
-#sobre .about-onda { position: absolute; width: 100%; left: 0; pointer-events: none; z-index: 0; }
-#sobre .about-onda--topo { top: -1px; height: 90px; }
-#sobre .about-onda--base { bottom: -1px; height: 110px; }
 @media (max-width: 900px) {
     #sobre.about { padding: 70px 6% 95px; }
     #sobre .about-grid { grid-template-columns: .9fr 1.1fr; gap: 28px; }
@@ -170,8 +165,6 @@
     #sobre .about-valores li { font-size: 13px; gap: 12px; }
     #sobre .about-valores__icone { flex-basis: 40px; }
     #sobre .about-botao { width: 100%; justify-content: space-between; padding: 14px 19px; }
-    #sobre .about-onda--topo { height: 40px; }
-    #sobre .about-onda--base { height: 65px; }
 }
 
 /* Nossos serviços: seleção em cartões e painel de cuidado. */
@@ -201,7 +194,6 @@
 #servicos .botao-redondo { align-self: center; background: #465f4e; color: #f8f5ed; }
 #servicos .imagem-servico-novo { border-radius: 40px 40px 35% 12%; background: #eeeade; min-height: 300px; }
 #servicos button:focus-visible, #servicos a:focus-visible { outline: 3px solid #b77d5b; outline-offset: 3px; }
-#servicos .servicos-onda { position: absolute; bottom: -1px; left: 0; width: 100%; height: 60px; pointer-events: none; z-index: -1; }
 @media (min-width: 1600px) { #servicos { padding-right: max(7%, calc((100vw - 1540px) / 2)); padding-left: max(7%, calc((100vw - 1540px) / 2)); } }
 @media (max-width: 1000px) { #servicos { padding: 60px 5% 85px; column-gap: 28px; } #servicos .servico-nome {} #servicos .servico-icone { flex-basis: 28px; } #servicos .lista-servicos button { gap: 10px; padding: 12px; } }
 @media (max-width: 768px) {
@@ -252,7 +244,6 @@
 #loja .estado-produtos { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: #465f4e; }
 #loja .grade-produtos:empty { display: none; }
 #loja .mensagem-carrinho:empty { display: none; }
-#loja .loja-onda { position: absolute; bottom: -1px; left: 0; width: 100%; height: 65px; z-index: -1; pointer-events: none; }
 #loja .filtro:focus-visible { outline: 3px solid #b77d5b; outline-offset: 3px; }
 @media (max-width: 1050px) {
     .faixa-diferenciais .lista-diferenciais > span { gap: 10px; padding: 0 12px; font-size: 11px; }
@@ -341,9 +332,6 @@
 #clube-dengo .clube-selo-premium { position: absolute; top: -32px; right: 24px; width: 72px; height: 86px; z-index: 2; transform: rotate(10deg); filter: drop-shadow(0 4px 4px #00241630); }
 #clube-dengo .clube-selo-premium svg { display: block; width: 100%; height: 100%; }
 #clube-dengo .observacao-clube { position: relative; z-index: 1; max-width: 1360px; margin: 25px auto 0; padding: 18px 22px; border: 1px solid #eeeade; border-radius: 16px; background: #eeeade; color: #465f4e; font-size: 12px; line-height: 1.8; }
-#clube-dengo .clube-onda { position: absolute; left: 0; width: 100%; pointer-events: none; z-index: 0; }
-#clube-dengo .clube-onda--topo { top: -1px; height: 100px; }
-#clube-dengo .clube-onda--base { bottom: -1px; height: 75px; }
 @media (min-width: 1600px) { #clube-dengo { padding-left: max(7%, calc((100vw - 1360px) / 2)); padding-right: max(7%, calc((100vw - 1360px) / 2)); } }
 @media (max-width: 1000px) {
     #clube-dengo { padding: 58px 5% 95px; }
@@ -365,7 +353,6 @@
     #clube-dengo .plano-botao { font-size: 13px; }
     #clube-dengo .clube-selo-premium { width: 62px; height: 74px; top: -25px; right: 16px; }
     #clube-dengo .observacao-clube { padding: 16px; font-size: 11px; }
-    #clube-dengo .clube-onda--topo { height: 45px; }
 }
 /* Atalhos sem imagens: fonte, tamanho e posição originais; só as cores do design novo */
 .dengo-atalhos { background: #f8f5ed; }

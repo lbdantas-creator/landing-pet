@@ -515,34 +515,20 @@ function renderizarListaServicosUniverso() {
         botao.className = 'item-servico';
         botao.setAttribute('aria-pressed', 'false');
 
-        const apresentacao = apresentacaoServico(servico.nome);
-        const miniatura = document.createElement('img');
-        miniatura.className = 'servico-miniatura';
-        miniatura.src = imagemServicoValida(servico.imagem_url) ||
-            servico.imagem || 'img/carinho-dengo.png';
-        miniatura.alt = '';
-        miniatura.loading = 'lazy';
-        const icone = document.createElement('span');
-        icone.className = 'servico-icone';
-        icone.setAttribute('aria-hidden', 'true');
-        icone.innerHTML = apresentacao.icone;
-        const textos = document.createElement('span');
-        textos.className = 'servico-textos';
+        const numero = document.createElement('span');
+        numero.className = 'numero-item';
+        numero.textContent = String(indice + 1).padStart(2, '0');
 
         const nome = document.createElement('span');
         nome.textContent = servico.nome;
         nome.className = 'servico-nome';
-        const chamada = document.createElement('span');
-        chamada.className = 'servico-chamada';
-        chamada.textContent = apresentacao.texto;
-        textos.append(nome, chamada);
 
         const seta = document.createElement('span');
         seta.className = 'seta-servico';
         seta.setAttribute('aria-hidden', 'true');
         seta.innerHTML = SETA_SERVICO_SVG;
 
-        botao.append(miniatura, icone, textos, seta);
+        botao.append(numero, document.createTextNode(' '), nome, seta);
         botao.addEventListener('click', () => {
             mostrarServicoUniverso(indice);
             /* No celular a lista fica acima do painel: rola o
