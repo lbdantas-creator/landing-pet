@@ -143,54 +143,76 @@ if (header && botaoMenuMovel && navegacaoPrincipal) {
 /* Lista de serviços da Dengo de Pata */
 const servicos = [
     {
+        nome: 'Banho',
+        imagem: 'img/banho.jpg',
+        descricao: 'Banho cuidadoso para manter a pelagem limpa, saudável e confortável, respeitando as características de cada pet.',
+        orientacao: 'Informe alergias e sensibilidades da pele nas observações.'
+    },
+    {
+        nome: 'Tosa',
+        imagem: 'img/tosa.jpg',
+        descricao: 'Tosa para deixar seu pet confortável e bem cuidado, com o acabamento combinado com a equipe.',
+        orientacao: 'Conte sua preferência de tosa e informe sensibilidades da pele.'
+    },
+    {
         nome: 'Banho e tosa',
         imagem: 'img/banho.jpg',
-        descricao: 'Banho cuidadoso e tosa para manter a pelagem limpa, saudável e confortável, sempre respeitando as características de cada pet.'
+        descricao: 'Limpeza da pelagem e tosa para deixar seu pet confortável e bem cuidado. O tipo de acabamento deve ser combinado com a equipe, considerando a raça, o porte, a pelagem e as necessidades do animal.',
+        orientacao: 'Informe alergias, sensibilidades da pele e preferências de tosa nas observações.'
     },
     {
         nome: 'Tosa higiênica',
         imagem: 'img/tosa.jpg',
-        descricao: 'Aparos delicados nas regiões que precisam de cuidados especiais, contribuindo para a higiene e o conforto do seu pet.'
+        descricao: 'Aparos nas regiões que precisam de atenção à higiene, respeitando a anatomia e a sensibilidade do pet. Um cuidado para facilitar a rotina e manter o conforto entre os banhos.',
+        orientacao: 'Converse com a equipe sobre as áreas que precisam de cuidado e possíveis sensibilidades.'
     },
     {
         nome: 'Hidratação e estética',
         imagem: 'img/hidratacao-e-estetica.jpg',
-        descricao: 'Cuidados estéticos e hidratação da pelagem para ajudar a manter os pelos macios, brilhantes e bem cuidados.'
+        descricao: 'Cuidados voltados à aparência e à manutenção da pelagem, com foco em maciez, brilho e conforto. A equipe orienta sobre o cuidado adequado ao tipo e à condição dos pelos.',
+        orientacao: 'Informe produtos que seu pet já usa e qualquer histórico de reação ou alergia.'
     },
     {
-        nome: 'Atendimento veterinário',
+        nome: 'Consulta veterinária',
         imagem: 'img/atendimento.jpg',
-        descricao: 'Atenção à saúde do seu pet com avaliação e orientação veterinária, considerando as necessidades de cada fase da vida.'
+        descricao: 'Avaliação da saúde e orientação para cada fase da vida do pet. Escolha um veterinário disponível e confira a modalidade e o valor da consulta no agendamento.',
+        orientacao: 'Descreva o motivo da consulta e informe medicamentos em uso. Em uma emergência, procure atendimento veterinário imediato.'
     },
     {
         nome: 'Vacinação',
         imagem: 'img/vacina.jpg',
-        descricao: 'Acompanhamento do calendário de vacinação e orientações para manter a prevenção e a proteção do seu companheiro em dia.'
+        descricao: 'Cuidado preventivo para acompanhar o calendário de vacinação. A equipe confirma a disponibilidade, as orientações e o profissional responsável pela aplicação.',
+        orientacao: 'Tenha a carteira de vacinação em mãos e confirme com a equipe a vacina indicada e as condições do atendimento.'
     },
     {
         nome: 'Hospedagem',
         imagem: 'img/hospedagem.png',
-        descricao: 'Um espaço preparado para receber seu pet durante sua ausência, com atenção à rotina, ao conforto e ao bem-estar.'
+        descricao: 'Uma opção de cuidado durante sua ausência, com atenção ao descanso e à rotina do pet. Datas, permanência e disponibilidade são combinadas diretamente com a loja.',
+        orientacao: 'Informe o período desejado, alimentação, medicamentos e hábitos. A vacinação atualizada é um requisito.'
     },
     {
-        nome: 'Creche / Day Care',
+        nome: 'Creche/Day Care',
         imagem: 'img/creche.png',
-        descricao: 'Momentos de brincadeira, interação e atividades ao longo do dia, respeitando o ritmo e as necessidades de cada animal.'
+        descricao: 'Companhia, brincadeiras e atividades ao longo do dia, respeitando o ritmo de cada pet. A equipe confirma a disponibilidade e os detalhes de adaptação e permanência.',
+        orientacao: 'Conte como seu pet interage com outros animais. Para a creche, a vacinação deve estar atualizada.'
     },
     {
         nome: 'Adestramento',
         imagem: 'img/adestramento.png',
-        descricao: 'Orientação e atividades de aprendizagem que ajudam a desenvolver bons hábitos e fortalecer a comunicação entre pet e família.'
+        descricao: 'Orientação para desenvolver bons hábitos e melhorar a comunicação entre pet e família. O acompanhamento considera a rotina, a fase de vida e o comportamento do animal.',
+        orientacao: 'Descreva o que você gostaria de trabalhar e combine com a equipe o formato e a disponibilidade.'
     },
     {
         nome: 'Táxi pet',
         imagem: 'img/taxi.png',
-        descricao: 'Transporte do seu pet com cuidado e atenção, facilitando o deslocamento para os serviços e compromissos combinados.'
+        descricao: 'Transporte para facilitar o deslocamento do seu pet. Informe origem e destino para consultar o trajeto e a estimativa de valor; a loja confirma a disponibilidade após a solicitação.',
+        orientacao: 'Escolha ida ou ida e volta e confira os endereços. Informe necessidades de transporte e acompanhamento.'
     },
     {
         nome: 'Rações e acessórios',
         imagem: 'img/racao.png',
-        descricao: 'Uma seleção de produtos para a rotina do seu pet, incluindo alimentação, brinquedos e acessórios.'
+        descricao: 'Alimentação, brinquedos, acessórios e itens de higiene para a rotina do seu pet. Explore as categorias da lojinha e confira preço, tamanho e disponibilidade de cada produto.',
+        orientacao: 'Consulte a equipe se precisar de ajuda para escolher. O pagamento acontece depois da confirmação do pedido.'
     }
 ];
 
@@ -204,12 +226,20 @@ console.log('Destaque do serviço:', destaqueServico);
 console.log('Quantidade de serviços:', servicos.length);
 
 /* Exibição dos serviços do Universo de cuidados.
-   Os dez itens fixos acima terminam em "Rações e acessórios".
+   Os itens fixos acima terminam em "Rações e acessórios".
    Serviço ativo cadastrado pela dona na Central que ainda não tem
    item fixo entra depois deles, na ordem cadastrada — assim, o
    serviço novo aparece por último, abaixo de Rações e acessórios.
    Sem resposta da API, ficam só os fixos: nenhum serviço inventado. */
-let servicosUniverso = servicos.map(servico => ({ ...servico, fixo: true }));
+/* Banho e Tosa separados não aparecem na lista do Universo
+   (pedido da Ellen): a lista começa por Banho e tosa. Eles
+   continuam existindo na Central e no agendamento; o filtro
+   é só da exibição desta seção. */
+const SERVICOS_FORA_DO_UNIVERSO = new Set(['banho', 'tosa']);
+let servicosUniverso = servicos
+    .filter(servico => !SERVICOS_FORA_DO_UNIVERSO.has(
+        normalizarNomeServico(servico.nome)))
+    .map(servico => ({ ...servico, fixo: true }));
 let servicoSelecionadoUniverso = 0;
 
 const SETA_SERVICO_SVG = '<svg class="icone-svg" viewBox="0 0 24 24" ' +
@@ -286,11 +316,20 @@ function mostrarServicoUniverso(indice) {
         const descricao = document.createElement('p');
         descricao.textContent = servico.descricao;
         corpo.appendChild(descricao);
+        if (servico.orientacao) {
+            const orientacao = document.createElement('p');
+            orientacao.className = 'servico-orientacao';
+            const rotulo = document.createElement('strong');
+            rotulo.textContent = 'Antes de agendar';
+            orientacao.append(rotulo, document.createTextNode(servico.orientacao));
+            corpo.appendChild(orientacao);
+        }
 
         const rodape = document.createElement('footer');
         const chaveServico = normalizarNomeServico(servico.nome);
         const ehAtendimento = chaveServico ===
-            'atendimento veterinario';
+            'consulta veterinaria' ||
+            chaveServico === 'atendimento veterinario';
         /* Consulta: o "a partir de" é o menor valor entre os
            veterinários ativos — o mesmo do modal, onde vale o
            valor do veterinário escolhido. Enquanto a lista de
@@ -312,7 +351,7 @@ function mostrarServicoUniverso(indice) {
         /* Condição honesta de cada item fixo, sem prometer
            escolha ou valor que o fluxo não tem. */
         const notasFixos = {
-            'atendimento veterinario': menorVetPainel
+            'consulta veterinaria': menorVetPainel
                 ? 'No agendamento, vale o valor do veterinário ' +
                   'escolhido.'
                 : 'A loja confirma quem vai atender e o valor ' +
@@ -373,13 +412,14 @@ function mostrarServicoUniverso(indice) {
             const agendar = document.createElement('button');
             agendar.type = 'button';
             agendar.className = 'botao-agendar-servico-novo';
-            agendar.textContent = 'Agendar';
+            agendar.textContent = 'Agendar ' + servico.nome.toLocaleLowerCase('pt-BR');
             agendar.setAttribute('aria-label', 'Agendar ' + servico.nome);
             agendar.addEventListener('click', () => {
                 /* Nome exato da opção no seletor do agendamento
                    (a caixa de "Creche / Day care" difere do item). */
                 const nomesAgendamento = {
-                    'Creche / Day Care': 'Creche / Day care'
+                    'Consulta veterinária': 'Atendimento veterinário',
+                    'Creche/Day Care': 'Creche / Day care'
                 };
                 abrirJanelaAgendamento(
                     nomesAgendamento[servico.nome] || servico.nome);
@@ -441,7 +481,7 @@ function mostrarServicoUniverso(indice) {
     const agendar = document.createElement('button');
     agendar.type = 'button';
     agendar.className = 'botao-agendar-servico-novo';
-    agendar.textContent = 'Agendar';
+    agendar.textContent = 'Agendar ' + servico.nome.toLocaleLowerCase('pt-BR');
     agendar.setAttribute('aria-label', 'Agendar ' + servico.nome);
     agendar.addEventListener('click', () => {
         abrirJanelaAgendamento(servico.nome);
@@ -450,6 +490,29 @@ function mostrarServicoUniverso(indice) {
 
     corpo.appendChild(rodape);
     destaqueServico.appendChild(corpo);
+}
+
+/* Ícones e chamadas curtas dos serviços; nomes e valores continuam vindo
+   das fontes existentes. Serviços novos recebem o ícone da marca. */
+function apresentacaoServico(nome) {
+    const opcoes = {
+        'banho': ['M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-3ZM6 12V5a2 2 0 0 1 4 0M6 22v-2m12 2v-2', 'Pelagem limpa e muito conforto.'],
+        'tosa': ['m4 18 12-12 4 4L8 22Zm2-2 4 4m-1-7 4 4', 'Acabamento com calma e carinho.'],
+        'consulta veterinaria': ['M5 3v6a5 5 0 0 0 10 0V3M3 3h4m6 0h4M10 14v3a4 4 0 0 0 8 0v-3m0-6a3 3 0 1 0 0 6 3 3 0 0 0 0-6', 'Atenção à saúde em cada fase da vida.'],
+        'passeio': ['M4 20c4-1 5-5 8-5s4 3 8 2M7 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 1a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z', 'Um passeio com cuidado e alegria.'],
+        'banho e tosa': ['M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-3ZM6 12V5a2 2 0 0 1 4 0M6 22v-2m12 2v-2M14 5v2m4 0v2', 'Higiene, conforto e muito carinho.'],
+        'tosa higienica': ['M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Zm0 5v8m-4-4h8', 'Mais higiene e conforto no dia a dia.'],
+        'hidratacao e estetica': ['m4 18 12-12 4 4L8 22Zm2-2 4 4m-1-7 4 4m-1-7 4 4m-1-7 4 4', 'Pelagem macia, saudável e bem cuidada.'],
+        'atendimento veterinario': ['M5 3v6a5 5 0 0 0 10 0V3M3 3h4m6 0h4M10 14v3a4 4 0 0 0 8 0v-3m0-6a3 3 0 1 0 0 6 3 3 0 0 0 0-6', 'Atenção à saúde em cada fase da vida.'],
+        'vacinacao': ['m4 20 3-3m-1-3 8-8 4 4-8 8-4-4Zm7-10 7 7m-2-9 4 4m-4-1-2 2M9 11l4 4', 'Prevenção e proteção para seu pet.'],
+        'hospedagem': ['m3 11 9-8 9 8M5 10v11h14V10M9 16h6v5', 'Uma segunda casa, segura e acolhedora.'],
+        'creche day care': ['M4 5h16v14H4ZM8 2v6m8-6v6M4 10h16m-8 3v3m-3-3v3m6-3v3', 'Brincadeiras, companhia e cuidado diário.'],
+        'adestramento': ['M3 8h3v8H3Zm15 0h3v8h-3ZM6 12h12M8 6v12m8-12v12', 'Bons hábitos e conexão com a família.'],
+        'taxi pet': ['m3 10 2-6h14l2 6v9h-3v-3H6v3H3v-9Zm0 0h18M6 13h2m8 0h2', 'Cuidado também no caminho.'],
+        'racoes e acessorios': ['M4 7h16l1 14H3L4 7Zm4 0V5a4 4 0 0 1 8 0v2', 'Escolhas especiais para a rotina.']
+    };
+    const item = opcoes[normalizarNomeServico(nome)];
+    return item ? { icone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + item[0] + '"/></svg>', texto: item[1] } : { icone: PATA_SERVICO_SVG, texto: 'Um cuidado especial para o seu pet.' };
 }
 
 function renderizarListaServicosUniverso() {
@@ -468,6 +531,7 @@ function renderizarListaServicosUniverso() {
 
         const nome = document.createElement('span');
         nome.textContent = servico.nome;
+        nome.className = 'servico-nome';
 
         const seta = document.createElement('span');
         seta.className = 'seta-servico';
@@ -494,99 +558,62 @@ function renderizarListaServicosUniverso() {
     mostrarServicoUniverso(Math.max(indiceValido, 0));
 }
 
-/* Chamado quando GET /api/servicos responde: acrescenta, depois de
-   Rações e acessórios, os serviços ativos sem item fixo, na ordem
-   cadastrada (ordem 0 de cadastro antigo vai para o fim). */
+/* Chamado quando GET /api/servicos responde: a lista mostra
+   primeiro os serviços criados e ativos na Central, na ordem
+   cadastrada e com o nome exato de lá (ex.: "Banho e tosa",
+   "Consulta veterinária", "Creche/Day Care", Passeio), usando
+   foto/descrição/orientação do item fixo correspondente quando
+   houver. Hospedagem, Táxi pet e Rações e acessórios, que não
+   são serviços da API, fecham a lista. Inativar ou excluir na
+   Central tira o serviço daqui também. */
 function atualizarServicosUniverso(servicosDaApi) {
     if (!Array.isArray(servicosDaApi)) return;
 
-    const nomesFixos = new Set(servicos.map(servico =>
-        normalizarNomeServico(servico.nome)));
-    /* Apelidos e serviços já cobertos por um item fixo:
-       Atendimento veterinário é a Consulta veterinária da API,
-       e Banho/Tosa avulsos já estão no item fixo "Banho e
-       tosa" — não entram de novo como serviço dinâmico. */
-    nomesFixos.add('consulta veterinaria');
-    nomesFixos.add('banho');
-    nomesFixos.add('tosa');
+    const fixosPorNome = {};
+    servicos.forEach(servico => {
+        fixosPorNome[normalizarNomeServico(servico.nome)] = servico;
+    });
+    /* Nome antigo do item fixo da consulta. */
+    fixosPorNome['atendimento veterinario'] =
+        fixosPorNome['consulta veterinaria'];
 
-    const nomesNovosVistos = new Set();
-    const novos = servicosDaApi
+    const vistos = new Set();
+    const criados = servicosDaApi
         .filter(servico => {
             if (!servico || !servico.nome ||
                 servico.ativo === false) return false;
             const chave = normalizarNomeServico(servico.nome);
-            if (nomesFixos.has(chave) ||
-                nomesNovosVistos.has(chave)) return false;
-            nomesNovosVistos.add(chave);
+            if (SERVICOS_FORA_DO_UNIVERSO.has(chave)) return false;
+            if (vistos.has(chave)) return false;
+            vistos.add(chave);
             return true;
         })
-        /* Serviço novo depois dos fixos; Passeio fecha a lista. */
         .sort((a, b) =>
-            (normalizarNomeServico(a.nome) === 'passeio') -
-                (normalizarNomeServico(b.nome) === 'passeio') ||
             ((Number(a.ordem) || 0) === 0) -
                 ((Number(b.ordem) || 0) === 0) ||
             (Number(a.ordem) || 0) - (Number(b.ordem) || 0) ||
             (Number(a.id) || 0) - (Number(b.id) || 0))
-        .map(servico => ({ ...servico, fixo: false }));
-
-    /* Serviço da Central com o nome de um item fixo e foto
-       válida troca a foto ilustrativa do item fixo pela foto
-       da loja (editar um serviço existente também vale). */
-    const fotosFixos = {};
-    servicosDaApi.forEach(servico => {
-        if (!servico || !servico.nome || servico.ativo === false) return;
-        const foto = imagemServicoValida(servico.imagem_url);
-        if (!foto) return;
-        let chave = normalizarNomeServico(servico.nome);
-        if (chave === 'consulta veterinaria') {
-            chave = normalizarNomeServico('Atendimento veterinário');
-        }
-        fotosFixos[chave] = foto;
-    });
-
-    /* Serviço da Central com o nome de um item fixo também
-       empresta o preço cadastrado ao painel desse item
-       (Atendimento veterinário = Consulta veterinária). */
-    const apiPorNomeFixo = {};
-    servicosDaApi.forEach(servico => {
-        if (!servico || !servico.nome || servico.ativo === false) return;
-        let chave = normalizarNomeServico(servico.nome);
-        if (chave === 'consulta veterinaria') {
-            chave = normalizarNomeServico('Atendimento veterinário');
-        }
-        apiPorNomeFixo[chave] = servico;
-    });
-
-    /* Item fixo que corresponde a um serviço da Central só
-       fica no Universo se o serviço estiver na lista pública
-       (ativos): inativar ou excluir na Central tira o item
-       daqui também. Hospedagem, Táxi pet e Rações e
-       acessórios não são serviços agendáveis da API (fluxo
-       direto/loja), então continuam. Sem resposta da API,
-       esta função nem é chamada e ficam os fixos. */
-    const fixosSemServicoApi = new Set([
-        'hospedagem', 'taxi pet', 'racoes e acessorios'
-    ]);
-    servicosUniverso = [
-        ...servicos
-            .filter(servico => {
-                const chave = normalizarNomeServico(servico.nome);
-                return fixosSemServicoApi.has(chave) ||
-                    Boolean(apiPorNomeFixo[chave]);
-            })
-            .map(servico => ({
-                ...servico,
+        .map(servicoApi => {
+            const fixo = fixosPorNome[
+                normalizarNomeServico(servicoApi.nome)];
+            if (!fixo) return { ...servicoApi, fixo: false };
+            return {
+                ...fixo,
+                nome: servicoApi.nome,
                 fixo: true,
-                api: apiPorNomeFixo[
-                    normalizarNomeServico(servico.nome)] || null,
-                imagem: fotosFixos[
-                    normalizarNomeServico(servico.nome)] ||
-                    servico.imagem
-            })),
-        ...novos
-    ];
+                api: servicoApi,
+                imagem: imagemServicoValida(servicoApi.imagem_url) ||
+                    fixo.imagem
+            };
+        });
+
+    const extras = servicos
+        .filter(servico => [
+            'hospedagem', 'taxi pet', 'racoes e acessorios'
+        ].includes(normalizarNomeServico(servico.nome)))
+        .map(servico => ({ ...servico, fixo: true, api: null }));
+
+    servicosUniverso = [...criados, ...extras];
     renderizarListaServicosUniverso();
 }
 
@@ -614,6 +641,7 @@ const botaoLimpar = document.querySelector('#limpar-filtros');
 /* Estado dos filtros */
 let categoriaSelecionada = 'todos';
 let textoBusca = '';
+let catalogoDisponivel = false;
 
 /* Cria elemento com texto seguro, sem innerHTML com dado da API. */
 function criarElementoLoja(tag, classe, texto) {
@@ -764,6 +792,7 @@ function produtoNoGrupoLoja(produto, grupo) {
 
 /* Aplica os filtros e a pesquisa */
 function filtrarProdutos() {
+    if (!catalogoDisponivel) return;
     const busca = textoBusca.trim().toLowerCase();
     const resultados = produtos.filter(produto => {
         const correspondeCategoria =
@@ -792,11 +821,13 @@ async function carregarProdutosLoja() {
         if (!resposta.ok) {
             throw new Error((resultado && resultado.mensagem) || 'Não foi possível carregar os produtos.');
         }
+        catalogoDisponivel = true;
         produtos = (resultado.produtos || []).filter(produto =>
             produto.publicado && produto.preco_centavos !== null &&
             produto.preco_centavos !== undefined);
         filtrarProdutos();
     } catch (erro) {
+        catalogoDisponivel = false;
         produtos = [];
         gradeProdutos.replaceChildren();
         mensagemVazia.hidden = true;
@@ -1260,7 +1291,8 @@ function menorValorVeterinarioCentavos() {
 }
 
 function renderizarTabelaPrecos() {
-    if (!listaPrecos) return;
+    // A tabela demonstrativa da landing page não altera os preços reais da API.
+    if (!listaPrecos || listaPrecos.dataset.demonstracao === 'true') return;
     listaPrecos.replaceChildren();
 
     if (servicosApiErro) {
@@ -1294,15 +1326,15 @@ function renderizarTabelaPrecos() {
             ? menorValorVeterinarioCentavos() : null;
         const veterinariosCarregandoTabela = ehConsulta &&
             veterinariosApi === null;
-        if (ehConsulta) {
-            const nota = document.createElement('small');
-            nota.textContent = menorVet
+        /* Nota da consulta fica ao lado do valor, depois dele,
+           na mesma linha da tabela (pedido da Ellen). */
+        const notaConsulta = ehConsulta
+            ? (menorVet
                 ? ' (valor conforme o veterinário escolhido)'
                 : veterinariosCarregandoTabela
                     ? ' (carregando os veterinários)'
-                    : ' (a loja confirma quem vai atender)';
-            nome.appendChild(nota);
-        }
+                    : ' (a loja confirma quem vai atender)')
+            : '';
         linha.appendChild(nome);
 
         let fixo = formatarPrecoServico(servico.preco_fixo_centavos, servico);
@@ -1315,6 +1347,11 @@ function renderizarTabelaPrecos() {
             const celula = document.createElement('td');
             celula.colSpan = 3;
             celula.textContent = fixo;
+            if (notaConsulta) {
+                const nota = document.createElement('small');
+                nota.textContent = notaConsulta;
+                celula.appendChild(nota);
+            }
             linha.appendChild(celula);
         } else {
             Object.keys(CAMPOS_PRECO_PORTE).forEach(chave => {
@@ -3249,7 +3286,13 @@ function elementoSvg(tag, atributos) {
    (orelha pontuda de Pinscher/Husky/Pastor não vira orelha
    de gato); gato tem orelha triangular, narizinho rosa e
    bigodes (British Shorthair sem orelha redonda de rato). */
+/* Retratos por raça: modelos ilustrados antigos da loja,
+   desenhados em SVG, sem imagem nova. */
 function svgModeloPet(modelo) {
+    return svgModeloPetIlustrado(modelo);
+}
+
+function svgModeloPetIlustrado(modelo) {
     const gato = modelo.especie === 'Gato';
     const svg = elementoSvg('svg', {
         viewBox: '0 0 100 100', role: 'img',

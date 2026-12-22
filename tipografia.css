@@ -1,0 +1,357 @@
+/* Escala visual compartilhada: carregada por último em todas as páginas. */
+:root {
+    --fonte-interface: 'DM Sans', Arial, sans-serif;
+    --fonte-destaque: 'Barlow Condensed', sans-serif;
+    --texto-corpo: clamp(1rem, .96rem + .12vw, 1.0625rem);
+    --texto-ui: .9375rem;
+    --texto-auxiliar: .8125rem;
+    --titulo-secao: clamp(2rem, 1.25rem + 2.6vw, 3.5rem);
+    --altura-cabecalho: 90px;
+}
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--altura-cabecalho) + 20px); }
+body { font-family: var(--fonte-interface); font-size: var(--texto-corpo); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font-family: var(--fonte-interface); }
+button, a, input, select, textarea, summary { -webkit-tap-highlight-color: transparent; }
+p, li, label, h1, h2, h3, h4 {overflow-wrap: break-word; word-break: normal;}
+img, video { max-width: 100%; }
+input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]), select, textarea { font-size: 1rem; line-height: 1.5; }
+input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]), select { min-height: 48px; }
+textarea { min-height: 110px; }
+button, summary { touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #b77d5b; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.pagina-inicial main > section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 18px); }
+.pagina-inicial :is(#sobre .about-copy h2, #servicos .cabecalho-secao h2, #loja .cabecalho-secao h2, #clube-dengo .apresentacao-planos h2, #precos h2, #galeria h2, .avaliacoes h2, #faq h2, #novidades h2, #contato h2) {text-wrap: balance;}
+.pagina-inicial .abrir-guia { font-size: .8125rem; line-height: 1.6; }
+.pagina-inicial .botoes-destaque :is(.botao-principal,.botao-secundario) { font-size: .9375rem; min-height: 54px; padding: 13px 22px; }
+.pagina-inicial :is(#sobre .about-rotulo, #servicos .servicos-rotulo, #loja .loja-rotulo, .indice-secao, .eyebrow) { line-height: 1.6; }
+.pagina-inicial #sobre .about-valores li { font-size: .9375rem; line-height: 1.7; }
+.pagina-inicial #sobre .about-botao { font-size: .9375rem; }
+.pagina-inicial #servicos .servico-nome {}
+.pagina-inicial #servicos .servico-chamada { font-size: .8125rem; line-height: 1.65; }
+.pagina-inicial #servicos .lista-servicos button { min-height: 82px; }
+.pagina-inicial #servicos .servico-orientacao { font-size: .875rem; }
+.pagina-inicial #loja .filtros-loja { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; }
+.pagina-inicial #loja .filtro { font-size: .8125rem; line-height: 1.4; }
+.pagina-inicial #loja .loja-beneficios li { font-size: .9375rem; line-height: 1.6; }
+.pagina-inicial #clube-dengo .plano-card h3 {}
+.pagina-inicial #clube-dengo .plano-beneficios li { font-size: .9375rem; line-height: 1.7; }
+.pagina-inicial #clube-dengo .plano-identificacao { font-size: .8125rem; }
+.pagina-inicial #clube-dengo .observacao-clube { font-size: .8125rem; line-height: 1.85; }
+.pagina-inicial #clube-dengo .plano-botao { font-size: .9375rem; }
+.pagina-inicial #precos :is(tbody td,tbody th) { font-size: .9375rem; line-height: 1.7; }
+.pagina-inicial #precos thead th { font-size: .875rem; }
+.pagina-inicial #precos tbody th small { font-size: .75rem; line-height: 1.6; }
+.pagina-inicial :is(.aviso-precos-demo,#precos .observacao-precos,.explicacao-precos summary,.precos-proximo p) { font-size: .875rem; line-height: 1.8; }
+.pagina-inicial #faq summary { font-size: .9375rem; line-height: 1.6; }
+.pagina-inicial #faq details p { font-size: .9375rem; line-height: 1.85; }
+.pagina-inicial #novidades label { font-size: .875rem; line-height: 1.7; }
+.pagina-inicial #novidades input:not([type=checkbox]), .pagina-inicial #novidades select { font-size: 1rem; }
+.pagina-inicial #contato .item-contato p { font-size: 1rem; }
+.pagina-inicial #contato .observacao-contato { font-size: .8125rem; }
+.pagina-inicial :is(.cabecalho-agendamento h2,.cabecalho-modal-clube h2,.cabecalho-checkout h2,.cabecalho-carrinho h2) {}
+.pagina-inicial :is(.campo-agendamento label,.campo-checkout label,.campo-modal-clube label) { font-size: .875rem; line-height: 1.6; }
+.pagina-inicial #janela-agendamento :is(.ajuda-peso-pet,.ajuda-horario-agendamento,.ajuda-veterinario,.ajuda-endereco-taxi) { font-size: .8125rem; line-height: 1.75; }
+.pagina-inicial #janela-agendamento :is(.botao-revisar-agendamento,#confirmar-agendamento,#editar-agendamento) { font-size: .9375rem; }
+.pagina-inicial :is(.conteudo-agendamento,.conteudo-modal-clube,.conteudo-checkout,.painel-carrinho) { scrollbar-width: thin; }
+/* Área do cliente: tipografia de interface, mais clara que títulos condensados. */
+.pagina-cliente :is(h1,h2,h3,h4) {}
+.pagina-cliente h1 {}
+.pagina-cliente h2 {}
+.pagina-cliente h3 {}
+.pagina-cliente :is(p,label,.appointment-card,.purchase-card) { line-height: 1.75; }
+.pagina-cliente :is(small,.section-subtitle,.card-description) { font-size: .8125rem; line-height: 1.75; }
+.pagina-cliente :is(.primary-button,.secondary-button,.premium-button,.nav-button) { font-size: .875rem; min-height: 46px; line-height: 1.5; }
+.pagina-cliente .clube-main { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: clamp(20px,4vw,50px); }
+.pagina-cliente :is(.clube-main,.content-section,.home-block,.quick-access-card,.appointment-card,.purchase-card) { min-width: 0; }
+/* Administração e equipe: tamanho de leitura e áreas de toque consistentes. */
+.pagina-equipe :is(h1,h2,h3,h4) {}
+.pagina-equipe h1, .pagina-equipe .saudacao {}
+.pagina-equipe h2 {}
+.pagina-equipe .cartao h3 {}
+.pagina-equipe .cartao h4 {}
+.pagina-equipe :is(.cartao p,.subtitulo,.item p) {}
+.pagina-equipe :is(label,.botao,.menu button) { font-size: .875rem; line-height: 1.6; }
+.pagina-equipe .botao, .pagina-equipe .menu button { min-height: 44px; }
+.pagina-equipe :is(small,.kicker,.sidebar-rotulo) { font-size: .75rem; line-height: 1.7; }
+.pagina-equipe :is(.conteudo,.cartao,.item,.grade-form > *) { min-width: 0; }
+.pagina-equipe .menu .numero { display: none; }
+/* Termos e privacidade: largura de leitura e hierarquia tipográfica. */
+.pagina-legal .conteudo-pagina { max-width: 900px; padding: clamp(30px,5vw,60px) 24px; margin: auto; }
+.pagina-legal h1 {}
+.pagina-legal .conteudo-pagina h2 {margin-top: 36px;}
+.pagina-legal .conteudo-pagina :is(p,li) { font-size: 1rem; line-height: 1.9; max-width: 75ch; }
+.pagina-legal .conteudo-pagina li + li { margin-top: 8px; }
+.pagina-legal .voltar-loja { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
+@media(min-width:901px) and (max-width:1180px) {
+}
+@media(max-width:1100px) and (min-width:761px) {
+    .pagina-inicial #loja { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    .pagina-inicial #loja .filtros-loja { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .pagina-inicial #sobre .about-grid { gap: 30px; }
+}
+@media(max-width:900px) {
+    :root { --altura-cabecalho: 72px; }
+    .pagina-inicial :is(.cabecalho-secao,.about-grid,.grade-contato,.organizacao-faq) > * { min-width: 0; }
+    .pagina-cliente .clube-header { gap: 12px; padding-inline: 18px; }
+}
+@media(max-width:760px) {
+    .pagina-inicial #loja .filtros-loja { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .pagina-inicial :is(#precos,#galeria,#historias,#faq,#novidades,#contato) { padding-inline: 20px; }
+    .pagina-inicial #sobre .about-grid { grid-template-columns: 1fr; }
+    .pagina-inicial #clube-dengo .planos-clube { grid-template-columns: 1fr; gap: 36px; }
+    .pagina-inicial #clube-dengo .apresentacao-planos { width: 100%; }
+    .pagina-inicial #clube-dengo .clube-visual { position: relative; inset: auto; width: 100%; height: auto; margin: 24px 0 -16px; }
+    .pagina-inicial #clube-dengo .clube-visual img { height: auto; }
+    .pagina-inicial .planos-clube .plano-card { padding: 26px 23px; }
+    .pagina-inicial #precos :is(tbody td,tbody th) { font-size: .8125rem; padding: 16px 10px; }
+    .pagina-inicial #precos thead th { font-size: .8125rem; padding: 16px 10px; }
+    .pagina-cliente .quick-access-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .pagina-cliente .premium-modal, .pagina-inicial .premium-modal { padding: 12px; }
+    .pagina-equipe .topo { flex-wrap: wrap; gap: 12px; }
+    .pagina-equipe .acoes-topo { flex-wrap: wrap; gap: 8px; }
+}
+@media(max-width:550px) {
+    :root { --titulo-secao: clamp(1.875rem,1.4rem + 2.2vw,2.2rem); }
+    body { font-size: 1rem; }
+    .pagina-inicial .botoes-destaque { align-items: stretch; gap: 12px; }
+    .pagina-inicial .botoes-destaque a { justify-content: center; }
+    .pagina-inicial #servicos .servico-nome {}
+    .pagina-inicial #servicos .servico-chamada { font-size: .8125rem; }
+    .pagina-inicial #servicos .lista-servicos button { padding: 14px 13px; gap: 12px; }
+    .pagina-inicial #loja .loja-beneficios { grid-template-columns: 1fr; gap: 14px; }
+    .pagina-inicial #loja .loja-beneficios li { font-size: 1rem; }
+    .pagina-inicial #precos :is(tbody td,tbody th) { padding: 14px 7px; font-size: .75rem; }
+    .pagina-inicial #precos thead th { font-size: .75rem; padding: 15px 7px; }
+    .pagina-inicial #precos tbody th small { font-size: .6875rem; }
+    .pagina-inicial #faq summary, .pagina-inicial #faq details p { font-size: .9375rem; }
+    .pagina-inicial #janela-agendamento .campo-agendamento label { font-size: .875rem; }
+    .pagina-inicial #janela-agendamento .grade-modelos-pet { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .pagina-inicial #janela-agendamento .modelo-pet > span { font-size: .75rem; }
+    .pagina-cliente .clube-main { padding-inline: 16px; }
+    .pagina-cliente .clube-header { padding-inline: 12px; }
+    .pagina-cliente .premium-button { font-size: .75rem; padding: 8px 10px; }
+    .pagina-cliente :is(.modal-content,.premium-modal-content) { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+    .pagina-equipe .conteudo { padding-inline: 16px; }
+    .pagina-equipe :is(.grade-form,.filtros,.precos-grade) { grid-template-columns: minmax(0,1fr); }
+    .pagina-legal .topo-pagina { padding: 20px; }
+    .pagina-legal .conteudo-pagina { padding-inline: 20px; }
+}
+@media(max-width:359px) {
+    .pagina-inicial .botoes-destaque { flex-direction: column; }
+    .pagina-inicial .botoes-destaque a { width: 100%; }
+    .pagina-inicial #loja .filtros-loja { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .pagina-cliente .quick-access-grid { grid-template-columns: 1fr; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Ajuste Ellen: botões proporcionais ao original e subtextos legíveis (header e hero intactos) */
+.pagina-inicial :is(#sobre .about-botao, #servicos .botao-agendar-servico-novo, #clube-dengo .plano-botao, .precos-proximo .botao-principal, #novidades .botao-principal, .guia-acoes button) { min-height: 44px; padding: 10px 18px; font-size: 13px; gap: 8px; }
+.pagina-inicial #servicos .lista-servicos button { min-height: 56px; padding: 9px 13px; gap: 10px; border-radius: 16px; }
+.pagina-inicial :is(#servicos .botao-agendar-servico-novo, #clube-dengo .plano-botao)::after { font-size: 17px; }
+.pagina-inicial #sobre .about-botao > svg { width: 17px; height: 17px; }
+.pagina-inicial :is(#sobre .about-copy p, #servicos .cabecalho-secao p, #loja .cabecalho-secao p, #clube-dengo .apresentacao-planos p, #precos .cabecalho-secao p, #galeria .cabecalho-secao p, .precos-proximo p, .conteudo-avaliacoes > small, #faq details p, .guia-dengo p) { color: #465f4e; }
+.pagina-inicial :is(#precos tbody th small, .guia-rotulo) { color: #465f4e; }
+.pagina-inicial #novidades .conteudo-newsletter p { color: #eeeade; }
+
+/* Ajuste Ellen: serviços sem espaço gigante, texto de apoio ao lado do título */
+.pagina-inicial #servicos { display: block; padding: 56px 7% 72px; }
+.pagina-inicial #servicos .cabecalho-secao { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(260px,.9fr); column-gap: 48px; align-items: end; margin: 0 0 28px; }
+.pagina-inicial #servicos .servicos-rotulo { grid-column: 1 / -1; }
+.pagina-inicial #servicos .cabecalho-secao h2 { margin: 12px 0 0; }
+.pagina-inicial #servicos .cabecalho-secao p { margin: 0; max-width: 520px; }
+.pagina-inicial #servicos .servicos-nota { grid-column: 2; margin-top: 8px; }
+.pagina-inicial #servicos .grade-servicos { display: grid; grid-template-columns: minmax(0,1fr) minmax(320px,.95fr); gap: 28px; align-items: start; }
+.pagina-inicial #servicos .lista-servicos { display: grid; gap: 8px; }
+.pagina-inicial #servicos .lista-servicos button { min-height: 56px; padding: 7px 12px; }
+.pagina-inicial #servicos .servico-miniatura { width: 46px; height: 46px; flex: 0 0 46px; border-radius: 12px; object-fit: cover; }
+.pagina-inicial #servicos .servico-icone { width: 26px; flex-basis: 26px; }
+.pagina-inicial #servicos .servico-icone svg { width: 24px; height: 24px; }
+.pagina-inicial #servicos .destaque-servico { margin: 0; }
+@media (max-width: 900px) {
+    .pagina-inicial #servicos .cabecalho-secao, .pagina-inicial #servicos .grade-servicos { grid-template-columns: 1fr; }
+    .pagina-inicial #servicos .servicos-nota { grid-column: 1; }
+}
+/* Ajuste Ellen: categorias pequenas em linha, sem faixa de benefícios */
+.pagina-inicial #loja .filtros-loja { display: flex; flex-wrap: wrap; gap: 8px; }
+.pagina-inicial #loja .filtro { flex-direction: row; min-height: 40px; padding: 6px 14px 6px 8px; gap: 8px; border-radius: 999px; font-size: 12px; }
+.pagina-inicial #loja .filtro .icone-categoria-recortado { width: 26px; height: 26px; }
+.pagina-inicial #loja .loja-beneficios { display: none; }
+
+/* Ajuste Ellen: escala compacta, botões uniformes, serviços em linha */
+.pagina-inicial :is(#sobre .about-botao, #servicos .botao-agendar-servico-novo, #clube-dengo .plano-botao, .precos-proximo .botao-principal, #novidades .botao-principal, .guia-acoes button, #loja .botao-principal) { min-height: 42px; height: 42px; padding: 0 18px; font-size: 13px; line-height: 1; gap: 8px; display: inline-flex; align-items: center; justify-content: center; width: auto; }
+.pagina-inicial #servicos .botao-agendar-servico-novo { width: auto; }
+.pagina-inicial .dengo-atalhos { padding-top: 40px; padding-bottom: 40px; }
+.pagina-inicial .dengo-atalhos__lista { gap: 12px; margin-top: 20px; }
+.pagina-inicial .dengo-atalhos__card { min-height: 104px; height: 100%; padding: 14px 16px; gap: 4px; border-radius: 16px; }
+.pagina-inicial .dengo-atalhos__card img { width: 14px; height: 14px; }
+.pagina-inicial #servicos { padding: 44px 7% 56px; }
+.pagina-inicial #servicos .cabecalho-secao { margin-bottom: 20px; }
+.pagina-inicial #servicos .grade-servicos { display: block; }
+.pagina-inicial #servicos .lista-servicos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.pagina-inicial #servicos .lista-servicos button { min-height: 60px; height: 100%; padding: 8px 12px; gap: 10px; border-radius: 16px; text-align: left; }
+.pagina-inicial #servicos .servico-miniatura { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 10px; }
+.pagina-inicial #servicos .seta-servico { flex-basis: 26px; height: 26px; }
+.pagina-inicial #servicos .destaque-servico { margin-top: 18px; }
+@media (max-width: 640px) {
+    .pagina-inicial #servicos .lista-servicos { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .pagina-inicial .dengo-atalhos__card { min-height: 92px; padding: 12px 14px; }
+}
+
+/* Ajuste Ellen: cores originais dela e Clube como o antigo, medalha Premium profissional */
+.pagina-inicial #clube-dengo { background: #f8f5ed; padding: 56px 7% 64px; }
+.pagina-inicial #clube-dengo .clube-visual { display: none; }
+.pagina-inicial #clube-dengo .apresentacao-planos { width: auto; max-width: 720px; min-height: 0; margin-bottom: 24px; }
+.pagina-inicial #clube-dengo .planos-clube { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.pagina-inicial #clube-dengo .plano-card { min-height: 0; padding: 24px; border: 1px solid #d8d2c5; border-radius: 20px; box-shadow: none; }
+.pagina-inicial #clube-dengo .plano-gratis { background: #ffffff; color: #493e35; }
+.pagina-inicial #clube-dengo .plano-premium { background: #354d3e; color: #f8f5ed; }
+.pagina-inicial #clube-dengo .clube-selo-premium { top: -18px; right: 18px; width: 54px; height: 68px; transform: none; filter: drop-shadow(0 3px 5px #493e3533); }
+
+/* Ajuste Ellen: cartão de depoimento um pouco menor na altura */
+.pagina-inicial .cartao-avaliacao { padding: 20px 24px; }
+.pagina-inicial .cartao-avaliacao::before { height: 26px; font-size: 56px; }
+.pagina-inicial .cartao-avaliacao blockquote { margin: 8px 0 14px; font-size: 20px; line-height: 1.45; }
+
+/* Ajuste Ellen: FAQ mantido no formato da foto, cores originais */
+.pagina-inicial #faq { background: #f8f5ed; }
+.pagina-inicial #faq .organizacao-faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
+.pagina-inicial #faq .lista-perguntas { display: grid; gap: 0; }
+.pagina-inicial #faq details { border: 0; border-bottom: 1px solid #d8d2c5; border-radius: 0; background: transparent; }
+.pagina-inicial #faq details:first-child { border-top: 1px solid #d8d2c5; }
+.pagina-inicial #faq details[open] { background: transparent; }
+.pagina-inicial #faq summary { padding: 18px 4px; color: #354d3e; }
+.pagina-inicial #faq details p { padding: 0 4px 20px; color: #493e35; }
+@media (max-width: 900px) { .pagina-inicial #faq .organizacao-faq { grid-template-columns: 1fr; gap: 25px; } }
+
+/* Ajuste Ellen: newsletter mantém verde fechado da foto, formulário mais baixo */
+.pagina-inicial #novidades { background: linear-gradient(125deg, #174f35, #0f3d29); color: #fff8ee; padding-top: 52px; padding-bottom: 52px; }
+.pagina-inicial #novidades .eyebrow, .pagina-inicial #novidades h2 em { color: #d8e5b4; }
+.pagina-inicial #novidades h2 { color: #fff8ee; }
+.pagina-inicial #novidades .conteudo-newsletter p { color: #e6edd9; }
+.pagina-inicial #novidades .formulario-newsletter { padding: 20px; border-radius: 20px; }
+.pagina-inicial #novidades .campos-newsletter { gap: 12px 14px; }
+.pagina-inicial #novidades label { color: #e6edd9; }
+.pagina-inicial #novidades input:not([type=checkbox]), .pagina-inicial #novidades select { min-height: 42px; padding: 9px 12px; border-color: #d8e5b4; border-radius: 10px; background: #fff8ee; color: #174f35; }
+.pagina-inicial #novidades .opcao-newsletter { margin: 12px 0; }
+.pagina-inicial #novidades .botao-principal { width: 100%; background: #d8e5b4; color: #174f35; }
+
+/* Ajuste Ellen: sem ondas decorativas, fundos limpos */
+.pagina-inicial #sobre.about { padding-bottom: 64px; }
+.pagina-inicial #loja { padding-bottom: 64px; }
+.pagina-inicial .faixa-diferenciais { border-radius: 0; }
+
+/* Ajuste Ellen: Universo de cuidados na estrutura original, itens compactos */
+.pagina-inicial #servicos { display: block; padding: 56px 7% 64px; background: #eee9df; }
+.pagina-inicial #servicos .cabecalho-secao { display: flex; justify-content: space-between; align-items: end; gap: 50px; margin-bottom: 32px; }
+.pagina-inicial #servicos .cabecalho-secao p { max-width: 340px; margin: 0; }
+.pagina-inicial #servicos .grade-servicos { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.pagina-inicial #servicos .lista-servicos { display: flex; flex-direction: column; justify-content: flex-start; gap: 0; height: auto; }
+.pagina-inicial #servicos .lista-servicos button { min-height: 44px; height: auto; padding: 9px 10px; gap: 14px; border: none; border-bottom: 1px solid #bcb7a8; border-radius: 0; background: transparent; box-shadow: none; font-size: 15px; text-align: left; }
+.pagina-inicial #servicos .lista-servicos button:hover { background: transparent; color: #465f4e; }
+.pagina-inicial #servicos .lista-servicos button.ativo { background: #dce3d680; color: #465f4e; }
+.pagina-inicial #servicos .numero-item { font-size: 9px; color: #817c6c; }
+.pagina-inicial #servicos .seta-servico { margin-left: auto; flex-basis: 24px; height: 24px; background: transparent; }
+.pagina-inicial #servicos .destaque-servico { margin: 0; }
+.pagina-inicial #servicos .destaque-servico img { height: 420px; }
+@media (max-width: 900px) {
+    .pagina-inicial #servicos .cabecalho-secao { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .pagina-inicial #servicos .grade-servicos { grid-template-columns: 1fr; gap: 24px; }
+    .pagina-inicial #servicos .destaque-servico img { height: 300px; }
+}
+
+/* Ajuste Ellen: lojinha sem foto grande, categorias menores e organizadas */
+.pagina-inicial #loja { display: block; padding: 56px 7% 64px; }
+.pagina-inicial #loja .cabecalho-secao { display: flex; justify-content: space-between; align-items: end; gap: 50px; margin-bottom: 24px; }
+.pagina-inicial #loja .cabecalho-secao h2 { margin: 14px 0 0; }
+.pagina-inicial #loja .cabecalho-secao h2 em::after { display: none; }
+.pagina-inicial #loja .cabecalho-secao p { max-width: 380px; margin: 0; }
+.pagina-inicial #loja .ferramentas-loja { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+.pagina-inicial #loja .filtros-loja { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.pagina-inicial #loja .filtro { flex-direction: row; min-height: 36px; height: 36px; padding: 0 14px 0 8px; gap: 7px; border: 1px solid #d8d2c5; border-radius: 999px; background: #ffffff; box-shadow: none; font-size: 12px; font-weight: 600; }
+.pagina-inicial #loja .filtro .icone-categoria-recortado { width: 20px; height: 20px; }
+.pagina-inicial #loja .filtro.ativo { background: #465f4e; border-color: #465f4e; color: #f8f5ed; }
+.pagina-inicial #loja .filtro:hover:not(.ativo) { background: #eeeade; }
+.pagina-inicial #loja .campo-busca { width: min(320px, 100%); min-height: 40px; padding: 6px 16px; border: 1px solid #d8d2c5; background: #ffffff; }
+@media (max-width: 900px) {
+    .pagina-inicial #loja .cabecalho-secao { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .pagina-inicial #loja .campo-busca { width: 100%; }
+}
+
+/* Ajuste Ellen: Clube no modelo das fotos, cores dela e medalha no Premium */
+.pagina-inicial #clube-dengo { background: #45604e; color: #f9f6ef; padding: 64px 7% 56px; }
+.pagina-inicial #clube-dengo .indice-secao { display: block; margin-bottom: 28px; color: rgba(249,246,239,.75); }
+.pagina-inicial #clube-dengo .apresentacao-planos { max-width: 720px; margin-bottom: 36px; }
+.pagina-inicial #clube-dengo .apresentacao-planos .eyebrow { color: #e5d7b8; }
+.pagina-inicial #clube-dengo .apresentacao-planos .eyebrow::before { display: none; }
+.pagina-inicial #clube-dengo .apresentacao-planos h2 { color: #f9f6ef; }
+.pagina-inicial #clube-dengo .apresentacao-planos h2 em { color: #e4c6a5; }
+.pagina-inicial #clube-dengo .apresentacao-planos h2 em::after { display: none; }
+.pagina-inicial #clube-dengo .apresentacao-planos p { color: rgba(249,246,239,.92); }
+.pagina-inicial #clube-dengo .planos-clube { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; max-width: 1160px; margin: 0 auto; }
+.pagina-inicial #clube-dengo .plano-card { min-height: 0; padding: 34px; border: none; border-radius: 20px; box-shadow: none; }
+.pagina-inicial #clube-dengo .plano-gratis { background: #f9f6ef; color: #354d3e; }
+.pagina-inicial #clube-dengo .plano-gratis::after { display: none; }
+.pagina-inicial #clube-dengo .plano-premium { background: #354d3e; color: #f9f6ef; }
+.pagina-inicial #clube-dengo .plano-identificacao { padding: 0; margin-bottom: 14px; background: transparent; border: none; color: #b77d5b; font-weight: 700; }
+.pagina-inicial #clube-dengo .plano-premium .plano-identificacao { color: #e5d7b8; }
+.pagina-inicial #clube-dengo .plano-premium .plano-preco { padding: 0; background: transparent; color: #f9f6ef; }
+.pagina-inicial #clube-dengo .plano-beneficios li::before { content: '•'; color: inherit; font-size: inherit; }
+.pagina-inicial #clube-dengo .plano-botao { width: 100%; border-radius: 999px; }
+.pagina-inicial #clube-dengo .observacao-clube { max-width: 1160px; margin: 18px auto 0; padding: 0; border: none; background: transparent; color: rgba(249,246,239,.85); }
+@media (max-width: 900px) { .pagina-inicial #clube-dengo .planos-clube { grid-template-columns: 1fr; } }
+
+/* Ajuste Ellen: cartões do Clube menores e rótulo com travessão antes de cada seção */
+.pagina-inicial #clube-dengo .planos-clube { max-width: 980px; gap: 16px; }
+.pagina-inicial #clube-dengo .plano-card { padding: 26px 28px; }
+.pagina-inicial #clube-dengo .plano-identificacao { margin-bottom: 10px; }
+.pagina-inicial #clube-dengo .plano-beneficios { gap: 9px; margin-bottom: 20px; font-size: 14px; line-height: 1.55; }
+.pagina-inicial #clube-dengo .observacao-clube { max-width: 980px; }
+.pagina-inicial .dengo-atalhos__rotulo { display: flex; align-items: center; gap: 12px; }
+.pagina-inicial .dengo-atalhos__rotulo::before { content: ''; width: 32px; height: 1px; background: currentColor; flex: none; }
+.pagina-inicial #clube-dengo .indice-secao { display: flex; align-items: center; gap: 12px; }
+.pagina-inicial #clube-dengo .indice-secao::before { content: ''; width: 32px; height: 1px; background: currentColor; flex: none; }
+
+/* Correção Ellen: rótulos sem números, mesma fonte/tamanho; serviços ao lado direito da foto */
+.pagina-inicial :is(.indice-secao, .dengo-atalhos__rotulo, #sobre .about-rotulo, #loja .loja-rotulo, #novidades .eyebrow) { display: flex; align-items: center; gap: 12px; font-family: 'DM Sans', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; line-height: 1.6; text-transform: none; }
+.pagina-inicial :is(.indice-secao, .dengo-atalhos__rotulo, #sobre .about-rotulo, #loja .loja-rotulo, #novidades .eyebrow)::before { content: ''; width: 32px; height: 1px; background: currentColor; flex: none; }
+.pagina-inicial #servicos .grade-servicos { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); gap: 48px; align-items: start; }
+.pagina-inicial #servicos .destaque-servico { grid-column: 1; grid-row: 1; order: 1; margin: 0; min-width: 0; }
+.pagina-inicial #servicos .lista-servicos { grid-column: 2; grid-row: 1; order: 2; min-width: 0; }
+@media (max-width: 900px) {
+    .pagina-inicial #servicos .grade-servicos { grid-template-columns: 1fr; gap: 24px; }
+    .pagina-inicial #servicos .destaque-servico { grid-column: 1; grid-row: 1; }
+    .pagina-inicial #servicos .lista-servicos { grid-column: 1; grid-row: 2; }
+}
+
+/* Ajuste Ellen: lista do Universo proporcional à imagem lateral.
+   A grade estica as duas colunas para a mesma altura (a do painel
+   da foto) e os itens da lista dividem essa altura igualmente. */
+.pagina-inicial #servicos .grade-servicos { align-items: stretch; }
+.pagina-inicial #servicos .lista-servicos { display: flex; flex-direction: column; height: 100%; }
+.pagina-inicial #servicos .lista-servicos button { flex: 1 1 0; min-height: 44px; }
+@media (max-width: 900px) {
+    .pagina-inicial #servicos .lista-servicos { height: auto; }
+    .pagina-inicial #servicos .lista-servicos button { flex: none; min-height: 44px; }
+}
+
+/* Ajuste Ellen: faixa de diferenciais estruturada, ícones do mesmo tamanho */
+.pagina-inicial .faixa-diferenciais { padding: 36px 7% 40px; background: #465f4e; color: #f8f5ed; border-radius: 0; text-align: center; }
+.pagina-inicial .faixa-diferenciais #titulo-diferenciais { margin: 0 0 30px; font-family: 'DM Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: #f8f5ed; text-transform: none; }
+.pagina-inicial .faixa-diferenciais .lista-diferenciais { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; max-width: 1160px; margin: 0 auto; }
+.pagina-inicial .faixa-diferenciais .lista-diferenciais > span { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; padding: 4px 18px; text-align: center; font-size: 13px; }
+.pagina-inicial .faixa-diferenciais .lista-diferenciais > span + span { border-left: 1px solid rgba(248,245,237,.22); }
+.pagina-inicial .faixa-diferenciais .lista-diferenciais svg { width: 28px; height: 28px; flex: 0 0 28px; color: #e5d7b8; }
+.pagina-inicial .faixa-diferenciais .lista-diferenciais strong { font-weight: 600; line-height: 1.5; }
+.pagina-inicial #loja .loja-rotulo { margin-bottom: 18px; color: #465f4e; }
+.pagina-inicial #loja .cabecalho-secao h2 { margin: 0; }
+@media (max-width: 900px) {
+    .pagina-inicial .faixa-diferenciais { padding: 32px 6% 36px; }
+    .pagina-inicial .faixa-diferenciais .lista-diferenciais { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
+    .pagina-inicial .faixa-diferenciais .lista-diferenciais > span { padding: 0 8px; }
+    .pagina-inicial .faixa-diferenciais .lista-diferenciais > span + span { border-left: none; }
+    .pagina-inicial .faixa-diferenciais .lista-diferenciais > span:last-child { grid-column: 1 / -1; }
+}
+
+/* Ajuste Ellen: título da faixa bem menor (vence o h2 de 56px !important do style.css) */
+.pagina-inicial .faixa-diferenciais #titulo-diferenciais { font-size: 14px !important; line-height: 1.5; margin: 0 0 26px; }
