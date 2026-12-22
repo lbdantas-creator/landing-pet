@@ -9,7 +9,10 @@
 // - preço só o dono altera, e publicar exige preço definido;
 // - o visitante/cliente só vê produtos publicados com preço (inclusive os
 //   indisponíveis, para a vitrine mostrar "esgotado"); a equipe logada vê
-//   todos, inclusive os aguardando preço.
+//   todos, inclusive os aguardando preço;
+// - excluir produto é só da proprietária e é exclusão lógica
+//   (excluido_em, migração 019): some da Central, da vitrine e de
+//   novos pedidos, mas a linha e o histórico de pedidos ficam.
 //
 // Nesta fase a foto é um caminho/URL (imagem_url). O upload de arquivo
 // entra depois, quando as imagens dos produtos forem enviadas.
@@ -275,6 +278,7 @@ function criarRotasProdutos({ pool, exigirAutenticacao, autenticacaoOpcional }) 
                 ? await pool.query(
                     `SELECT ${COLUNAS_PRODUTO}
                      FROM products
+                     WHERE excluido_em IS NULL
                      ORDER BY created_at DESC`
                 )
                 : await pool.query(
@@ -282,6 +286,7 @@ function criarRotasProdutos({ pool, exigirAutenticacao, autenticacaoOpcional }) 
                      FROM products
                      WHERE publicado = TRUE
                        AND preco_centavos IS NOT NULL
+                       AND excluido_em IS NULL
                      ORDER BY nome ASC`
                 );
 
@@ -434,7 +439,8 @@ function criarRotasProdutos({ pool, exigirAutenticacao, autenticacaoOpcional }) 
 
             try {
                 const atual = await pool.query(
-                    `SELECT ${COLUNAS_PRODUTO} FROM products WHERE id = $1`,
+                    `SELECT ${COLUNAS_PRODUTO} FROM products
+                     WHERE id = $1 AND excluido_em IS NULL`,
                     [id]
                 );
 
@@ -467,7 +473,7 @@ function criarRotasProdutos({ pool, exigirAutenticacao, autenticacaoOpcional }) 
                 const resultado = await pool.query(
                     `UPDATE products
                      SET ${atribuicoes}, updated_at = NOW()
-                     WHERE id = $1
+                     WHERE id = $1 AND excluido_em IS NULL
                      RETURNING ${COLUNAS_PRODUTO}`,
                     [id, ...campos.map(campo => dados[campo])]
                 );
@@ -503,6 +509,63 @@ function criarRotasProdutos({ pool, exigirAutenticacao, autenticacaoOpcional }) 
 
                 return res.status(500).json({
                     mensagem: 'Não foi possível atualizar o produto.'
+                });
+            }
+        }
+    );
+
+    // EXCLUIR PRODUTO (só proprietária; exclusão lógica)
+    // Some da Central, da vitrine e de novos pedidos. A linha
+    // continua no banco para o histórico de pedidos/itens e a
+    // auditoria não quebrarem.
+    router.delete(
+        '/:id',
+        verificarOrigem,
+        exigirAutenticacao,
+        exigirPapel('dono'),
+        async (req, res) => {
+            const id = idValido(req.params.id);
+
+            if (!id) {
+                return res.status(404).json({
+                    mensagem: 'Produto não encontrado.'
+                });
+            }
+
+            try {
+                const resultado = await pool.query(
+                    `UPDATE products
+                     SET excluido_em = NOW(), publicado = FALSE,
+                         disponivel = FALSE, updated_at = NOW()
+                     WHERE id = $1 AND excluido_em IS NULL
+                     RETURNING id, nome`,
+                    [id]
+                );
+
+                if (resultado.rows.length === 0) {
+                    return res.status(404).json({
+                        mensagem: 'Produto não encontrado.'
+                    });
+                }
+
+                await registrarAuditoria(pool, {
+                    ator: req.cliente,
+                    acao: 'produto_excluido',
+                    entidade: 'produto',
+                    entidadeId: id,
+                    detalhes: { nome: resultado.rows[0].nome }
+                });
+
+                return res.status(200).json({
+                    mensagem: 'Produto excluído.',
+                    produto: resultado.rows[0]
+                });
+
+            } catch (erroBanco) {
+                console.error('Erro ao excluir produto:', erroBanco.message);
+
+                return res.status(500).json({
+                    mensagem: 'Não foi possível excluir o produto.'
                 });
             }
         }

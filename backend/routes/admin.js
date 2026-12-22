@@ -1742,7 +1742,8 @@ function criarRotasAdmin({ pool, exigirAutenticacao }) {
                     )::int AS indisponiveis,
                     COUNT(*) FILTER (WHERE preco_centavos IS NULL)::int
                         AS aguardando_preco
-                 FROM products`
+                 FROM products
+                 WHERE excluido_em IS NULL`
             );
 
             const pedidosPorStatusResultado = await pool.query(

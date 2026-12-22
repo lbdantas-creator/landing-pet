@@ -2943,6 +2943,7 @@ class PoolFake {
                 altura_cm: altura_cm ?? null,
                 largura_cm: largura_cm ?? null,
                 comprimento_cm: comprimento_cm ?? null,
+                excluido_em: null,
                 created_at: new Date(),
                 updated_at: new Date()
             };
@@ -2951,12 +2952,27 @@ class PoolFake {
             return { rows: [{ ...produto }] };
         }
 
+        // Exclusão lógica de produto (migração 019).
+        if (consulta.startsWith('UPDATE products') &&
+            consulta.includes('excluido_em = NOW()')) {
+            const [id] = params;
+            const produto = this.produtos.find(item =>
+                mesmoId(item.id, id) && !item.excluido_em);
+            if (!produto) return { rows: [] };
+            produto.excluido_em = new Date();
+            produto.publicado = false;
+            produto.disponivel = false;
+            produto.updated_at = new Date();
+            return { rows: [{ id: produto.id, nome: produto.nome }] };
+        }
+
         // Edição de produto (a baixa/devolução de estoque tem regra
         // própria, mais abaixo).
         if (consulta.startsWith('UPDATE products') &&
             !consulta.includes('estoque = estoque')) {
             const [id] = params;
-            const produto = this.produtos.find(item => mesmoId(item.id, id));
+            const produto = this.produtos.find(item =>
+                mesmoId(item.id, id) && !item.excluido_em);
 
             if (!produto) {
                 return { rows: [] };
@@ -2970,13 +2986,15 @@ class PoolFake {
             return {
                 rows: [{
                     publicados: this.produtos
-                        .filter(produto => produto.publicado).length,
+                        .filter(produto => produto.publicado &&
+                            !produto.excluido_em).length,
                     indisponiveis: this.produtos.filter(produto =>
-                        produto.publicado &&
+                        produto.publicado && !produto.excluido_em &&
                         (!produto.disponivel || produto.estoque === 0)
                     ).length,
                     aguardando_preco: this.produtos
-                        .filter(produto => produto.preco_centavos === null)
+                        .filter(produto => produto.preco_centavos === null &&
+                            !produto.excluido_em)
                         .length
                 }]
             };
@@ -2985,7 +3003,10 @@ class PoolFake {
         if (consulta.includes('FROM products') &&
             consulta.includes('WHERE id = $1')) {
             const [id] = params;
-            const produto = this.produtos.find(item => mesmoId(item.id, id));
+            const produto = this.produtos.find(item =>
+                mesmoId(item.id, id) &&
+                (!consulta.includes('excluido_em IS NULL') ||
+                    !item.excluido_em));
             return { rows: produto ? [{ ...produto }] : [] };
         }
 
@@ -2993,6 +3014,7 @@ class PoolFake {
             consulta.includes('publicado = TRUE')) {
             const rows = this.produtos
                 .filter(produto => produto.publicado &&
+                    !produto.excluido_em &&
                     produto.preco_centavos !== null)
                 .sort((a, b) => a.nome.localeCompare(b.nome))
                 .map(produto => ({ ...produto }));
@@ -3001,7 +3023,8 @@ class PoolFake {
 
         if (consulta.includes('FROM products') &&
             consulta.includes('ORDER BY created_at DESC')) {
-            const rows = [...this.produtos]
+            const rows = this.produtos
+                .filter(produto => !produto.excluido_em)
                 .sort((a, b) => b.created_at - a.created_at)
                 .map(produto => ({ ...produto }));
             return { rows };
@@ -3384,7 +3407,8 @@ class PoolFake {
             consulta.includes('ANY')) {
             const [ids] = params;
             const rows = this.produtos
-                .filter(produto => ids.some(id => mesmoId(id, produto.id)))
+                .filter(produto => !produto.excluido_em &&
+                    ids.some(id => mesmoId(id, produto.id)))
                 .map(produto => ({ ...produto }));
             return { rows };
         }

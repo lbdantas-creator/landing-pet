@@ -733,7 +733,8 @@ function criarRotasPedidos({
                     `SELECT id, nome, marca, tamanho_volume,
                             preco_centavos, disponivel, estoque, publicado
                      FROM products
-                     WHERE id = ANY($1::bigint[])`,
+                     WHERE id = ANY($1::bigint[])
+                       AND excluido_em IS NULL`,
                     [validacaoItens.itens.map(item => item.produto_id)]
                 );
                 // produto.id vem string do pg (bigint) e
