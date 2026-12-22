@@ -86,6 +86,8 @@ const DESCRICOES_AUDITORIA = {
     veterinario_editado: 'Veterinário atualizado',
     veterinario_desativado: 'Veterinário desativado',
     veterinario_perfil_editado: 'Perfil do veterinário atualizado',
+    veterinario_disponibilidade_editada:
+        'Disponibilidade do veterinário atualizada',
     veterinario_acesso_criado: 'Acesso do veterinário criado',
     veterinario_acesso_reativado: 'Acesso do veterinário reativado',
     veterinario_acesso_desativado: 'Acesso do veterinário desativado',
