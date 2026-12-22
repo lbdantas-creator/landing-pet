@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lojinha | Dengo de Pata</title><link rel="icon" type="image/png" href="../img/favicon.png"><style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--creme:#f8f5ed;--bege:#eeeade;--verde:#465f4e;--escuro:#354d3e;--marrom:#493e35;--terra:#b77d5b;--borda:#d8d2c5;--branco:#fff}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',Arial,sans-serif;background:var(--creme);color:var(--marrom)}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.pagina{width:min(520px,100%);margin:0 auto;padding:14px 16px 28px}
+.topo{display:flex;justify-content:space-between;align-items:center}.voltar,.compartilhar{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid var(--borda);border-radius:999px;background:#fff;color:var(--escuro);font-weight:600}
+.compartilhar{width:40px;padding:0;justify-content:center;border-radius:12px}.cabecalho{text-align:center;padding:18px 0 16px}
+.marca{width:58px;height:58px;margin:0 auto 8px;border-radius:50%;background:var(--bege);border:1px solid var(--borda);display:grid;place-items:center;overflow:hidden}.marca img{width:43px;height:43px;object-fit:contain}
+h1{font-family:'Barlow Condensed',sans-serif;font-size:2.25rem;line-height:1;color:var(--escuro)}h1 span{color:var(--terra)}
+.chamada{margin-top:7px;font-weight:600}.ajuda{font-size:.88rem;color:var(--verde);margin-top:4px;line-height:1.4}
+form,.lista{display:grid;gap:14px}.campo{display:grid;gap:6px}label,.rotulo{font-weight:700;color:var(--escuro)}
+input,select,textarea{width:100%;min-height:54px;padding:13px 15px;border:1px solid var(--borda);border-radius:14px;background:#fff;color:var(--marrom);font-size:16px}
+textarea{min-height:88px;resize:vertical}.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.conta{background:var(--bege);border:1px solid var(--borda);border-radius:16px;padding:15px;display:grid;gap:12px}
+.alternar{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:4px}
+.alternar button{border:0;background:transparent;border-radius:999px;padding:9px;font-weight:700;color:var(--verde)}.alternar button.ativo{background:var(--escuro);color:#fff}
+.enviar{min-height:56px;border:0;border-radius:14px;background:var(--escuro);color:#fff;font-weight:700;font-size:1.02rem}
+.whats{display:grid;place-items:center;min-height:52px;border:1px solid var(--verde);border-radius:14px;background:#fff;color:var(--escuro);font-weight:700;text-align:center;padding:10px}
+.aviso{border-radius:14px;padding:13px 15px;line-height:1.45;background:#fff;border:1px solid var(--borda)}.aviso:empty{display:none}.erro{border-color:#c98a7d;color:#7c3527}.sucesso{border-color:var(--verde);color:var(--escuro)}
+.cartao{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:15px;display:grid;gap:7px}.cartao h2{font-size:1.05rem;color:var(--escuro)}
+.preco{font-weight:700;color:var(--verde)}.meta{font-size:.9rem;color:#6d6156;line-height:1.4}.acao{display:inline-flex;justify-content:center;padding:11px 14px;border-radius:12px;background:var(--escuro);color:#fff;font-weight:700}
+.foto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--bege)}[hidden]{display:none!important}
+@media(max-width:380px){.dupla{grid-template-columns:1fr}.pagina{padding:12px 13px 24px}}
+</style></head><body><main class="pagina">
+<div class="topo"><a class="voltar" href="./">‹ Voltar</a><button class="compartilhar" id="compartilhar" aria-label="Compartilhar">↗</button></div>
+<header class="cabecalho"><div class="marca"><img src="../img/logo.png" alt="Logo da Dengo de Pata"></div><h1>Dengo <span>de Pata</span></h1>
+<p class="chamada">Lojinha e catálogo</p><p class="ajuda">Produtos reais da Dengo de Pata. Toque em pedir para falar com a loja.</p></header>
+<div class="campo"><label for="busca">Buscar produto</label><input id="busca" placeholder="Ração, brinquedo, shampoo…"></div>
+<p class="aviso" id="aviso">Carregando produtos…</p><section class="lista" id="lista" style="margin-top:14px"></section>
+<script>document.querySelector('#compartilhar').onclick=async()=>{const d={title:document.title,url:location.href};try{if(navigator.share)await navigator.share(d);else await navigator.clipboard.writeText(location.href)}catch(e){}};
+const API=location.hostname.endsWith('.github.io')?'https://landing-pet.onrender.com':location.hostname==='localhost'?'http://localhost:3000':'';
+const dinheiro=c=>Number(c)>0?(Number(c)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):null;
+async function api(caminho,opcoes={}){const r=await fetch(API+caminho,{credentials:'include',...opcoes});const corpo=await r.json().catch(()=>({}));if(!r.ok)throw new Error(corpo.mensagem||'Não foi possível concluir agora.');return corpo}
+</script><script>
+const $=id=>document.getElementById(id);let produtos=[];
+function render(){const busca=$('busca').value.toLowerCase();const lista=$('lista');lista.replaceChildren();
+const filtrados=produtos.filter(p=>!busca||[p.nome,p.marca,p.categoria].filter(Boolean).join(' ').toLowerCase().includes(busca));
+$('aviso').textContent=filtrados.length?'':'Nenhum produto encontrado.';
+filtrados.forEach(p=>{const card=document.createElement('article');card.className='cartao';
+if(p.imagem_url&&/^https:\/\//.test(p.imagem_url)){const img=document.createElement('img');img.className='foto';img.src=p.imagem_url;img.alt=p.nome;img.loading='lazy';img.onerror=()=>img.remove();card.appendChild(img)}
+const h=document.createElement('h2');h.textContent=p.nome;card.appendChild(h);
+const meta=document.createElement('p');meta.className='meta';meta.textContent=[p.marca,p.categoria,p.tamanho_volume].filter(Boolean).join(' · ');card.appendChild(meta);
+const preco=document.createElement('p');preco.className='preco';preco.textContent=dinheiro(p.preco_centavos)||'Preço a confirmar';card.appendChild(preco);
+const a=document.createElement('a');a.className='acao';a.target='_blank';a.rel='noopener';a.textContent=Number(p.estoque)>0?'Pedir pelo WhatsApp':'Consultar disponibilidade';
+a.href='https://wa.me/5574981119595?text='+encodeURIComponent('Olá! Quero este produto da lojinha: '+p.nome);card.appendChild(a);lista.appendChild(card)})}
+$('busca').addEventListener('input',render);
+api('/api/produtos').then(c=>{produtos=(c.produtos||[]).filter(p=>p.publicado&&p.preco_centavos!=null);render()}).catch(e=>{$('aviso').textContent='Não foi possível carregar a lojinha agora. Tente novamente em instantes.'});
+</script></main></body></html>

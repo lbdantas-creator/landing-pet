@@ -3,78 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    /* A bio abre em /links e /links/: fixa a base na pasta links/
+       para agendar.html, lojinha.html etc. nunca virarem /agendar.html (404). */
+    (function(){var c=window.location.pathname;var b=c;
+      if(/\/links$/.test(c))b=c+'/';
+      else if(/\/links\/index\.html$/.test(c))b=c.replace(/index\.html$/,'');
+      else if(!/\/links\/$/.test(c))b=c.replace(/[^/]*$/,'');
+      document.write('<base href="'+b+'">');})();
+  </script>
   <title>Dengo de Pata | Links</title>
   <meta name="description" content="Agende um cuidado, conheça a lojinha e o Clube Dengo, fale no WhatsApp e veja como chegar ao Shopping Barra, em Salvador.">
   <link rel="icon" type="image/png" href="../img/favicon.png">
-  <link rel="stylesheet" href="links.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+    :root{--creme:#f8f5ed;--bege:#eeeade;--verde:#465f4e;--verde-escuro:#354d3e;--marrom:#493e35;--terracota:#b77d5b;--borda:#d8d2c5;--branco:#fff}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',Arial,sans-serif;background:var(--creme);color:var(--marrom);-webkit-font-smoothing:antialiased}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit;cursor:pointer}
+    svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    .pagina{width:min(480px,100%);margin:0 auto;padding:14px 16px 22px}
+    .topo{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+    .botao-mensagem{display:inline-flex;align-items:center;height:40px;padding:0 18px;border:1px solid var(--borda);border-radius:999px;background:var(--branco);color:var(--verde-escuro);font-weight:600;font-size:.94rem}
+    .botao-compartilhar{width:40px;height:40px;border:1px solid var(--borda);border-radius:12px;background:var(--branco);color:var(--verde-escuro);display:grid;place-items:center}
+    .botao-mensagem:active,.botao-compartilhar:active,.cartao:active{transform:scale(.99)}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+    .aviso{margin-top:6px;text-align:right;font-size:.82rem;color:var(--verde)}
+    .aviso:empty{display:none}
+    .cabecalho{text-align:center;padding:16px 0 20px}
+    .marca{width:62px;height:62px;margin:0 auto 10px;border:1px solid var(--borda);border-radius:50%;background:var(--bege);display:grid;place-items:center;overflow:hidden}
+    .marca img{width:46px;height:46px;object-fit:contain;display:block}
+    .logotipo{font-family:'Barlow Condensed','DM Sans',sans-serif;font-size:2.3rem;line-height:1;font-weight:700;color:var(--verde-escuro)}
+    .logotipo span{color:var(--terracota)}
+    .subtitulo{margin-top:7px;font-size:.94rem;line-height:1.45;color:var(--marrom)}
+    .horario{margin-top:3px;font-size:.84rem;color:var(--verde);font-weight:600}
+    .links{display:grid;gap:10px}
+    .cartao{display:flex;align-items:center;gap:12px;min-height:56px;padding:9px 14px 9px 10px;background:var(--branco);border:1px solid var(--borda);border-radius:14px}
+    .cartao-destaque{background:var(--verde-escuro);border-color:var(--verde-escuro);color:var(--branco)}
+    .icone{width:38px;height:38px;border-radius:50%;background:var(--bege);color:var(--verde-escuro);display:grid;place-items:center;flex:none}
+    .cartao-destaque .icone{background:rgba(255,255,255,.16);color:var(--branco)}
+    .icone svg{display:block}
+    .rotulo{flex:1;font-weight:600;font-size:1rem;line-height:1.25}
+    .seta{color:var(--terracota);font-size:1.25rem;line-height:1;flex:none}
+    .cartao-destaque .seta{color:var(--bege)}
+    .rodape{text-align:center;color:var(--verde);font-size:.84rem;padding-top:18px}
+    .clube-overlay{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:16px;overflow-y:auto;background:rgba(53,77,62,.55)}
+    .clube-overlay[hidden]{display:none}
+    .clube-cartao{position:relative;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:#fff;border-radius:18px;padding:28px 24px 22px;color:var(--marrom)}
+    .clube-voltar{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--verde);font-weight:700;font-size:.94rem;padding:0;margin-bottom:14px}
+    .clube-fechar{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:var(--creme);color:var(--verde);font-size:1.1rem;display:grid;place-items:center}
+    .clube-selo{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--bege);color:var(--verde);font-size:.82rem;font-weight:700}
+    .clube-cartao h2{margin:12px 0 6px;font-family:'Barlow Condensed','DM Sans',sans-serif;font-size:2rem;line-height:1.1;color:var(--verde-escuro)}
+    .clube-texto{margin:0 0 18px;line-height:1.5}
+    .clube-campo{margin-bottom:12px}
+    .clube-campo label{display:block;margin-bottom:5px;font-weight:600;font-size:.92rem}
+    .clube-campo input{width:100%;height:46px;padding:0 14px;border:1px solid var(--borda);border-radius:10px;font:inherit;font-size:16px;color:var(--marrom);background:#fff}
+    .clube-campo input:focus{outline:2px solid var(--verde);outline-offset:1px}
+    .clube-aceite{font-size:.85rem;line-height:1.5}
+    .clube-aceite a{color:var(--verde);font-weight:600}
+    .clube-enviar{width:100%;height:50px;margin-top:6px;border:0;border-radius:12px;background:var(--verde);color:#fff;font-weight:700}
+    .clube-enviar:disabled{opacity:.55}
+    .clube-mensagem{margin:14px 0 0;padding:12px;border-radius:10px;background:#f5e6df;color:#8f5743;line-height:1.5;font-size:.92rem;text-align:center}
+    .clube-mensagem.sucesso{background:#e5eddf;color:#435f4e}
+    .clube-alternar{margin:16px 0 0;text-align:center;font-size:.95rem}
+    .clube-alternar button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--verde);text-decoration:underline}
+    @media (max-width:360px){.pagina{padding:12px 12px 18px}.cartao{min-height:54px}.logotipo{font-size:2.05rem}.cabecalho{padding:12px 0 16px}}
+  </style>
   <script src="links.js" defer></script>
 </head>
 <body>
   <main class="pagina">
     <div class="topo">
-      <a class="botao-mensagem" href="https://wa.me/5574981119595?text=Ol%C3%A1%21%20Quero%20conhecer%20a%20Dengo%20de%20Pata." target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
-        Mensagem
-      </a>
+      <a class="botao-mensagem" href="https://wa.me/5574981119595?text=Ol%C3%A1%21%20Quero%20conhecer%20a%20Dengo%20de%20Pata." target="_blank" rel="noopener noreferrer">Mensagem</a>
       <button class="botao-compartilhar" type="button" id="compartilhar" aria-label="Compartilhar esta página">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>
       </button>
     </div>
     <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
 
     <header class="cabecalho">
-      <img class="logo" src="../img/favicon.png" alt="Dengo de Pata">
-      <h1>Dengo de Pata</h1>
-      <p class="subtitulo">Cuidado que abraça, em Salvador</p>
+      <div class="marca"><img src="../img/logo.png" alt="Logo da Dengo de Pata"></div>
+      <h1 class="logotipo">Dengo <span>de Pata</span></h1>
+      <p class="subtitulo">Shopping Barra, Salvador</p>
       <p class="horario">Segunda a sábado, das 8h às 18h</p>
-      <nav class="sociais" aria-label="Contato rápido">
-        <a href="https://wa.me/5574981119595?text=Ol%C3%A1%21%20Quero%20conhecer%20a%20Dengo%20de%20Pata." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Dengo de Pata">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
-        </a>
-        <a href="../" aria-label="Site oficial da Dengo de Pata">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
-        </a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Shopping+Barra+Salvador+BA" target="_blank" rel="noopener noreferrer" aria-label="Como chegar ao Shopping Barra">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        </a>
-      </nav>
     </header>
 
     <nav class="links" aria-label="Links da Dengo de Pata">
-      <a class="cartao destaque" href="../#agendamento">
-        <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg></span>
-        <span class="rotulo">Agendar um cuidado</span>
+      <a class="cartao cartao-destaque" href="agendar.html">
+        <span class="icone"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg></span>
+        <span class="rotulo">Agendar um cuidado</span><span class="seta" aria-hidden="true">›</span>
       </a>
       <a class="cartao" href="https://wa.me/5574981119595?text=Ol%C3%A1%21%20Quero%20conhecer%20a%20Dengo%20de%20Pata." target="_blank" rel="noopener noreferrer">
-        <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
-        <span class="rotulo">Falar no WhatsApp</span>
+        <span class="icone"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
+        <span class="rotulo">Falar no WhatsApp</span><span class="seta" aria-hidden="true">›</span>
       </a>
-      <a class="cartao" href="../#loja">
-        <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></span>
-        <span class="rotulo">Lojinha e catálogo</span>
+      <a class="cartao" href="lojinha.html">
+        <span class="icone"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></span>
+        <span class="rotulo">Lojinha e catálogo</span><span class="seta" aria-hidden="true">›</span>
       </a>
-      <a class="cartao" href="../clube-dengo/clube-dengo.html">
-        <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 8.8-2-5.3 5.5 2.5 5.5-2.5-2 5.3"/><path d="m9.8 14 1.6 1.6 3-3.2"/></svg></span>
-        <span class="rotulo">Clube Dengo</span>
-      </a>
-      <a class="cartao" href="../#servicos">
-        <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2.4"/><circle cx="12" cy="5.8" r="2.4"/><circle cx="17" cy="8" r="2.4"/><path d="M12 11c3.2 0 6 2.5 6 5.2 0 2-1.6 3.3-3.6 3.3-1 0-1.6-.4-2.4-.4s-1.4.4-2.4.4c-2 0-3.6-1.3-3.6-3.3C6 13.5 8.8 11 12 11Z"/></svg></span>
-        <span class="rotulo">Serviços e preços</span>
+      <button class="cartao" type="button" id="abrirClube" style="width:100%;text-align:left;font:inherit;cursor:pointer">
+        <span class="icone"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 8.8-2-5.3 5.5 2.5 5.5-2.5-2 5.3"/><path d="m9.8 14 1.6 1.6 3-3.2"/></svg></span>
+        <span class="rotulo">Clube Dengo</span><span class="seta" aria-hidden="true">›</span>
+      </button>
+      <a class="cartao" href="servicos.html">
+        <span class="icone"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2.4"/><circle cx="12" cy="5.8" r="2.4"/><circle cx="17" cy="8" r="2.4"/><path d="M12 11c3.2 0 6 2.5 6 5.2 0 2-1.6 3.3-3.6 3.3-1 0-1.6-.4-2.4-.4s-1.4.4-2.4.4c-2 0-3.6-1.3-3.6-3.3C6 13.5 8.8 11 12 11Z"/></svg></span>
+        <span class="rotulo">Serviços e preços</span><span class="seta" aria-hidden="true">›</span>
       </a>
       <a class="cartao" href="https://www.google.com/maps/search/?api=1&amp;query=Shopping+Barra+Salvador+BA" target="_blank" rel="noopener noreferrer">
-        <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-        <span class="rotulo">Como chegar · Shopping Barra</span>
+        <span class="icone"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+        <span class="rotulo">Como chegar · Shopping Barra</span><span class="seta" aria-hidden="true">›</span>
       </a>
       <a class="cartao" href="../">
-        <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span>
-        <span class="rotulo">Site oficial</span>
+        <span class="icone"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span>
+        <span class="rotulo">Site oficial</span><span class="seta" aria-hidden="true">›</span>
       </a>
     </nav>
 
     <footer class="rodape">
       <p>Dengo de Pata · Shopping Barra, Salvador</p>
-      <p>Retirada de pedidos no Shopping Barra, com orientação da equipe.</p>
     </footer>
   </main>
+
+  <div class="clube-overlay" id="clubeOverlay" hidden>
+    <div class="clube-cartao" role="dialog" aria-modal="true" aria-labelledby="clubeTitulo">
+      <button class="clube-voltar" type="button" id="clubeVoltar">‹ Voltar para os links</button>
+      <button class="clube-fechar" type="button" id="clubeFechar" aria-label="Fechar e voltar para os links">✕</button>
+      <br><span class="clube-selo">Clube Dengo</span>
+      <h2 id="clubeTitulo">Que bom ter você de volta!</h2>
+      <p class="clube-texto" id="clubeTexto">Entre na sua conta para acompanhar seus pontos, compras e agendamentos.</p>
+      <form id="clubeFormulario" novalidate></form>
+      <p class="clube-mensagem" id="clubeMensagem" role="alert" hidden></p>
+      <p class="clube-alternar" id="clubeAlternar"></p>
+    </div>
+  </div>
 </body>
 </html>
