@@ -516,6 +516,12 @@ function renderizarListaServicosUniverso() {
         botao.setAttribute('aria-pressed', 'false');
 
         const apresentacao = apresentacaoServico(servico.nome);
+        const miniatura = document.createElement('img');
+        miniatura.className = 'servico-miniatura';
+        miniatura.src = imagemServicoValida(servico.imagem_url) ||
+            servico.imagem || 'img/carinho-dengo.png';
+        miniatura.alt = '';
+        miniatura.loading = 'lazy';
         const icone = document.createElement('span');
         icone.className = 'servico-icone';
         icone.setAttribute('aria-hidden', 'true');
@@ -536,7 +542,7 @@ function renderizarListaServicosUniverso() {
         seta.setAttribute('aria-hidden', 'true');
         seta.innerHTML = SETA_SERVICO_SVG;
 
-        botao.append(icone, textos, seta);
+        botao.append(miniatura, icone, textos, seta);
         botao.addEventListener('click', () => {
             mostrarServicoUniverso(indice);
             /* No celular a lista fica acima do painel: rola o

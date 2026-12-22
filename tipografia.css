@@ -154,3 +154,27 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pagina-inicial :is(#sobre .about-copy p, #servicos .cabecalho-secao p, #loja .cabecalho-secao p, #clube-dengo .apresentacao-planos p, #precos .cabecalho-secao p, #galeria .cabecalho-secao p, .precos-proximo p, .conteudo-avaliacoes > small, #faq details p, .guia-dengo p) { color: #33452f; }
 .pagina-inicial :is(#precos tbody th small, .guia-rotulo) { color: #44543c; }
 .pagina-inicial :is(#novidades .conteudo-newsletter p, .rodape .texto-logo small, .rodape .marca-rodape p, .rodape .informacoes-rodape p) { color: #e6edd9; }
+
+/* Ajuste Ellen: serviços sem espaço gigante, texto de apoio ao lado do título */
+.pagina-inicial #servicos { display: block; padding: 56px 7% 72px; }
+.pagina-inicial #servicos .cabecalho-secao { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(260px,.9fr); column-gap: 48px; align-items: end; margin: 0 0 28px; }
+.pagina-inicial #servicos .servicos-rotulo { grid-column: 1 / -1; }
+.pagina-inicial #servicos .cabecalho-secao h2 { margin: 12px 0 0; }
+.pagina-inicial #servicos .cabecalho-secao p { margin: 0; max-width: 520px; }
+.pagina-inicial #servicos .servicos-nota { grid-column: 2; margin-top: 8px; }
+.pagina-inicial #servicos .grade-servicos { display: grid; grid-template-columns: minmax(0,1fr) minmax(320px,.95fr); gap: 28px; align-items: start; }
+.pagina-inicial #servicos .lista-servicos { display: grid; gap: 8px; }
+.pagina-inicial #servicos .lista-servicos button { min-height: 56px; padding: 7px 12px; }
+.pagina-inicial #servicos .servico-miniatura { width: 46px; height: 46px; flex: 0 0 46px; border-radius: 12px; object-fit: cover; }
+.pagina-inicial #servicos .servico-icone { width: 26px; flex-basis: 26px; }
+.pagina-inicial #servicos .servico-icone svg { width: 24px; height: 24px; }
+.pagina-inicial #servicos .destaque-servico { margin: 0; }
+@media (max-width: 900px) {
+    .pagina-inicial #servicos .cabecalho-secao, .pagina-inicial #servicos .grade-servicos { grid-template-columns: 1fr; }
+    .pagina-inicial #servicos .servicos-nota { grid-column: 1; }
+}
+/* Ajuste Ellen: categorias pequenas em linha, sem faixa de benefícios */
+.pagina-inicial #loja .filtros-loja { display: flex; flex-wrap: wrap; gap: 8px; }
+.pagina-inicial #loja .filtro { flex-direction: row; min-height: 40px; padding: 6px 14px 6px 8px; gap: 8px; border-radius: 999px; font-size: 12px; }
+.pagina-inicial #loja .filtro .icone-categoria-recortado { width: 26px; height: 26px; }
+.pagina-inicial #loja .loja-beneficios { display: none; }
