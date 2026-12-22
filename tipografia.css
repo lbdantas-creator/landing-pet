@@ -178,3 +178,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pagina-inicial #loja .filtro { flex-direction: row; min-height: 40px; padding: 6px 14px 6px 8px; gap: 8px; border-radius: 999px; font-size: 12px; }
 .pagina-inicial #loja .filtro .icone-categoria-recortado { width: 26px; height: 26px; }
 .pagina-inicial #loja .loja-beneficios { display: none; }
+
+/* Ajuste Ellen: escala compacta, botões uniformes, serviços em linha */
+.pagina-inicial :is(#sobre .about-botao, #servicos .botao-agendar-servico-novo, #clube-dengo .plano-botao, .precos-proximo .botao-principal, #novidades .botao-principal, .guia-acoes button, #loja .botao-principal) { min-height: 42px; height: 42px; padding: 0 18px; font-size: 13px; line-height: 1; gap: 8px; display: inline-flex; align-items: center; justify-content: center; width: auto; }
+.pagina-inicial #servicos .botao-agendar-servico-novo { width: auto; }
+.pagina-inicial .dengo-atalhos { padding-top: 40px; padding-bottom: 40px; }
+.pagina-inicial .dengo-atalhos__lista { gap: 12px; margin-top: 20px; }
+.pagina-inicial .dengo-atalhos__card { min-height: 104px; height: 100%; padding: 14px 16px; gap: 4px; border-radius: 16px; }
+.pagina-inicial .dengo-atalhos__card img { width: 14px; height: 14px; }
+.pagina-inicial #servicos { padding: 44px 7% 56px; }
+.pagina-inicial #servicos .cabecalho-secao { margin-bottom: 20px; }
+.pagina-inicial #servicos .grade-servicos { display: block; }
+.pagina-inicial #servicos .lista-servicos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.pagina-inicial #servicos .lista-servicos button { min-height: 60px; height: 100%; padding: 8px 12px; gap: 10px; border-radius: 16px; text-align: left; }
+.pagina-inicial #servicos .servico-miniatura { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 10px; }
+.pagina-inicial #servicos .seta-servico { flex-basis: 26px; height: 26px; }
+.pagina-inicial #servicos .destaque-servico { margin-top: 18px; }
+@media (max-width: 640px) {
+    .pagina-inicial #servicos .lista-servicos { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .pagina-inicial .dengo-atalhos__card { min-height: 92px; padding: 12px 14px; }
+}
