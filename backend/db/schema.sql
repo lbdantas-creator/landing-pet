@@ -300,6 +300,13 @@ CREATE TABLE IF NOT EXISTS veterinarians (
     -- início, {"1":[8,9,10]} com 1 = segunda e 6 = sábado.
     -- Vazia ({}) é a grade padrão de segunda a sábado, 08:00-17:00.
     horarios                JSONB NOT NULL DEFAULT '{}',
+    -- Exceções por data específica (migração 021):
+    -- {"2026-12-24":{"horarios":[8,9],"modalidade":"teleconsulta"}}.
+    -- horarios [] é não atender naquela data; a exceção prevalece
+    -- sobre grade semanal/modalidade geral só naquele dia.
+    disponibilidade_datas   JSONB NOT NULL DEFAULT '{}'
+        CONSTRAINT veterinarians_disponibilidade_datas_check
+        CHECK (jsonb_typeof(disponibilidade_datas) = 'object'),
     -- WhatsApp do veterinário (migração 016): opcional no
     -- cadastro, obrigatório para criar o acesso e para os avisos
     -- de presença. Nunca sai na vitrine pública.
