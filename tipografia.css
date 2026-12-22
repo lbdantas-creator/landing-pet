@@ -277,3 +277,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     .pagina-inicial #loja .cabecalho-secao { flex-direction: column; align-items: flex-start; gap: 14px; }
     .pagina-inicial #loja .campo-busca { width: 100%; }
 }
+
+/* Ajuste Ellen: Clube no modelo das fotos, cores dela e medalha no Premium */
+.pagina-inicial #clube-dengo { background: #45604e; color: #f9f6ef; padding: 64px 7% 56px; }
+.pagina-inicial #clube-dengo .indice-secao { display: block; margin-bottom: 28px; color: rgba(249,246,239,.75); }
+.pagina-inicial #clube-dengo .apresentacao-planos { max-width: 720px; margin-bottom: 36px; }
+.pagina-inicial #clube-dengo .apresentacao-planos .eyebrow { color: #e5d7b8; }
+.pagina-inicial #clube-dengo .apresentacao-planos .eyebrow::before { display: none; }
+.pagina-inicial #clube-dengo .apresentacao-planos h2 { color: #f9f6ef; }
+.pagina-inicial #clube-dengo .apresentacao-planos h2 em { color: #e4c6a5; }
+.pagina-inicial #clube-dengo .apresentacao-planos h2 em::after { display: none; }
+.pagina-inicial #clube-dengo .apresentacao-planos p { color: rgba(249,246,239,.92); }
+.pagina-inicial #clube-dengo .planos-clube { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; max-width: 1160px; margin: 0 auto; }
+.pagina-inicial #clube-dengo .plano-card { min-height: 0; padding: 34px; border: none; border-radius: 20px; box-shadow: none; }
+.pagina-inicial #clube-dengo .plano-gratis { background: #f9f6ef; color: #354d3e; }
+.pagina-inicial #clube-dengo .plano-gratis::after { display: none; }
+.pagina-inicial #clube-dengo .plano-premium { background: #354d3e; color: #f9f6ef; }
+.pagina-inicial #clube-dengo .plano-identificacao { padding: 0; margin-bottom: 14px; background: transparent; border: none; color: #b77d5b; font-weight: 700; }
+.pagina-inicial #clube-dengo .plano-premium .plano-identificacao { color: #e5d7b8; }
+.pagina-inicial #clube-dengo .plano-premium .plano-preco { padding: 0; background: transparent; color: #f9f6ef; }
+.pagina-inicial #clube-dengo .plano-beneficios li::before { content: '•'; color: inherit; font-size: inherit; }
+.pagina-inicial #clube-dengo .plano-botao { width: 100%; border-radius: 999px; }
+.pagina-inicial #clube-dengo .observacao-clube { max-width: 1160px; margin: 18px auto 0; padding: 0; border: none; background: transparent; color: rgba(249,246,239,.85); }
+@media (max-width: 900px) { .pagina-inicial #clube-dengo .planos-clube { grid-template-columns: 1fr; } }
