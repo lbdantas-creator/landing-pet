@@ -8,8 +8,8 @@
 .abrir-guia { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; border: 0; border-bottom: 1px solid #b8c7a6; padding: 0 0 6px; background: transparent; color: #346044; font: 500 11px/1.6 'DM Sans', sans-serif; cursor: pointer; }
 #precos, #galeria, .avaliacoes, #faq, #novidades, #contato { padding: 76px max(6%, calc((100vw - 1400px)/2)); }
 #precos .indice-secao, #galeria .indice-secao, .avaliacoes .indice-secao, #faq .indice-secao, #contato .indice-secao { margin-bottom: 25px; color: #53723f; letter-spacing: 1.5px; font-size: 11px; font-weight: 700; }
-#precos h2, #galeria h2, .avaliacoes h2, #faq h2, #novidades h2, #contato h2 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(33px, 3.7vw, 58px) !important; font-weight: 700; line-height: 1.12; letter-spacing: -1.5px; color: #24372b; margin: 0 0 24px; }
-#precos h2 em, #galeria h2 em, .avaliacoes h2 em, #faq h2 em, #contato h2 em { color: #31653a; font-style: normal; }
+#precos h2, #galeria h2, .avaliacoes h2, #faq h2, #novidades h2, #contato h2 {color: #24372b; margin: 0 0 24px;}
+#precos h2 em, #galeria h2 em, .avaliacoes h2 em, #faq h2 em, #contato h2 em {color: #31653a; font-style: normal;}
 #precos .cabecalho-secao, #galeria .cabecalho-secao { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center; margin-bottom: 30px; }
 #precos .cabecalho-secao p, #galeria .cabecalho-secao p { font-size: 15px; line-height: 1.8; color: #53604d; max-width: 480px; }
 #precos { background: #f6f4e9; }
@@ -54,8 +54,8 @@
 #faq details p { max-width: none; padding: 0 22px 24px; color: #55634c; font-size: 14px; line-height: 1.85; }
 #novidades { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: 60px; background: linear-gradient(125deg,#184c34,#0b3325); color: #fff9eb; }
 #novidades .eyebrow { color: #cedcab; font-size: 11px; }
-#novidades h2 { color: #fff9eb; margin-top: 22px; }
-#novidades h2 em { font-style: normal; color: #c8dda1; }
+#novidades h2 {color: #fff9eb; margin-top: 22px;}
+#novidades h2 em {font-style: normal; color: #c8dda1;}
 #novidades .conteudo-newsletter p { color: #e2e9d6; font-size: 14px; line-height: 1.85; }
 #novidades .formulario-newsletter { padding: 28px; border: 1px solid #ffffff35; border-radius: 24px; background: #ffffff0d; }
 #novidades .campos-newsletter { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
@@ -98,8 +98,8 @@
 .guia-progresso { height: 5px; border-radius: 8px; overflow: hidden; background: #e1e8d5; margin: 24px 0 14px; }
 .guia-progresso > span { display: block; height: 100%; background: #437b43; width: 33.33%; transition: width .2s; }
 .guia-passo { font-size: 11px; color: #7a826e; }
-.guia-dengo h2 { margin: 17px 0 !important; font: 700 33px/1.15 Georgia,serif; font-size: 33px !important; color: #234c31; letter-spacing: -.6px; }
-.guia-dengo h2:focus { outline: none; }
+.guia-dengo h2 {margin: 17px 0 !important; color: #234c31;}
+.guia-dengo h2:focus {outline: none;}
 .guia-dengo p { font-size: 15px; line-height: 1.9; color: #59664e; }
 .guia-explorar { display: inline-block; margin-top: 22px; padding-bottom: 5px; border-bottom: 1px solid #bacba6; color: #2a6636; font-size: 14px; font-weight: 600; }
 .guia-acoes { display: flex; gap: 12px; margin: 30px 0 18px; }
@@ -111,14 +111,14 @@
 @media(max-width:900px) {
     #precos, #galeria, .avaliacoes, #faq, #novidades, #contato { padding: 55px 24px; }
     #precos .cabecalho-secao, #galeria .cabecalho-secao, .avaliacoes, #faq .organizacao-faq, #novidades, #contato .grade-contato { grid-template-columns: 1fr; gap: 25px; }
-    #precos .cabecalho-secao h2, #galeria .cabecalho-secao h2 { margin-bottom: 0; }
+    #precos .cabecalho-secao h2, #galeria .cabecalho-secao h2 {margin-bottom: 0;}
     #precos .cabecalho-secao p, #galeria .cabecalho-secao p { max-width: none; }
     #galeria .grade-galeria { grid-template-columns: repeat(2,minmax(0,1fr)); }
     #contato iframe { min-height: 330px; height: 330px; }
 }
 @media(max-width:550px) {
     #precos, #galeria, .avaliacoes, #faq, #novidades, #contato { padding: 46px 20px; }
-    #precos h2, #galeria h2, .avaliacoes h2, #faq h2, #novidades h2, #contato h2 { font-size: 34px !important; letter-spacing: -1px; }
+    #precos h2, #galeria h2, .avaliacoes h2, #faq h2, #novidades h2, #contato h2 {}
     .portes-guia { gap: 8px; }
     .portes-guia > span { padding: 15px 10px; font-size: 10px; line-height: 1.6; border-radius: 12px; }
     .portes-guia strong { font-size: 13px; }
@@ -139,7 +139,7 @@
     .whatsapp-flutuante svg { width: 29px; height: 29px; }
     .whatsapp-tooltip { display: none; }
     .guia-dengo { padding: 32px 24px 24px; }
-    .guia-dengo h2 { font-size: 29px !important; }
+    .guia-dengo h2 {}
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } .whatsapp-flutuante, .guia-progresso > span, #galeria .item-galeria img { transition: none; } }
 

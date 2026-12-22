@@ -43,15 +43,15 @@
 #janela-agendamento .conteudo-agendamento { max-width: 850px; max-height: calc(100dvh - 48px); padding: 0; border: 1px solid #ffffff40; border-radius: 28px; background: #f3f6f7; box-shadow: 0 28px 100px #001e244d; scrollbar-width: thin; scrollbar-color: #9eafb5 #f3f6f7; }
 #janela-agendamento .cabecalho-agendamento { position: relative; padding: 34px 38px 32px; margin: 0; gap: 20px; background: radial-gradient(ellipse at 100% 0%, #356970, transparent 70%), #173f48; border-radius: 0 0 42px 0; color: #ffffff; }
 #janela-agendamento .cabecalho-agendamento .eyebrow { color: #bbdadb; font-size: 10px; letter-spacing: 2px; }
-#janela-agendamento .cabecalho-agendamento h2 { max-width: 560px; margin: 12px 0 14px; color: #ffffff; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(28px, 3vw, 38px) !important; font-weight: 700; line-height: 1.12; letter-spacing: -.8px; }
+#janela-agendamento .cabecalho-agendamento h2 {max-width: 560px; margin: 12px 0 14px; color: #ffffff;}
 #janela-agendamento .cabecalho-agendamento p { color: #d8e8eb; font-size: 13px; line-height: 1.7; }
 #janela-agendamento #fechar-agendamento { display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 50%; border: 1px solid #ffffff50; background: #ffffff10; color: #ffffff; font-size: 28px; }
 #janela-agendamento #fechar-agendamento:hover { background: #ffffff25; }
 #formulario-agendamento { padding: 24px 30px 32px; }
 #janela-agendamento .agendamento-nota { margin: 0 4px 22px; padding-left: 14px; border-left: 3px solid #6d9da1; color: #536870; font-size: 12px; line-height: 1.7; }
 #janela-agendamento .agendamento-bloco { min-width: 0; padding: 26px; margin: 0 0 20px; border: 1px solid #dbe4e7; border-radius: 20px; background: #ffffff; box-shadow: 0 4px 12px #163e2804; }
-#janela-agendamento .agendamento-bloco__titulo { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
-#janela-agendamento .agendamento-bloco__titulo h3 { margin: 0 0 6px; font: 700 22px/1.2 Georgia, 'Times New Roman', serif; color: #204e57; letter-spacing: -.3px; }
+#janela-agendamento .agendamento-bloco__titulo {display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px;}
+#janela-agendamento .agendamento-bloco__titulo h3 {margin: 0 0 6px; color: #204e57;}
 #janela-agendamento .agendamento-bloco__titulo p { color: #60747b; font-size: 12px; line-height: 1.6; }
 #janela-agendamento .campo-agendamento { gap: 9px; margin-bottom: 22px; }
 #janela-agendamento .campo-agendamento:last-child { margin-bottom: 0; }
@@ -78,7 +78,7 @@
 #janela-agendamento .botao-revisar-agendamento:hover, #janela-agendamento #confirmar-agendamento:hover { background: #164852; }
 #janela-agendamento #editar-agendamento, #janela-agendamento #concluir-agendamento { min-height: 48px; border-radius: 999px; border: 1px solid #afc8d0; color: #235963; font-size: 14px; }
 #janela-agendamento .resumo-agendamento { padding: 24px; margin-top: 0; border: 1px solid #d2e0e5; border-radius: 20px; background: #ffffff; }
-#janela-agendamento .cabecalho-resumo h3 { font: 700 28px/1.2 Georgia, serif; color: #204e57; }
+#janela-agendamento .cabecalho-resumo h3 {color: #204e57;}
 #janela-agendamento .informacoes-resumo { background: #edf4f6; border-radius: 14px; gap: 16px; }
 #janela-agendamento .linha-resumo { padding-bottom: 12px; border-bottom: 1px solid #d5e2e6; }
 #janela-agendamento .linha-resumo:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -88,12 +88,12 @@
     #janela-agendamento { padding: 10px; }
     #janela-agendamento .conteudo-agendamento { max-height: calc(100dvh - 20px); border-radius: 22px; }
     #janela-agendamento .cabecalho-agendamento { padding: 26px 20px; gap: 10px; border-bottom-right-radius: 30px; }
-    #janela-agendamento .cabecalho-agendamento h2 { font-size: 28px !important; }
+    #janela-agendamento .cabecalho-agendamento h2 {}
     #janela-agendamento .cabecalho-agendamento .eyebrow { font-size: 9px; letter-spacing: 1.2px; }
     #formulario-agendamento { padding: 22px 14px 26px; }
     #janela-agendamento .agendamento-bloco { padding: 20px 16px; border-radius: 16px; }
-    #janela-agendamento .agendamento-bloco__titulo { gap: 10px; }
-    #janela-agendamento .agendamento-bloco__titulo h3 { font-size: 20px; }
+    #janela-agendamento .agendamento-bloco__titulo {gap: 10px;}
+    #janela-agendamento .agendamento-bloco__titulo h3 {}
         #janela-agendamento .grade-agendamento { grid-template-columns: 1fr; }
     #janela-agendamento .campo-agendamento input, #janela-agendamento .campo-agendamento select, #janela-agendamento .campo-agendamento textarea { font-size: 16px; }
     #janela-agendamento .foto-pet-agendamento { padding: 14px; gap: 12px; flex-direction: column; }
@@ -131,10 +131,10 @@
 #sobre .about-rotulo { display: flex; align-items: center; gap: 13px; color: #174b2c; font-size: 13px; font-weight: 700; letter-spacing: .5px; }
 #sobre .about-rotulo::before { content: ''; width: 32px; height: 2px; background: currentColor; }
 #sobre .about-rotulo > svg { width: 24px; height: 24px; }
-#sobre .about-copy h2 { position: relative; margin: 20px 0 32px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(35px, 3.8vw, 68px) !important; font-weight: 700; line-height: 1.08; letter-spacing: -1.7px; color: #242722; }
-#sobre .about-copy h2 > span { color: #295d39; }
-#sobre .about-copy h2 em { position: relative; color: inherit; font-style: normal; white-space: nowrap; }
-#sobre .about-copy h2 em::after { content: ''; position: absolute; left: -4%; bottom: -13px; width: 106%; height: 13px; border-top: 4px solid #34633e; border-radius: 50%; transform: rotate(-3deg); }
+#sobre .about-copy h2 {position: relative; margin: 20px 0 32px; color: #242722;}
+#sobre .about-copy h2 > span {color: #295d39;}
+#sobre .about-copy h2 em {position: relative; color: inherit; font-style: normal; white-space: nowrap;}
+#sobre .about-copy h2 em::after {content: ''; position: absolute; left: -4%; bottom: -13px; width: 106%; height: 13px; border-top: 4px solid #34633e; border-radius: 50%; transform: rotate(-3deg);}
 #sobre .about-copy p { font-size: clamp(14px, 1.12vw, 18px); line-height: 1.65; color: #34382f; margin-bottom: 13px; }
 #sobre .about-valores { display: grid; gap: 10px; list-style: none; margin: 25px 0 30px; padding: 0; }
 #sobre .about-valores li { display: flex; align-items: center; gap: 15px; color: #2d352c; font-size: clamp(13px, 1.05vw, 17px); line-height: 1.5; }
@@ -151,7 +151,7 @@
     #sobre.about { padding: 70px 6% 95px; }
     #sobre .about-grid { grid-template-columns: .9fr 1.1fr; gap: 28px; }
     #sobre .about-image > img { height: 500px; }
-    #sobre .about-copy h2 { font-size: 35px !important; letter-spacing: -1px; }
+    #sobre .about-copy h2 {}
     #sobre .about-botao { padding: 13px 18px; font-size: 12px; }
 }
 @media (max-width: 700px) {
@@ -164,7 +164,7 @@
     #sobre .about-image__selo { width: 58px; height: 58px; left: -9px; bottom: 18px; border-radius: 18px; }
     #sobre .about-image__selo svg { width: 34px; height: 34px; }
     #sobre .about-image__coracao { font-size: 48px; }
-    #sobre .about-copy h2 { font-size: clamp(32px, 7.8vw, 47px) !important; margin: 18px 0 30px; }
+    #sobre .about-copy h2 {margin: 18px 0 30px;}
     #sobre .about-copy p { font-size: 14px; }
     #sobre .about-rotulo { font-size: 11px; }
     #sobre .about-valores li { font-size: 13px; gap: 12px; }
@@ -178,8 +178,8 @@
 #servicos { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1.08fr; grid-template-rows: auto 1fr; gap: 24px 48px; padding: 72px 7% 100px; background: #fcf3e7; overflow: hidden; }
 #servicos .cabecalho-secao { display: block; grid-column: 1; margin: 0; min-width: 0; }
 #servicos .servicos-rotulo { display: flex; align-items: center; gap: 12px; color: #285c32; font-size: 18px; font-weight: 700; letter-spacing: .6px; }
-#servicos .cabecalho-secao h2 { margin: 16px 0 22px; font: 700 clamp(32px, 3.15vw, 58px)/1.08 Georgia, serif; font-size: clamp(32px, 3.15vw, 58px) !important; letter-spacing: -1.4px; color: #272b25; }
-#servicos .cabecalho-secao h2 em { color: #245e32; font-style: normal; }
+#servicos .cabecalho-secao h2 {margin: 16px 0 22px; color: #272b25;}
+#servicos .cabecalho-secao h2 em {color: #245e32; font-style: normal;}
 #servicos .cabecalho-secao p { font-size: 14px; line-height: 1.6; color: #394332; max-width: 480px; }
 #servicos .servicos-nota { display: block; font-size: 11px; line-height: 1.6; color: #6d7360; margin-top: 10px; }
 #servicos .grade-servicos { display: contents; }
@@ -190,7 +190,7 @@
 #servicos .servico-icone { display: grid; place-items: center; width: 36px; flex: 0 0 36px; }
 #servicos .servico-icone svg { width: 32px; height: 32px; }
 #servicos .servico-textos { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-#servicos .servico-nome { font: 700 18px/1.2 Georgia, serif; }
+#servicos .servico-nome {}
 #servicos .servico-chamada { font: 400 11px/1.5 'DM Sans', sans-serif; }
 #servicos .seta-servico { display: grid; place-items: center; flex: 0 0 30px; height: 30px; border-radius: 50%; background: #eee5d45c; }
 #servicos button.ativo .seta-servico { background: #a3c76170; }
@@ -203,14 +203,14 @@
 #servicos button:focus-visible, #servicos a:focus-visible { outline: 3px solid #ab7c44; outline-offset: 3px; }
 #servicos .servicos-onda { position: absolute; bottom: -1px; left: 0; width: 100%; height: 60px; pointer-events: none; z-index: -1; }
 @media (min-width: 1600px) { #servicos { padding-right: max(7%, calc((100vw - 1540px) / 2)); padding-left: max(7%, calc((100vw - 1540px) / 2)); } }
-@media (max-width: 1000px) { #servicos { padding: 60px 5% 85px; column-gap: 28px; } #servicos .servico-nome { font-size: 16px; } #servicos .servico-icone { flex-basis: 28px; } #servicos .lista-servicos button { gap: 10px; padding: 12px; } }
+@media (max-width: 1000px) { #servicos { padding: 60px 5% 85px; column-gap: 28px; } #servicos .servico-nome {} #servicos .servico-icone { flex-basis: 28px; } #servicos .lista-servicos button { gap: 10px; padding: 12px; } }
 @media (max-width: 768px) {
     #servicos { display: block; padding: 48px 20px 80px; }
     #servicos .cabecalho-secao { margin-bottom: 28px; }
-    #servicos .cabecalho-secao h2 { font-size: clamp(32px, 6.6vw, 46px) !important; }
+    #servicos .cabecalho-secao h2 {}
     #servicos .lista-servicos { gap: 9px; margin-bottom: 28px; }
     #servicos .lista-servicos button { min-height: 72px; padding: 13px 15px; border-radius: 20px; gap: 14px; }
-    #servicos .servico-nome { font-size: 17px; }
+    #servicos .servico-nome {}
     #servicos .servico-chamada { font-size: 11px; }
     #servicos .imagem-servico-novo { min-height: 240px; }
 }
@@ -218,7 +218,7 @@
 
 /* Diferenciais e lojinha: categorias em destaque. */
 .faixa-diferenciais { padding: 20px 6% 25px; background: linear-gradient(110deg, #2e5a36, #004428 50%, #173e28); border-radius: 0 0 5% 5%; color: #fffbea; }
-.faixa-diferenciais #titulo-diferenciais { font: 600 10px/1.4 'DM Sans', sans-serif; font-size: 10px !important; letter-spacing: 1.5px; color: #d4dfb1; margin: 0 0 17px; }
+.faixa-diferenciais #titulo-diferenciais {color: #d4dfb1; margin: 0 0 17px;}
 .faixa-diferenciais .lista-diferenciais { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0; }
 .faixa-diferenciais .lista-diferenciais > span { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 16px; padding: 0 20px; text-align: left; font-size: 13px; }
 .faixa-diferenciais .lista-diferenciais > span + span { border-left: 1px solid #a8c58d60; }
@@ -228,9 +228,9 @@
 #loja .cabecalho-secao { display: block; grid-column: 1; grid-row: 1; margin: 0; min-width: 0; align-self: center; }
 #loja .loja-rotulo { display: flex; align-items: center; gap: 15px; color: #174d2c; font-size: 14px; font-weight: 700; }
 #loja .loja-rotulo::before { content: ''; width: 30px; height: 2px; background: currentColor; }
-#loja .cabecalho-secao h2 { font: 700 clamp(36px, 3.8vw, 66px)/1.08 Georgia, serif; font-size: clamp(36px, 3.8vw, 66px) !important; letter-spacing: -1.7px; color: #222a21; margin: 26px 0 30px; }
-#loja .cabecalho-secao h2 em { position: relative; color: #175031; font-style: normal; }
-#loja .cabecalho-secao h2 em::after { content: ''; position: absolute; bottom: -12px; right: 0; width: 47%; height: 10px; border-top: 4px solid #52804b; border-radius: 50%; transform: rotate(-4deg); }
+#loja .cabecalho-secao h2 {color: #222a21; margin: 26px 0 30px;}
+#loja .cabecalho-secao h2 em {position: relative; color: #175031; font-style: normal;}
+#loja .cabecalho-secao h2 em::after {content: ''; position: absolute; bottom: -12px; right: 0; width: 47%; height: 10px; border-top: 4px solid #52804b; border-radius: 50%; transform: rotate(-4deg);}
 #loja .cabecalho-secao p { max-width: 520px; font-size: 15px; line-height: 1.65; color: #303c2b; }
 #loja .loja-foto { grid-column: 2; grid-row: 1 / span 2; min-width: 0; align-self: center; }
 #loja .loja-foto img { display: block; width: 100%; height: auto; object-fit: contain; mix-blend-mode: multiply; }
@@ -269,7 +269,7 @@
     .faixa-diferenciais .lista-diferenciais > span:last-child { grid-column: 1 / -1; justify-content: center; }
     #loja { grid-template-columns: 1fr; gap: 26px; padding: 44px 20px 85px; }
     #loja .cabecalho-secao { grid-column: 1; grid-row: 1; }
-    #loja .cabecalho-secao h2 { font-size: clamp(35px, 8vw, 52px) !important; letter-spacing: -1.2px; }
+    #loja .cabecalho-secao h2 {}
     #loja .cabecalho-secao p { font-size: 14px; }
     #loja .loja-foto { grid-column: 1; grid-row: 2; }
     #loja .filtros-loja { grid-column: 1; grid-row: 3; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -304,9 +304,9 @@
 #clube-dengo .apresentacao-planos { position: relative; z-index: 2; width: 51%; max-width: 670px; min-height: 290px; margin: 0 0 32px; }
 #clube-dengo .apresentacao-planos .eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; color: #23532d; font-size: 13px; letter-spacing: .4px; font-weight: 700; }
 #clube-dengo .apresentacao-planos .eyebrow::before { content: ''; width: 30px; height: 2px; background: currentColor; }
-#clube-dengo .apresentacao-planos h2 { margin: 0 0 30px; color: #182e24; font: 700 clamp(38px, 4vw, 66px)/1.05 Georgia, serif; font-size: clamp(38px, 4vw, 66px) !important; letter-spacing: -1.8px; }
-#clube-dengo .apresentacao-planos h2 em { position: relative; font-weight: 700; color: #356a30; }
-#clube-dengo .apresentacao-planos h2 em::after { content: ''; position: absolute; right: 0; bottom: -12px; width: 70%; height: 10px; border-top: 4px solid #3d7437; border-radius: 50%; transform: rotate(-3deg); }
+#clube-dengo .apresentacao-planos h2 {margin: 0 0 30px; color: #182e24;}
+#clube-dengo .apresentacao-planos h2 em {position: relative; color: #356a30;}
+#clube-dengo .apresentacao-planos h2 em::after {content: ''; position: absolute; right: 0; bottom: -12px; width: 70%; height: 10px; border-top: 4px solid #3d7437; border-radius: 50%; transform: rotate(-3deg);}
 #clube-dengo .apresentacao-planos p { font-size: 15px; line-height: 1.65; color: #344435; max-width: 490px; }
 #clube-dengo .botao-meus-pets-clube { margin-top: 18px; padding: 9px 15px; border: 1px solid #c9d6b7; border-radius: 999px; background: #edf0de; color: #24542f; font-size: 12px; line-height: 1.5; }
 #clube-dengo .clube-visual { position: absolute; right: 4%; top: 38px; width: 47%; height: 360px; z-index: 0; overflow: hidden; mix-blend-mode: multiply; mask-image: linear-gradient(#000 85%, transparent); }
@@ -320,9 +320,9 @@
 #clube-dengo .plano-identificacao { display: inline-flex; align-items: center; padding: 7px 14px; margin-bottom: 17px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.4; letter-spacing: .2px; }
 #clube-dengo .plano-gratis .plano-identificacao { background: #e2e8c8; color: #285331; }
 #clube-dengo .plano-premium .plano-identificacao { background: #ffffff16; color: #e5edbf; border: 1px solid #bdd59e25; padding-right: 18px; }
-#clube-dengo .plano-card h3 { font: 700 clamp(27px, 2.9vw, 44px)/1.15 Georgia, serif; letter-spacing: -.8px; margin: 0 0 12px; }
-#clube-dengo .plano-gratis h3 { color: #1d472d; }
-#clube-dengo .plano-premium h3 { color: #fff9e9; padding-right: 34px; }
+#clube-dengo .plano-card h3 {margin: 0 0 12px;}
+#clube-dengo .plano-gratis h3 {color: #1d472d;}
+#clube-dengo .plano-premium h3 {color: #fff9e9; padding-right: 34px;}
 #clube-dengo .plano-status { display: block; margin: 0 0 16px; padding: 0; border-radius: 0; color: #68715a; background: transparent; font-size: 13px; font-weight: 400; }
 #clube-dengo .plano-preco { gap: 7px; margin: 10px 0 22px; }
 #clube-dengo .plano-preco strong { font-size: 30px; letter-spacing: -1px; }
@@ -354,13 +354,13 @@
     #clube-dengo { padding: 46px 20px 85px; }
     #clube-dengo .apresentacao-planos { width: 100%; min-height: 0; margin-bottom: 0; }
     #clube-dengo .apresentacao-planos .eyebrow { font-size: 11px; }
-    #clube-dengo .apresentacao-planos h2 { font-size: clamp(37px, 8.2vw, 54px) !important; letter-spacing: -1.3px; }
+    #clube-dengo .apresentacao-planos h2 {}
     #clube-dengo .apresentacao-planos p { font-size: 14px; }
     #clube-dengo .clube-visual { position: relative; top: auto; right: auto; width: 100%; height: auto; margin: 24px 0 -16px; mask-image: none; }
     #clube-dengo .clube-visual img { height: auto; }
     #clube-dengo .planos-clube { grid-template-columns: 1fr; gap: 40px; }
     #clube-dengo .plano-card { min-height: 0; padding: 25px 22px; border-radius: 28px; }
-    #clube-dengo .plano-card h3 { font-size: 31px; }
+    #clube-dengo .plano-card h3 {}
     #clube-dengo .plano-beneficios li { font-size: 13px; }
     #clube-dengo .plano-botao { font-size: 13px; }
     #clube-dengo .clube-selo-premium { width: 62px; height: 74px; top: -25px; right: 16px; }
@@ -369,5 +369,5 @@
 }
 /* Atalhos sem imagens: fonte, tamanho e posição originais; só as cores do design novo */
 .dengo-atalhos { background: #fff8ee; }
-.dengo-atalhos__rotulo, .dengo-atalhos h2, .dengo-atalhos__numero, .dengo-atalhos__card strong { color: #174f35; }
+.dengo-atalhos__rotulo, .dengo-atalhos h2, .dengo-atalhos__numero, .dengo-atalhos__card strong {color: #174f35;}
 .dengo-atalhos__card { background: #fffdf7; border-color: #dbe4cf; }
