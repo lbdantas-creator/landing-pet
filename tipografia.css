@@ -300,3 +300,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pagina-inicial #clube-dengo .plano-botao { width: 100%; border-radius: 999px; }
 .pagina-inicial #clube-dengo .observacao-clube { max-width: 1160px; margin: 18px auto 0; padding: 0; border: none; background: transparent; color: rgba(249,246,239,.85); }
 @media (max-width: 900px) { .pagina-inicial #clube-dengo .planos-clube { grid-template-columns: 1fr; } }
+
+/* Ajuste Ellen: cartões do Clube menores e rótulo com travessão antes de cada seção */
+.pagina-inicial #clube-dengo .planos-clube { max-width: 980px; gap: 16px; }
+.pagina-inicial #clube-dengo .plano-card { padding: 26px 28px; }
+.pagina-inicial #clube-dengo .plano-identificacao { margin-bottom: 10px; }
+.pagina-inicial #clube-dengo .plano-beneficios { gap: 9px; margin-bottom: 20px; font-size: 14px; line-height: 1.55; }
+.pagina-inicial #clube-dengo .observacao-clube { max-width: 980px; }
+.pagina-inicial .dengo-atalhos__rotulo { display: flex; align-items: center; gap: 12px; }
+.pagina-inicial .dengo-atalhos__rotulo::before { content: ''; width: 32px; height: 1px; background: currentColor; flex: none; }
+.pagina-inicial #clube-dengo .indice-secao { display: flex; align-items: center; gap: 12px; }
+.pagina-inicial #clube-dengo .indice-secao::before { content: ''; width: 32px; height: 1px; background: currentColor; flex: none; }
