@@ -164,6 +164,8 @@ const ROTULOS_CAMPO_AUDITORIA = {
     valor_consulta_centavos: 'valor da consulta',
     modalidade: 'modalidade',
     horarios: 'horários',
+    disponibilidade_datas: 'datas específicas',
+    justificativa: 'justificativa',
     crmv: 'CRMV',
     link_teleconsulta_padrao: 'link de teleconsulta',
     assinatura_url: 'assinatura',
@@ -304,6 +306,15 @@ function detalheHumanoAuditoria(registro) {
                 );
             }
         }
+    }
+
+    if (typeof detalhes.resumo_alteracao === 'string' &&
+        detalhes.resumo_alteracao) {
+        partes.push('O que mudou: ' + detalhes.resumo_alteracao);
+    }
+    if (typeof detalhes.justificativa === 'string' &&
+        detalhes.justificativa) {
+        partes.push('Justificativa: ' + detalhes.justificativa);
     }
 
     if (typeof detalhes.definido === 'boolean') {

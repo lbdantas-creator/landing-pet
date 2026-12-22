@@ -33,7 +33,8 @@
                     <button type="button" data-secao-alvo="agenda" aria-pressed="true"><span class="numero" aria-hidden="true">01</span> Minha agenda</button>
                     <button type="button" data-secao-alvo="pacientes" aria-pressed="false"><span class="numero" aria-hidden="true">02</span> Pacientes</button>
                     <button type="button" data-secao-alvo="alertas" aria-pressed="false"><span class="numero" aria-hidden="true">03</span> Alertas <span class="selo-contagem" id="selo-alertas" hidden>0</span></button>
-                    <button type="button" data-secao-alvo="perfil" aria-pressed="false"><span class="numero" aria-hidden="true">04</span> Meu perfil</button>
+                    <button type="button" data-secao-alvo="disponibilidade" aria-pressed="false"><span class="numero" aria-hidden="true">04</span> Minha disponibilidade</button>
+                    <button type="button" data-secao-alvo="perfil" aria-pressed="false"><span class="numero" aria-hidden="true">05</span> Meu perfil</button>
                 </div>
                 <!-- Só nome e selo no menu lateral, sem e-mail
                      embaixo; o e-mail fica em Meu perfil. -->
@@ -263,6 +264,72 @@
                     </section>
                 </section>
 
+
+                <section data-secao="disponibilidade" hidden>
+                    <section class="cartao">
+                        <div class="titulo-linha">
+                            <div>
+                                <h2>Minha disponibilidade</h2>
+                                <p>Escolha os dias, horários e a modalidade em que você atende. O agendamento do cliente passa a respeitar o que estiver salvo aqui.</p>
+                            </div>
+                        </div>
+                        <form id="formulario-disponibilidade" class="disponibilidade-form">
+                            <fieldset class="grupo-disponibilidade">
+                                <legend><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg> Modalidade geral</legend>
+                                <p class="ajuda">Em “Presencial e teleconsulta”, o cliente escolhe o formato ao agendar.</p>
+                                <div class="opcoes-modalidade" id="opcoes-modalidade">
+                                    <label><input type="radio" name="disponibilidade-modalidade" value="presencial"> Presencial</label>
+                                    <label><input type="radio" name="disponibilidade-modalidade" value="teleconsulta"> Teleconsulta</label>
+                                    <label><input type="radio" name="disponibilidade-modalidade" value="ambos"> Presencial e teleconsulta</label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="grupo-disponibilidade">
+                                <legend><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> Dias e horários da semana</legend>
+                                <p class="ajuda">Toque nos horários de início em que você pode atender, de segunda a sábado, das 08:00 às 17:00. Dia sem horário marcado é dia sem atendimento.</p>
+                                <div class="acoes-form">
+                                    <button type="button" class="botao secundario" id="botao-grade-padrao">Usar segunda a sábado, 08:00 às 17:00</button>
+                                </div>
+                                <div id="grade-semanal" class="grade-semanal" aria-live="polite"></div>
+                            </fieldset>
+
+                            <fieldset class="grupo-disponibilidade">
+                                <legend><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Datas específicas</legend>
+                                <p class="ajuda">Para folga, plantão ou um dia diferente: escolha a data e os horários dela. Essa data vale no lugar da grade semanal. Sem nenhum horário, você não atende naquela data.</p>
+                                <div class="data-especifica-form">
+                                    <label for="data-especifica">Data
+                                        <input id="data-especifica" type="date">
+                                    </label>
+                                    <label for="data-especifica-modalidade">Modalidade nessa data
+                                        <select id="data-especifica-modalidade">
+                                            <option value="">Usar a modalidade geral</option>
+                                            <option value="presencial">Presencial</option>
+                                            <option value="teleconsulta">Teleconsulta</option>
+                                            <option value="ambos">Presencial e teleconsulta</option>
+                                        </select>
+                                    </label>
+                                </div>
+                                <div id="horarios-data-especifica" class="horarios-opcoes" aria-label="Horários da data específica"></div>
+                                <div class="acoes-form">
+                                    <button type="button" class="botao secundario" id="botao-adicionar-data">Adicionar ou atualizar esta data</button>
+                                    <button type="button" class="botao secundario" id="botao-nao-atender-data">Não atender nesta data</button>
+                                </div>
+                                <div id="lista-datas-especificas" class="lista" aria-live="polite"></div>
+                            </fieldset>
+
+                            <label for="disponibilidade-justificativa">Justificativa da alteração *
+                                <textarea id="disponibilidade-justificativa" rows="3" minlength="5" maxlength="500" required placeholder="Ex.: Vou atender só de manhã nas próximas semanas por causa de um curso."></textarea>
+                                <small class="ajuda">A proprietária recebe uma notificação na Central com o que mudou, esta justificativa e a data e hora da alteração.</small>
+                            </label>
+                            <p class="ajuda">Se a alteração deixar uma consulta já marcada fora dos seus dias, horários ou modalidade, ela não será salva e nenhuma consulta será cancelada automaticamente.</p>
+                            <p class="retorno" id="disponibilidade-retorno" aria-live="polite"></p>
+                            <div class="acoes-form">
+                                <button type="submit" class="botao" id="botao-salvar-disponibilidade">Salvar disponibilidade</button>
+                            </div>
+                        </form>
+                    </section>
+                </section>
+
                 <section data-secao="perfil" hidden>
                     <section class="cartao">
                         <h2>Meu perfil</h2>
@@ -300,7 +367,7 @@
                                 <button type="button" class="botao perigo" id="botao-remover-assinatura" hidden>Remover assinatura</button>
                             </div>
                         </form>
-                        <p class="nota">Nome, especialidade, modalidade e valor da consulta são alterados pela proprietária em Equipe e acessos, na Central do lojista. Somente o proprietário pode alterar esses dados. Seu e-mail de acesso aparece aqui em Meu perfil, não no menu lateral.</p>
+                        <p class="nota">Nome, especialidade e valor da consulta são alterados pela proprietária em Equipe e acessos, na Central do lojista. Dias, horários e modalidade você altera em Minha disponibilidade. Seu e-mail de acesso aparece aqui em Meu perfil, não no menu lateral.</p>
                     </section>
                 </section>
             </div>

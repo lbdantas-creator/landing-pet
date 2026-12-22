@@ -43,6 +43,7 @@ class PoolFake {
         this.receitaRevisoes = [];
         this.arquivosClinicos = [];
         this.alertasInternos = [];
+        this.disponibilidadeAlteracoes = [];
         this.whatsappMensagens = [];
         this.whatsappEventos = [];
         // Migração 020: visitas anônimas do CRM/analytics.
@@ -122,6 +123,8 @@ class PoolFake {
             ordem: veterinario.ordem ?? 0,
             modalidade: veterinario.modalidade ?? 'presencial',
             horarios: grade(veterinario.horarios),
+            disponibilidade_datas:
+                grade(veterinario.disponibilidade_datas),
             whatsapp: veterinario.whatsapp ?? null,
             crmv: veterinario.crmv ?? null,
             link_teleconsulta_padrao:
@@ -1336,6 +1339,22 @@ class PoolFake {
         }
 
         // ---------- alertas internos ----------
+        if (consulta.startsWith(
+            'INSERT INTO veterinario_disponibilidade_alteracoes')) {
+            const [veterinario_id, alterado_por, justificativa,
+                antes, depois] = params;
+            const alteracao = {
+                id: this.novoId('disponibilidadeAlteracoes'),
+                veterinario_id, alterado_por, justificativa,
+                antes: typeof antes === 'string' ? JSON.parse(antes) : antes,
+                depois: typeof depois === 'string'
+                    ? JSON.parse(depois) : depois,
+                created_at: new Date()
+            };
+            this.disponibilidadeAlteracoes.push(alteracao);
+            return { rows: [{ ...alteracao }] };
+        }
+
         if (consulta.startsWith('INSERT INTO alertas_internos')) {
             const [tipo, titulo, mensagem, destinatario_tipo,
                 veterinario_id, appointment_id, pet_id,
@@ -2689,6 +2708,30 @@ class PoolFake {
             return { rows: item ? [montarLinha(item)] : [] };
         }
 
+        // Conflitos ao alterar disponibilidade do veterinário:
+        // consultas futuras ativas dele, para a rota bloquear a
+        // mudança sem cancelar nada.
+        if (consulta.startsWith(
+            'SELECT id, data_hora, status, modalidade_consulta')) {
+            const [veterinario_id] = params;
+            const rows = this.agendamentos
+                .filter(item =>
+                    mesmoId(item.veterinario_id, veterinario_id) &&
+                    new Date(item.data_hora) >= new Date() &&
+                    ['aguardando_confirmacao', 'confirmado']
+                        .includes(item.status))
+                .sort((a, b) =>
+                    new Date(a.data_hora) - new Date(b.data_hora))
+                .map(item => ({
+                    id: item.id,
+                    data_hora: item.data_hora,
+                    status: item.status,
+                    modalidade_consulta:
+                        item.modalidade_consulta ?? null
+                }));
+            return { rows };
+        }
+
         // Disponibilidade pública do dia (só horários ocupados):
         // por veterinário, quando ele foi escolhido na consulta;
         // senão, por serviço, como sempre.
@@ -3657,7 +3700,8 @@ class PoolFake {
 
             if (consulta.startsWith('INSERT INTO veterinarians')) {
                 const [nome, especialidade, valor_consulta_centavos,
-                    ativo, ordem, modalidade, horarios, whatsapp,
+                    ativo, ordem, modalidade, horarios,
+                    disponibilidade_datas, whatsapp,
                     crmv, link_teleconsulta_padrao] = params;
 
                 const veterinario = {
@@ -3669,6 +3713,8 @@ class PoolFake {
                     ordem,
                     modalidade: modalidade ?? 'presencial',
                     horarios: grade(horarios),
+                    disponibilidade_datas:
+                        grade(disponibilidade_datas),
                     whatsapp: whatsapp ?? null,
                     crmv: crmv ?? null,
                     link_teleconsulta_padrao:

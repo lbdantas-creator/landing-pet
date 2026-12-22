@@ -50,6 +50,7 @@ const {
     agruparLinhaTempo
 } = require('../utils/clinico');
 const {
+    criarAlertaInterno,
     listarAlertas,
     marcarAlertaLida
 } = require('../utils/alertas-internos');
@@ -502,6 +503,56 @@ function responderDownload(res, arquivo) {
     res.set('Cache-Control', 'no-store');
     res.set('X-Content-Type-Options', 'nosniff');
     return res.status(200).send(conteudo);
+}
+
+
+function rotuloModalidadeDisponibilidade(valor) {
+    return valor === 'ambos' ? 'presencial e teleconsulta'
+        : valor === 'teleconsulta' ? 'teleconsulta' : 'presencial';
+}
+function resumoGradeDisponibilidade(horarios) {
+    const dias = { 1: 'segunda', 2: 'terça', 3: 'quarta',
+        4: 'quinta', 5: 'sexta', 6: 'sábado' };
+    const partes = Object.entries(objetoJson(horarios))
+        .filter(([, horas]) => Array.isArray(horas) && horas.length)
+        .sort(([a], [b]) => Number(a) - Number(b))
+        .map(([dia, horas]) => dias[dia] + ' ' + horas.map(hora =>
+            String(hora).padStart(2, '0') + ':00').join(', '));
+    return partes.length ? partes.join('; ') : 'nenhum dia da semana';
+}
+function resumoDatasDisponibilidade(datas) {
+    const partes = Object.entries(objetoJson(datas)).sort()
+        .map(([data, ajuste]) => {
+            const [ano, mes, dia] = data.split('-');
+            const horarios = ajuste && Array.isArray(ajuste.horarios)
+                ? ajuste.horarios : [];
+            return `${dia}/${mes}/${ano}: ` + (horarios.length
+                ? horarios.map(hora =>
+                    String(hora).padStart(2, '0') + ':00').join(', ')
+                : 'não atende') + (ajuste && ajuste.modalidade
+                    ? ` (${rotuloModalidadeDisponibilidade(
+                        ajuste.modalidade)})` : '');
+        });
+    return partes.length ? partes.join('; ') : 'nenhuma data específica';
+}
+function resumirAlteracaoDisponibilidade(antes, depois) {
+    const partes = [];
+    if (antes.modalidade !== depois.modalidade) {
+        partes.push('modalidade de ' +
+            rotuloModalidadeDisponibilidade(antes.modalidade) +
+            ' para ' + rotuloModalidadeDisponibilidade(depois.modalidade));
+    }
+    if (JSON.stringify(antes.horarios) !==
+        JSON.stringify(depois.horarios)) {
+        partes.push('dias e horários: ' +
+            resumoGradeDisponibilidade(depois.horarios));
+    }
+    if (JSON.stringify(antes.disponibilidade_datas) !==
+        JSON.stringify(depois.disponibilidade_datas)) {
+        partes.push('datas específicas: ' +
+            resumoDatasDisponibilidade(depois.disponibilidade_datas));
+    }
+    return partes;
 }
 
 function criarRotasVeterinario({ pool, exigirAutenticacao }) {
@@ -959,12 +1010,12 @@ function criarRotasVeterinario({ pool, exigirAutenticacao }) {
                 });
             }
             const permitidos = ['modalidade', 'horarios',
-                'disponibilidade_datas'];
+                'disponibilidade_datas', 'justificativa'];
             if (Object.keys(req.body).some(campo =>
                 !permitidos.includes(campo))) {
                 return res.status(400).json({
-                    mensagem: 'Informe somente modalidade, horarios ' +
-                        'e disponibilidade_datas.'
+                    mensagem: 'Informe somente modalidade, horarios, ' +
+                        'disponibilidade_datas e justificativa.'
                 });
             }
             const dados = {};
@@ -993,6 +1044,16 @@ function criarRotasVeterinario({ pool, exigirAutenticacao }) {
                     return res.status(400).json({ mensagem: datas.erro });
                 }
                 dados.disponibilidade_datas = datas.valor;
+            }
+            const justificativa = typeof req.body.justificativa ===
+                'string' ? req.body.justificativa.trim() : '';
+            if (justificativa.length < 5 ||
+                justificativa.length > 500) {
+                return res.status(400).json({
+                    mensagem: 'Escreva uma justificativa de 5 a 500 ' +
+                        'caracteres para a proprietária saber o motivo ' +
+                        'da alteração.'
+                });
             }
             const campos = Object.keys(dados);
             if (!campos.length) {
@@ -1026,6 +1087,20 @@ function criarRotasVeterinario({ pool, exigirAutenticacao }) {
                         conflitos
                     });
                 }
+                const antes = {
+                    modalidade: atual.modalidade,
+                    horarios: objetoJson(atual.horarios),
+                    disponibilidade_datas:
+                        objetoJson(atual.disponibilidade_datas)
+                };
+                const alteracoes = resumirAlteracaoDisponibilidade(
+                    antes, proposta);
+                if (!alteracoes.length) {
+                    return res.status(400).json({
+                        mensagem: 'Nenhuma alteração de disponibilidade ' +
+                            'para salvar.'
+                    });
+                }
                 const valores = campos.map(campo =>
                     campo === 'modalidade'
                         ? dados[campo] : JSON.stringify(dados[campo]));
@@ -1047,17 +1122,67 @@ function criarRotasVeterinario({ pool, exigirAutenticacao }) {
                         mensagem: 'Veterinário não encontrado.'
                     });
                 }
+                const historico = await pool.query(
+                    `INSERT INTO veterinario_disponibilidade_alteracoes
+                        (veterinario_id, alterado_por, justificativa,
+                         antes, depois)
+                     VALUES ($1, $2, $3, $4::jsonb, $5::jsonb)
+                     RETURNING id, justificativa, created_at`,
+                    [
+                        req.cliente.veterinario_id,
+                        req.cliente.id,
+                        justificativa,
+                        JSON.stringify(antes),
+                        JSON.stringify(proposta)
+                    ]
+                );
+                const alteracao = historico.rows[0] || {};
+                const quando = new Intl.DateTimeFormat('pt-BR', {
+                    timeZone: 'America/Bahia', day: '2-digit',
+                    month: '2-digit', year: 'numeric', hour: '2-digit',
+                    minute: '2-digit'
+                }).format(alteracao.created_at
+                    ? new Date(alteracao.created_at) : new Date());
+                let resumo = alteracoes.join('. ');
+                if (resumo.length > 380) {
+                    resumo = resumo.slice(0, 377) + '...';
+                }
+                const notificacaoProprietaria = await criarAlertaInterno(
+                    pool, {
+                        tipo: 'veterinario_disponibilidade_alterada',
+                        titulo: 'Disponibilidade do veterinário alterada',
+                        mensagem: `${resultado.rows[0].nome} alterou a ` +
+                            `disponibilidade em ${quando}. O que mudou: ` +
+                            `${resumo}. Justificativa: ${justificativa}`,
+                        destinatarioTipo: 'dono',
+                        veterinarioId: req.cliente.veterinario_id,
+                        chaveIdempotencia:
+                            'veterinario-disponibilidade:' +
+                            String(alteracao.id || Date.now())
+                    });
                 await registrarAuditoria(pool, {
                     ator: req.cliente,
                     acao: 'veterinario_disponibilidade_editada',
                     entidade: 'veterinario',
                     entidadeId: req.cliente.veterinario_id,
-                    detalhes: { campos }
+                    detalhes: {
+                        campos,
+                        justificativa,
+                        resumo_alteracao: resumo,
+                        notificacao_proprietaria:
+                            notificacaoProprietaria
+                    }
                 });
                 const veterinario = serializarPerfilVeterinario(
                     resultado.rows[0]);
                 return res.status(200).json({
-                    mensagem: 'Disponibilidade atualizada.',
+                    mensagem: 'Disponibilidade atualizada e ' +
+                        'proprietária notificada na Central.',
+                    justificativa,
+                    alteracao_id: alteracao.id != null
+                        ? String(alteracao.id) : null,
+                    notificacao_proprietaria:
+                        notificacaoProprietaria,
                     disponibilidade: {
                         modalidade: veterinario.modalidade,
                         horarios: veterinario.horarios,
