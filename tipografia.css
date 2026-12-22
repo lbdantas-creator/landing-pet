@@ -213,3 +213,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pagina-inicial .cartao-avaliacao { padding: 20px 24px; }
 .pagina-inicial .cartao-avaliacao::before { height: 26px; font-size: 56px; }
 .pagina-inicial .cartao-avaliacao blockquote { margin: 8px 0 14px; font-size: 20px; line-height: 1.45; }
+
+/* Ajuste Ellen: FAQ mantido no formato da foto, cores originais */
+.pagina-inicial #faq { background: #f8f5ed; }
+.pagina-inicial #faq .organizacao-faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
+.pagina-inicial #faq .lista-perguntas { display: grid; gap: 0; }
+.pagina-inicial #faq details { border: 0; border-bottom: 1px solid #d8d2c5; border-radius: 0; background: transparent; }
+.pagina-inicial #faq details:first-child { border-top: 1px solid #d8d2c5; }
+.pagina-inicial #faq details[open] { background: transparent; }
+.pagina-inicial #faq summary { padding: 18px 4px; color: #354d3e; }
+.pagina-inicial #faq details p { padding: 0 4px 20px; color: #493e35; }
+@media (max-width: 900px) { .pagina-inicial #faq .organizacao-faq { grid-template-columns: 1fr; gap: 25px; } }
