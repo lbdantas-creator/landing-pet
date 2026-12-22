@@ -323,3 +323,61 @@ textarea { resize: vertical; }
         color: #465f4e; font-size: .88rem; font-weight: 700;
     }
 }
+
+/* Minha disponibilidade: modalidade, grade semanal e datas. */
+.disponibilidade-form { display: grid; gap: 16px; margin-top: 16px; }
+.grupo-disponibilidade {
+    min-width: 0; margin: 0; padding: 16px;
+    border: 1px solid var(--color-border); border-radius: var(--radius);
+    background: var(--color-cream);
+}
+.grupo-disponibilidade legend {
+    padding: 0 6px; font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 1.35rem; font-weight: 700; color: var(--color-dark-green);
+}
+.opcoes-modalidade {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    gap: 10px; margin-top: 10px;
+}
+.opcoes-modalidade label, .horario-opcao {
+    display: flex; align-items: center; gap: 8px; min-height: 44px;
+    padding: 9px 12px; border: 1px solid var(--color-border);
+    border-radius: 999px; background: #fff; cursor: pointer;
+}
+.opcoes-modalidade input, .horario-opcao input {
+    width: auto; flex: none; accent-color: var(--color-dark-green);
+}
+.opcoes-modalidade label:has(input:checked),
+.horario-opcao:has(input:checked) {
+    border-color: var(--color-dark-green); background: #e5eddf;
+    color: var(--color-dark-green);
+}
+.grade-semanal { display: grid; gap: 12px; margin-top: 14px; }
+.dia-disponibilidade {
+    padding: 14px; border: 1px solid var(--color-border);
+    border-radius: var(--radius); background: #fff;
+}
+.cabecalho-dia-disponibilidade {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 8px; margin-bottom: 10px;
+}
+.cabecalho-dia-disponibilidade h3 { margin: 0; font-size: 1.35rem; }
+.botao-texto {
+    border: 0; background: transparent; color: var(--color-green);
+    font: inherit; font-weight: 700; cursor: pointer; padding: 6px;
+}
+.horarios-opcoes {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 8px;
+}
+.horario-opcao { justify-content: center; padding: 8px; }
+.data-especifica-form {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 14px; margin: 12px 0;
+}
+.data-especifica-item .acoes { margin-top: .6rem; }
+@media (max-width: 640px) {
+    .grupo-disponibilidade { padding: 13px; }
+    .horarios-opcoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .disponibilidade-form .acoes-form .botao { flex: 1 1 100%; }
+}

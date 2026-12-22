@@ -186,6 +186,7 @@ test('dona cadastra, edita, desativa e reativa veterinário', async (t) => {
         // Migração 016: cadastro sem whatsapp/crmv/link e ainda
         // sem acesso, na visão da dona.
         crmv: null,
+        disponibilidade_datas: {},
         whatsapp: null,
         link_teleconsulta_padrao: null,
         acesso: null

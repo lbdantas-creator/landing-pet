@@ -62,8 +62,8 @@ const {
 } = require('../utils/notificacoes');
 const {
     MODALIDADES_CONSULTA,
-    horasDoVeterinarioNoDia,
-    diaSemanaDaData,
+    disponibilidadeNaData,
+    dataEmSalvador,
     diaSemanaEHoraEmSalvador,
     validarModalidadeConsulta
 } = require('../utils/veterinarios');
@@ -249,7 +249,8 @@ function criarRotasAgendamentos({
 
                 try {
                     const encontrado = await pool.query(
-                        `SELECT id, nome, ativo, modalidade, horarios
+                        `SELECT id, nome, ativo, modalidade, horarios,
+                                disponibilidade_datas
                          FROM veterinarians
                          WHERE id = $1`,
                         [veterinarioId]
@@ -296,17 +297,19 @@ function criarRotasAgendamentos({
             // Horários do dia: os da grade do veterinário, quando
             // ele foi escolhido; senão, os da loja (08:00-17:00).
             let horariosDoDiaEscolhido = horarios;
+            let modalidadeEfetiva = null;
 
             if (veterinario) {
-                const horasDaGrade = horasDoVeterinarioNoDia(
-                    veterinario.horarios, diaSemanaDaData(data)
-                );
+                const efetiva = disponibilidadeNaData(veterinario, data);
+                modalidadeEfetiva = efetiva.modalidade;
+                const horasDaGrade = efetiva.horarios;
 
                 if (horasDaGrade.length === 0) {
                     return res.status(200).json({
                         servico,
                         data,
                         veterinario_id: veterinario.id,
+                        modalidade: efetiva.modalidade,
                         horarios: [],
                         aviso: 'Este veterinário não atende neste ' +
                             'dia. Escolha outro dia ou outro ' +
@@ -352,7 +355,10 @@ function criarRotasAgendamentos({
                     servico,
                     data,
                     ...(veterinario
-                        ? { veterinario_id: veterinario.id }
+                        ? {
+                            veterinario_id: veterinario.id,
+                            modalidade: modalidadeEfetiva
+                        }
                         : {}),
                     horarios: horariosDoDiaEscolhido.map(item => ({
                         horario: item.horario,
@@ -474,6 +480,7 @@ function criarRotasAgendamentos({
                     const encontrado = await pool.query(
                         `SELECT id, nome, valor_consulta_centavos, ativo,
                                 modalidade, horarios,
+                                disponibilidade_datas,
                                 link_teleconsulta_padrao
                          FROM veterinarians
                          WHERE id = $1`,
@@ -501,8 +508,10 @@ function criarRotasAgendamentos({
                     // cliente; modalidade fixa pode vir omitida
                     // (grava a do veterinário) e incompatível é
                     // recusada.
+                    const efetiva = disponibilidadeNaData(
+                        veterinario, dataEmSalvador(horario.data));
                     const modalidade = validarModalidadeConsulta(
-                        veterinario.modalidade,
+                        efetiva.modalidade,
                         req.body.modalidade_consulta
                     );
 
@@ -518,11 +527,9 @@ function criarRotasAgendamentos({
                     // um dos dias/horas em que ele atende (grade
                     // vazia é a padrão de segunda a sábado,
                     // 08:00-17:00).
-                    const { diaSemana, hora } =
+                    const { hora } =
                         diaSemanaEHoraEmSalvador(horario.data);
-                    const horasDaGrade = horasDoVeterinarioNoDia(
-                        veterinario.horarios, diaSemana
-                    );
+                    const horasDaGrade = efetiva.horarios;
 
                     if (!horasDaGrade.includes(hora)) {
                         return res.status(400).json({

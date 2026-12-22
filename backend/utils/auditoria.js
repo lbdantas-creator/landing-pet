@@ -86,6 +86,8 @@ const DESCRICOES_AUDITORIA = {
     veterinario_editado: 'Veterinário atualizado',
     veterinario_desativado: 'Veterinário desativado',
     veterinario_perfil_editado: 'Perfil do veterinário atualizado',
+    veterinario_disponibilidade_editada:
+        'Disponibilidade do veterinário atualizada',
     veterinario_acesso_criado: 'Acesso do veterinário criado',
     veterinario_acesso_reativado: 'Acesso do veterinário reativado',
     veterinario_acesso_desativado: 'Acesso do veterinário desativado',
@@ -162,6 +164,8 @@ const ROTULOS_CAMPO_AUDITORIA = {
     valor_consulta_centavos: 'valor da consulta',
     modalidade: 'modalidade',
     horarios: 'horários',
+    disponibilidade_datas: 'datas específicas',
+    justificativa: 'justificativa',
     crmv: 'CRMV',
     link_teleconsulta_padrao: 'link de teleconsulta',
     assinatura_url: 'assinatura',
@@ -302,6 +306,15 @@ function detalheHumanoAuditoria(registro) {
                 );
             }
         }
+    }
+
+    if (typeof detalhes.resumo_alteracao === 'string' &&
+        detalhes.resumo_alteracao) {
+        partes.push('O que mudou: ' + detalhes.resumo_alteracao);
+    }
+    if (typeof detalhes.justificativa === 'string' &&
+        detalhes.justificativa) {
+        partes.push('Justificativa: ' + detalhes.justificativa);
     }
 
     if (typeof detalhes.definido === 'boolean') {

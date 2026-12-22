@@ -15,7 +15,14 @@
 //   como sempre, sem a dona precisar preencher nada;
 // - grade preenchida vale só para os dias/horas listados: dia que
 //   não aparece (ou aparece com lista vazia) é dia sem atendimento
-//   daquele veterinário.
+//   daquele veterinário;
+// - o próprio veterinário (e a proprietária) também pode ajustar
+//   datas específicas em disponibilidade_datas (JSONB, migração
+//   021): {"2026-12-24":{"horarios":[8,9],
+//   "modalidade":"teleconsulta"}}. A data específica prevalece
+//   sobre a grade semanal; horarios [] significa não atender
+//   naquela data. Modalidade da data é opcional e, quando vem,
+//   prevalece sobre a modalidade geral só naquele dia.
 //
 // As horas são sempre horas cheias de início entre 8 e 17, no fuso
 // de Salvador (America/Bahia), como o resto do agendamento.
@@ -134,6 +141,190 @@ function diaSemanaEHoraEmSalvador(data) {
     };
 }
 
+
+function objetoJson(valor) {
+    if (!valor) return {};
+    if (typeof valor === 'string') {
+        try { return JSON.parse(valor) || {}; } catch { return {}; }
+    }
+    return typeof valor === 'object' && !Array.isArray(valor)
+        ? valor : {};
+}
+
+function dataTextoValida(dataTexto) {
+    if (typeof dataTexto !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(dataTexto)) return false;
+    const [ano, mes, dia] = dataTexto.split('-').map(Number);
+    const data = new Date(Date.UTC(ano, mes - 1, dia));
+    return data.getUTCFullYear() === ano &&
+        data.getUTCMonth() === mes - 1 && data.getUTCDate() === dia;
+}
+
+function hojeEmSalvador(agora = new Date()) {
+    const partes = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Bahia', year: 'numeric',
+        month: '2-digit', day: '2-digit'
+    }).formatToParts(agora);
+    const valor = Object.fromEntries(
+        partes.map(parte => [parte.type, parte.value]));
+    return `${valor.year}-${valor.month}-${valor.day}`;
+}
+
+function dataEmSalvador(data) {
+    const partes = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Bahia', year: 'numeric',
+        month: '2-digit', day: '2-digit'
+    }).formatToParts(data);
+    const valor = Object.fromEntries(
+        partes.map(parte => [parte.type, parte.value]));
+    return `${valor.year}-${valor.month}-${valor.day}`;
+}
+
+// Valida exceções por data específica. Datas passadas são
+// recusadas para não guardar ajuste que nunca terá efeito; o teto
+// de dois anos evita disponibilidade esquecida sem fim.
+function validarDisponibilidadeDatas(datas, agora = new Date()) {
+    if (!datas || typeof datas !== 'object' || Array.isArray(datas)) {
+        return { erro: 'Informe as datas específicas como objeto ' +
+            'data -> horários/modalidade, ou {} para nenhuma.' };
+    }
+    const entradas = Object.entries(datas);
+    if (entradas.length > 366) {
+        return { erro: 'Informe no máximo 366 datas específicas.' };
+    }
+    const hoje = hojeEmSalvador(agora);
+    const limite = new Date(agora.getTime() + 2 * 366 * 86400000);
+    const limiteTexto = dataEmSalvador(limite);
+    const valor = {};
+    for (const [data, ajuste] of entradas.sort()) {
+        if (!dataTextoValida(data)) {
+            return { erro: 'Informe datas válidas no formato AAAA-MM-DD.' };
+        }
+        if (data < hoje) {
+            return { erro: 'Não é possível ajustar uma data que já passou.' };
+        }
+        if (data > limiteTexto) {
+            return { erro: 'Ajuste datas de até dois anos à frente.' };
+        }
+        if (diaSemanaDaData(data) === 0) {
+            return { erro: 'Domingo não tem atendimento na Dengo de Pata.' };
+        }
+        if (!ajuste || typeof ajuste !== 'object' ||
+            Array.isArray(ajuste)) {
+            return { erro: 'Cada data específica precisa informar ' +
+                'os horários daquele dia.' };
+        }
+        const campos = Object.keys(ajuste);
+        if (campos.some(campo =>
+            !['horarios', 'modalidade'].includes(campo))) {
+            return { erro: 'Na data específica, informe somente ' +
+                'horarios e, se quiser, modalidade.' };
+        }
+        if (!Array.isArray(ajuste.horarios) ||
+            ajuste.horarios.some(hora => !Number.isInteger(hora) ||
+                hora < HORA_MINIMA || hora > HORA_MAXIMA)) {
+            return { erro: 'Os horários da data são horas cheias ' +
+                'de início, inteiras de 8 a 17; use [] para não ' +
+                'atender naquela data.' };
+        }
+        const item = {
+            horarios: [...new Set(ajuste.horarios)]
+                .sort((a, b) => a - b)
+        };
+        if (ajuste.modalidade !== undefined &&
+            ajuste.modalidade !== null && ajuste.modalidade !== '') {
+            if (!MODALIDADES_VETERINARIO.includes(ajuste.modalidade)) {
+                return { erro: 'A modalidade da data deve ser ' +
+                    'presencial, teleconsulta ou ambos.' };
+            }
+            item.modalidade = ajuste.modalidade;
+        }
+        valor[data] = item;
+    }
+    return { valor };
+}
+
+// Disponibilidade efetiva numa data: exceção específica vence a
+// grade semanal e a modalidade geral.
+function disponibilidadeNaData(veterinario, dataTexto) {
+    const datas = objetoJson(veterinario?.disponibilidade_datas);
+    const ajuste = datas[dataTexto];
+    if (ajuste && typeof ajuste === 'object' &&
+        Array.isArray(ajuste.horarios)) {
+        return {
+            horarios: ajuste.horarios.filter(hora =>
+                Number.isInteger(hora) && hora >= HORA_MINIMA &&
+                hora <= HORA_MAXIMA).sort((a, b) => a - b),
+            modalidade: MODALIDADES_VETERINARIO.includes(
+                ajuste.modalidade)
+                ? ajuste.modalidade
+                : veterinario.modalidade,
+            dataEspecifica: true
+        };
+    }
+    return {
+        horarios: horasDoVeterinarioNoDia(
+            veterinario?.horarios, diaSemanaDaData(dataTexto)),
+        modalidade: veterinario?.modalidade,
+        dataEspecifica: false
+    };
+}
+
+// Consultas futuras que deixariam de caber na disponibilidade
+// proposta. Quem chama bloqueia a alteração e nada é cancelado.
+function conflitosDisponibilidade(consultas, proposta) {
+    const conflitos = [];
+    for (const consulta of consultas || []) {
+        const instante = new Date(consulta.data_hora);
+        if (Number.isNaN(instante.getTime())) continue;
+        const data = dataEmSalvador(instante);
+        const { hora } = diaSemanaEHoraEmSalvador(instante);
+        const efetiva = disponibilidadeNaData(proposta, data);
+        const modalidadeOk = !consulta.modalidade_consulta ||
+            efetiva.modalidade === 'ambos' ||
+            efetiva.modalidade === consulta.modalidade_consulta;
+        if (!efetiva.horarios.includes(hora) || !modalidadeOk) {
+            conflitos.push({
+                id: consulta.id != null ? String(consulta.id) : null,
+                data,
+                horario: `${String(hora).padStart(2, '0')}:00`,
+                modalidade_consulta:
+                    consulta.modalidade_consulta ?? null,
+                status: consulta.status ?? null
+            });
+        }
+    }
+    return conflitos;
+}
+
+async function buscarConflitosDisponibilidade(pool, veterinarioId, proposta) {
+    const resultado = await pool.query(
+        `SELECT id, data_hora, status, modalidade_consulta
+         FROM appointments
+         WHERE veterinario_id = $1
+           AND data_hora >= NOW()
+           AND status IN ('aguardando_confirmacao', 'confirmado')
+         ORDER BY data_hora ASC`,
+        [veterinarioId]
+    );
+    return conflitosDisponibilidade(resultado.rows, proposta);
+}
+
+function mensagemConflitosDisponibilidade(conflitos) {
+    const exemplos = conflitos.slice(0, 5).map(item => {
+        const [ano, mes, dia] = item.data.split('-');
+        const modalidade = item.modalidade_consulta ===
+            'teleconsulta' ? 'teleconsulta' : 'presencial';
+        return `${dia}/${mes}/${ano} às ${item.horario} (${modalidade})`;
+    }).join(', ');
+    const resto = conflitos.length > 5
+        ? ` e mais ${conflitos.length - 5}` : '';
+    return 'Essa alteração deixaria consulta já marcada fora da ' +
+        `disponibilidade: ${exemplos}${resto}. Nada foi alterado ` +
+        'nem cancelado. Mantenha esse dia, horário e modalidade ' +
+        'ou remarque a consulta antes de salvar.';
+}
+
 // Confere a modalidade escolhida pelo cliente contra a do
 // veterinário. Devolve { valor } com a modalidade_consulta para
 // gravar ou { erro }:
@@ -189,5 +380,12 @@ module.exports = {
     horasDoVeterinarioNoDia,
     diaSemanaDaData,
     diaSemanaEHoraEmSalvador,
-    validarModalidadeConsulta
+    validarModalidadeConsulta,
+    validarDisponibilidadeDatas,
+    disponibilidadeNaData,
+    conflitosDisponibilidade,
+    buscarConflitosDisponibilidade,
+    mensagemConflitosDisponibilidade,
+    dataEmSalvador,
+    objetoJson
 };

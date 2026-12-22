@@ -300,6 +300,13 @@ CREATE TABLE IF NOT EXISTS veterinarians (
     -- início, {"1":[8,9,10]} com 1 = segunda e 6 = sábado.
     -- Vazia ({}) é a grade padrão de segunda a sábado, 08:00-17:00.
     horarios                JSONB NOT NULL DEFAULT '{}',
+    -- Exceções por data específica (migração 021):
+    -- {"2026-12-24":{"horarios":[8,9],"modalidade":"teleconsulta"}}.
+    -- horarios [] é não atender naquela data; a exceção prevalece
+    -- sobre grade semanal/modalidade geral só naquele dia.
+    disponibilidade_datas   JSONB NOT NULL DEFAULT '{}'
+        CONSTRAINT veterinarians_disponibilidade_datas_check
+        CHECK (jsonb_typeof(disponibilidade_datas) = 'object'),
     -- WhatsApp do veterinário (migração 016): opcional no
     -- cadastro, obrigatório para criar o acesso e para os avisos
     -- de presença. Nunca sai na vitrine pública.
@@ -1192,13 +1199,34 @@ CREATE TABLE IF NOT EXISTS alertas_internos (
     lida_em              TIMESTAMPTZ,
     created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
+    CONSTRAINT alertas_internos_destinatario_veterinario_check
     CHECK (
         (destinatario_tipo = 'veterinario'
             AND veterinario_id IS NOT NULL)
-        OR (destinatario_tipo <> 'veterinario'
+        OR destinatario_tipo = 'dono'
+        OR (destinatario_tipo = 'equipe'
             AND veterinario_id IS NULL)
     )
 );
+
+-- Histórico e justificativa das alterações de disponibilidade
+-- feitas pelo próprio veterinário (migração 021).
+CREATE TABLE IF NOT EXISTS veterinario_disponibilidade_alteracoes (
+    id              BIGSERIAL PRIMARY KEY,
+    veterinario_id  BIGINT NOT NULL
+        REFERENCES veterinarians (id) ON DELETE CASCADE,
+    alterado_por    BIGINT
+        REFERENCES customers (id) ON DELETE SET NULL,
+    justificativa   TEXT NOT NULL
+        CHECK (char_length(btrim(justificativa)) BETWEEN 5 AND 500),
+    antes           JSONB NOT NULL DEFAULT '{}',
+    depois          JSONB NOT NULL DEFAULT '{}',
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS veterinario_disponibilidade_alteracoes_idx
+    ON veterinario_disponibilidade_alteracoes
+        (veterinario_id, created_at DESC, id DESC);
 
 CREATE INDEX IF NOT EXISTS alertas_internos_destinatario_idx
     ON alertas_internos (

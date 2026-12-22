@@ -507,10 +507,241 @@
             document.getElementById('perfil-link-padrao').value =
                 perfil.link_teleconsulta_padrao || '';
             atualizarPreviaAssinatura();
+            preencherDisponibilidade();
         } catch (erro) {
             estadoVazio(resumo, 'Não foi possível carregar seu perfil: ' + erro.message);
         }
     }
+
+    // ---------- Minha disponibilidade ----------
+    const DIAS_DISPONIBILIDADE = [
+        [1, 'Segunda-feira'], [2, 'Terça-feira'], [3, 'Quarta-feira'],
+        [4, 'Quinta-feira'], [5, 'Sexta-feira'], [6, 'Sábado']
+    ];
+    const HORAS_DISPONIBILIDADE =
+        [8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+    let datasEspecificas = {};
+
+    function rotuloModalidade(valor) {
+        return valor === 'ambos'
+            ? 'Presencial e teleconsulta'
+            : valor === 'teleconsulta' ? 'Teleconsulta' : 'Presencial';
+    }
+    function criarOpcaoHorario(nome, hora, marcada) {
+        const rotulo = criar('label', 'horario-opcao');
+        const caixa = document.createElement('input');
+        caixa.type = 'checkbox';
+        caixa.name = nome;
+        caixa.value = String(hora);
+        caixa.checked = marcada;
+        rotulo.append(caixa, document.createTextNode(
+            String(hora).padStart(2, '0') + ':00'));
+        return rotulo;
+    }
+    function gradeSemanalAtual() {
+        const grade = perfil && perfil.horarios &&
+            typeof perfil.horarios === 'object' ? perfil.horarios : {};
+        if (!Object.keys(grade).length) {
+            return Object.fromEntries(DIAS_DISPONIBILIDADE.map(([dia]) =>
+                [dia, [...HORAS_DISPONIBILIDADE]]));
+        }
+        return grade;
+    }
+    function renderizarGradeSemanal(gradeInformada) {
+        const grade = gradeInformada || gradeSemanalAtual();
+        const container = document.getElementById('grade-semanal');
+        container.replaceChildren(...DIAS_DISPONIBILIDADE.map(([dia, nome]) => {
+            const bloco = criar('section', 'dia-disponibilidade');
+            const cabecalho = criar('div', 'cabecalho-dia-disponibilidade');
+            cabecalho.appendChild(criar('h3', null, nome));
+            const limpar = criar('button', 'botao-texto', 'Não atender');
+            limpar.type = 'button';
+            limpar.addEventListener('click', () => {
+                bloco.querySelectorAll('input[type="checkbox"]')
+                    .forEach(caixa => { caixa.checked = false; });
+            });
+            cabecalho.appendChild(limpar);
+            const horarios = criar('div', 'horarios-opcoes');
+            const marcadas = Array.isArray(grade[dia]) ? grade[dia] : [];
+            horarios.replaceChildren(...HORAS_DISPONIBILIDADE.map(hora =>
+                criarOpcaoHorario(
+                    'disponibilidade-dia-' + dia, hora,
+                    marcadas.includes(hora))));
+            bloco.append(cabecalho, horarios);
+            return bloco;
+        }));
+    }
+    function renderizarHorariosDataEspecifica(marcadas = []) {
+        document.getElementById('horarios-data-especifica')
+            .replaceChildren(...HORAS_DISPONIBILIDADE.map(hora =>
+                criarOpcaoHorario(
+                    'disponibilidade-data-horario', hora,
+                    marcadas.includes(hora))));
+    }
+    function formatarDataEspecifica(data) {
+        const [ano, mes, dia] = data.split('-');
+        return dia + '/' + mes + '/' + ano;
+    }
+    function renderizarDatasEspecificas() {
+        const lista = document.getElementById('lista-datas-especificas');
+        const datas = Object.keys(datasEspecificas).sort();
+        if (!datas.length) {
+            estadoVazio(lista,
+                'Nenhuma data específica. A grade semanal vale para todos os dias.');
+            return;
+        }
+        lista.replaceChildren(...datas.map(data => {
+            const ajuste = datasEspecificas[data] || {};
+            const item = criar('article', 'item data-especifica-item');
+            item.appendChild(criar('h4', null, formatarDataEspecifica(data)));
+            const horarios = Array.isArray(ajuste.horarios)
+                ? ajuste.horarios : [];
+            item.appendChild(criar('p', null, horarios.length
+                ? 'Horários: ' + horarios.map(hora =>
+                    String(hora).padStart(2, '0') + ':00').join(', ')
+                : 'Não atende nesta data.'));
+            item.appendChild(criar('p', 'ajuda', ajuste.modalidade
+                ? 'Modalidade: ' + rotuloModalidade(ajuste.modalidade)
+                : 'Modalidade: usa a modalidade geral.'));
+            const acoes = criar('div', 'acoes');
+            const editar = criar('button', 'botao secundario', 'Editar data');
+            editar.type = 'button';
+            editar.addEventListener('click', () => {
+                document.getElementById('data-especifica').value = data;
+                document.getElementById('data-especifica-modalidade').value =
+                    ajuste.modalidade || '';
+                renderizarHorariosDataEspecifica(horarios);
+                document.getElementById('data-especifica').focus();
+            });
+            const remover = criar('button', 'botao secundario',
+                'Remover ajuste');
+            remover.type = 'button';
+            remover.addEventListener('click', () => {
+                delete datasEspecificas[data];
+                renderizarDatasEspecificas();
+            });
+            acoes.append(editar, remover);
+            item.appendChild(acoes);
+            return item;
+        }));
+    }
+    function preencherDisponibilidade() {
+        if (!perfil) return;
+        const modalidade = ['presencial', 'teleconsulta', 'ambos']
+            .includes(perfil.modalidade) ? perfil.modalidade : 'presencial';
+        document.querySelectorAll(
+            'input[name="disponibilidade-modalidade"]')
+            .forEach(radio => { radio.checked = radio.value === modalidade; });
+        datasEspecificas = perfil.disponibilidade_datas &&
+            typeof perfil.disponibilidade_datas === 'object'
+            ? JSON.parse(JSON.stringify(perfil.disponibilidade_datas))
+            : {};
+        renderizarGradeSemanal();
+        renderizarHorariosDataEspecifica();
+        renderizarDatasEspecificas();
+        const hoje = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'America/Bahia', year: 'numeric',
+            month: '2-digit', day: '2-digit'
+        }).format(new Date());
+        document.getElementById('data-especifica').min = hoje;
+    }
+    function lerHorariosMarcados(nome) {
+        return [...document.querySelectorAll(
+            'input[name="' + nome + '"]:checked')]
+            .map(caixa => Number(caixa.value)).sort((a, b) => a - b);
+    }
+    function adicionarDataEspecifica(naoAtender) {
+        const retorno = document.getElementById('disponibilidade-retorno');
+        const data = document.getElementById('data-especifica').value;
+        retorno.textContent = '';
+        if (!data) {
+            retorno.textContent = 'Escolha a data específica.';
+            document.getElementById('data-especifica').focus();
+            return;
+        }
+        const [ano, mes, dia] = data.split('-').map(Number);
+        if (new Date(Date.UTC(ano, mes - 1, dia)).getUTCDay() === 0) {
+            retorno.textContent =
+                'Domingo não tem atendimento na Dengo de Pata.';
+            return;
+        }
+        const modalidade = document.getElementById(
+            'data-especifica-modalidade').value;
+        datasEspecificas[data] = {
+            horarios: naoAtender
+                ? [] : lerHorariosMarcados('disponibilidade-data-horario'),
+            ...(modalidade ? { modalidade } : {})
+        };
+        renderizarDatasEspecificas();
+        mostrarMensagem(
+            'Data preparada. Toque em Salvar disponibilidade para valer.',
+            'sucesso');
+    }
+    document.getElementById('botao-grade-padrao')
+        .addEventListener('click', () => {
+            renderizarGradeSemanal(Object.fromEntries(
+                DIAS_DISPONIBILIDADE.map(([dia]) =>
+                    [dia, [...HORAS_DISPONIBILIDADE]])));
+        });
+    document.getElementById('botao-adicionar-data')
+        .addEventListener('click', () => adicionarDataEspecifica(false));
+    document.getElementById('botao-nao-atender-data')
+        .addEventListener('click', () => adicionarDataEspecifica(true));
+    document.getElementById('formulario-disponibilidade')
+        .addEventListener('submit', async evento => {
+            evento.preventDefault();
+            const retorno = document.getElementById(
+                'disponibilidade-retorno');
+            retorno.textContent = '';
+            const justificativa = document.getElementById(
+                'disponibilidade-justificativa').value.trim();
+            if (justificativa.length < 5) {
+                retorno.textContent =
+                    'Escreva a justificativa da alteração para a proprietária.';
+                document.getElementById(
+                    'disponibilidade-justificativa').focus();
+                return;
+            }
+            const modalidade = document.querySelector(
+                'input[name="disponibilidade-modalidade"]:checked');
+            if (!modalidade) {
+                retorno.textContent = 'Escolha a modalidade geral.';
+                return;
+            }
+            const horarios = {};
+            DIAS_DISPONIBILIDADE.forEach(([dia]) => {
+                horarios[dia] = lerHorariosMarcados(
+                    'disponibilidade-dia-' + dia);
+            });
+            const botao = document.getElementById(
+                'botao-salvar-disponibilidade');
+            botao.disabled = true;
+            try {
+                const resultado = await chamarApi(
+                    '/api/veterinario/disponibilidade', {
+                        method: 'PATCH',
+                        body: JSON.stringify({
+                            modalidade: modalidade.value,
+                            horarios,
+                            disponibilidade_datas: datasEspecificas,
+                            justificativa
+                        })
+                    });
+                perfil = resultado.veterinario || perfil;
+                document.getElementById(
+                    'disponibilidade-justificativa').value = '';
+                preencherDisponibilidade();
+                mostrarMensagem(
+                    'Disponibilidade atualizada e proprietária ' +
+                    'notificada na Central. O agendamento do cliente ' +
+                    'já respeita os novos dias, horários e modalidade.',
+                    'sucesso');
+                await carregarPerfil();
+            } catch (erro) {
+                retorno.textContent = erro.message;
+            } finally { botao.disabled = false; }
+        });
+
     document.getElementById('formulario-perfil').addEventListener('submit', async evento => {
         evento.preventDefault();
         const retorno = document.getElementById('perfil-retorno');
