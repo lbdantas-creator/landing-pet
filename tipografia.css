@@ -18,7 +18,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file])
 input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]), select { min-height: 48px; }
 textarea { min-height: 110px; }
 button, summary { touch-action: manipulation; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #b18747; outline-offset: 4px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #b77d5b; outline-offset: 4px; }
 [hidden] { display: none !important; }
 .pagina-inicial main > section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 18px); }
 .pagina-inicial :is(#sobre .about-copy h2, #servicos .cabecalho-secao h2, #loja .cabecalho-secao h2, #clube-dengo .apresentacao-planos h2, #precos h2, #galeria h2, .avaliacoes h2, #faq h2, #novidades h2, #contato h2) {text-wrap: balance;}
@@ -151,9 +151,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pagina-inicial #servicos .lista-servicos button { min-height: 56px; padding: 9px 13px; gap: 10px; border-radius: 16px; }
 .pagina-inicial :is(#servicos .botao-agendar-servico-novo, #clube-dengo .plano-botao)::after { font-size: 17px; }
 .pagina-inicial #sobre .about-botao > svg { width: 17px; height: 17px; }
-.pagina-inicial :is(#sobre .about-copy p, #servicos .cabecalho-secao p, #loja .cabecalho-secao p, #clube-dengo .apresentacao-planos p, #precos .cabecalho-secao p, #galeria .cabecalho-secao p, .precos-proximo p, .conteudo-avaliacoes > small, #faq details p, .guia-dengo p) { color: #33452f; }
-.pagina-inicial :is(#precos tbody th small, .guia-rotulo) { color: #44543c; }
-.pagina-inicial :is(#novidades .conteudo-newsletter p, .rodape .texto-logo small, .rodape .marca-rodape p, .rodape .informacoes-rodape p) { color: #e6edd9; }
+.pagina-inicial :is(#sobre .about-copy p, #servicos .cabecalho-secao p, #loja .cabecalho-secao p, #clube-dengo .apresentacao-planos p, #precos .cabecalho-secao p, #galeria .cabecalho-secao p, .precos-proximo p, .conteudo-avaliacoes > small, #faq details p, .guia-dengo p) { color: #465f4e; }
+.pagina-inicial :is(#precos tbody th small, .guia-rotulo) { color: #465f4e; }
+.pagina-inicial :is(#novidades .conteudo-newsletter p, .rodape .texto-logo small, .rodape .marca-rodape p, .rodape .informacoes-rodape p) { color: #eeeade; }
 
 /* Ajuste Ellen: serviços sem espaço gigante, texto de apoio ao lado do título */
 .pagina-inicial #servicos { display: block; padding: 56px 7% 72px; }
@@ -198,3 +198,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     .pagina-inicial #servicos .lista-servicos { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
     .pagina-inicial .dengo-atalhos__card { min-height: 92px; padding: 12px 14px; }
 }
+
+/* Ajuste Ellen: cores originais dela e Clube como o antigo, medalha Premium profissional */
+.pagina-inicial #clube-dengo { background: #f8f5ed; padding: 56px 7% 64px; }
+.pagina-inicial #clube-dengo .clube-visual, .pagina-inicial #clube-dengo .clube-onda { display: none; }
+.pagina-inicial #clube-dengo .apresentacao-planos { width: auto; max-width: 720px; min-height: 0; margin-bottom: 24px; }
+.pagina-inicial #clube-dengo .planos-clube { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.pagina-inicial #clube-dengo .plano-card { min-height: 0; padding: 24px; border: 1px solid #d8d2c5; border-radius: 20px; box-shadow: none; }
+.pagina-inicial #clube-dengo .plano-gratis { background: #ffffff; color: #493e35; }
+.pagina-inicial #clube-dengo .plano-premium { background: #354d3e; color: #f8f5ed; }
+.pagina-inicial #clube-dengo .clube-selo-premium { top: -18px; right: 18px; width: 54px; height: 68px; transform: none; filter: drop-shadow(0 3px 5px #493e3533); }
