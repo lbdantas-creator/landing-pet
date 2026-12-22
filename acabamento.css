@@ -77,20 +77,6 @@
 #contato .observacao-contato { display: block; font-size: 12px; line-height: 1.8; color: #493e35; margin-top: 15px; }
 #contato .mapa-localizacao { overflow: hidden; border: 6px solid #f8f5ed; border-radius: 28px; box-shadow: 0 12px 30px #294a2c13; }
 #contato iframe { display: block; width: 100%; min-height: 480px; }
-.rodape { background: #354d3e; color: #f8f5ed; padding: 55px 6% 28px; }
-.rodape .conteudo-rodape { max-width: 1400px; margin: 0 auto; gap: 40px; }
-.rodape .logo, .rodape .logo:visited, .rodape .texto-logo strong { color: #f8f5ed; }
-.rodape .imagem-logo { filter: brightness(0) invert(1); background: transparent; padding: 0; border-radius: 0; border: 0; }
-.rodape .texto-logo small, .rodape .marca-rodape p, .rodape .informacoes-rodape p { color: #eeeade; line-height: 1.8; font-size: 13px; }
-.rodape .marca-rodape p { max-width: 300px; margin-top: 18px; }
-.rodape .titulo-coluna-rodape, .rodape .informacoes-rodape strong { color: #d8d2c5; font-size: 13px; }
-.rodape .navegacao-rodape a, .rodape .navegacao-rodape a:visited, .rodape .navegacao-rodape button, .rodape .informacoes-rodape a, .rodape .informacoes-rodape a:visited { color: #eeeade; font-size: 13px; line-height: 1.6; }
-.rodape .rodape-inferior { color: #d8d2c5; border-color: #ffffff25; font-size: 11px; line-height: 1.7; margin-top: 38px; padding-top: 23px; }
-.whatsapp-flutuante { width: 58px; height: 58px; right: 22px; bottom: 22px; z-index: 700; display: grid; place-items: center; border: 3px solid white; background: #25d366; color: white; box-shadow: 0 6px 22px #07552b38; }
-.whatsapp-flutuante:hover { background: #465f4e; transform: translateY(-3px); }
-.whatsapp-flutuante svg { width: 31px; height: 31px; fill: currentColor; }
-.whatsapp-tooltip { position: absolute; right: calc(100% + 10px); padding: 10px 15px; background: #354d3e; border-radius: 10px; font-size: 12px; line-height: 1.4; white-space: nowrap; color: white; opacity: 0; visibility: hidden; transition: opacity .2s; }
-.whatsapp-flutuante:hover .whatsapp-tooltip, .whatsapp-flutuante:focus-visible .whatsapp-tooltip { opacity: 1; visibility: visible; }
 .guia-dengo { width: min(540px,calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 38px; border: 1px solid #eeeade; border-radius: 26px; background: #f8f5ed; color: #354d3e; overflow-y: auto; box-shadow: 0 25px 90px #10362345; }
 .guia-dengo::backdrop { background: #08291fcc; backdrop-filter: blur(5px); }
 .guia-fechar { position: absolute; right: 14px; top: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #eeeade; color: #465f4e; font-size: 25px; cursor: pointer; }
@@ -134,10 +120,6 @@
     #novidades .formulario-newsletter { padding: 22px 18px; }
     #novidades .campos-newsletter { grid-template-columns: 1fr; }
     #novidades input:not([type=checkbox]), #novidades select { font-size: 16px; }
-    .rodape { padding: 42px 20px 85px; }
-    .whatsapp-flutuante { width: 54px; height: 54px; right: 14px; bottom: max(14px,env(safe-area-inset-bottom)); }
-    .whatsapp-flutuante svg { width: 29px; height: 29px; }
-    .whatsapp-tooltip { display: none; }
     .guia-dengo { padding: 32px 24px 24px; }
     .guia-dengo h2 {}
 }

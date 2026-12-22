@@ -49,7 +49,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pagina-inicial #novidades input:not([type=checkbox]), .pagina-inicial #novidades select { font-size: 1rem; }
 .pagina-inicial #contato .item-contato p { font-size: 1rem; }
 .pagina-inicial #contato .observacao-contato { font-size: .8125rem; }
-.pagina-inicial .rodape :is(.marca-rodape p,.informacoes-rodape p,.navegacao-rodape a,.navegacao-rodape button) { font-size: .875rem; line-height: 1.8; }
 .pagina-inicial :is(.cabecalho-agendamento h2,.cabecalho-modal-clube h2,.cabecalho-checkout h2,.cabecalho-carrinho h2) {}
 .pagina-inicial :is(.campo-agendamento label,.campo-checkout label,.campo-modal-clube label) { font-size: .875rem; line-height: 1.6; }
 .pagina-inicial #janela-agendamento :is(.ajuda-peso-pet,.ajuda-horario-agendamento,.ajuda-veterinario,.ajuda-endereco-taxi) { font-size: .8125rem; line-height: 1.75; }
@@ -153,7 +152,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pagina-inicial #sobre .about-botao > svg { width: 17px; height: 17px; }
 .pagina-inicial :is(#sobre .about-copy p, #servicos .cabecalho-secao p, #loja .cabecalho-secao p, #clube-dengo .apresentacao-planos p, #precos .cabecalho-secao p, #galeria .cabecalho-secao p, .precos-proximo p, .conteudo-avaliacoes > small, #faq details p, .guia-dengo p) { color: #465f4e; }
 .pagina-inicial :is(#precos tbody th small, .guia-rotulo) { color: #465f4e; }
-.pagina-inicial :is(#novidades .conteudo-newsletter p, .rodape .texto-logo small, .rodape .marca-rodape p, .rodape .informacoes-rodape p) { color: #eeeade; }
+.pagina-inicial #novidades .conteudo-newsletter p { color: #eeeade; }
 
 /* Ajuste Ellen: serviços sem espaço gigante, texto de apoio ao lado do título */
 .pagina-inicial #servicos { display: block; padding: 56px 7% 72px; }
