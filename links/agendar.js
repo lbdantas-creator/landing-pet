@@ -23,7 +23,7 @@ function atualizarWhats(){const linhas=['Olá! Quero agendar um cuidado na Dengo
 $('whats').href='https://wa.me/5574981119595?text='+encodeURIComponent(linhas.join('\n'))}
 async function carregar(){try{const c=await api('/api/servicos');const ORDEM=['Banho e tosa','Tosa higiênica','Hidratação e estética','Consulta veterinária','Vacinação','Creche/Day Care','Adestramento','Passeio'];const cadastrados=(c.servicos||[]).filter(s=>s.ativo!==false);servicos=ORDEM.map(n=>cadastrados.find(s=>s.nome===n)).filter(Boolean);
 $('servico').innerHTML='<option value="">Selecione o serviço</option>';servicos.forEach(s=>$('servico').add(new Option(s.nome,s.nome)));$('servico').add(new Option('Táxi pet','__taxi_pet__'));
-const desejado=new URLSearchParams(location.search).get('servico');if(desejado==='taxi-pet'||desejado==='Táxi pet'){location.href='/?servico=taxi-pet';return}if(desejado&&servicos.some(s=>s.nome===desejado))$('servico').value=desejado}catch(e){$('servico').innerHTML='<option value="">Serviços indisponíveis agora</option>';$('servico').add(new Option('Táxi pet','__taxi_pet__'))}
+const desejado=new URLSearchParams(location.search).get('servico');if(desejado==='taxi-pet'||desejado==='Táxi pet'){location.href='/links/taxi-pet.html';return}if(desejado&&servicos.some(s=>s.nome===desejado))$('servico').value=desejado}catch(e){$('servico').innerHTML='<option value="">Serviços indisponíveis agora</option>';$('servico').add(new Option('Táxi pet','__taxi_pet__'))}
 try{const c=await api('/api/veterinarios');vets=(c.veterinarios||[]).filter(v=>v.ativo!==false)}catch(e){}
 try{const c=await api('/api/auth/me');sessao=c.cliente||c.usuario||c;$('conta').hidden=true;if(sessao.nome)$('tutor').value=sessao.nome;if(sessao.whatsapp)$('whatsapp').value=sessao.whatsapp}catch(e){}
 atualizarVet();mostrarPreco();horarios();atualizarWhats()}
@@ -32,7 +32,7 @@ if(mostrar&&!$('vet').options.length){$('vet').innerHTML='<option value="">Selec
 const vet=vets.find(v=>String(v.id)===$('vet').value);$('campo-modalidade').hidden=!(mostrar&&vet&&vet.modalidade==='ambos')}
 function modo(criar){criando=criar;$('modo-entrar').classList.toggle('ativo',!criar);$('modo-criar').classList.toggle('ativo',criar);$('campo-cpf').hidden=!criar;$('cpf').required=criar}
 $('modo-entrar').onclick=()=>modo(false);$('modo-criar').onclick=()=>modo(true);
-['servico','vet','porte','data'].forEach(id=>$(id).addEventListener('change',()=>{if($('servico').value==='__taxi_pet__'){location.href='/?servico=taxi-pet';return}atualizarVet();mostrarPreco();horarios();atualizarWhats()}));
+['servico','vet','porte','data'].forEach(id=>$(id).addEventListener('change',()=>{if($('servico').value==='__taxi_pet__'){location.href='/links/taxi-pet.html';return}atualizarVet();mostrarPreco();horarios();atualizarWhats()}));
 document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',atualizarWhats));
 $('form').onsubmit=async e=>{e.preventDefault();const aviso=$('aviso');aviso.className='aviso';aviso.textContent='Enviando…';$('enviar').disabled=true;
 try{if(!sessao){const dados=criando?{nome:$('tutor').value.trim(),cpf:$('cpf').value.replace(/\D/g,''),email:$('email').value.trim(),whatsapp:$('whatsapp').value.trim(),senha:$('senha').value}:{email:$('email').value.trim(),senha:$('senha').value};

@@ -9,7 +9,7 @@ const $=id=>document.getElementById(id);
 const ORDEM=['Banho e tosa','Tosa higiênica','Hidratação e estética','Consulta veterinária','Vacinação','Creche/Day Care','Adestramento','Passeio'];
 const ESPECIAIS=[
  {nome:'Hospedagem',descricao:'Hospedagem combinada diretamente com a loja, conforme datas e disponibilidade.',preco:'Valor a confirmar pela loja',acao:'Combinar pelo WhatsApp',href:'https://wa.me/5574981119595?text='+encodeURIComponent('Olá! Quero combinar hospedagem para o meu pet na Dengo de Pata.')},
- {nome:'Táxi pet',descricao:'Busca e leva o seu pet com cuidado, com rota e valor calculados pelo trajeto.',preco:'R$ 7,00 + R$ 3,00/km · mínimo de R$ 15,00',acao:'Calcular o Táxi pet',href:'/?servico=taxi-pet'},
+ {nome:'Táxi pet',descricao:'Busca e leva o seu pet com cuidado, com rota e valor calculados pelo trajeto.',preco:'R$ 7,00 + R$ 3,00/km · mínimo de R$ 15,00',acao:'Calcular o Táxi pet',href:'/links/taxi-pet.html'},
  {nome:'Rações e acessórios',descricao:'Rações, petiscos, brinquedos, higiene e acessórios na lojinha da Dengo.',preco:'Preços na lojinha',acao:'Ver a lojinha',href:'/links/lojinha.html'}
 ];
 function cartao(numero,nome){const card=document.createElement('article');card.className='cartao';const h=document.createElement('h2');h.textContent=String(numero).padStart(2,'0')+' · '+nome;card.appendChild(h);return card}
