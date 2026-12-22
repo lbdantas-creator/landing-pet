@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agendar um cuidado | Dengo de Pata</title><link rel="icon" type="image/png" href="../img/favicon.png"><style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--creme:#f8f5ed;--bege:#eeeade;--verde:#465f4e;--escuro:#354d3e;--marrom:#493e35;--terra:#b77d5b;--borda:#d8d2c5;--branco:#fff}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',Arial,sans-serif;background:var(--creme);color:var(--marrom)}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.pagina{width:min(520px,100%);margin:0 auto;padding:14px 16px 28px}
+.topo{display:flex;justify-content:space-between;align-items:center}.voltar,.compartilhar{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid var(--borda);border-radius:999px;background:#fff;color:var(--escuro);font-weight:600}
+.compartilhar{width:40px;padding:0;justify-content:center;border-radius:12px}.cabecalho{text-align:center;padding:18px 0 16px}
+.marca{width:58px;height:58px;margin:0 auto 8px;border-radius:50%;background:var(--bege);border:1px solid var(--borda);display:grid;place-items:center;overflow:hidden}.marca img{width:43px;height:43px;object-fit:contain}
+h1{font-family:'Barlow Condensed',sans-serif;font-size:2.25rem;line-height:1;color:var(--escuro)}h1 span{color:var(--terra)}
+.chamada{margin-top:7px;font-weight:600}.ajuda{font-size:.88rem;color:var(--verde);margin-top:4px;line-height:1.4}
+form,.lista{display:grid;gap:14px}.campo{display:grid;gap:6px}label,.rotulo{font-weight:700;color:var(--escuro)}
+input,select,textarea{width:100%;min-height:54px;padding:13px 15px;border:1px solid var(--borda);border-radius:14px;background:#fff;color:var(--marrom);font-size:16px}
+textarea{min-height:88px;resize:vertical}.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.conta{background:var(--bege);border:1px solid var(--borda);border-radius:16px;padding:15px;display:grid;gap:12px}
+.alternar{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:4px}
+.alternar button{border:0;background:transparent;border-radius:999px;padding:9px;font-weight:700;color:var(--verde)}.alternar button.ativo{background:var(--escuro);color:#fff}
+.enviar{min-height:56px;border:0;border-radius:14px;background:var(--escuro);color:#fff;font-weight:700;font-size:1.02rem}
+.whats{display:grid;place-items:center;min-height:52px;border:1px solid var(--verde);border-radius:14px;background:#fff;color:var(--escuro);font-weight:700;text-align:center;padding:10px}
+.aviso{border-radius:14px;padding:13px 15px;line-height:1.45;background:#fff;border:1px solid var(--borda)}.aviso:empty{display:none}.erro{border-color:#c98a7d;color:#7c3527}.sucesso{border-color:var(--verde);color:var(--escuro)}
+.cartao{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:15px;display:grid;gap:7px}.cartao h2{font-size:1.05rem;color:var(--escuro)}
+.preco{font-weight:700;color:var(--verde)}.meta{font-size:.9rem;color:#6d6156;line-height:1.4}.acao{display:inline-flex;justify-content:center;padding:11px 14px;border-radius:12px;background:var(--escuro);color:#fff;font-weight:700}
+.foto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--bege)}[hidden]{display:none!important}
+@media(max-width:380px){.dupla{grid-template-columns:1fr}.pagina{padding:12px 13px 24px}}
+</style></head><body><main class="pagina">
+<div class="topo"><a class="voltar" href="./">‹ Voltar</a><button class="compartilhar" id="compartilhar" aria-label="Compartilhar">↗</button></div>
+<header class="cabecalho"><div class="marca"><img src="../img/logo.png" alt="Logo da Dengo de Pata"></div><h1>Dengo <span>de Pata</span></h1>
+<p class="chamada">Agende um cuidado para o seu pet</p><p class="ajuda">Preencha abaixo. O horário fica aguardando a confirmação da loja.</p></header>
+<form id="form">
+<div class="campo"><label for="servico">Serviço</label><select id="servico" required><option value="">Carregando serviços…</option></select><p class="ajuda" id="preco"></p></div>
+<div class="campo" id="campo-vet" hidden><label for="vet">Veterinário</label><select id="vet"></select></div>
+<div class="campo" id="campo-modalidade" hidden><label for="modalidade">Modalidade</label><select id="modalidade"><option value="presencial">Presencial</option><option value="teleconsulta">Teleconsulta</option></select></div>
+<div class="campo"><label for="tutor">Seu nome</label><input id="tutor" autocomplete="name" required placeholder="Nome do tutor"></div>
+<div class="campo"><label for="whatsapp">WhatsApp</label><input id="whatsapp" inputmode="tel" autocomplete="tel" required placeholder="(74) 99999-9999"></div>
+<div class="campo"><label for="pet">Nome do pet</label><input id="pet" required placeholder="Nome do pet"></div>
+<div class="dupla"><div class="campo"><label for="especie">Espécie</label><select id="especie" required><option value="">Selecione</option><option>Cachorro</option><option>Gato</option><option>Outro</option></select></div>
+<div class="campo"><label for="porte">Porte</label><select id="porte" required><option value="">Selecione</option><option value="pequeno">Pequeno</option><option value="medio">Médio</option><option value="grande">Grande</option></select></div></div>
+<div class="dupla"><div class="campo"><label for="data">Data</label><input id="data" type="date" required></div>
+<div class="campo"><label for="horario">Horário</label><select id="horario" required><option value="">Escolha serviço e data</option></select></div></div>
+<p class="ajuda" id="aviso-horario"></p>
+<div class="campo"><label for="obs">Observação (opcional)</label><textarea id="obs" placeholder="Algo que a equipe precisa saber?"></textarea></div>
+<section class="conta" id="conta"><p class="rotulo">Sua conta no Clube Dengo</p><p class="ajuda">Para reservar de verdade, entre ou crie sua conta aqui mesmo, sem perder o preenchimento.</p>
+<div class="alternar"><button type="button" id="modo-entrar" class="ativo">Já tenho conta</button><button type="button" id="modo-criar">Criar conta</button></div>
+<div class="campo" id="campo-cpf" hidden><label for="cpf">CPF</label><input id="cpf" inputmode="numeric" autocomplete="off" placeholder="Somente números"></div>
+<div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="seu@email.com"></div>
+<div class="campo"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" placeholder="Sua senha"></div></section>
+<p class="aviso" id="aviso" role="status"></p>
+<button class="enviar" id="enviar" type="submit">Solicitar agendamento</button>
+<a class="whats" id="whats" target="_blank" rel="noopener">Enviar pelo WhatsApp sem reservar</a>
+<p class="ajuda">Pelo WhatsApp, a loja ainda precisa confirmar a disponibilidade.</p></form>
+<script>document.querySelector('#compartilhar').onclick=async()=>{const d={title:document.title,url:location.href};try{if(navigator.share)await navigator.share(d);else await navigator.clipboard.writeText(location.href)}catch(e){}};
+const API=location.hostname.endsWith('.github.io')?'https://landing-pet.onrender.com':location.hostname==='localhost'?'http://localhost:3000':'';
+const dinheiro=c=>Number(c)>0?(Number(c)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):null;
+async function api(caminho,opcoes={}){const r=await fetch(API+caminho,{credentials:'include',...opcoes});const corpo=await r.json().catch(()=>({}));if(!r.ok)throw new Error(corpo.mensagem||'Não foi possível concluir agora.');return corpo}
+</script><script>
+const $=id=>document.getElementById(id);let servicos=[],vets=[],sessao=null,criando=false;
+const hoje=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bahia',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());$('data').min=hoje;
+function servicoAtual(){return servicos.find(s=>s.nome===$('servico').value)}
+function ehConsulta(){return /consulta veterin/i.test($('servico').value)}
+function mostrarPreco(){const s=servicoAtual();if(!s){$('preco').textContent='';return}const campo={pequeno:'preco_pequeno_centavos',medio:'preco_medio_centavos',grande:'preco_grande_centavos'}[$('porte').value];
+let v=dinheiro(s.preco_fixo_centavos)||(campo&&dinheiro(s[campo]));if(ehConsulta()){const vet=vets.find(v=>String(v.id)===$('vet').value);v=dinheiro(vet&&vet.valor_consulta_centavos)||v}
+$('preco').textContent=v?((s.a_partir_de?'A partir de ':'')+v+(s.cobrado_por==='diaria'?' por diária':s.cobrado_por==='sessao'?' por sessão':'')):'Valor a confirmar pela loja.'}
+async function horarios(){const s=$('servico').value,d=$('data').value;const sel=$('horario');sel.innerHTML='<option value="">Escolha serviço e data</option>';if(!s||!d)return;
+if(ehConsulta()&&vets.length&&!$('vet').value){sel.innerHTML='<option value="">Escolha o veterinário</option>';return}
+sel.innerHTML='<option value="">Consultando horários…</option>';try{const q=new URLSearchParams({servico:s,data:d});if(ehConsulta()&&$('vet').value)q.set('veterinario_id',$('vet').value);
+const c=await api('/api/agendamentos/disponibilidade?'+q);sel.innerHTML='<option value="">Selecione</option>';
+(c.horarios||[]).forEach(h=>{const o=document.createElement('option');o.value=h.horario;o.textContent=h.horario+(h.ocupado?' — Ocupado':'');o.disabled=!!h.ocupado;sel.appendChild(o)});
+$('aviso-horario').textContent=c.aviso||((c.horarios||[]).length?'Horários ocupados já têm outro pet neste serviço.':'Nenhum horário neste dia. Escolha outra data.')}
+catch(e){sel.innerHTML='<option value="">Selecione</option>';['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'].forEach(h=>sel.add(new Option(h,h)));
+$('aviso-horario').textContent='Não foi possível consultar agora; a loja confirma se o horário está livre.'}}
+function atualizarWhats(){const linhas=['Olá! Quero agendar um cuidado na Dengo de Pata.','Serviço: '+($('servico').value||'-'),'Tutor: '+($('tutor').value||'-'),'Pet: '+($('pet').value||'-'),'Data: '+($('data').value||'-'),'Horário: '+($('horario').value||'-')];
+$('whats').href='https://wa.me/5574981119595?text='+encodeURIComponent(linhas.join('\n'))}
+async function carregar(){try{const c=await api('/api/servicos');servicos=(c.servicos||[]).filter(s=>s.ativo!==false);
+$('servico').innerHTML='<option value="">Selecione o serviço</option>';servicos.forEach(s=>$('servico').add(new Option(s.nome,s.nome)));
+const desejado=new URLSearchParams(location.search).get('servico');if(desejado&&servicos.some(s=>s.nome===desejado))$('servico').value=desejado}catch(e){$('servico').innerHTML='<option value="">Serviços indisponíveis agora</option>'}
+try{const c=await api('/api/veterinarios');vets=(c.veterinarios||[]).filter(v=>v.ativo!==false)}catch(e){}
+try{const c=await api('/api/auth/me');sessao=c.cliente||c.usuario||c;$('conta').hidden=true;if(sessao.nome)$('tutor').value=sessao.nome;if(sessao.whatsapp)$('whatsapp').value=sessao.whatsapp}catch(e){}
+atualizarVet();mostrarPreco();horarios();atualizarWhats()}
+function atualizarVet(){const mostrar=ehConsulta();$('campo-vet').hidden=!mostrar;$('vet').required=mostrar&&vets.length>0;
+if(mostrar&&!$('vet').options.length){$('vet').innerHTML='<option value="">Selecione o veterinário</option>';vets.forEach(v=>$('vet').add(new Option(v.nome+(dinheiro(v.valor_consulta_centavos)?' · '+dinheiro(v.valor_consulta_centavos):''),v.id)))}
+const vet=vets.find(v=>String(v.id)===$('vet').value);$('campo-modalidade').hidden=!(mostrar&&vet&&vet.modalidade==='ambos')}
+function modo(criar){criando=criar;$('modo-entrar').classList.toggle('ativo',!criar);$('modo-criar').classList.toggle('ativo',criar);$('campo-cpf').hidden=!criar;$('cpf').required=criar}
+$('modo-entrar').onclick=()=>modo(false);$('modo-criar').onclick=()=>modo(true);
+['servico','vet','porte','data'].forEach(id=>$(id).addEventListener('change',()=>{atualizarVet();mostrarPreco();horarios();atualizarWhats()}));
+document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',atualizarWhats));
+$('form').onsubmit=async e=>{e.preventDefault();const aviso=$('aviso');aviso.className='aviso';aviso.textContent='Enviando…';$('enviar').disabled=true;
+try{if(!sessao){const dados=criando?{nome:$('tutor').value.trim(),cpf:$('cpf').value.replace(/\D/g,''),email:$('email').value.trim(),whatsapp:$('whatsapp').value.trim(),senha:$('senha').value}:{email:$('email').value.trim(),senha:$('senha').value};
+const c=await api(criando?'/api/auth/register':'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)});sessao=c.cliente||c;$('conta').hidden=true}
+let petId=null;try{const c=await api('/api/pets');const existente=(c.pets||[]).find(p=>p.nome.toLowerCase()===$('pet').value.trim().toLowerCase());if(existente)petId=existente.id}catch(e){}
+if(!petId){const peso={pequeno:8,medio:18,grande:30}[$('porte').value];const c=await api('/api/pets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('pet').value.trim(),especie:$('especie').value,peso_kg:peso})});petId=c.pet.id}
+const corpo={pet_id:Number(petId),servico:$('servico').value,data_hora:$('data').value+'T'+$('horario').value+':00',observacoes:$('obs').value.trim()||null};
+if(ehConsulta()&&$('vet').value){corpo.veterinario_id=Number($('vet').value);const vet=vets.find(v=>String(v.id)===$('vet').value);if(vet&&vet.modalidade==='ambos')corpo.modalidade_consulta=$('modalidade').value}
+await api('/api/agendamentos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)});
+aviso.className='aviso sucesso';aviso.textContent='Agendamento solicitado! Ele está aguardando a confirmação da loja. Você acompanha no Clube Dengo.';$('enviar').textContent='Agendamento solicitado'}
+catch(err){aviso.className='aviso erro';aviso.textContent=err.message+' Se preferir, envie pelo WhatsApp abaixo, sem reserva automática.';$('enviar').disabled=false}};
+carregar();
+</script></main></body></html>

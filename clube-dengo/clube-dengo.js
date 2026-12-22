@@ -85,7 +85,7 @@ const chegouParaEntrarClube = (() => {
 function mostrarFormularioEntradaClube(modoInicial, mensagemInicial) {
     if (document.getElementById('clubeEntradaOverlay')) return;
 
-    let modo = modoInicial === 'login' ? 'login' : 'cadastro';
+    let modo = modoInicial === 'cadastro' ? 'cadastro' : 'login';
 
     const overlay = document.createElement('div');
     overlay.id = 'clubeEntradaOverlay';
@@ -182,7 +182,7 @@ function mostrarFormularioEntradaClube(modoInicial, mensagemInicial) {
 
         alternar.innerHTML = cadastrando
             ? 'Já é cliente? <button type="button">Entrar na minha conta</button>'
-            : 'Ainda não tem conta? <button type="button">Criar minha conta</button>';
+            : 'Ainda não tem conta? <button type="button">Se cadastrar</button>';
         alternar.querySelector('button').addEventListener('click', () => {
             modo = cadastrando ? 'login' : 'cadastro';
             mostrarMensagemEntrada('');
@@ -417,7 +417,7 @@ async function loadCustomerInformation() {
         // o formulário de cadastro ou login aberto.
         if (resposta.status === 401) {
             if (chegouParaEntrarClube) {
-                mostrarFormularioEntradaClube();
+                mostrarFormularioEntradaClube('login');
             } else {
                 window.location.href = '../index.html';
             }
@@ -492,7 +492,7 @@ async function loadCustomerInformation() {
         console.error('Erro ao carregar os dados do cliente:', erro);
 
         if (chegouParaEntrarClube) {
-            mostrarFormularioEntradaClube('cadastro',
+            mostrarFormularioEntradaClube('login',
                 'Não foi possível verificar sua conta agora. ' +
                 'Você pode tentar entrar ou se cadastrar por aqui.');
         } else {
