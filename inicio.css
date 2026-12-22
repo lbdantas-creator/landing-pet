@@ -1,52 +1,8 @@
-.dengo-atalhos { padding: 62px 5% 72px; background: #fffaf2; }
-.dengo-atalhos__rotulo { text-align: center; color: #996047; font-size: 10px; }
-.dengo-atalhos h2 { text-align: center; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(30px, 3.2vw, 48px); line-height: 1.16; color: #07513d; margin-bottom: 32px; letter-spacing: -1px; }
-.dengo-atalhos__lista { gap: 22px; }
-.dengo-atalhos__card { display: flex; align-items: stretch; padding: 0; min-height: 0; height: 100%; background: #07513d; border: 0; border-radius: 24px; overflow: hidden; box-shadow: 0 5px 15px #344c3d09; }
-.dengo-atalhos__midia { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1.45; overflow: hidden; background: radial-gradient(ellipse at 20% 0%, #fff8e0 0%, transparent 65%), #e3dfcb; color: #829077; }
-.dengo-atalhos__midia--alimentacao { background-color: #e9d4bc; color: #ad8969; }
-.dengo-atalhos__midia--hospedagem { background-color: #d5dfcf; color: #7e987a; }
-.dengo-atalhos__midia--saude { background-color: #e5dacf; color: #a18b79; }
-.dengo-atalhos__pata { width: 70px; height: 70px; opacity: .5; transform: rotate(-12deg); }
-/* Para adicionar fotos, descomente o <img> do cartão no index.html.
-   A foto cobre a área reservada e a pata deixa de aparecer. */
-.dengo-atalhos__midia > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.dengo-atalhos__midia:has(> img) .dengo-atalhos__pata { display: none; }
-.dengo-atalhos__conteudo { position: relative; flex: 1; padding: 22px 44px 22px 22px; color: #fffaf2; }
-.dengo-atalhos__numero { position: absolute; top: 25px; right: 20px; color: #f4b299; font-size: 10px; }
-.dengo-atalhos__card strong { display: block; color: #fffaf2; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(20px, 1.8vw, 27px); font-weight: 700; margin-bottom: 9px; }
-.dengo-atalhos__conteudo > span:not(.dengo-atalhos__numero) { display: block; font-size: 12px; line-height: 1.6; color: #e2e9dc; }
-.dengo-atalhos__conteudo > img { position: static; width: 17px; height: 17px; margin-top: 20px; filter: brightness(0) saturate(100%) invert(76%) sepia(41%) saturate(602%) hue-rotate(317deg); }
-.dengo-atalhos__card:visited { color: #fffaf2; }
-.dengo-atalhos__card:focus-visible { outline-color: #db7658; }
 @media (hover: hover) {
-    .dengo-atalhos__card:hover { background: #064331; box-shadow: 0 12px 24px #344c3d18; transform: translateY(-4px); }
-    .dengo-atalhos__card:hover .dengo-atalhos__midia > img { transform: none; }
-}
-@media (max-width: 1100px) {
-    .dengo-atalhos__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .dengo-atalhos__midia { aspect-ratio: 1.8; }
+    .dengo-atalhos__card:hover { background: #e6edd9; border-color: #174f35; }
 }
 @media (max-width: 700px) {
     .foto-destaque__selo { right: 16px; bottom: 16px; padding: 10px 14px; font-size: 10px; }
-    .dengo-atalhos { padding: 42px 20px 48px; }
-    .dengo-atalhos__lista { gap: 14px; }
-    .dengo-atalhos h2 { font-size: 32px; margin-bottom: 26px; }
-    .dengo-atalhos__card { padding: 0; min-height: 0; border-radius: 18px; }
-    .dengo-atalhos__midia { aspect-ratio: 1.2; }
-    .dengo-atalhos__pata { width: 52px; height: 52px; }
-    .dengo-atalhos__conteudo { padding: 18px 12px; }
-    .dengo-atalhos__numero { position: static; display: block; margin-bottom: 9px; }
-    .dengo-atalhos__card strong { font-size: clamp(17px, 4.5vw, 21px); }
-    .dengo-atalhos__conteudo > span:not(.dengo-atalhos__numero) { font-size: 11px; }
-}
-@media (max-width: 359px) {
-    .dengo-atalhos__lista { grid-template-columns: 1fr; }
-    .dengo-atalhos__midia { aspect-ratio: 1.8; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .dengo-atalhos__card, .dengo-atalhos__card img { transition: none; }
-    .dengo-atalhos__card:hover { transform: none; }
 }
 
 /* Destaque inspirado na composição orgânica da marca. */
@@ -411,9 +367,7 @@
     #clube-dengo .observacao-clube { padding: 16px; font-size: 11px; }
     #clube-dengo .clube-onda--topo { height: 45px; }
 }
-/* Atalhos sem imagens: estrutura original, cores do design novo */
+/* Atalhos sem imagens: fonte, tamanho e posição originais; só as cores do design novo */
 .dengo-atalhos { background: #fff8ee; }
-.dengo-atalhos__card { background: #fffdf7; border: 1px solid #dbe4cf; }
-.dengo-atalhos__conteudo { padding: 26px 22px; }
-.dengo-atalhos__numero { position: static; display: block; margin-bottom: 12px; color: #174f35; font-weight: 700; }
-.dengo-atalhos__card strong { color: #174f35; }
+.dengo-atalhos__rotulo, .dengo-atalhos h2, .dengo-atalhos__numero, .dengo-atalhos__card strong { color: #174f35; }
+.dengo-atalhos__card { background: #fffdf7; border-color: #dbe4cf; }

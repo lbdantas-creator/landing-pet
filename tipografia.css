@@ -24,11 +24,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pagina-inicial :is(#sobre .about-copy h2, #servicos .cabecalho-secao h2, #loja .cabecalho-secao h2, #clube-dengo .apresentacao-planos h2, #precos h2, #galeria h2, .avaliacoes h2, #faq h2, #novidades h2, #contato h2) { font-family: var(--fonte-destaque); font-size: var(--titulo-secao) !important; line-height: 1.13; letter-spacing: -.035em; text-wrap: balance; }
 .pagina-inicial .abrir-guia { font-size: .8125rem; line-height: 1.6; }
 .pagina-inicial .botoes-destaque :is(.botao-principal,.botao-secundario) { font-size: .9375rem; min-height: 54px; padding: 13px 22px; }
-.pagina-inicial :is(.dengo-atalhos__rotulo, #sobre .about-rotulo, #servicos .servicos-rotulo, #loja .loja-rotulo, .indice-secao, .eyebrow) { line-height: 1.6; }
-.pagina-inicial .dengo-atalhos h2 { font-size: clamp(1.875rem, 1.4rem + 1.7vw, 2.8rem); line-height: 1.2; }
-.pagina-inicial .dengo-atalhos__card strong { font-size: clamp(1.2rem, 1rem + .65vw, 1.65rem); line-height: 1.25; }
-.pagina-inicial .dengo-atalhos__conteudo { padding: 22px; }
-.pagina-inicial .dengo-atalhos__conteudo > span:not(.dengo-atalhos__numero) { font-size: .875rem; line-height: 1.7; }
+.pagina-inicial :is(#sobre .about-rotulo, #servicos .servicos-rotulo, #loja .loja-rotulo, .indice-secao, .eyebrow) { line-height: 1.6; }
 .pagina-inicial #sobre .about-valores li { font-size: .9375rem; line-height: 1.7; }
 .pagina-inicial #sobre .about-botao { font-size: .9375rem; }
 .pagina-inicial #servicos .servico-nome { font-size: clamp(1.05rem, .96rem + .3vw, 1.25rem); line-height: 1.3; }
@@ -121,9 +117,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     body { font-size: 1rem; }
     .pagina-inicial .botoes-destaque { align-items: stretch; gap: 12px; }
     .pagina-inicial .botoes-destaque a { justify-content: center; }
-    .pagina-inicial .dengo-atalhos__conteudo { padding: 18px 13px; }
-    .pagina-inicial .dengo-atalhos__conteudo > span:not(.dengo-atalhos__numero) { font-size: .8125rem; }
-    .pagina-inicial .dengo-atalhos__card strong { font-size: clamp(1.05rem, .75rem + 1.4vw, 1.25rem); }
     .pagina-inicial #servicos .servico-nome { font-size: 1.0625rem; }
     .pagina-inicial #servicos .servico-chamada { font-size: .8125rem; }
     .pagina-inicial #servicos .lista-servicos button { padding: 14px 13px; gap: 12px; }
@@ -148,8 +141,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media(max-width:359px) {
     .pagina-inicial .botoes-destaque { flex-direction: column; }
     .pagina-inicial .botoes-destaque a { width: 100%; }
-    .pagina-inicial .dengo-atalhos__lista { grid-template-columns: 1fr; }
     .pagina-inicial #loja .filtros-loja { grid-template-columns: repeat(2,minmax(0,1fr)); }
     .pagina-cliente .quick-access-grid { grid-template-columns: 1fr; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Ajuste Ellen: botões proporcionais ao original e subtextos legíveis (header e hero intactos) */
+.pagina-inicial :is(#sobre .about-botao, #servicos .botao-agendar-servico-novo, #clube-dengo .plano-botao, .precos-proximo .botao-principal, #novidades .botao-principal, .guia-acoes button) { min-height: 44px; padding: 10px 18px; font-size: 13px; gap: 8px; }
+.pagina-inicial #servicos .lista-servicos button { min-height: 56px; padding: 9px 13px; gap: 10px; border-radius: 16px; }
+.pagina-inicial :is(#servicos .botao-agendar-servico-novo, #clube-dengo .plano-botao)::after { font-size: 17px; }
+.pagina-inicial #sobre .about-botao > svg { width: 17px; height: 17px; }
+.pagina-inicial :is(#sobre .about-copy p, #servicos .cabecalho-secao p, #loja .cabecalho-secao p, #clube-dengo .apresentacao-planos p, #precos .cabecalho-secao p, #galeria .cabecalho-secao p, .precos-proximo p, .conteudo-avaliacoes > small, #faq details p, .guia-dengo p) { color: #33452f; }
+.pagina-inicial :is(#precos tbody th small, .guia-rotulo) { color: #44543c; }
+.pagina-inicial :is(#novidades .conteudo-newsletter p, .rodape .texto-logo small, .rodape .marca-rodape p, .rodape .informacoes-rodape p) { color: #e6edd9; }
