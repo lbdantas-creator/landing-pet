@@ -334,3 +334,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     .pagina-inicial #servicos .lista-servicos { height: auto; }
     .pagina-inicial #servicos .lista-servicos button { flex: none; min-height: 44px; }
 }
+
+/* Ajuste Ellen: faixa de diferenciais estruturada, ícones do mesmo tamanho */
+.pagina-inicial .faixa-diferenciais { padding: 36px 7% 40px; background: #465f4e; color: #f8f5ed; border-radius: 0; text-align: center; }
+.pagina-inicial .faixa-diferenciais #titulo-diferenciais { margin: 0 0 30px; font-family: 'DM Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: #f8f5ed; text-transform: none; }
+.pagina-inicial .faixa-diferenciais .lista-diferenciais { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; max-width: 1160px; margin: 0 auto; }
+.pagina-inicial .faixa-diferenciais .lista-diferenciais > span { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; padding: 4px 18px; text-align: center; font-size: 13px; }
+.pagina-inicial .faixa-diferenciais .lista-diferenciais > span + span { border-left: 1px solid rgba(248,245,237,.22); }
+.pagina-inicial .faixa-diferenciais .lista-diferenciais svg { width: 28px; height: 28px; flex: 0 0 28px; color: #e5d7b8; }
+.pagina-inicial .faixa-diferenciais .lista-diferenciais strong { font-weight: 600; line-height: 1.5; }
+.pagina-inicial #loja .loja-rotulo { margin-bottom: 18px; color: #465f4e; }
+.pagina-inicial #loja .cabecalho-secao h2 { margin: 0; }
+@media (max-width: 900px) {
+    .pagina-inicial .faixa-diferenciais { padding: 32px 6% 36px; }
+    .pagina-inicial .faixa-diferenciais .lista-diferenciais { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
+    .pagina-inicial .faixa-diferenciais .lista-diferenciais > span { padding: 0 8px; }
+    .pagina-inicial .faixa-diferenciais .lista-diferenciais > span + span { border-left: none; }
+    .pagina-inicial .faixa-diferenciais .lista-diferenciais > span:last-child { grid-column: 1 / -1; }
+}
