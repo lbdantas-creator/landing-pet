@@ -2389,6 +2389,9 @@ document.querySelectorAll('[data-action="manage-subscription"]').forEach(button 
 
 const logoutButton = document.getElementById("logoutButton");
 
+const headerLogoutButton =
+    document.getElementById("headerLogoutButton");
+
 const logoutAllButton = document.getElementById("logoutAllButton");
 
 const deleteAccountButton = document.getElementById("deleteAccountButton");
@@ -2422,13 +2425,19 @@ async function encerrarSessaoClube(botao) {
     }
 }
 
-function requestLogout() {
+function requestLogout(botao) {
     if (!confirm("Deseja realmente sair da sua conta?")) return;
-    encerrarSessaoClube(logoutButton);
+    encerrarSessaoClube(botao || logoutButton);
 }
 
 if (logoutButton) {
-    logoutButton.addEventListener("click", requestLogout);
+    logoutButton.addEventListener("click", () =>
+        requestLogout(logoutButton));
+}
+
+if (headerLogoutButton) {
+    headerLogoutButton.addEventListener("click", () =>
+        requestLogout(headerLogoutButton));
 }
 
 /* Encerrar sessões em outros aparelhos: usa a rota do
