@@ -122,7 +122,6 @@
 #sobre .about-image::before { content: ''; position: absolute; inset: -25px 16px 26px -10px; border-radius: 25% 18% 21% 15%; background: linear-gradient(135deg, #354d3e, #465f4e); transform: rotate(7deg); z-index: -1; }
 #sobre .about-image::after { content: ''; position: absolute; inset: -43px 30px 50px -32px; border-radius: 42% 30% 48% 28%; background: #eeeade; z-index: -2; transform: rotate(-8deg); }
 #sobre .about-image > img { width: 100%; height: clamp(460px, 43vw, 700px); object-fit: cover; object-position: 50% center; clip-path: none; border: 5px solid #f8f5ed; border-radius: 24% 13% 18% 13% / 15% 12% 14% 12%; box-shadow: 0 15px 30px #634c2c19; }
-#sobre .about-image__coracao { position: absolute; top: 28%; left: 43%; font: 60px/1 Georgia, serif; color: white; transform: rotate(-12deg); text-shadow: 0 2px 6px #714b2226; }
 #sobre .about-image__selo { position: absolute; bottom: 22px; left: -17px; display: grid; place-items: center; width: 75px; height: 75px; background: #465f4e; color: #f8f5ed; border: 3px solid #fff; border-radius: 24px; transform: rotate(-12deg); box-shadow: 0 8px 18px #1b3f2b22; }
 #sobre .about-image__selo svg { width: 44px; height: 44px; }
 #sobre .about-copy { position: relative; min-width: 0; }
@@ -158,7 +157,6 @@
     #sobre .about-image::after { inset: -24px 22px 36px -15px; }
     #sobre .about-image__selo { width: 58px; height: 58px; left: -9px; bottom: 18px; border-radius: 18px; }
     #sobre .about-image__selo svg { width: 34px; height: 34px; }
-    #sobre .about-image__coracao { font-size: 48px; }
     #sobre .about-copy h2 {margin: 18px 0 30px;}
     #sobre .about-copy p { font-size: 14px; }
     #sobre .about-rotulo { font-size: 11px; }
