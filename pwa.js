@@ -60,18 +60,18 @@
         botao.style.cssText = [
             'display:inline-flex', 'align-items:center', 'gap:7px',
             'height:44px', 'padding:0 20px', 'box-sizing:border-box', 'border-radius:999px',
-            'border:1.5px solid #344a35', 'background:#fff',
-            'color:#344a35', 'font:600 14px inherit',
+            'border:1.5px solid #b77d5b', 'background:#b77d5b',
+            'color:#fff', 'font:600 14px inherit',
             'cursor:pointer', 'white-space:nowrap',
             'transition:background .15s ease, color .15s ease'
         ].join(';');
         botao.addEventListener('mouseenter', () => {
-            botao.style.background = '#344a35';
+            botao.style.background = '#9c6647';
             botao.style.color = '#fff';
         });
         botao.addEventListener('mouseleave', () => {
-            botao.style.background = '#fff';
-            botao.style.color = '#344a35';
+            botao.style.background = '#b77d5b';
+            botao.style.color = '#fff';
         });
 
         botao.addEventListener('click', async () => {
@@ -87,6 +87,11 @@
             window.alert(instrucoes());
         });
 
+        const acoesTopo = document.querySelector('.acoes-topo');
+        if (acoesTopo) {
+            acoesTopo.insertBefore(botao, acoesTopo.firstChild);
+            return;
+        }
         const premium = document.getElementById('premiumButton');
         if (premium && premium.parentElement) {
             premium.parentElement.insertBefore(botao, premium);
