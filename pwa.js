@@ -52,8 +52,27 @@
         const botao = document.createElement('button');
         botao.id = 'botao-instalar-app';
         botao.type = 'button';
-        botao.textContent = 'Baixar app';
-        botao.className = 'botao secundario';
+        botao.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" ' +
+            'fill="none" stroke="currentColor" stroke-width="2.2" ' +
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/>' +
+            '<path d="M4 21h16"/></svg> Baixar app';
+        botao.style.cssText = [
+            'display:inline-flex', 'align-items:center', 'gap:7px',
+            'padding:11px 20px', 'border-radius:999px',
+            'border:1.5px solid #344a35', 'background:#fff',
+            'color:#344a35', 'font:600 15px inherit',
+            'cursor:pointer', 'white-space:nowrap',
+            'transition:background .15s ease, color .15s ease'
+        ].join(';');
+        botao.addEventListener('mouseenter', () => {
+            botao.style.background = '#344a35';
+            botao.style.color = '#fff';
+        });
+        botao.addEventListener('mouseleave', () => {
+            botao.style.background = '#fff';
+            botao.style.color = '#344a35';
+        });
 
         botao.addEventListener('click', async () => {
             if (convite) {
@@ -68,6 +87,11 @@
             window.alert(instrucoes());
         });
 
+        const premium = document.getElementById('premiumButton');
+        if (premium && premium.parentElement) {
+            premium.parentElement.insertBefore(botao, premium);
+            return;
+        }
         const sair = document.getElementById('botao-sair');
         if (sair && sair.parentElement) {
             sair.parentElement.insertBefore(botao, sair);
