@@ -3367,6 +3367,20 @@ function mostrarPerfilTeleconsulta(veterinario) {
         valor ? "Consulta: " + valor : "Valor a confirmar pela loja"
     ].join(" · ");
     conteudo.append(etiqueta, titulo, especialidade, descricao);
+    if (veterinario.apresentacao) {
+        const apresentacao = document.createElement("p");
+        apresentacao.textContent = veterinario.apresentacao;
+        conteudo.appendChild(apresentacao);
+    }
+    const botaoAgendar = document.createElement("button");
+    botaoAgendar.type = "button";
+    botaoAgendar.className = "primary-button";
+    botaoAgendar.textContent = "Agendar consulta";
+    botaoAgendar.addEventListener("click", () => {
+        navigateToSection("consultas");
+        abrirAgendamentoConsulta(veterinario.id);
+    });
+    conteudo.appendChild(botaoAgendar);
     areaPerfilTeleconsulta.appendChild(conteudo);
     areaPerfilTeleconsulta.classList.add("ativo");
 }
