@@ -1392,3 +1392,38 @@ article.aberto .cartao-pessoa-seta { transform: rotate(180deg); }
     border-color: #344a35;
     font-weight: 600;
 }
+
+/* Funcionários e veterinários: mesmo card bonito */
+.funcionario-item,
+.veterinario-item {
+    border-radius: 18px;
+    padding: 1rem 1.15rem;
+    box-shadow: 0 6px 20px rgba(52, 74, 53, .07);
+}
+.funcionario-item .cartao-pessoa-cabecalho h4,
+.veterinario-item .cartao-pessoa-cabecalho h4 {
+    margin: 0;
+    font-size: 1.12rem;
+    color: var(--color-green, #344a35);
+}
+.funcionario-item .cartao-pessoa-cabecalho p,
+.veterinario-item .cartao-pessoa-cabecalho p {
+    margin: .15rem 0 0;
+    color: #7a6a55;
+    font-size: .95rem;
+}
+.funcionario-item .detalhes-pessoa {
+    list-style: none;
+    padding: .8rem 0 0;
+    margin: .8rem 0 0;
+    border-top: 1px solid #ece5d5;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: .45rem 1.4rem;
+    line-height: 1.5;
+}
+.veterinario-item .cartao-pessoa-corpo {
+    border-top: 1px solid #ece5d5;
+    margin-top: .8rem;
+    padding-top: .8rem;
+}
