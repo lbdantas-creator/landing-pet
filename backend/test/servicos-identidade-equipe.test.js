@@ -8,6 +8,7 @@
 process.env.CPF_HMAC_KEY =
     'chave-de-teste-cpf-hmac-com-mais-de-32-caracteres';
 
+const { feriadoNacional } = require('../utils/agendamento');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const bcrypt = require('bcryptjs');
@@ -96,7 +97,7 @@ function proximoDiaUtil() {
         }).formatToParts(candidato);
         const valor = Object.fromEntries(
             partes.map(parte => [parte.type, parte.value]));
-        if (valor.weekday !== 'Sun') {
+        if (valor.weekday !== 'Sun' && !feriadoNacional(Number(valor.year), Number(valor.month), Number(valor.day))) {
             return `${valor.year}-${valor.month}-${valor.day}` +
                 'T10:00:00';
         }

@@ -23,6 +23,7 @@
 //   serviço, índice único por agendamento, reversão do crédito
 //   de compras não concluídas e preenchimento dos concluídos.
 
+const { feriadoNacional } = require('../utils/agendamento');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -154,7 +155,7 @@ function proximoDiaUtil(horaSalvador) {
             partes.map(parte => [parte.type, parte.value])
         );
 
-        if (valor.weekday !== 'Sun') {
+        if (valor.weekday !== 'Sun' && !feriadoNacional(Number(valor.year), Number(valor.month), Number(valor.day))) {
             const data = `${valor.year}-${valor.month}-${valor.day}`;
             return `${data}T${String(horaSalvador).padStart(2, '0')}` +
                 ':00:00';

@@ -290,7 +290,7 @@ function criarRotasAgendamentos({
                     servico,
                     data,
                     horarios: [],
-                    aviso: 'Não atendemos aos domingos. ' +
+                    aviso: 'Não atendemos aos domingos e em feriados. ' +
                         'Escolha de segunda a sábado.'
                 });
             }

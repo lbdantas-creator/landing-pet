@@ -1,6 +1,7 @@
 // Testes da fase 2: papéis/permissões, pets, agendamentos, produtos e
 // rotas administrativas, com o mesmo banco falso da fase 1.
 
+const { feriadoNacional } = require('../utils/agendamento');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const bcrypt = require('bcryptjs');
@@ -107,7 +108,7 @@ function proximoDiaUtil(horaSalvador = 10) {
         if (new Date(candidato.isoUtc) > new Date(Date.now() + 86400000)) {
             // O mais próximo entre os dias úteis candidatos
             const todos = [1, 2, 3, 4, 5, 6]
-                .map(d => proximaData(d, horaSalvador))
+                .map(d => proximaData(d, horaSalvador)).filter(c => { const [a,m,dd] = c.data.split('-').map(Number); return !feriadoNacional(a, m, dd); })
                 .sort((a, b) => a.isoUtc.localeCompare(b.isoUtc));
             return todos[0];
         }

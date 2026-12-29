@@ -10,6 +10,7 @@
 //   preço negativo/não inteiro e enum inválido;
 // - "Banho" e "Tosa" entraram na lista de serviços agendáveis.
 
+const { feriadoNacional } = require('../utils/agendamento');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -554,7 +555,7 @@ test('Banho e Tosa são agendáveis, mantendo os demais e o alias', async (t) =>
                 .map(parte => [parte.type, parte.value])
         );
 
-        if (partes.weekday !== 'Sun') {
+        if (partes.weekday !== 'Sun' && !feriadoNacional(Number(partes.year), Number(partes.month), Number(partes.day))) {
             dataHora =
                 `${partes.year}-${partes.month}-${partes.day}T10:00:00`;
         }
