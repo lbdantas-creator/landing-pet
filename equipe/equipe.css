@@ -1540,3 +1540,8 @@ article.aberto .cartao-pessoa-seta { transform: rotate(180deg); }
 
 /* Botões de formulário com mesma altura e respiro */
 .cartao .botao { min-height: 46px; padding: 0 22px; border-radius: 12px; }
+
+/* Respiro entre botão de novo cadastro e a lista de cards */
+.cartao .botao + .lista-pessoas,
+.cartao .botao + div > .funcionario-item:first-child,
+.cartao .botao + div > .veterinario-item:first-child { margin-top: 18px; }
