@@ -13,12 +13,12 @@
     <title>Clube Dengo | Dengo de Pata</title>
 
     <link rel="icon" type="image/png" href="../img/favicon.png">
-    <link rel="stylesheet" href="clube-dengo.css?v=20261229-3">
+    <link rel="stylesheet" href="clube-dengo.css?v=20261229-4">
 
     <script src="../loja/cep.js" defer></script>
     <script src="../loja/identidade.js" defer></script>
     <script src="../loja/analytics.js" defer></script>
-    <script src="clube-dengo.js?v=20261229-3" defer></script>
+    <script src="clube-dengo.js?v=20261229-4" defer></script>
     <link rel="stylesheet" href="../responsividade.css">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#344a35">
@@ -257,12 +257,16 @@
 
                         <h2>Próximos agendamentos</h2>
 
-                        <button
-                            type="button"
-                            data-navigate="agenda"
-                        >
-                            Ver todos
-                        </button>
+                        <div class="section-heading-acoes">
+                            <button type="button" class="botao-padrao-menor"
+                                data-conhecer-servicos>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                                Agendar
+                            </button>
+                            <button type="button" data-navigate="agenda">
+                                Ver todos
+                            </button>
+                        </div>
 
                     </div>
 
@@ -274,9 +278,6 @@
                         <div class="empty-state">
                             <img class="quick-icon"  src="../img/pets.png" alt="">
                             <p>Você ainda não tem agendamentos.</p>
-                            <a href="#" data-conhecer-servicos>
-                                Conhecer nossos serviços
-                            </a>
                         </div>
 
                     </div>
@@ -291,12 +292,16 @@
 
                         <h2>Minha família de quatro patas</h2>
 
-                        <button
-                            type="button"
-                            data-navigate="pets"
-                        >
-                            Ver todos
-                        </button>
+                        <div class="section-heading-acoes">
+                            <button type="button" class="botao-padrao-menor"
+                                id="addPetHomeButton">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                                Cadastrar pet
+                            </button>
+                            <button type="button" data-navigate="pets">
+                                Ver todos
+                            </button>
+                        </div>
 
                     </div>
 
@@ -314,14 +319,6 @@
 
                     </div>
 
-                    <button
-                        class="primary-button add-pet-home-button"
-                        type="button"
-                        id="addPetHomeButton"
-                    >
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-                        Cadastrar pet
-                    </button>
 
                 </section>
 
@@ -333,12 +330,16 @@
 
                         <h2>Minhas compras</h2>
 
-                        <button
-                            type="button"
-                            data-navigate="compras"
-                        >
-                            Ver histórico
-                        </button>
+                        <div class="section-heading-acoes">
+                            <button type="button" class="botao-padrao-menor"
+                                id="fazerCompraHomeButton">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                                Fazer compra
+                            </button>
+                            <button type="button" data-navigate="compras">
+                                Ver histórico
+                            </button>
+                        </div>
 
                     </div>
 
