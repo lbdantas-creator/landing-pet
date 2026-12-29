@@ -38,6 +38,7 @@
 // depender do cadastro atual do serviço.
 
 const express = require('express');
+const { escolherResponsavel } = require('../utils/responsavel');
 const { rateLimit } = require('express-rate-limit');
 const { verificarOrigem } = require('../middleware/origem');
 const { exigirPapel } = require('../middleware/papel');
@@ -660,6 +661,11 @@ function criarRotasAgendamentos({
                 servico === SERVICO_CONSULTA &&
                 req.body.lembretes_whatsapp === true;
 
+            const responsavelId = veterinario
+                ? null
+                : await escolherResponsavel(pool, servico, horario.data)
+                    .catch(() => null);
+
             const resultado = await pool.query(
                 `INSERT INTO appointments
                     (customer_id, pet_id, servico, data_hora, status,
@@ -667,9 +673,10 @@ function criarRotasAgendamentos({
                      valor_consulta_centavos, modalidade_consulta,
                      valor_servico_centavos,
                      lembretes_whatsapp_consentidos,
-                     lembretes_whatsapp_consentimento_em, servico_id)
+                     lembretes_whatsapp_consentimento_em, servico_id,
+                     responsavel_id)
                  VALUES ($1, $2, $3, $4, 'aguardando_confirmacao', $5,
-                         $6, $7, $8, $9, $10, $11, $12)
+                         $6, $7, $8, $9, $10, $11, $12, $13)
                  RETURNING id, pet_id, servico, servico_id, data_hora,
                            status,
                            observacoes, veterinario_id,
@@ -698,7 +705,8 @@ function criarRotasAgendamentos({
                     valorServicoCentavos,
                     lembretesConsentidos,
                     lembretesConsentidos ? new Date() : null,
-                    resolvido.servicoId
+                    resolvido.servicoId,
+                    responsavelId
                 ]
             );
 

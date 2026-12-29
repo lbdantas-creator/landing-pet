@@ -90,6 +90,30 @@
 
             <!-- 01 · Visão geral -->
             <section data-secao="visao">
+
+                <div class="par" id="painel-dia-funcionario">
+                    <section class="cartao">
+                        <h3>Minha agenda de hoje</h3>
+                        <div class="lista" id="minha-agenda-hoje" aria-live="polite">
+                            <p class="estado">Carregando sua agenda…</p>
+                        </div>
+                    </section>
+                    <section class="cartao">
+                        <div class="titulo-linha">
+                            <h3>Tarefas do dia</h3>
+                            <span class="ajuda" id="tarefas-progresso"></span>
+                        </div>
+                        <div class="lista" id="minhas-tarefas-dia" aria-live="polite">
+                            <p class="estado">Carregando tarefas…</p>
+                        </div>
+                    </section>
+                </div>
+                <section class="cartao">
+                    <h3>Pedidos para separar</h3>
+                    <div class="lista" id="pedidos-separar" aria-live="polite">
+                        <p class="estado">Carregando pedidos…</p>
+                    </div>
+                </section>
                 <div class="indicadores">
                     <article><span>Agendamentos de hoje</span><strong id="indicador-agendamentos-hoje">—</strong><small>Agenda do dia</small></article>
                     <article><span>Pedidos pendentes</span><strong id="indicador-pedidos">—</strong><small>Aguardando confirmação</small></article>
