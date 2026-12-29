@@ -1868,6 +1868,40 @@ if (cancelPetButton) {
    textos do usuário como código HTML.
 ========================================================= */
 
+
+// Card discreto: cabeçalho sempre visível, detalhes abrem no clique.
+function tornarCartaoExpansivelClube(cartao, cabecalho, corpo) {
+    corpo.hidden = true;
+    corpo.classList.add('cartao-corpo-clube');
+    cartao.appendChild(corpo);
+    const seta = document.createElement('span');
+    seta.className = 'cartao-seta-clube';
+    seta.textContent = '▾';
+    seta.setAttribute('aria-hidden', 'true');
+    cabecalho.appendChild(seta);
+    cabecalho.classList.add('cartao-clicavel-clube');
+    cabecalho.setAttribute('role', 'button');
+    cabecalho.setAttribute('tabindex', '0');
+    cabecalho.setAttribute('aria-expanded', 'false');
+    cabecalho.title = 'Clique para ver todas as informações';
+    const alternar = () => {
+        corpo.hidden = !corpo.hidden;
+        cabecalho.setAttribute('aria-expanded', String(!corpo.hidden));
+        cartao.classList.toggle('aberto', !corpo.hidden);
+    };
+    cabecalho.addEventListener('click', evento => {
+        if (evento.target.closest('button, a, input, select')) return;
+        alternar();
+    });
+    cabecalho.addEventListener('keydown', evento => {
+        if (evento.key === 'Enter' || evento.key === ' ') {
+            evento.preventDefault();
+            alternar();
+        }
+    });
+    return cartao;
+}
+
 function createPetCard(pet, comProntuario) {
 
     const card = document.createElement("article");
@@ -1947,17 +1981,25 @@ function createPetCard(pet, comProntuario) {
     topo.className = 'pet-card-topo';
     topo.append(name, selo);
 
-    // Insere os elementos criados dentro do cartão.
-    card.append(topo, details, weight, health);
+    // Cabeçalho fofo e discreto: foto, nome e selo de vacina.
+    // O resto só aparece clicando no card.
+    const cabecalhoPet = document.createElement('div');
+    cabecalhoPet.className = 'pet-card-cabecalho';
+    foto.remove();
+    cabecalhoPet.append(foto, topo);
+    card.appendChild(cabecalhoPet);
+
+    const corpoPet = document.createElement('div');
+    corpoPet.append(details, weight, health);
 
     // Na aba Pets, cada card tem o prontuário e as consultas
     // do próprio pet, expansível. Na prévia da página
     // inicial o card fica simples, sem prontuário.
     if (comProntuario) {
-        card.appendChild(montarProntuarioPetCard(pet));
+        corpoPet.appendChild(montarProntuarioPetCard(pet));
     }
 
-    return card;
+    return tornarCartaoExpansivelClube(card, cabecalhoPet, corpoPet);
 }
 
 
@@ -5166,7 +5208,8 @@ function criarCartaoCompraClube(pedido) {
     const quando = document.createElement("p");
     quando.className = "purchase-when";
     quando.textContent = formatarDataHoraAgenda(pedido.created_at);
-    cartao.appendChild(quando);
+    cabecalho.appendChild(quando);
+    const corpoCompra = document.createElement("div");
 
     const itens = Array.isArray(pedido.itens) ? pedido.itens : [];
     if (itens.length) {
@@ -5182,7 +5225,7 @@ function criarCartaoCompraClube(pedido) {
                     (Number(item.quantidade) || 0));
             lista.appendChild(linha);
         });
-        cartao.appendChild(lista);
+        corpoCompra.appendChild(lista);
     }
 
     const metodoCorreios = pedido.metodo === "correios_pac" ||
@@ -5212,7 +5255,7 @@ function criarCartaoCompraClube(pedido) {
         (Number(pedido.frete_centavos) > 0
             ? " · Frete " + formatarReaisClube(pedido.frete_centavos)
             : " · Frete grátis");
-    cartao.appendChild(detalhes);
+    corpoCompra.appendChild(detalhes);
 
     const prazoCorreios = pedido.prazo_dias_uteis ||
         pedido.frete_prazo_dias_uteis;
@@ -5230,7 +5273,7 @@ function criarCartaoCompraClube(pedido) {
                   new Date(dataPrevista + "T12:00:00")
                       .toLocaleDateString("pt-BR")
                 : "");
-        cartao.appendChild(linhaPrazo);
+        corpoCompra.appendChild(linhaPrazo);
     }
     if (pedido.codigo_rastreio) {
         const linhaRastreio = document.createElement("p");
@@ -5248,14 +5291,14 @@ function criarCartaoCompraClube(pedido) {
             ancora.textContent = "Rastrear nos Correios";
             linhaRastreio.appendChild(ancora);
         }
-        cartao.appendChild(linhaRastreio);
+        corpoCompra.appendChild(linhaRastreio);
     }
 
     const total = document.createElement("p");
     total.className = "purchase-total";
     total.textContent = "Total: " +
         formatarReaisClube(pedido.total_centavos);
-    cartao.appendChild(total);
+    cabecalho.appendChild(total);
 
     const pontos = pontosDaCompraClube(pedido);
     const linhaPontos = document.createElement("p");
@@ -5274,9 +5317,9 @@ function criarCartaoCompraClube(pedido) {
         linhaPontos.textContent =
             "Esta compra não gera pontos no Clube.";
     }
-    cartao.appendChild(linhaPontos);
+    corpoCompra.appendChild(linhaPontos);
 
-    return cartao;
+    return tornarCartaoExpansivelClube(cartao, cabecalho, corpoCompra);
 }
 
 function renderizarComprasClube() {
