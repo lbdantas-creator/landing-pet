@@ -1466,3 +1466,15 @@ article.aberto .cartao-pessoa-seta { transform: rotate(180deg); }
 @media (max-width: 760px) {
     .indicadores, .indicadores-2 { grid-template-columns: 1fr; }
 }
+
+[data-secao="visao"] .indicadores article {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px;
+}
+[data-secao="visao"] .indicadores article.indicador-destaque {
+    background: #344a35 !important;
+}
+.indicador-icone { width: 52px; height: 52px; border-radius: 16px; }
+.indicadores article > div { min-width: 0; }
