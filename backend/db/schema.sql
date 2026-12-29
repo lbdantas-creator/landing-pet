@@ -488,7 +488,7 @@ CREATE TABLE IF NOT EXISTS products (
     preco_centavos INTEGER
         CHECK (preco_centavos IS NULL OR preco_centavos >= 0),
     -- Caminho ou URL da foto. Upload de arquivo entra numa fase futura.
-    imagem_url     VARCHAR(500),
+    imagem_url     TEXT,
     disponivel     BOOLEAN NOT NULL DEFAULT FALSE,
     -- Quantidade em estoque DESTA variação.
     estoque        INTEGER NOT NULL DEFAULT 0 CHECK (estoque >= 0),
