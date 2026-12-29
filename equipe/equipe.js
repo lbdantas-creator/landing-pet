@@ -2706,7 +2706,7 @@
             () => excluirServico(servico, botaoExcluir));
         acoes.appendChild(botaoExcluir);
         cartao.appendChild(acoes);
-        return cartao;
+        return tornarExpansivel(cartao, cabecalho);
     }
 
     async function carregarServicosAdmin() {
@@ -3228,15 +3228,62 @@
             }).join(' · ');
     }
 
+
+    // Card de pessoa fechado: só cabeçalho visível; clicar abre
+    // os detalhes e as ações, clicar de novo fecha.
+    function tornarExpansivel(cartao, cabecalho) {
+        const corpo = criarElemento('div', 'cartao-pessoa-corpo');
+        corpo.hidden = true;
+        [...cartao.children].forEach(filho => {
+            if (filho !== cabecalho) corpo.appendChild(filho);
+        });
+        cartao.appendChild(corpo);
+        const seta = criarElemento('span', 'cartao-pessoa-seta', '▾');
+        seta.setAttribute('aria-hidden', 'true');
+        cabecalho.appendChild(seta);
+        cabecalho.classList.add('cartao-pessoa-clicavel');
+        cabecalho.setAttribute('role', 'button');
+        cabecalho.setAttribute('tabindex', '0');
+        cabecalho.setAttribute('aria-expanded', 'false');
+        cabecalho.title = 'Clique para ver os detalhes';
+        const alternar = () => {
+            corpo.hidden = !corpo.hidden;
+            cabecalho.setAttribute('aria-expanded',
+                String(!corpo.hidden));
+            cartao.classList.toggle('aberto', !corpo.hidden);
+        };
+        cabecalho.addEventListener('click', evento => {
+            if (evento.target.closest('button, a, input, select')) return;
+            alternar();
+        });
+        cabecalho.addEventListener('keydown', evento => {
+            if (evento.key === 'Enter' || evento.key === ' ') {
+                evento.preventDefault();
+                alternar();
+            }
+        });
+        return cartao;
+    }
+
     function montarCartaoVeterinario(veterinario) {
         const cartao = criarElemento('article', 'item veterinario-item');
-        const cabecalho = criarElemento('div', 'titulo-linha');
-        cabecalho.appendChild(criarElemento('h4', null,
+        const cabecalho = criarElemento('div',
+            'cartao-pessoa-cabecalho');
+        cabecalho.appendChild(avatarPessoaEquipe(
+            nomeExibicao(veterinario.nome) || 'Veterinário',
+            veterinario.foto_url));
+        const titulosVet = criarElemento('div');
+        titulosVet.appendChild(criarElemento('h4', null,
             nomeExibicao(veterinario.nome) || 'Veterinário'));
-        cabecalho.appendChild(criarElemento('span',
+        titulosVet.appendChild(criarElemento('p', null,
+            veterinario.especialidade || 'Veterinário'));
+        cabecalho.appendChild(titulosVet);
+        const seloVet = criarElemento('span',
             'status ' + (veterinario.ativo === false
                 ? 'status-cancelado' : 'status-confirmado'),
-            veterinario.ativo === false ? 'Inativo' : 'Ativo'));
+            veterinario.ativo === false ? 'Inativo' : 'Ativo');
+        seloVet.style.marginLeft = 'auto';
+        cabecalho.appendChild(seloVet);
         cartao.appendChild(cabecalho);
 
         if (veterinario.especialidade) {
@@ -3301,7 +3348,7 @@
             }
             cartao.appendChild(acoes);
         }
-        return cartao;
+        return tornarExpansivel(cartao, cabecalho);
     }
 
     async function carregarVeterinariosAdmin() {
@@ -5502,11 +5549,15 @@
             caixa.replaceChildren(...(dados.servicos || [])
                 .filter(servico => !/consulta|vacina/i.test(servico))
                 .map(servico => {
-                    const linha = criarElemento('div', 'registro');
-                    linha.appendChild(criarElemento('strong', null, servico));
-                    const opcoes = criarElemento('div', 'acoes');
+                    const linha = criarElemento('div',
+                        'responsabilidade-linha');
+                    linha.appendChild(criarElemento('strong',
+                        'responsabilidade-servico', servico));
+                    const opcoes = criarElemento('div',
+                        'responsabilidade-opcoes');
                     funcionariosResponsaveis.forEach(funcionario => {
-                        const rotulo = criarElemento('label', null);
+                        const rotulo = criarElemento('label',
+                            'responsabilidade-chip');
                         const caixaSelecao = document.createElement('input');
                         caixaSelecao.type = 'checkbox';
                         caixaSelecao.dataset.servico = servico;
