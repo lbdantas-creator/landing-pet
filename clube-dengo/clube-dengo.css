@@ -4078,3 +4078,27 @@ article.aberto .cartao-seta-clube { transform: rotate(180deg); }
     font-variant-numeric: tabular-nums;
 }
 .purchase-card-head .cartao-seta-clube { margin-left: 0; }
+
+.section-heading-acoes {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.section-heading-acoes button[data-navigate] { margin: 0; }
+.botao-padrao-menor {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: #344a35;
+    color: #fff;
+    font: 600 14px inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.botao-padrao-menor svg { width: 15px; height: 15px; }
+.botao-padrao-menor:hover { background: #243528; }

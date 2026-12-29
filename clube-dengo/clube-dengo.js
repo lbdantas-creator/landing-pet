@@ -4252,11 +4252,6 @@ function renderizarAgendaClube() {
         } else {
             const vazio = mensagemAgendaClube(
                 "Você ainda não tem agendamentos.");
-            const link = document.createElement("a");
-            link.href = "#";
-            link.dataset.conhecerServicos = "";
-            link.textContent = "Conhecer nossos serviços";
-            vazio.appendChild(link);
             previa.replaceChildren(vazio);
         }
     }
@@ -7121,3 +7116,9 @@ document.addEventListener("click", evento => {
         }
     }, 60);
 });
+
+
+document.getElementById("fazerCompraHomeButton")
+    ?.addEventListener("click", () => {
+        if (typeof abrirNovaCompra === "function") abrirNovaCompra();
+    });
