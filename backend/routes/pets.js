@@ -195,11 +195,19 @@ function formatarPet(pet) {
         return pet;
     }
 
+    const vacina = pet.vacina_mais_proxima || null;
+    let vacinas_status = 'sem_registro';
+    if (vacina) {
+        vacinas_status = vacina.dias < 0 ? 'atrasada'
+            : vacina.dias <= 30 ? 'proxima' : 'em_dia';
+    }
     return {
         ...pet,
         peso_kg: pet.peso_kg === null || pet.peso_kg === undefined
             ? null
-            : Number(pet.peso_kg)
+            : Number(pet.peso_kg),
+        vacinas_status,
+        vacina_mais_proxima: vacina
     };
 }
 
@@ -290,7 +298,15 @@ function criarRotasPets({ pool, exigirAutenticacao }) {
 
         try {
             const resultado = await pool.query(
-                `SELECT ${COLUNAS_PET}
+                `SELECT ${COLUNAS_PET},
+                        (SELECT json_build_object(
+                            'nome', v.nome,
+                            'vence_em', TO_CHAR(v.vence_em, 'YYYY-MM-DD'),
+                            'dias', (v.vence_em - CURRENT_DATE))
+                           FROM vacinas v WHERE v.pet_id = pets.id
+                          ORDER BY v.vence_em ASC LIMIT 1) AS vacina_mais_proxima,
+                        (SELECT COUNT(*)::int FROM vacinas v
+                          WHERE v.pet_id = pets.id) AS vacinas_total
                  FROM pets
                  WHERE customer_id = $1
                    AND ($2::boolean OR ativo = TRUE)
