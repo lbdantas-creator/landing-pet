@@ -3,6 +3,7 @@
   "short_name": "Dengo de Pata",
   "description": "Banho, tosa, lojinha e clube para o seu pet, em Salvador.",
   "lang": "pt-BR",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,13 +11,20 @@
   "theme_color": "#344a35",
   "icons": [
     {
-      "src": "/img/favicon.png",
-      "sizes": "1876x1874",
-      "type": "image/png"
+      "src": "/api/icone/192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/img/logo.png",
-      "sizes": "2715x2797",
+      "src": "/api/icone/512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/api/icone/512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
