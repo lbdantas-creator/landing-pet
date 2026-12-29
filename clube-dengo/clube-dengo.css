@@ -4102,3 +4102,6 @@ article.aberto .cartao-seta-clube { transform: rotate(180deg); }
 }
 .botao-padrao-menor svg { width: 15px; height: 15px; }
 .botao-padrao-menor:hover { background: #243528; }
+
+.teleconsulta-profissionais article { cursor: pointer; }
+.teleconsulta-perfil-conteudo .primary-button { margin-top: 14px; }
