@@ -1000,6 +1000,55 @@
                 'Observações: ' + agendamento.observacoes));
         }
 
+        if (!agendamento.veterinario_nome) {
+            cartao.appendChild(criarElemento('p', null,
+                'Responsável: ' + (agendamento.responsavel_nome
+                    ? nomeExibicao(agendamento.responsavel_nome)
+                    : 'a definir') +
+                (agendamento.checkin_em
+                    ? ' · check-in feito às ' +
+                      new Date(agendamento.checkin_em)
+                          .toLocaleTimeString('pt-BR',
+                              { hour: '2-digit', minute: '2-digit' })
+                    : '')));
+            if (areaEsperada === 'dono' &&
+                funcionariosResponsaveis.length) {
+                const rotulo = criarElemento('label', null,
+                    'Trocar responsável');
+                const select = document.createElement('select');
+                const vazio = document.createElement('option');
+                vazio.value = '';
+                vazio.textContent = 'Sem responsável';
+                select.appendChild(vazio);
+                funcionariosResponsaveis.forEach(funcionario => {
+                    const opcao = document.createElement('option');
+                    opcao.value = funcionario.id;
+                    opcao.textContent = nomeExibicao(funcionario.nome);
+                    if (String(agendamento.responsavel_id) ===
+                        String(funcionario.id)) opcao.selected = true;
+                    select.appendChild(opcao);
+                });
+                select.addEventListener('change', async () => {
+                    try {
+                        await chamarApi('/api/admin/agendamentos/' +
+                            encodeURIComponent(agendamento.id) +
+                            '/responsavel', {
+                            method: 'PATCH',
+                            body: JSON.stringify({
+                                responsavel_id: select.value || null
+                            })
+                        });
+                        mostrarMensagem('Responsável atualizado.', 'sucesso');
+                        carregarAgenda();
+                    } catch (erro) {
+                        mostrarMensagem(erro.message, 'erro');
+                    }
+                });
+                rotulo.appendChild(select);
+                cartao.appendChild(rotulo);
+            }
+        }
+
         // Presença e consentimento de lembretes (consulta):
         // dono e funcionário veem; nada aqui é clínico.
         if (agendamento.presenca_confirmada_em) {
@@ -3947,6 +3996,7 @@
     if (botaoAtualizarAlertasWhatsapp) {
         botaoAtualizarAlertasWhatsapp.addEventListener('click', () => {
             carregarAlertasAdmin();
+        carregarMinhasTarefas();
         });
     }
 
@@ -5432,6 +5482,219 @@
         });
     }
 
+
+    // ---------- Responsabilidades e tarefas do dia ----------
+    let funcionariosResponsaveis = [];
+    async function carregarResponsabilidades() {
+        const caixa = document.getElementById('lista-responsabilidades');
+        if (!caixa) return;
+        try {
+            const dados = await chamarApi('/api/admin/responsabilidades',
+                { method: 'GET' });
+            funcionariosResponsaveis = dados.funcionarios || [];
+            const marcados = new Set((dados.atribuicoes || []).map(
+                item => item.servico_nome + '|' + item.funcionario_id));
+            if (!funcionariosResponsaveis.length) {
+                estadoVazio(caixa,
+                    'Cadastre um funcionário para definir quem faz cada serviço.');
+                return;
+            }
+            caixa.replaceChildren(...(dados.servicos || [])
+                .filter(servico => !/consulta|vacina/i.test(servico))
+                .map(servico => {
+                    const linha = criarElemento('div', 'registro');
+                    linha.appendChild(criarElemento('strong', null, servico));
+                    const opcoes = criarElemento('div', 'acoes');
+                    funcionariosResponsaveis.forEach(funcionario => {
+                        const rotulo = criarElemento('label', null);
+                        const caixaSelecao = document.createElement('input');
+                        caixaSelecao.type = 'checkbox';
+                        caixaSelecao.dataset.servico = servico;
+                        caixaSelecao.dataset.funcionario = funcionario.id;
+                        caixaSelecao.checked = marcados.has(
+                            servico + '|' + funcionario.id);
+                        rotulo.append(caixaSelecao,
+                            document.createTextNode(' ' +
+                                nomeExibicao(funcionario.nome)));
+                        opcoes.appendChild(rotulo);
+                    });
+                    linha.appendChild(opcoes);
+                    return linha;
+                }));
+            const select = document.getElementById('tarefa-responsavel');
+            if (select) {
+                select.replaceChildren(...funcionariosResponsaveis.map(
+                    funcionario => {
+                        const opcao = document.createElement('option');
+                        opcao.value = funcionario.id;
+                        opcao.textContent = nomeExibicao(funcionario.nome);
+                        return opcao;
+                    }));
+            }
+        } catch (erro) {
+            estadoVazio(caixa,
+                'Não foi possível carregar: ' + erro.message);
+        }
+    }
+    const botaoSalvarResp = document.getElementById(
+        'botao-salvar-responsabilidades');
+    if (botaoSalvarResp) {
+        botaoSalvarResp.addEventListener('click', async () => {
+            const atribuicoes = [...document.querySelectorAll(
+                '#lista-responsabilidades input[type="checkbox"]:checked')]
+                .map(caixa => ({
+                    servico_nome: caixa.dataset.servico,
+                    funcionario_id: caixa.dataset.funcionario
+                }));
+            try {
+                await chamarApi('/api/admin/responsabilidades', {
+                    method: 'PUT',
+                    body: JSON.stringify({ atribuicoes })
+                });
+                mostrarMensagem('Responsabilidades salvas.', 'sucesso');
+            } catch (erro) { mostrarMensagem(erro.message, 'erro'); }
+        });
+    }
+    const botaoDistribuir = document.getElementById(
+        'botao-distribuir-agendamentos');
+    if (botaoDistribuir) {
+        botaoDistribuir.addEventListener('click', async () => {
+            try {
+                const resultado = await chamarApi(
+                    '/api/admin/responsabilidades/distribuir',
+                    { method: 'POST', body: JSON.stringify({}) });
+                mostrarMensagem(resultado.mensagem, 'sucesso');
+                carregarAgenda();
+            } catch (erro) { mostrarMensagem(erro.message, 'erro'); }
+        });
+    }
+    const formTarefa = document.getElementById('formulario-tarefa');
+    if (formTarefa) {
+        formTarefa.addEventListener('submit', async evento => {
+            evento.preventDefault();
+            try {
+                await chamarApi('/api/admin/tarefas', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        titulo: document.getElementById(
+                            'tarefa-titulo').value.trim(),
+                        descricao: document.getElementById(
+                            'tarefa-descricao').value.trim() || null,
+                        responsavel_id: document.getElementById(
+                            'tarefa-responsavel').value || null
+                    })
+                });
+                mostrarMensagem('Tarefa criada para hoje.', 'sucesso');
+                formTarefa.reset();
+            } catch (erro) { mostrarMensagem(erro.message, 'erro'); }
+        });
+    }
+
+    function linhaDia(titulo, detalhe, rotuloBotao, acao, feita) {
+        const item = criarElemento('article', 'item');
+        item.appendChild(criarElemento('strong', null,
+            (feita ? '✓ ' : '') + titulo));
+        if (detalhe) item.appendChild(criarElemento('p', 'ajuda', detalhe));
+        if (rotuloBotao && !feita) {
+            const botao = criarElemento('button', 'botao secundario',
+                rotuloBotao);
+            botao.type = 'button';
+            botao.addEventListener('click', acao);
+            item.appendChild(botao);
+        }
+        return item;
+    }
+    async function carregarMinhasTarefas() {
+        const agendaEl = document.getElementById('minha-agenda-hoje');
+        if (!agendaEl) return;
+        try {
+            const dados = await chamarApi('/api/admin/minhas-tarefas',
+                { method: 'GET' });
+            const agenda = dados.agenda_hoje || [];
+            if (!agenda.length) {
+                estadoVazio(agendaEl,
+                    'Nenhum serviço seu agendado para hoje.');
+            } else {
+                agendaEl.replaceChildren(...agenda.map(item => {
+                    const hora = new Date(item.data_hora)
+                        .toLocaleTimeString('pt-BR',
+                            { hour: '2-digit', minute: '2-digit' });
+                    return linhaDia(
+                        item.pet_nome + ' — ' + item.servico + ' · ' + hora,
+                        [item.pet_raca, item.cliente_nome
+                            ? nomeExibicao(item.cliente_nome) : '',
+                         item.checkin_em ? 'check-in feito' :
+                             'aguardando chegada']
+                            .filter(Boolean).join(' · '),
+                        'Fazer check-in',
+                        async () => {
+                            try {
+                                await chamarApi(
+                                    '/api/admin/agendamentos/' +
+                                    encodeURIComponent(item.id) + '/checkin',
+                                    { method: 'PATCH',
+                                      body: JSON.stringify({}) });
+                                carregarMinhasTarefas();
+                            } catch (erro) {
+                                mostrarMensagem(erro.message, 'erro');
+                            }
+                        },
+                        Boolean(item.checkin_em));
+                }));
+            }
+            const tarefasEl = document.getElementById('minhas-tarefas-dia');
+            const tarefas = dados.tarefas || [];
+            const feitas = tarefas.filter(tarefa =>
+                tarefa.concluida_em).length;
+            const progresso = document.getElementById('tarefas-progresso');
+            if (progresso) {
+                progresso.textContent = tarefas.length
+                    ? feitas + ' de ' + tarefas.length + ' feitas' : '';
+            }
+            if (!tarefas.length) {
+                estadoVazio(tarefasEl, 'Nenhuma tarefa para hoje.');
+            } else {
+                tarefasEl.replaceChildren(...tarefas.map(tarefa => linhaDia(
+                    tarefa.titulo,
+                    [tarefa.descricao,
+                     tarefa.responsavel_nome
+                         ? nomeExibicao(tarefa.responsavel_nome) : '']
+                        .filter(Boolean).join(' · '),
+                    'Concluir',
+                    async () => {
+                        try {
+                            await chamarApi('/api/admin/tarefas/' +
+                                encodeURIComponent(tarefa.id) + '/concluir',
+                                { method: 'PATCH',
+                                  body: JSON.stringify({}) });
+                            carregarMinhasTarefas();
+                        } catch (erro) {
+                            mostrarMensagem(erro.message, 'erro');
+                        }
+                    },
+                    Boolean(tarefa.concluida_em))));
+            }
+            const pedidosEl = document.getElementById('pedidos-separar');
+            const pedidos = dados.pedidos_separar || [];
+            if (!pedidos.length) {
+                estadoVazio(pedidosEl, 'Nenhum pedido para separar.');
+            } else {
+                pedidosEl.replaceChildren(...pedidos.map(pedido => linhaDia(
+                    'Pedido #' + pedido.id + ' — ' +
+                        nomeExibicao(pedido.cliente_nome || 'Cliente'),
+                    (pedido.recebimento === 'entrega'
+                        ? 'Entrega' : 'Retirada no balcão') + ' · ' +
+                        formatarCentavosEquipe(pedido.total_centavos) +
+                        ' · ' + (pedido.status === 'preparando'
+                            ? 'separando' : 'confirmado'),
+                    null, null, pedido.status === 'preparando')));
+            }
+        } catch (erro) {
+            estadoVazio(agendaEl,
+                'Não foi possível carregar: ' + erro.message);
+        }
+    }
+
     // ---------- Início ----------
 
     (async function iniciar() {
@@ -5454,6 +5717,7 @@
             carregarFuncionarios();
             carregarAuditoria();
             carregarIdentidadeAdmin();
+            carregarResponsabilidades();
         }
     })();
 })();

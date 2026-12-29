@@ -68,6 +68,7 @@ const {
     linkTeleconsultaEfetivo,
     idTexto
 } = require('../utils/clinico');
+const { escolherResponsavel } = require('../utils/responsavel');
 
 function criarRotasAdmin({ pool, exigirAutenticacao }) {
     const router = express.Router();
@@ -169,6 +170,9 @@ function criarRotasAdmin({ pool, exigirAutenticacao }) {
                     appointments.presenca_confirmada_em,
                     appointments.presenca_confirmada_via,
                     appointments.lembretes_whatsapp_consentidos,
+                    appointments.responsavel_id,
+                    appointments.checkin_em,
+                    responsavel.full_name AS responsavel_nome,
                     veterinarians.nome AS veterinario_nome,
                     veterinarians.link_teleconsulta_padrao
                         AS veterinario_link_padrao,
@@ -188,6 +192,8 @@ function criarRotasAdmin({ pool, exigirAutenticacao }) {
                     ON customers.id = appointments.customer_id
                  LEFT JOIN veterinarians
                     ON veterinarians.id = appointments.veterinario_id
+                 LEFT JOIN customers responsavel
+                    ON responsavel.id = appointments.responsavel_id
                  WHERE ($1::text IS NULL OR appointments.status = $1)
                    AND ($2::timestamptz IS NULL OR
                         appointments.data_hora >= $2)
@@ -228,6 +234,9 @@ function criarRotasAdmin({ pool, exigirAutenticacao }) {
                     linha.presenca_confirmada_via ?? null,
                 lembretes_whatsapp_consentidos:
                     linha.lembretes_whatsapp_consentidos === true,
+                responsavel_id: linha.responsavel_id ?? null,
+                responsavel_nome: linha.responsavel_nome ?? null,
+                checkin_em: linha.checkin_em ?? null,
                 pet: {
                     id: linha.pet_id,
                     nome: linha.pet_nome,
@@ -1700,6 +1709,298 @@ function criarRotasAdmin({ pool, exigirAutenticacao }) {
     });
 
     // RESUMO DO NEGÓCIO (só dono)
+
+    // ==========================================================
+    // RESPONSABILIDADES, TAREFAS DO DIA E CHECK-IN (023)
+    // ==========================================================
+    router.get('/responsabilidades', somenteDono, async (req, res) => {
+        try {
+            const servicos = await pool.query(
+                `SELECT nome FROM services
+                  WHERE ativo = TRUE AND excluido_em IS NULL
+                  ORDER BY nome ASC`);
+            const funcionarios = await pool.query(
+                `SELECT id, full_name FROM customers
+                  WHERE role = 'funcionario' AND ativo = TRUE
+                  ORDER BY full_name ASC`);
+            const atribuicoes = await pool.query(
+                `SELECT servico_nome, funcionario_id
+                   FROM servico_responsaveis ORDER BY servico_nome ASC`);
+            return res.status(200).json({
+                servicos: servicos.rows.map((s) => s.nome),
+                funcionarios: funcionarios.rows.map((f) => ({
+                    id: f.id, nome: f.full_name
+                })),
+                atribuicoes: atribuicoes.rows
+            });
+        } catch (erro) {
+            console.error('Erro nas responsabilidades:', erro.message);
+            return res.status(500).json({
+                mensagem: 'Não foi possível carregar as responsabilidades.'
+            });
+        }
+    });
+
+    router.put('/responsabilidades', verificarOrigem, somenteDono,
+        async (req, res) => {
+            const lista = corpoValido(req.body) &&
+                Array.isArray(req.body.atribuicoes)
+                ? req.body.atribuicoes : null;
+            if (!lista) {
+                return res.status(400).json({
+                    mensagem: 'Informe a lista de atribuições.'
+                });
+            }
+            try {
+                await pool.query('DELETE FROM servico_responsaveis');
+                for (const item of lista) {
+                    if (!item || typeof item.servico_nome !== 'string' ||
+                        !idValido(item.funcionario_id)) continue;
+                    await pool.query(
+                        `INSERT INTO servico_responsaveis
+                            (servico_nome, funcionario_id)
+                         VALUES ($1, $2)
+                         ON CONFLICT (servico_nome, funcionario_id)
+                         DO NOTHING`,
+                        [item.servico_nome.slice(0, 80),
+                         item.funcionario_id]);
+                }
+                return res.status(200).json({
+                    mensagem: 'Responsabilidades salvas.'
+                });
+            } catch (erro) {
+                console.error('Erro ao salvar responsabilidades:', erro.message);
+                return res.status(500).json({
+                    mensagem: 'Não foi possível salvar as responsabilidades.'
+                });
+            }
+        });
+
+    router.post('/responsabilidades/distribuir', verificarOrigem,
+        somenteDono, async (req, res) => {
+            try {
+                const pendentes = await pool.query(
+                    `SELECT id, servico, data_hora FROM appointments
+                      WHERE responsavel_id IS NULL
+                        AND veterinario_id IS NULL
+                        AND status IN ('aguardando_confirmacao', 'confirmado')
+                        AND data_hora >= NOW()
+                      ORDER BY data_hora ASC`);
+                let distribuidos = 0;
+                for (const agendamento of pendentes.rows) {
+                    const responsavelId = await escolherResponsavel(
+                        pool, agendamento.servico, agendamento.data_hora);
+                    if (!responsavelId) continue;
+                    await pool.query(
+                        `UPDATE appointments SET responsavel_id = $2
+                          WHERE id = $1`,
+                        [agendamento.id, responsavelId]);
+                    distribuidos++;
+                }
+                return res.status(200).json({
+                    mensagem: distribuidos +
+                        ' agendamento(s) distribuído(s).',
+                    distribuidos
+                });
+            } catch (erro) {
+                console.error('Erro ao distribuir:', erro.message);
+                return res.status(500).json({
+                    mensagem: 'Não foi possível distribuir os agendamentos.'
+                });
+            }
+        });
+
+    router.patch('/agendamentos/:id/responsavel', verificarOrigem,
+        somenteDono, async (req, res) => {
+            const id = idValido(req.params.id);
+            const responsavelId = corpoValido(req.body)
+                ? req.body.responsavel_id : null;
+            if (!id || (responsavelId !== null &&
+                !idValido(responsavelId))) {
+                return res.status(400).json({
+                    mensagem: 'Informe o funcionário responsável.'
+                });
+            }
+            try {
+                const resultado = await pool.query(
+                    `UPDATE appointments SET responsavel_id = $2,
+                            updated_at = NOW()
+                      WHERE id = $1 RETURNING id, responsavel_id`,
+                    [id, responsavelId]);
+                if (!resultado.rows.length) {
+                    return res.status(404).json({
+                        mensagem: 'Agendamento não encontrado.'
+                    });
+                }
+                return res.status(200).json({
+                    mensagem: 'Responsável atualizado.'
+                });
+            } catch (erro) {
+                return res.status(500).json({
+                    mensagem: 'Não foi possível trocar o responsável.'
+                });
+            }
+        });
+
+    router.patch('/agendamentos/:id/checkin', verificarOrigem,
+        somenteEquipe, async (req, res) => {
+            const id = idValido(req.params.id);
+            if (!id) {
+                return res.status(404).json({
+                    mensagem: 'Agendamento não encontrado.'
+                });
+            }
+            try {
+                const resultado = await pool.query(
+                    `UPDATE appointments
+                        SET checkin_em = COALESCE(checkin_em, NOW()),
+                            updated_at = NOW()
+                      WHERE id = $1 RETURNING id, checkin_em`,
+                    [id]);
+                if (!resultado.rows.length) {
+                    return res.status(404).json({
+                        mensagem: 'Agendamento não encontrado.'
+                    });
+                }
+                return res.status(200).json({
+                    mensagem: 'Check-in feito.',
+                    checkin_em: resultado.rows[0].checkin_em
+                });
+            } catch (erro) {
+                return res.status(500).json({
+                    mensagem: 'Não foi possível fazer o check-in.'
+                });
+            }
+        });
+
+    router.get('/minhas-tarefas', somenteEquipe, async (req, res) => {
+        const limitesHoje = limitesDoDia(hojeEmSalvador());
+        const ehDono = req.cliente.role === 'dono';
+        try {
+            const agenda = await pool.query(
+                `SELECT appointments.id, appointments.servico,
+                        appointments.data_hora, appointments.status,
+                        appointments.responsavel_id,
+                        appointments.checkin_em,
+                        responsavel.full_name AS responsavel_nome,
+                        pets.nome AS pet_nome, pets.raca AS pet_raca,
+                        customers.full_name AS cliente_nome
+                   FROM appointments
+                   INNER JOIN pets ON pets.id = appointments.pet_id
+                   INNER JOIN customers
+                      ON customers.id = appointments.customer_id
+                   LEFT JOIN customers responsavel
+                      ON responsavel.id = appointments.responsavel_id
+                  WHERE appointments.data_hora >= $1
+                    AND appointments.data_hora < $2
+                    AND appointments.status <> 'cancelado'
+                  ORDER BY appointments.data_hora ASC`,
+                [limitesHoje.inicio, limitesHoje.fim]);
+            const tarefas = await pool.query(
+                `SELECT tarefas_dia.id, tarefas_dia.titulo,
+                        tarefas_dia.descricao,
+                        tarefas_dia.responsavel_id,
+                        tarefas_dia.concluida_em,
+                        responsavel.full_name AS responsavel_nome
+                   FROM tarefas_dia
+                   LEFT JOIN customers responsavel
+                      ON responsavel.id = tarefas_dia.responsavel_id
+                  WHERE tarefas_dia.data = $1
+                  ORDER BY tarefas_dia.concluida_em NULLS FIRST,
+                           tarefas_dia.id ASC`,
+                [hojeEmSalvador()]);
+            const pedidos = await pool.query(
+                `SELECT orders.id, orders.status, orders.recebimento,
+                        orders.total_centavos, orders.created_at,
+                        customers.full_name AS cliente_nome
+                   FROM orders
+                   INNER JOIN customers
+                      ON customers.id = orders.customer_id
+                  WHERE orders.status IN ('confirmado', 'preparando')
+                  ORDER BY orders.created_at ASC LIMIT 20`);
+            const meuId = String(req.cliente.id);
+            return res.status(200).json({
+                agenda_hoje: agenda.rows.filter((linha) => ehDono ||
+                    String(linha.responsavel_id) === meuId),
+                tarefas: tarefas.rows.filter((linha) => ehDono ||
+                    String(linha.responsavel_id) === meuId ||
+                    linha.responsavel_id === null),
+                pedidos_separar: pedidos.rows
+            });
+        } catch (erro) {
+            console.error('Erro nas minhas tarefas:', erro.message);
+            return res.status(500).json({
+                mensagem: 'Não foi possível carregar suas tarefas.'
+            });
+        }
+    });
+
+    router.post('/tarefas', verificarOrigem, somenteDono,
+        async (req, res) => {
+            const corpo = corpoValido(req.body) ? req.body : {};
+            const titulo = typeof corpo.titulo === 'string'
+                ? corpo.titulo.trim() : '';
+            if (!titulo) {
+                return res.status(400).json({
+                    mensagem: 'Informe o título da tarefa.'
+                });
+            }
+            try {
+                const resultado = await pool.query(
+                    `INSERT INTO tarefas_dia
+                        (titulo, descricao, responsavel_id, data, criada_por)
+                     VALUES ($1, $2, $3, $4, $5) RETURNING id`,
+                    [titulo.slice(0, 160),
+                     typeof corpo.descricao === 'string'
+                         ? corpo.descricao.slice(0, 500) : null,
+                     idValido(corpo.responsavel_id)
+                         ? corpo.responsavel_id : null,
+                     /^\d{4}-\d{2}-\d{2}$/.test(corpo.data || '')
+                         ? corpo.data : hojeEmSalvador(),
+                     req.cliente.id]);
+                return res.status(201).json({
+                    mensagem: 'Tarefa criada.',
+                    tarefa: { id: resultado.rows[0].id }
+                });
+            } catch (erro) {
+                return res.status(500).json({
+                    mensagem: 'Não foi possível criar a tarefa.'
+                });
+            }
+        });
+
+    router.patch('/tarefas/:id/concluir', verificarOrigem,
+        somenteEquipe, async (req, res) => {
+            const id = idValido(req.params.id);
+            if (!id) {
+                return res.status(404).json({
+                    mensagem: 'Tarefa não encontrada.'
+                });
+            }
+            try {
+                const resultado = await pool.query(
+                    `UPDATE tarefas_dia
+                        SET concluida_em = COALESCE(concluida_em, NOW())
+                      WHERE id = $1
+                        AND ($2::boolean OR responsavel_id = $3
+                             OR responsavel_id IS NULL)
+                      RETURNING id, concluida_em`,
+                    [id, req.cliente.role === 'dono', req.cliente.id]);
+                if (!resultado.rows.length) {
+                    return res.status(404).json({
+                        mensagem: 'Tarefa não encontrada.'
+                    });
+                }
+                return res.status(200).json({
+                    mensagem: 'Tarefa concluída.'
+                });
+            } catch (erro) {
+                return res.status(500).json({
+                    mensagem: 'Não foi possível concluir a tarefa.'
+                });
+            }
+        });
+
     router.get('/resumo', somenteDono, async (req, res) => {
         const limitesHoje = limitesDoDia(hojeEmSalvador());
 

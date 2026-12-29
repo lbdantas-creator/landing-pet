@@ -576,6 +576,34 @@
                     <p>Ninguém vira funcionário pelo cadastro público: as contas são criadas aqui e só a proprietária ativa ou desativa. Os veterinários e o acesso de login deles também ficam nesta área, logo abaixo dos funcionários.</p>
                     <p class="nota">Perfis da Central: <strong>Proprietário</strong> vê e altera tudo (preços, serviços, entregas, clientes, equipe e configurações); <strong>Funcionário</strong> opera o dia a dia (agenda, pedidos, estoque e consultas), sem alterar preços nem regras da loja.</p>
 
+                    
+                    <section class="cartao" id="bloco-responsabilidades">
+                        <h3>Quem faz cada serviço</h3>
+                        <p>Marque quem faz cada serviço. Quando um cliente agendar, o sistema entrega para quem tiver menos serviços naquele dia. Você pode trocar o responsável de cada agendamento no card dele.</p>
+                        <div id="lista-responsabilidades" aria-live="polite">
+                            <p class="estado">Carregando responsabilidades…</p>
+                        </div>
+                        <div class="acoes">
+                            <button type="button" class="botao" id="botao-salvar-responsabilidades">Salvar responsabilidades</button>
+                            <button type="button" class="botao secundario" id="botao-distribuir-agendamentos">Distribuir agendamentos sem responsável</button>
+                        </div>
+                        <form id="formulario-tarefa" class="grade-form">
+                            <h4 class="inteiro">Nova tarefa do dia</h4>
+                            <label>Tarefa
+                                <input id="tarefa-titulo" maxlength="160" placeholder="Ex.: limpar e organizar as baias" required>
+                            </label>
+                            <label>Detalhe
+                                <input id="tarefa-descricao" maxlength="500" placeholder="Ex.: antes do banho das 15h30">
+                            </label>
+                            <label>Responsável
+                                <select id="tarefa-responsavel"></select>
+                            </label>
+                            <div class="acoes-form">
+                                <button type="submit" class="botao">Criar tarefa de hoje</button>
+                            </div>
+                        </form>
+                    </section>
+
                     <p><button type="button" class="botao" id="botao-novo-funcionario"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Novo funcionário</button></p>
 
                     <form id="formulario-funcionario" class="grade-form caixa-form" novalidate hidden>
