@@ -49,7 +49,7 @@
         botao.type = 'button';
         botao.textContent = 'Baixar app';
         botao.style.cssText = [
-            'position:fixed', 'left:16px', 'bottom:16px', 'z-index:999',
+            'position:fixed', 'left:16px', 'bottom:88px', 'z-index:999',
             'background:#344a35', 'color:#fff', 'border:0',
             'border-radius:999px', 'padding:12px 20px',
             'font:600 15px inherit', 'cursor:pointer',
