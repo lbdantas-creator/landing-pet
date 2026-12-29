@@ -33,7 +33,7 @@ api('/api/servicos').then(c=>{
  ORDEM.forEach((nome,i)=>{
   const s=porNome.get(nome);const card=cartao(i+1,nome);
   if(!s){texto(card,'meta','Indisponível no momento. Fale com a loja para saber mais.');placeholders[i].replaceWith(card);return}
-  if(s.imagem_url&&/^https:\/\//.test(s.imagem_url)){const img=document.createElement('img');img.className='foto';img.src=s.imagem_url;img.alt=s.nome;img.loading='lazy';img.onerror=()=>img.remove();card.insertBefore(img,card.firstChild)}
+  if(s.imagem_url&&/^(https:\/\/|data:image\/)/.test(s.imagem_url)){const img=document.createElement('img');img.className='foto';img.src=s.imagem_url;img.alt=s.nome;img.loading='lazy';img.onerror=()=>img.remove();card.insertBefore(img,card.firstChild)}
   texto(card,'meta',[s.especie==='caes'?'Cães':s.especie==='gatos'?'Gatos':s.especie==='caes_e_gatos'?'Cães e gatos':null,s.duracao_min?s.duracao_min+' min':null].filter(Boolean).join(' · '));
   texto(card,'meta',s.descricao);
   const partes=[];const fixo=dinheiro(s.preco_fixo_centavos);

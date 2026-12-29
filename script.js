@@ -663,6 +663,7 @@ function formatarCentavos(centavos) {
 function imagemSeguraLoja(url) {
     if (!url || typeof url !== 'string') return null;
     if (/^(img\/|\.\/img\/|\/)/.test(url)) return url;
+    if (/^data:image\/(jpeg|png|webp);base64,/i.test(url)) return url;
     try {
         const analisada = new URL(url);
         return (analisada.protocol === 'https:' || analisada.protocol === 'http:')
