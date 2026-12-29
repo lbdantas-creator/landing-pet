@@ -1342,3 +1342,53 @@ dialog.dialogo-confirmacao label {
 .grafico-valor{font-size:.72rem;font-weight:700;white-space:nowrap}
 .grafico-barra{width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#7ba889,#2f4a3a)}
 .grafico-rotulo{font-size:.75rem;text-transform:capitalize}
+
+/* Cards de pessoa fechados, abrem no clique */
+.cartao-pessoa-clicavel { cursor: pointer; }
+.cartao-pessoa-seta {
+    margin-left: .5rem;
+    font-size: 1.1rem;
+    color: #5b6b5d;
+    transition: transform .2s ease;
+}
+article.aberto .cartao-pessoa-seta { transform: rotate(180deg); }
+.cartao-pessoa-corpo { padding-top: .5rem; }
+
+/* Quem faz cada serviço: chips clicáveis */
+.responsabilidade-linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem 1rem;
+    padding: .7rem 0;
+    border-bottom: 1px solid #e3ddcf;
+}
+.responsabilidade-servico { min-width: 180px; }
+.responsabilidade-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.responsabilidade-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .45rem .9rem;
+    border: 1.5px solid #c9d2c4;
+    border-radius: 999px;
+    background: #fff;
+    cursor: pointer;
+    font-size: .95rem;
+    transition: background .15s ease, border-color .15s ease;
+}
+.responsabilidade-chip input {
+    width: 18px;
+    height: 18px;
+    accent-color: #344a35;
+    margin: 0;
+}
+.responsabilidade-chip:has(input:checked) {
+    background: #e4ecdd;
+    border-color: #344a35;
+    font-weight: 600;
+}
