@@ -52,6 +52,7 @@ const {
 const {
     criarAlertaInterno,
     listarAlertas,
+    gerarAvisosAutomaticos,
     marcarAlertaLida
 } = require('../utils/alertas-internos');
 const {
@@ -2507,6 +2508,7 @@ function criarRotasVeterinario({ pool, exigirAutenticacao }) {
     // ---------- alertas do veterinário ----------
     router.get('/alertas', async (req, res) => {
         try {
+            await gerarAvisosAutomaticos(pool);
             const alertas = await listarAlertas(pool, {
                 destinatarios: ['veterinario'],
                 veterinarioId: req.cliente.veterinario_id,
@@ -2747,6 +2749,7 @@ function criarRotasAdminClinico({
             const destinatarios = req.cliente.role === 'dono'
                 ? ['equipe', 'dono']
                 : ['equipe'];
+            await gerarAvisosAutomaticos(pool);
             const alertas = await listarAlertas(pool, {
                 destinatarios,
                 somenteNaoLidas:
