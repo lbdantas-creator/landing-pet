@@ -11,8 +11,21 @@
     <link rel="stylesheet" href="../equipe/equipe.css">
     <link rel="stylesheet" href="crm.css">
     <link rel="stylesheet" href="../responsividade.css">
+    <style>
+        /* Nada da área restrita aparece antes de conferir o login. */
+        body.verificando-acesso > *:not(.verificando-tela) { visibility: hidden; }
+        .verificando-tela {
+            position: fixed; inset: 0; display: none;
+            align-items: center; justify-content: center;
+            background: #f8f5ed; color: #2f4a3a;
+            font-family: 'DM Sans', sans-serif; font-size: 15px;
+            z-index: 9999;
+        }
+        body.verificando-acesso .verificando-tela { display: flex; }
+    </style>
 </head>
-<body data-area="dono">
+<body data-area="dono" class="verificando-acesso">
+    <div class="verificando-tela" role="status">Verificando seu acesso…</div>
     <!-- Central do lojista: mesmo desenho para dono e funcionário;
          o menu mostra só o que o papel pode usar e quem protege
          de verdade é o backend, validando o papel em cada rota. -->

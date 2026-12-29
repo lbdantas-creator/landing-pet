@@ -657,6 +657,7 @@
         });
 
         if (papel !== areaEsperada) {
+            document.body.classList.remove('verificando-acesso');
             document.getElementById('acesso-negado').hidden = false;
             document.getElementById('acesso-negado-texto').textContent =
                 'Sua conta é de ' + rotuloPerfil + ' e esta área é de ' +
@@ -665,6 +666,7 @@
             return false;
         }
 
+        document.body.classList.remove('verificando-acesso');
         document.getElementById('conteudo').hidden = false;
         return true;
     }
