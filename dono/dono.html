@@ -98,6 +98,8 @@
             <!-- 01 · Visão geral -->
             <section data-secao="visao">
                 <div class="indicadores">
+                    <article><span>Faturamento hoje</span><strong id="indicador-faturamento">—</strong><small id="indicador-faturamento-detalhe">em pedidos e consultas concluídas</small></article>
+                    <article><span>Agendamentos hoje</span><strong id="indicador-agendamentos-hoje">—</strong><small id="indicador-agendamentos-detalhe">confirmados e aguardando</small></article>
                     <article><span>Pedidos pendentes</span><strong id="indicador-pedidos">—</strong><small>Aguardando confirmação</small></article>
                     <article><span>Produtos na vitrine</span><strong id="indicador-produtos-vitrine">—</strong><small>Produtos publicados</small></article>
                     <article><span>Clientes ativos</span><strong id="indicador-clientes">—</strong><small>Base de clientes</small></article>
@@ -105,6 +107,22 @@
                     <article><span>Premium</span><strong id="indicador-premium">—</strong><small>Assinaturas em breve</small></article>
                     <article><span>Produtos esgotados</span><strong id="indicador-esgotados">—</strong><small>Estoque monitorado</small></article>
                 </div>
+
+                <section class="cartao" id="bloco-faturamento">
+                    <div class="titulo-linha">
+                        <div>
+                            <h3>Faturamento por dia</h3>
+                            <p>Pedidos e consultas concluídas. Toque em Semana ou Mês para mudar o gráfico.</p>
+                        </div>
+                        <div class="acoes">
+                            <button type="button" class="botao secundario" id="faturamento-semana" aria-pressed="true">Semana</button>
+                            <button type="button" class="botao secundario" id="faturamento-mes" aria-pressed="false">Mês</button>
+                        </div>
+                    </div>
+                    <div class="grafico-faturamento" id="grafico-faturamento" aria-live="polite">
+                        <p class="estado">Carregando faturamento…</p>
+                    </div>
+                </section>
 
                 <div class="par">
                     <section class="cartao">

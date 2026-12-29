@@ -3977,10 +3977,77 @@
         return saida;
     }
 
+
+    let serieFaturamento = [];
+    let periodoFaturamento = 7;
+    function desenharFaturamento() {
+        const caixa = document.getElementById('grafico-faturamento');
+        if (!caixa) return;
+        const dados = serieFaturamento.slice(-periodoFaturamento);
+        if (!dados.length) {
+            estadoVazio(caixa, 'Sem faturamento registrado ainda.');
+            return;
+        }
+        const maior = Math.max(...dados.map(d => d.total_centavos), 1);
+        caixa.replaceChildren(...dados.map(dado => {
+            const coluna = criarElemento('div', 'grafico-coluna');
+            const valor = criarElemento('span', 'grafico-valor',
+                formatarCentavosEquipe(dado.total_centavos));
+            const barra = criarElemento('div', 'grafico-barra');
+            barra.style.height = Math.max(4,
+                Math.round((dado.total_centavos / maior) * 120)) + 'px';
+            const rotulo = criarElemento('span', 'grafico-rotulo',
+                new Date(dado.dia + 'T12:00:00')
+                    .toLocaleDateString('pt-BR', periodoFaturamento === 7
+                        ? { weekday: 'short' } : { day: '2-digit' })
+                    .replace('.', ''));
+            coluna.append(valor, barra, rotulo);
+            return coluna;
+        }));
+    }
+    ['semana', 'mes'].forEach(nome => {
+        const botao = document.getElementById('faturamento-' + nome);
+        if (!botao) return;
+        botao.addEventListener('click', () => {
+            periodoFaturamento = nome === 'semana' ? 7 : 30;
+            document.getElementById('faturamento-semana')
+                .setAttribute('aria-pressed', String(nome === 'semana'));
+            document.getElementById('faturamento-mes')
+                .setAttribute('aria-pressed', String(nome === 'mes'));
+            desenharFaturamento();
+        });
+    });
+
     async function carregarResumo() {
         try {
             const resultado = await chamarApi('/api/admin/resumo', { method: 'GET' });
             const resumo = resultado.resumo || resultado || {};
+            const fat = resumo.faturamento || {};
+            definirIndicador('indicador-faturamento',
+                fat.hoje_centavos !== undefined
+                    ? formatarCentavosEquipe(fat.hoje_centavos) : null);
+            const detalheFat = document.getElementById(
+                'indicador-faturamento-detalhe');
+            if (detalheFat && fat.ontem_centavos) {
+                const variacao = Math.round(
+                    ((fat.hoje_centavos - fat.ontem_centavos) /
+                        fat.ontem_centavos) * 100);
+                detalheFat.textContent = (variacao >= 0 ? '▲ ' : '▼ ') +
+                    Math.abs(variacao) + '% vs. ontem';
+            }
+            serieFaturamento = fat.por_dia || [];
+            desenharFaturamento();
+            definirIndicador('indicador-agendamentos-hoje',
+                resumo.agendamentos_hoje);
+            const detalheAg = document.getElementById(
+                'indicador-agendamentos-detalhe');
+            if (detalheAg) {
+                detalheAg.textContent =
+                    (resumo.agendamentos_hoje_confirmados || 0) +
+                    ' já confirmados · ' +
+                    (resumo.agendamentos_hoje_aguardando || 0) +
+                    ' aguardando confirmação';
+            }
             const linhas = achatarResumo(resumo, '', []);
             // Clientes ativos e Clube Grátis vêm da lista real de
             // clientes (carregarClientes), não do resumo: o resumo

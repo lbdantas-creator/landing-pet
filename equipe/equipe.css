@@ -1335,3 +1335,10 @@ dialog.dialogo-confirmacao label {
 @media (max-width: 640px) {
     .aviso-veterinarios-servicos .botao { width: 100%; }
 }
+
+/* Gráfico de faturamento da Visão geral */
+.grafico-faturamento{display:flex;align-items:flex-end;gap:10px;overflow-x:auto;padding:14px 4px 4px}
+.grafico-coluna{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 0 44px}
+.grafico-valor{font-size:.72rem;font-weight:700;white-space:nowrap}
+.grafico-barra{width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#7ba889,#2f4a3a)}
+.grafico-rotulo{font-size:.75rem;text-transform:capitalize}
