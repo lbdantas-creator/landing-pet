@@ -1079,6 +1079,176 @@
         if (acoes.children.length) cartao.appendChild(acoes);
         return cartao;
     }
+
+    // ---------- Painel do dia ----------
+    function linhaPainel(titulo, detalhe, acaoRotulo, acao) {
+        const item = criar('article', 'item item-painel');
+        const texto = criar('div', 'item-painel-texto');
+        texto.appendChild(criar('strong', null, titulo));
+        if (detalhe) texto.appendChild(criar('span', 'ajuda', detalhe));
+        item.appendChild(texto);
+        if (acaoRotulo) {
+            const botao = criar('button', 'botao secundario', acaoRotulo);
+            botao.type = 'button';
+            botao.addEventListener('click', acao);
+            item.appendChild(botao);
+        }
+        return item;
+    }
+    function idadeTexto(dataNascimento) {
+        if (!dataNascimento) return '';
+        const nasc = new Date(dataNascimento);
+        if (Number.isNaN(nasc.getTime())) return '';
+        const meses = Math.floor((Date.now() - nasc.getTime()) / (30.44 * 86400000));
+        if (meses < 12) return meses + (meses === 1 ? ' mês' : ' meses');
+        const anos = Math.floor(meses / 12);
+        return anos + (anos === 1 ? ' ano' : ' anos');
+    }
+    async function carregarPainel() {
+        const consultasEl = document.getElementById('painel-consultas');
+        if (!consultasEl) return;
+        try {
+            const painel = await chamarApi('/api/veterinario/painel', { method: 'GET' });
+            const consultas = (painel.consultas_hoje || [])
+                .filter(c => c.status !== 'cancelado');
+            if (!consultas.length) {
+                estadoVazio(consultasEl, 'Nenhuma consulta para hoje.');
+            } else {
+                consultasEl.replaceChildren(...consultas.map(consulta => {
+                    const pet = consulta.pet || {};
+                    const cliente = consulta.cliente || {};
+                    const hora = new Date(consulta.data_hora)
+                        .toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                    const emAndamento = consulta.status === 'em_andamento';
+                    const concluida = consulta.status === 'concluido';
+                    return linhaPainel(
+                        nomeExibicao(pet.nome || 'Pet') + ' — ' +
+                            (consulta.servico || 'consulta') + ' · ' + hora,
+                        [pet.raca, cliente.full_name ? 'tutor(a): ' + nomeExibicao(cliente.full_name) : '',
+                         ROTULOS_STATUS[consulta.status] || ''].filter(Boolean).join(' · '),
+                        concluida ? 'Ver ficha' : (emAndamento ? 'Continuar consulta' : 'Iniciar consulta'),
+                        async () => {
+                            if (!concluida && !emAndamento) {
+                                await alterarStatusConsulta(consulta, 'em_andamento');
+                            }
+                            irParaSecao('pacientes');
+                            abrirFicha(pet.id);
+                        });
+                }));
+            }
+            const prontEl = document.getElementById('painel-prontuarios');
+            const prontuarios = painel.prontuarios_resumidos || [];
+            if (!prontuarios.length) {
+                estadoVazio(prontEl, 'Nenhum prontuário registrado ainda.');
+            } else {
+                prontEl.replaceChildren(...prontuarios.slice(0, 5).map(pr => linhaPainel(
+                    nomeExibicao(pr.pet_nome) +
+                        (idadeTexto(pr.data_nascimento) ? ' · ' + idadeTexto(pr.data_nascimento) : '') +
+                        (pr.peso_kg ? ' · ' + String(pr.peso_kg).replace('.', ',') + ' kg' : ''),
+                    [pr.diagnostico || pr.motivo, pr.conduta].filter(Boolean).join(' — '),
+                    'Ver resumo',
+                    () => { irParaSecao('pacientes'); abrirFicha(pr.pet_id); })));
+            }
+            const vacEl = document.getElementById('painel-vacinas');
+            const vacinas = painel.vacinas_vencendo || [];
+            if (!vacinas.length) {
+                estadoVazio(vacEl, 'Nenhuma vacina vencendo nos próximos 30 dias. Registre abaixo para acompanhar.');
+            } else {
+                vacEl.replaceChildren(...vacinas.map(vacina => {
+                    const vence = new Date(vacina.vence_em + 'T12:00:00');
+                    const dias = Math.ceil((vence - new Date()) / 86400000);
+                    const quando = dias < 0 ? 'venceu há ' + Math.abs(dias) + ' dia(s)'
+                        : dias === 0 ? 'vence hoje' : 'vence em ' + dias + ' dia(s)';
+                    return linhaPainel(
+                        nomeExibicao(vacina.pet_nome) + ' — ' + vacina.nome,
+                        quando + (vacina.tutor_nome
+                            ? ' · ' + nomeExibicao(vacina.tutor_nome) : '') +
+                            (vacina.lembrete_enviado_em ? ' · lembrete já enviado' : ''),
+                        'Enviar lembrete',
+                        async () => {
+                            const numero = String(vacina.tutor_whatsapp || '').replace(/\D/g, '');
+                            const texto = 'Olá! Aqui é da Dengo de Pata. A vacina ' +
+                                vacina.nome + ' do(a) ' + vacina.pet_nome + ' ' + quando +
+                                '. Quer agendar a aplicação?';
+                            if (numero) {
+                                window.open('https://wa.me/' +
+                                    (numero.startsWith('55') ? numero : '55' + numero) +
+                                    '?text=' + encodeURIComponent(texto), '_blank');
+                            } else {
+                                mostrarMensagem('Tutor sem WhatsApp cadastrado.', 'erro');
+                                return;
+                            }
+                            try {
+                                await chamarApi('/api/veterinario/vacinas/' +
+                                    encodeURIComponent(vacina.id) + '/lembrete',
+                                    { method: 'PATCH', body: JSON.stringify({}) });
+                                carregarPainel();
+                            } catch (erro) { mostrarMensagem(erro.message, 'erro'); }
+                        });
+                }));
+            }
+            const retEl = document.getElementById('painel-retornos');
+            const retornos = painel.retornos || [];
+            if (!retornos.length) {
+                estadoVazio(retEl, 'Nenhum retorno aguardando confirmação.');
+            } else {
+                retEl.replaceChildren(...retornos.map(retorno => linhaPainel(
+                    nomeExibicao(retorno.pet_nome) + ' — ' + retorno.retorno_recomendado,
+                    [retorno.em_dias === null ? '' :
+                        (retorno.em_dias < 0
+                            ? 'previsto há ' + Math.abs(retorno.em_dias) + ' dia(s)'
+                            : 'previsto em ' + retorno.em_dias + ' dia(s)'),
+                     retorno.tutor_nome ? nomeExibicao(retorno.tutor_nome) : '']
+                        .filter(Boolean).join(' · '),
+                    'Confirmar retorno',
+                    async () => {
+                        try {
+                            await chamarApi('/api/veterinario/prontuarios/' +
+                                encodeURIComponent(retorno.prontuario_id) +
+                                '/retorno-confirmado',
+                                { method: 'PATCH', body: JSON.stringify({}) });
+                            mostrarMensagem('Retorno confirmado.', 'sucesso');
+                            carregarPainel();
+                        } catch (erro) { mostrarMensagem(erro.message, 'erro'); }
+                    })));
+            }
+            const select = document.getElementById('vacina-paciente');
+            if (select && !select.options.length) {
+                const resultado = await chamarApi('/api/veterinario/pacientes', { method: 'GET' });
+                (resultado.pacientes || []).forEach(paciente => {
+                    const opcao = document.createElement('option');
+                    opcao.value = paciente.id;
+                    opcao.textContent = nomeExibicao(paciente.nome) +
+                        (paciente.tutor && paciente.tutor.nome
+                            ? ' — ' + nomeExibicao(paciente.tutor.nome) : '');
+                    select.appendChild(opcao);
+                });
+            }
+        } catch (erro) {
+            estadoVazio(consultasEl, 'Não foi possível carregar o painel: ' + erro.message);
+        }
+    }
+    const formVacina = document.getElementById('formulario-vacina');
+    if (formVacina) {
+        formVacina.addEventListener('submit', async evento => {
+            evento.preventDefault();
+            try {
+                await chamarApi('/api/veterinario/vacinas', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        pet_id: document.getElementById('vacina-paciente').value,
+                        nome: document.getElementById('vacina-nome').value.trim(),
+                        aplicada_em: document.getElementById('vacina-aplicada').value || null,
+                        vence_em: document.getElementById('vacina-vence').value
+                    })
+                });
+                mostrarMensagem('Vacina registrada.', 'sucesso');
+                formVacina.reset();
+                carregarPainel();
+            } catch (erro) { mostrarMensagem(erro.message, 'erro'); }
+        });
+    }
+
     async function carregarAgenda() {
         const lista = document.getElementById('lista-agenda');
         const parametros = new URLSearchParams();
@@ -1094,6 +1264,7 @@
         if (ate) parametros.set('ate', ate);
         estadoVazio(lista, 'Carregando sua agenda…');
         try {
+            carregarPainel();
             const resultado = await chamarApi('/api/veterinario/agenda' +
                 (parametros.toString() ? '?' + parametros.toString() : ''), { method: 'GET' });
             const consultas = resultado.agendamentos || [];
