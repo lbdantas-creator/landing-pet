@@ -470,6 +470,7 @@
             periodo + (nomeReal ? ', ' + nomeReal.split(/\s+/)[0] : '') + '!';
         if (papel !== 'veterinario') {
             const rotulos = { dono: 'Proprietário', funcionario: 'Funcionário', cliente: 'Cliente' };
+            document.body.classList.remove('verificando-acesso');
             document.getElementById('acesso-negado').hidden = false;
             document.getElementById('acesso-negado-texto').textContent =
                 'Sua conta é de ' + (rotulos[papel] || papel) +
@@ -477,6 +478,7 @@
             document.getElementById('link-area-certa').href = paginaDaArea(papel);
             return false;
         }
+        document.body.classList.remove('verificando-acesso');
         document.getElementById('conteudo').hidden = false;
         return true;
     }
