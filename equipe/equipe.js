@@ -3947,7 +3947,6 @@
     if (botaoAtualizarAlertasWhatsapp) {
         botaoAtualizarAlertasWhatsapp.addEventListener('click', () => {
             carregarAlertasAdmin();
-            carregarStatusWhatsappAdmin();
         });
     }
 
@@ -5381,7 +5380,7 @@
         carregarVeterinariosAdmin();
         carregarAgendamentosHoje();
         carregarAlertasAdmin();
-        carregarStatusWhatsappAdmin();
+        
         if (areaEsperada === 'dono') {
             carregarResumo();
             carregarClientes();
