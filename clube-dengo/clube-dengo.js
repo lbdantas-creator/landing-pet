@@ -1758,7 +1758,9 @@ async function loadPetsClube() {
         lista.forEach(pet => registeredPets.push({
             id: pet.id, name: pet.nome, species: pet.especie, breed: pet.raca,
             sex: pet.sexo, weight: pet.peso_kg, health: pet.informacoes_saude,
-            foto_url: pet.foto_url, avatar_modelo: pet.avatar_modelo
+            foto_url: pet.foto_url, avatar_modelo: pet.avatar_modelo,
+            vacinas_status: pet.vacinas_status,
+            vacina_mais_proxima: pet.vacina_mais_proxima
         }));
         estadoPetsClube = 'ok';
     } catch(e) { console.error('Erro ao carregar pets do clube:', e); estadoPetsClube='erro'; }
@@ -1921,8 +1923,32 @@ function createPetCard(pet, comProntuario) {
     health.textContent = pet.health || "Nenhuma observação informada.";
 
 
+    // Selo de vacina ao lado do nome: em dia, próxima ou atrasada.
+    const selo = document.createElement('span');
+    const vacina = pet.vacina_mais_proxima;
+    const dias = vacina ? Number(vacina.dias) : null;
+    if (pet.vacinas_status === 'em_dia') {
+        selo.className = 'selo-vacina em-dia';
+        selo.textContent = 'Vacinas em dia';
+    } else if (pet.vacinas_status === 'proxima') {
+        selo.className = 'selo-vacina proxima';
+        selo.textContent = dias === 0
+            ? 'Vacina ' + vacina.nome + ' vence hoje'
+            : 'Vacina ' + vacina.nome + ' vence em ' + dias + ' dia(s)';
+    } else if (pet.vacinas_status === 'atrasada') {
+        selo.className = 'selo-vacina atrasada';
+        selo.textContent = 'Vacina ' + vacina.nome + ' atrasada há ' +
+            Math.abs(dias) + ' dia(s)';
+    } else {
+        selo.className = 'selo-vacina sem-registro';
+        selo.textContent = 'Sem vacina cadastrada';
+    }
+    const topo = document.createElement('div');
+    topo.className = 'pet-card-topo';
+    topo.append(name, selo);
+
     // Insere os elementos criados dentro do cartão.
-    card.append(name, details, weight, health);
+    card.append(topo, details, weight, health);
 
     // Na aba Pets, cada card tem o prontuário e as consultas
     // do próprio pet, expansível. Na prévia da página
