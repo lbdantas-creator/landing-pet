@@ -2160,7 +2160,8 @@ a {
 /* Conteúdo principal do rodapé */
 .conteudo-rodape {
     display: grid;
-    grid-template-columns: 1.2fr 1.3fr 1fr;
+    grid-template-columns: auto 1fr;
+    align-items: center;
     gap: 36px;
     padding-bottom: 16px;
 }
@@ -2257,6 +2258,34 @@ a {
     line-height: 1.55;
     text-align: right;
 }
+@media (max-width: 640px) {
+    .conteudo-rodape { grid-template-columns: minmax(0, 1fr); }
+    .texto-rodape p { text-align: left; }
+}
+
+
+/* Rodapé simples: logo à esquerda, texto ao lado, linha legal */
+.texto-rodape p {
+    margin: 2px 0;
+    color: rgba(248, 245, 237, .8);
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: right;
+}
+.rodape-inferior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.rodape-legal { display: inline-flex; gap: 18px; }
+.rodape-legal a, .rodape-legal button {
+    padding: 0; border: none; background: transparent;
+    color: rgba(248, 245, 237, .6); font-family: inherit;
+    font-size: 10px; cursor: pointer; text-decoration: none;
+}
+.rodape-legal a:hover, .rodape-legal button:hover { color: var(--color-white); }
 @media (max-width: 640px) {
     .conteudo-rodape { grid-template-columns: minmax(0, 1fr); }
     .texto-rodape p { text-align: left; }
