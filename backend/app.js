@@ -152,6 +152,19 @@ function criarApp({
     });
 
     // Endereço inicial da API, usado para verificar se o servidor está funcionando
+    // Ícones do aplicativo instalável, nos tamanhos que o
+    // navegador exige para oferecer a instalação.
+    const iconesApp = require('./utils/icones-app');
+    app.get('/api/icone/:tamanho.png', (req, res) => {
+        const base64 = iconesApp[req.params.tamanho];
+        if (!base64) {
+            return res.status(404).json({ mensagem: 'Ícone não encontrado.' });
+        }
+        res.set('Content-Type', 'image/png');
+        res.set('Cache-Control', 'public, max-age=86400');
+        return res.send(Buffer.from(base64, 'base64'));
+    });
+
     app.get('/', (req, res) => {
         res.send('API da Dengo de Pata funcionando!');
     });
