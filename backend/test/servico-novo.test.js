@@ -4,6 +4,7 @@
 // - serviço ativo novo é agendável (disponibilidade + criação);
 // - serviço desativado ou inexistente continua recusado.
 
+const { feriadoNacional } = require('../utils/agendamento');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const bcrypt = require('bcryptjs');
@@ -73,7 +74,7 @@ function proximoDiaUtil(horaSalvador = 10) {
         }).formatToParts(candidato);
         const valor = Object.fromEntries(
             partes.map(parte => [parte.type, parte.value]));
-        if (valor.weekday !== 'Sun') {
+        if (valor.weekday !== 'Sun' && !feriadoNacional(Number(valor.year), Number(valor.month), Number(valor.day))) {
             return {
                 data: `${valor.year}-${valor.month}-${valor.day}`,
                 dataHora: `${valor.year}-${valor.month}-${valor.day}` +

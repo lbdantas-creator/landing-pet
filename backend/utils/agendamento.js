@@ -217,6 +217,49 @@ function partesEmSalvador(data) {
     };
 }
 
+
+// Feriados nacionais (fixos e móveis) — loja fechada, como aos
+// domingos. Devolve o nome do feriado ou null.
+function domingoDePascoa(ano) {
+    const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100;
+    const d = Math.floor(b / 4), e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4), k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const mes = Math.floor((h + l - 7 * m + 114) / 31);
+    const dia = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(Date.UTC(ano, mes - 1, dia));
+}
+function feriadoNacional(ano, mes, dia) {
+    const fixos = {
+        '1-1': 'Confraternização Universal',
+        '4-21': 'Tiradentes',
+        '5-1': 'Dia do Trabalhador',
+        '9-7': 'Independência do Brasil',
+        '10-12': 'Nossa Senhora Aparecida',
+        '11-2': 'Finados',
+        '11-15': 'Proclamação da República',
+        '11-20': 'Consciência Negra',
+        '12-25': 'Natal'
+    };
+    if (fixos[mes + '-' + dia]) return fixos[mes + '-' + dia];
+    const pascoa = domingoDePascoa(ano);
+    const moveis = [
+        [-48, 'Carnaval'], [-47, 'Carnaval'],
+        [-2, 'Sexta-feira Santa'], [60, 'Corpus Christi']
+    ];
+    for (const [deslocamento, nome] of moveis) {
+        const data = new Date(pascoa.getTime() + deslocamento * 86400000);
+        if (data.getUTCMonth() + 1 === mes && data.getUTCDate() === dia) {
+            return nome;
+        }
+    }
+    return null;
+}
+
 // Valida um horário de agendamento. Devolve { data } quando está tudo
 // certo ou { erro } com a mensagem para o cliente.
 function validarHorarioAgendamento(valor, agora = new Date()) {
@@ -238,6 +281,14 @@ function validarHorarioAgendamento(valor, agora = new Date()) {
     if (partes.diaSemana === 0) {
         return {
             erro: 'Não atendemos aos domingos. Escolha de segunda a sábado.'
+        };
+    }
+
+    const feriado = feriadoNacional(partes.ano, partes.mes, partes.dia);
+    if (feriado) {
+        return {
+            erro: 'Não atendemos em feriados (' + feriado +
+                '). Escolha outro dia, de segunda a sábado.'
         };
     }
 
@@ -296,7 +347,8 @@ function horariosDoDia(dataTexto) {
     const [ano, mes, dia] = dataTexto.trim().split('-').map(Number);
     const meioDia = instanteEmSalvador(ano, mes, dia, 12, 0);
 
-    if (partesEmSalvador(meioDia).diaSemana === 0) {
+    if (partesEmSalvador(meioDia).diaSemana === 0 ||
+        feriadoNacional(ano, mes, dia)) {
         return [];
     }
 
@@ -322,6 +374,7 @@ function hojeEmSalvador(agora = new Date()) {
 }
 
 module.exports = {
+    feriadoNacional,
     FUSO_HORARIO,
     SERVICOS_AGENDAMENTO,
     STATUS_AGENDAMENTO,

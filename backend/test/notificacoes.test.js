@@ -17,6 +17,7 @@
 // - se gravar a notificação falhar (banco pré-migração 012),
 //   agendamento e pedido continuam valendo.
 
+const { feriadoNacional } = require('../utils/agendamento');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -134,7 +135,7 @@ function proximoDiaUtil(horaSalvador = 10) {
             partes.map(parte => [parte.type, parte.value])
         );
 
-        if (valor.weekday !== 'Sun') {
+        if (valor.weekday !== 'Sun' && !feriadoNacional(Number(valor.year), Number(valor.month), Number(valor.day))) {
             return {
                 isoLocal: `${valor.year}-${valor.month}-${valor.day}` +
                     `T${String(horaSalvador).padStart(2, '0')}:00:00`,

@@ -13,6 +13,7 @@
 // - imagem de produto só https e foto com magic bytes/dimensões;
 // - migração 015 e schema com as estruturas novas.
 
+const { feriadoNacional } = require('../utils/agendamento');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const bcrypt = require('bcryptjs');
