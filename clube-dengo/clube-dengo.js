@@ -4253,7 +4253,8 @@ function renderizarAgendaClube() {
             const vazio = mensagemAgendaClube(
                 "Você ainda não tem agendamentos.");
             const link = document.createElement("a");
-            link.href = "../index.html#servicos";
+            link.href = "#";
+            link.dataset.conhecerServicos = "";
             link.textContent = "Conhecer nossos serviços";
             vazio.appendChild(link);
             previa.replaceChildren(vazio);
@@ -7101,3 +7102,22 @@ document.addEventListener("input", evento => {
         campo.removeAttribute("aria-invalid");
     }
 }, true);
+
+
+// "Conhecer nossos serviços" abre a janela de agendamento
+// dentro do Clube, sem voltar para a vitrine.
+document.addEventListener("click", evento => {
+    const link = evento.target.closest("[data-conhecer-servicos]");
+    if (!link) return;
+    evento.preventDefault();
+    const navegar = document.querySelector('[data-navigate="agenda"]');
+    if (navegar) navegar.click();
+    setTimeout(() => {
+        const botao = document.getElementById("scheduleServiceButton");
+        const formulario = document.getElementById("scheduleServiceForm");
+        if (botao && formulario && formulario.hidden) botao.click();
+        if (formulario) {
+            formulario.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }, 60);
+});
