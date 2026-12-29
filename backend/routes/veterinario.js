@@ -1444,6 +1444,154 @@ function criarRotasVeterinario({ pool, exigirAutenticacao }) {
         }
     );
 
+
+    // ---------- painel do dia: consultas, prontuários, vacinas e retornos ----------
+    router.get('/painel', async (req, res) => {
+        try {
+            const vetId = req.cliente.veterinario_id;
+            const hoje = new Date();
+            const inicio = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+            const fim = new Date(inicio.getTime() + 24 * 60 * 60 * 1000);
+            const consultasHoje = await buscarAgendaVet(pool, {
+                veterinarioId: vetId, inicio: inicio.toISOString(), fim: fim.toISOString()
+            });
+            const prontuarios = await pool.query(
+                `SELECT pr.id, pr.pet_id, pr.motivo, pr.diagnostico, pr.conduta,
+                        pr.retorno_recomendado, pr.retorno_confirmado_em, pr.created_at,
+                        p.nome AS pet_nome, p.especie, p.raca, p.data_nascimento, p.peso_kg,
+                        c.full_name AS tutor_nome, c.whatsapp AS tutor_whatsapp
+                   FROM prontuarios pr
+                   INNER JOIN pets p ON p.id = pr.pet_id
+                   INNER JOIN customers c ON c.id = p.customer_id
+                  WHERE pr.veterinario_id = $1
+                  ORDER BY pr.created_at DESC LIMIT 30`, [vetId]);
+            const vacinas = await pool.query(
+                `SELECT v.id, v.pet_id, v.nome, v.aplicada_em, v.vence_em,
+                        v.lembrete_enviado_em, p.nome AS pet_nome,
+                        c.full_name AS tutor_nome, c.whatsapp AS tutor_whatsapp
+                   FROM vacinas v
+                   INNER JOIN pets p ON p.id = v.pet_id
+                   INNER JOIN customers c ON c.id = p.customer_id
+                  WHERE (v.veterinario_id = $1 OR v.veterinario_id IS NULL)
+                    AND v.vence_em <= (CURRENT_DATE + INTERVAL '30 days')
+                  ORDER BY v.vence_em ASC LIMIT 30`, [vetId]);
+            const retornos = prontuarios.rows
+                .filter((r) => r.retorno_recomendado && !r.retorno_confirmado_em)
+                .map((r) => {
+                    const m = String(r.retorno_recomendado).match(/(\d+)\s*dias?/i);
+                    const dias = m ? Number(m[1]) : null;
+                    const previsto = dias
+                        ? new Date(new Date(r.created_at).getTime() + dias * 86400000)
+                        : null;
+                    return {
+                        prontuario_id: idTexto(r.id), pet_id: idTexto(r.pet_id),
+                        pet_nome: r.pet_nome, tutor_nome: r.tutor_nome,
+                        tutor_whatsapp: r.tutor_whatsapp,
+                        retorno_recomendado: r.retorno_recomendado,
+                        previsto_para: previsto ? previsto.toISOString() : null,
+                        em_dias: previsto
+                            ? Math.ceil((previsto - new Date()) / 86400000) : null
+                    };
+                })
+                .sort((a, b) => String(a.previsto_para || '9999')
+                    .localeCompare(String(b.previsto_para || '9999')))
+                .slice(0, 10);
+            return res.status(200).json({
+                consultas_hoje: consultasHoje.map(serializarAgendaVet),
+                prontuarios_resumidos: prontuarios.rows.slice(0, 10).map((r) => ({
+                    id: idTexto(r.id), pet_id: idTexto(r.pet_id),
+                    pet_nome: r.pet_nome, especie: r.especie, raca: r.raca,
+                    data_nascimento: r.data_nascimento,
+                    peso_kg: r.peso_kg === null ? null : Number(r.peso_kg),
+                    tutor_nome: r.tutor_nome, motivo: r.motivo,
+                    diagnostico: r.diagnostico, conduta: r.conduta,
+                    created_at: r.created_at
+                })),
+                vacinas_vencendo: vacinas.rows.map((v) => ({
+                    id: idTexto(v.id), pet_id: idTexto(v.pet_id),
+                    pet_nome: v.pet_nome, tutor_nome: v.tutor_nome,
+                    tutor_whatsapp: v.tutor_whatsapp, nome: v.nome,
+                    aplicada_em: v.aplicada_em, vence_em: v.vence_em,
+                    lembrete_enviado_em: v.lembrete_enviado_em
+                })),
+                retornos
+            });
+        } catch (erro) {
+            console.error('Erro no painel do veterinário:', erro.message);
+            return res.status(500).json({
+                mensagem: 'Não foi possível carregar seu painel do dia.'
+            });
+        }
+    });
+
+    router.post('/vacinas', verificarOrigem, limitarEscrita, async (req, res) => {
+        const corpo = corpoValido(req.body) ? req.body : {};
+        const petId = idValido(corpo.pet_id);
+        const nome = typeof corpo.nome === 'string' ? corpo.nome.trim() : '';
+        const vence = typeof corpo.vence_em === 'string' ? corpo.vence_em : '';
+        if (!petId || !nome || !/^\d{4}-\d{2}-\d{2}$/.test(vence)) {
+            return res.status(400).json({
+                mensagem: 'Informe paciente, nome da vacina e data de vencimento.'
+            });
+        }
+        try {
+            const paciente = await pool.query(
+                `SELECT 1 FROM appointments
+                  WHERE pet_id = $1 AND veterinario_id = $2 LIMIT 1`,
+                [petId, req.cliente.veterinario_id]);
+            if (!paciente.rows.length) {
+                return res.status(404).json({ mensagem: 'Paciente não encontrado.' });
+            }
+            const resultado = await pool.query(
+                `INSERT INTO vacinas (pet_id, veterinario_id, nome, aplicada_em, vence_em)
+                 VALUES ($1, $2, $3, $4, $5) RETURNING id`,
+                [petId, req.cliente.veterinario_id, nome.slice(0, 120),
+                 /^\d{4}-\d{2}-\d{2}$/.test(corpo.aplicada_em || '')
+                     ? corpo.aplicada_em : null, vence]);
+            return res.status(201).json({
+                mensagem: 'Vacina registrada.',
+                vacina: { id: idTexto(resultado.rows[0].id) }
+            });
+        } catch (erro) {
+            console.error('Erro ao registrar vacina:', erro.message);
+            return res.status(500).json({ mensagem: 'Não foi possível registrar a vacina.' });
+        }
+    });
+
+    router.patch('/vacinas/:id/lembrete', verificarOrigem, limitarEscrita, async (req, res) => {
+        const id = idValido(req.params.id);
+        if (!id) return res.status(404).json({ mensagem: 'Vacina não encontrada.' });
+        try {
+            const resultado = await pool.query(
+                `UPDATE vacinas SET lembrete_enviado_em = NOW(), updated_at = NOW()
+                  WHERE id = $1 AND (veterinario_id = $2 OR veterinario_id IS NULL)
+                  RETURNING id`, [id, req.cliente.veterinario_id]);
+            if (!resultado.rows.length) {
+                return res.status(404).json({ mensagem: 'Vacina não encontrada.' });
+            }
+            return res.status(200).json({ mensagem: 'Lembrete registrado.' });
+        } catch (erro) {
+            return res.status(500).json({ mensagem: 'Não foi possível registrar o lembrete.' });
+        }
+    });
+
+    router.patch('/prontuarios/:id/retorno-confirmado', verificarOrigem, limitarEscrita, async (req, res) => {
+        const id = idValido(req.params.id);
+        if (!id) return res.status(404).json({ mensagem: 'Prontuário não encontrado.' });
+        try {
+            const resultado = await pool.query(
+                `UPDATE prontuarios SET retorno_confirmado_em = NOW(), updated_at = NOW()
+                  WHERE id = $1 AND veterinario_id = $2 RETURNING id`,
+                [id, req.cliente.veterinario_id]);
+            if (!resultado.rows.length) {
+                return res.status(404).json({ mensagem: 'Prontuário não encontrado.' });
+            }
+            return res.status(200).json({ mensagem: 'Retorno confirmado.' });
+        } catch (erro) {
+            return res.status(500).json({ mensagem: 'Não foi possível confirmar o retorno.' });
+        }
+    });
+
     // ---------- pacientes ----------
     router.get('/pacientes', async (req, res) => {
         try {

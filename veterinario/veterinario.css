@@ -381,3 +381,14 @@ textarea { resize: vertical; }
     .horarios-opcoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .disponibilidade-form .acoes-form .botao { flex: 1 1 100%; }
 }
+
+/* Painel do dia do veterinário */
+.painel-dia{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start;margin-bottom:18px}
+@media(max-width:900px){.painel-dia{grid-template-columns:1fr}}
+.painel-lateral{display:grid;gap:18px}
+.painel-subtitulo{margin:20px 0 10px}
+.item-painel{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.item-painel-texto{display:flex;flex-direction:column;gap:2px;min-width:0}
+.selo-alerta{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(183,125,91,.18);color:#8a5a3b}
+.form-vacina{display:grid;gap:10px;margin-top:8px}
+.form-vacina label{display:grid;gap:5px;font-size:.9rem}

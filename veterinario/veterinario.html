@@ -64,6 +64,44 @@
 
             <div id="conteudo" hidden>
                 <section data-secao="agenda">
+
+                    <div class="painel-dia" id="painel-dia">
+                        <section class="cartao painel-coluna">
+                            <h2>Consultas de hoje</h2>
+                            <div class="lista" id="painel-consultas"><p class="estado">Carregando…</p></div>
+                            <h3 class="painel-subtitulo">Prontuários resumidos</h3>
+                            <div class="lista" id="painel-prontuarios"><p class="estado">Carregando…</p></div>
+                        </section>
+                        <div class="painel-lateral">
+                            <section class="cartao">
+                                <div class="titulo-linha">
+                                    <h2>Vacinas vencendo</h2>
+                                    <span class="selo-alerta">próximos 30 dias</span>
+                                </div>
+                                <div class="lista" id="painel-vacinas"><p class="estado">Carregando…</p></div>
+                                <form id="formulario-vacina" class="form-vacina">
+                                    <h3 class="painel-subtitulo">Registrar vacina</h3>
+                                    <label>Paciente
+                                        <select id="vacina-paciente" required></select>
+                                    </label>
+                                    <label>Vacina
+                                        <input id="vacina-nome" maxlength="120" placeholder="Ex.: antirrábica, V10" required>
+                                    </label>
+                                    <label>Aplicada em
+                                        <input id="vacina-aplicada" type="date">
+                                    </label>
+                                    <label>Vence em
+                                        <input id="vacina-vence" type="date" required>
+                                    </label>
+                                    <button type="submit" class="botao">Registrar vacina</button>
+                                </form>
+                            </section>
+                            <section class="cartao">
+                                <h2>Retornos para confirmar</h2>
+                                <div class="lista" id="painel-retornos"><p class="estado">Carregando…</p></div>
+                            </section>
+                        </div>
+                    </div>
                     <section class="cartao">
                         <div class="titulo-linha">
                             <div>
