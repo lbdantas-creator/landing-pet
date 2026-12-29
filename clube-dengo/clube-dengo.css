@@ -4070,3 +4070,11 @@ article.aberto .cartao-seta-clube { transform: rotate(180deg); }
 }
 .purchase-card-head .purchase-when { margin: 0; color: #8a7a63; }
 .purchase-card-head .purchase-total { margin: 0 0 0 auto; }
+
+.purchase-card-head .purchase-total {
+    margin-left: auto;
+    min-width: 150px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.purchase-card-head .cartao-seta-clube { margin-left: 0; }
