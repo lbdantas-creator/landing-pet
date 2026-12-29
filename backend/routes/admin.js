@@ -1785,6 +1785,66 @@ function criarRotasAdmin({ pool, exigirAutenticacao }) {
                 pedidosTotal += linha.total;
             }
 
+
+            // Faturamento: pedidos não recusados/cancelados +
+            // consultas concluídas com valor, por dia (30 dias).
+            const desde = new Date(Date.now() - 29 * 86400000);
+            desde.setHours(0, 0, 0, 0);
+            const pedidosFat = await pool.query(
+                `SELECT created_at, total_centavos, status
+                   FROM orders WHERE created_at >= $1`,
+                [desde.toISOString()]
+            );
+            const consultasFat = await pool.query(
+                `SELECT data_hora, valor_consulta_centavos, status
+                   FROM appointments WHERE data_hora >= $1`,
+                [desde.toISOString()]
+            );
+            const porDia = new Map();
+            for (let i = 0; i < 30; i++) {
+                const dia = new Date(desde.getTime() + i * 86400000);
+                porDia.set(dia.toISOString().slice(0, 10), 0);
+            }
+            const somar = (data, valor) => {
+                const chave = new Date(data).toISOString().slice(0, 10);
+                if (porDia.has(chave)) {
+                    porDia.set(chave, porDia.get(chave) + Number(valor || 0));
+                }
+            };
+            pedidosFat.rows.forEach((pedido) => {
+                if (!['recusado', 'cancelado'].includes(pedido.status)) {
+                    somar(pedido.created_at, pedido.total_centavos);
+                }
+            });
+            consultasFat.rows.forEach((consulta) => {
+                if (consulta.status === 'concluido') {
+                    somar(consulta.data_hora,
+                        consulta.valor_consulta_centavos);
+                }
+            });
+            const serie = [...porDia.entries()].map(([dia, total]) => ({
+                dia, total_centavos: total
+            }));
+            const clube = await pool.query(
+                `SELECT COUNT(*)::int AS clientes,
+                        COUNT(*) FILTER (
+                            WHERE created_at >= NOW() - INTERVAL '7 days'
+                        )::int AS novos_semana
+                   FROM customers
+                  WHERE role = 'cliente' AND ativo = TRUE`
+            );
+            const hojeConfirmados = await pool.query(
+                `SELECT status, COUNT(*)::int AS total
+                   FROM appointments
+                  WHERE data_hora >= $1 AND data_hora < $2
+                  GROUP BY status`,
+                [limitesHoje.inicio, limitesHoje.fim]
+            );
+            const statusHoje = {};
+            hojeConfirmados.rows.forEach((linha) => {
+                statusHoje[linha.status] = linha.total;
+            });
+
             return res.status(200).json({
                 resumo: {
                     agendamentos_por_status: agendamentosPorStatus,
@@ -1797,6 +1857,21 @@ function criarRotasAdmin({ pool, exigirAutenticacao }) {
                         aguardando_preco:
                             produtos.rows[0].aguardando_preco
                     },
+                    faturamento: {
+                        hoje_centavos: serie.length
+                            ? serie[serie.length - 1].total_centavos : 0,
+                        ontem_centavos: serie.length > 1
+                            ? serie[serie.length - 2].total_centavos : 0,
+                        por_dia: serie
+                    },
+                    clube: {
+                        clientes: clube.rows[0].clientes,
+                        novos_semana: clube.rows[0].novos_semana
+                    },
+                    agendamentos_hoje_confirmados:
+                        statusHoje.confirmado || 0,
+                    agendamentos_hoje_aguardando:
+                        statusHoje.aguardando_confirmacao || 0,
                     pedidos: {
                         pendentes:
                             pedidosPorStatus.aguardando_confirmacao,

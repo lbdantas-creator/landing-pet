@@ -3372,6 +3372,58 @@ class PoolFake {
             return { rows };
         }
 
+
+        // Faturamento do resumo (pedidos e consultas recentes).
+        if (consulta.startsWith(
+            'SELECT created_at, total_centavos, status FROM orders')) {
+            const [desde] = params;
+            const rows = this.pedidos
+                .filter(pedido => new Date(pedido.created_at) >= new Date(desde))
+                .map(pedido => ({
+                    created_at: pedido.created_at,
+                    total_centavos: pedido.total_centavos,
+                    status: pedido.status
+                }));
+            return { rows };
+        }
+        if (consulta.startsWith(
+            'SELECT data_hora, valor_consulta_centavos, status ' +
+            'FROM appointments')) {
+            const [desde] = params;
+            const rows = this.agendamentos
+                .filter(item => new Date(item.data_hora) >= new Date(desde))
+                .map(item => ({
+                    data_hora: item.data_hora,
+                    valor_consulta_centavos:
+                        item.valor_consulta_centavos ?? null,
+                    status: item.status
+                }));
+            return { rows };
+        }
+        if (consulta.includes('novos_semana')) {
+            const clientes = this.clientes.filter(cliente =>
+                cliente.role === 'cliente' && cliente.ativo !== false);
+            const semana = Date.now() - 7 * 86400000;
+            return { rows: [{
+                clientes: clientes.length,
+                novos_semana: clientes.filter(cliente =>
+                    new Date(cliente.created_at) >= semana).length
+            }] };
+        }
+        if (consulta.startsWith('SELECT status, COUNT') &&
+            consulta.includes('FROM appointments') &&
+            consulta.includes('data_hora >= $1')) {
+            const [inicio, fim] = params;
+            const contagem = {};
+            this.agendamentos
+                .filter(item => this.noPeriodo(item.data_hora, inicio, fim))
+                .forEach(item => {
+                    contagem[item.status] = (contagem[item.status] || 0) + 1;
+                });
+            return { rows: Object.entries(contagem)
+                .map(([status, total]) => ({ status, total })) };
+        }
+
         // Pedido pela chave de idempotência.
         if (consulta.includes('FROM orders') &&
             consulta.includes('chave_idempotencia = $2')) {
