@@ -674,7 +674,7 @@
     async function sair() {
         try {
             await chamarApi('/api/auth/logout', { method: 'POST' });
-            window.location.href = '../index.html';
+            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
         } catch (erro) {
             mostrarMensagem(erro.message, 'erro');
         }

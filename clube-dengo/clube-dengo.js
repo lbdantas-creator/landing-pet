@@ -195,11 +195,11 @@ function mostrarFormularioEntradaClube(modoInicial, mensagemInicial) {
 
     overlay.querySelector('.clube-entrada-fechar')
         .addEventListener('click', () => {
-            window.location.href = '../index.html';
+            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
         });
     overlay.addEventListener('click', evento => {
         if (evento.target === overlay) {
-            window.location.href = '../index.html';
+            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
         }
     });
 
@@ -419,7 +419,7 @@ async function loadCustomerInformation() {
             if (chegouParaEntrarClube) {
                 mostrarFormularioEntradaClube('login');
             } else {
-                window.location.href = '../index.html';
+                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
             }
             return false;
         }
@@ -2481,7 +2481,7 @@ async function encerrarSessaoClube(botao) {
         if (!resposta.ok && resposta.status !== 401) {
             throw new Error("logout recusado");
         }
-        window.location.href = "../index.html";
+        window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
     } catch (erro) {
         console.error("Erro ao sair da conta:", erro);
         alert(
@@ -2663,7 +2663,7 @@ if (deleteAccountButton && deleteAccountForm) {
                 "obriga a conservar ficam guardados pelo prazo " +
                 "legal. Obrigado por ter feito parte do Clube Dengo."
             );
-            window.location.href = "../index.html";
+            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
         } catch (erro) {
             if (status) {
                 status.textContent =
@@ -3835,7 +3835,7 @@ if (consultationForm) {
             const corpo = await resposta.json().catch(() => ({}));
             if (resposta.status === 401) {
                 avisar("Entre na sua conta para solicitar a consulta.");
-                window.location.href = "../index.html";
+                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
                 return;
             }
             if (!resposta.ok) {
@@ -4404,7 +4404,7 @@ async function carregarProntuarioPetClube(pet, caixa) {
             { credentials: "include" });
         const corpo = await resposta.json().catch(() => ({}));
         if (resposta.status === 401) {
-            window.location.href = "../index.html";
+            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
             return false;
         }
         if (resposta.ok && Array.isArray(corpo.itens)) {
@@ -4422,7 +4422,7 @@ async function carregarProntuarioPetClube(pet, caixa) {
             const corpoAntigo =
                 await respostaAntiga.json().catch(() => ({}));
             if (respostaAntiga.status === 401) {
-                window.location.href = "../index.html";
+                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
                 return false;
             }
             if (!respostaAntiga.ok) {
@@ -6953,7 +6953,7 @@ async function prepararAgendarClube() {
             const corpo = await resposta.json().catch(() => ({}));
             if (resposta.status === 401) {
                 avisar("Entre na sua conta para agendar.");
-                window.location.href = "../index.html";
+                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
                 return;
             }
             if (!resposta.ok) {
