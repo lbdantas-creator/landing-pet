@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../equipe/equipe.css?v=20261229-2">
+    <link rel="stylesheet" href="../equipe/equipe.css?v=20261229-3">
     <link rel="stylesheet" href="crm.css">
     <link rel="stylesheet" href="../responsividade.css">
     <style>
@@ -99,15 +99,22 @@
 
             <!-- 01 · Visão geral -->
             <section data-secao="visao">
+                <h2 class="grupo-indicadores">Hoje na loja</h2>
                 <div class="indicadores">
-                    <article><span>Faturamento hoje</span><strong id="indicador-faturamento">—</strong><small id="indicador-faturamento-detalhe">em pedidos e consultas concluídas</small></article>
-                    <article><span>Agendamentos hoje</span><strong id="indicador-agendamentos-hoje">—</strong><small id="indicador-agendamentos-detalhe">confirmados e aguardando</small></article>
-                    <article><span>Pedidos pendentes</span><strong id="indicador-pedidos">—</strong><small>Aguardando confirmação</small></article>
-                    <article><span>Produtos na vitrine</span><strong id="indicador-produtos-vitrine">—</strong><small>Produtos publicados</small></article>
-                    <article><span>Clientes ativos</span><strong id="indicador-clientes">—</strong><small>Base de clientes</small></article>
-                    <article><span>Clube Grátis</span><strong id="indicador-clube-gratis">—</strong><small>Clientes no plano gratuito</small></article>
-                    <article><span>Premium</span><strong id="indicador-premium">—</strong><small>Assinaturas em breve</small></article>
-                    <article><span>Produtos esgotados</span><strong id="indicador-esgotados">—</strong><small>Estoque monitorado</small></article>
+                    <article class="indicador-destaque"><span class="indicador-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4 0 1.3-1.3 2.3-3 2.3-1.4 0-2.6-.6-3.2-1.7"/></svg></span><div><span>Dinheiro que entrou hoje</span><strong id="indicador-faturamento">—</strong><small id="indicador-faturamento-detalhe">em pedidos e consultas concluídas</small></div></article>
+                    <article><span class="indicador-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><span>Pets para atender hoje</span><strong id="indicador-agendamentos-hoje">—</strong><small id="indicador-agendamentos-detalhe">confirmados e aguardando</small></div></article>
+                    <article class="indicador-atencao"><span class="indicador-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></span><div><span>Pedidos esperando você</span><strong id="indicador-pedidos">—</strong><small>Precisam da sua confirmação</small></div></article>
+                </div>
+                <h2 class="grupo-indicadores">Sua loja</h2>
+                <div class="indicadores indicadores-2">
+                    <article><span class="indicador-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><div><span>Produtos à venda</span><strong id="indicador-produtos-vitrine">—</strong><small>Aparecendo na vitrine</small></div></article>
+                    <article class="indicador-atencao"><span class="indicador-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></span><div><span>Produtos esgotados</span><strong id="indicador-esgotados">—</strong><small>Sem estoque para vender</small></div></article>
+                </div>
+                <h2 class="grupo-indicadores">Seus clientes</h2>
+                <div class="indicadores">
+                    <article><span class="indicador-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.5a3.5 3.5 0 010 5.6M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/></svg></span><div><span>Clientes cadastrados</span><strong id="indicador-clientes">—</strong><small>Pessoas com conta na loja</small></div></article>
+                    <article><span class="indicador-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 5 23 8.5 21.5 12c-2 4.4-9.5 9-9.5 9z"/></svg></span><div><span>No Clube Grátis</span><strong id="indicador-clube-gratis">—</strong><small>Plano gratuito do clube</small></div></article>
+                    <article><span class="indicador-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.5 10h-15z"/></svg></span><div><span>No Premium</span><strong id="indicador-premium">—</strong><small>Assinantes do clube</small></div></article>
                 </div>
 
                 <section class="cartao" id="bloco-faturamento">
