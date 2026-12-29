@@ -59,9 +59,9 @@
             '<path d="M4 21h16"/></svg> Baixar app';
         botao.style.cssText = [
             'display:inline-flex', 'align-items:center', 'gap:7px',
-            'padding:11px 20px', 'border-radius:999px',
+            'height:44px', 'padding:0 20px', 'box-sizing:border-box', 'border-radius:999px',
             'border:1.5px solid #344a35', 'background:#fff',
-            'color:#344a35', 'font:600 15px inherit',
+            'color:#344a35', 'font:600 14px inherit',
             'cursor:pointer', 'white-space:nowrap',
             'transition:background .15s ease, color .15s ease'
         ].join(';');

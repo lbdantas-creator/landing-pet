@@ -13,7 +13,7 @@ function render(){const busca=$('busca').value.toLowerCase();const lista=$('list
 const filtrados=produtos.filter(p=>!busca||[p.nome,p.marca,p.categoria].filter(Boolean).join(' ').toLowerCase().includes(busca));
 $('aviso').textContent=filtrados.length?'':'Nenhum produto encontrado.';
 filtrados.forEach(p=>{const card=document.createElement('article');card.className='cartao';
-if(p.imagem_url&&/^https:\/\//.test(p.imagem_url)){const img=document.createElement('img');img.className='foto';img.src=p.imagem_url;img.alt=p.nome;img.loading='lazy';img.onerror=()=>img.remove();card.appendChild(img)}
+if(p.imagem_url&&/^(https:\/\/|data:image\/)/.test(p.imagem_url)){const img=document.createElement('img');img.className='foto';img.src=p.imagem_url;img.alt=p.nome;img.loading='lazy';img.onerror=()=>img.remove();card.appendChild(img)}
 const h=document.createElement('h2');h.textContent=p.nome;card.appendChild(h);
 const meta=document.createElement('p');meta.className='meta';meta.textContent=[p.marca,p.categoria,p.tamanho_volume].filter(Boolean).join(' · ');card.appendChild(meta);
 const preco=document.createElement('p');preco.className='preco';preco.textContent=dinheiro(p.preco_centavos)||'Preço a confirmar';card.appendChild(preco);

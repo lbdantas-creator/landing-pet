@@ -172,7 +172,12 @@ button:disabled {
 .premium-button {
     border: none;
     border-radius: 30px;
-    padding: 11px 19px;
+    height: 44px;
+    padding: 0 19px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
     background: var(--terracotta);
     color: var(--white);
     font-size: 13px;
@@ -193,7 +198,8 @@ button:disabled {
 
 .notification-button {
     position: relative;
-    width: 43px;
+    width: 44px;
+    height: 44px;
     height: 43px;
     border: 1px solid var(--border);
     border-radius: 50%;
