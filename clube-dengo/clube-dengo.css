@@ -4018,3 +4018,49 @@ textarea[aria-invalid="true"] {
 .selo-vacina.proxima{background:#fdf0dc;color:#9a6414;border:1px solid #f0d9ae}
 .selo-vacina.atrasada{background:#fbe3e0;color:#a33b2e;border:1px solid #f2c4bd}
 .selo-vacina.sem-registro{background:#f1ede3;color:#7a7263;border:1px solid #e0d8c6}
+
+/* Cards discretos do Clube: abrem no clique */
+.cartao-clicavel-clube { cursor: pointer; }
+.cartao-seta-clube {
+    margin-left: auto;
+    font-size: 1.1rem;
+    color: #8a7a63;
+    transition: transform .2s ease;
+}
+article.aberto .cartao-seta-clube { transform: rotate(180deg); }
+.cartao-corpo-clube { padding-top: .4rem; }
+.pet-card-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.pet-card-cabecalho .pet-card-foto {
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #f3ead9;
+    display: grid;
+    place-items: center;
+}
+.pet-card-cabecalho .pet-card-foto img,
+.pet-card-cabecalho .pet-card-foto svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.pet-card-cabecalho .pet-card-topo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.purchase-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.purchase-card-head .purchase-when { margin: 0; color: #8a7a63; }
+.purchase-card-head .purchase-total { margin: 0 0 0 auto; }
