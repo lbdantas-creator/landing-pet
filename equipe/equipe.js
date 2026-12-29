@@ -5103,7 +5103,7 @@
             funcionario.full_name || funcionario.nome) ||
             'Funcionário';
         const cartao = criarElemento('article',
-            'item' + (funcionario.ativo === false
+            'item funcionario-item' + (funcionario.ativo === false
                 ? ' funcionario-inativo' : ''));
         const cabecalho = criarElemento(
             'div', 'cartao-pessoa-cabecalho');
