@@ -7122,3 +7122,20 @@ document.getElementById("fazerCompraHomeButton")
     ?.addEventListener("click", () => {
         if (typeof abrirNovaCompra === "function") abrirNovaCompra();
     });
+
+
+// Veterinários da página inicial só aparecem ao clicar no botão.
+document.getElementById("conhecerVeterinariosButton")
+    ?.addEventListener("click", evento => {
+        const botao = evento.currentTarget;
+        const mostrar = botao.getAttribute("aria-expanded") !== "true";
+        botao.setAttribute("aria-expanded", String(mostrar));
+        botao.textContent = mostrar
+            ? "Esconder veterinários"
+            : "Conhecer os veterinários";
+        ["teleconsultaProfissionais", "teleconsultaPerfil",
+         "teleconsultaNota"].forEach(id => {
+            const elemento = document.getElementById(id);
+            if (elemento) elemento.hidden = !mostrar;
+        });
+    });

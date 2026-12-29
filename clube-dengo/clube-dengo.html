@@ -18,7 +18,7 @@
     <script src="../loja/cep.js" defer></script>
     <script src="../loja/identidade.js" defer></script>
     <script src="../loja/analytics.js" defer></script>
-    <script src="clube-dengo.js?v=20261229-4" defer></script>
+    <script src="clube-dengo.js?v=20261229-5" defer></script>
     <link rel="stylesheet" href="../responsividade.css">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#344a35">
@@ -181,22 +181,23 @@
                         <button
                             type="button"
                             class="primary-button"
-                            data-navigate="consultas">
+                            id="conhecerVeterinariosButton"
+                            aria-expanded="false">
                             Conhecer os veterinários
                         </button>
                     </div>
 
                     <!-- Preenchido só com veterinários cadastrados
                          na loja (GET /api/veterinarios). -->
-                    <div class="teleconsulta-profissionais" id="teleconsultaProfissionais">
+                    <div class="teleconsulta-profissionais" id="teleconsultaProfissionais" hidden>
                         <p class="veterinarios-vazio">Carregando veterinários da loja…</p>
                     </div>
                     <!-- Informações do veterinário selecionado -->
-                    <div class="teleconsulta-perfil" id="teleconsultaPerfil">
+                    <div class="teleconsulta-perfil" id="teleconsultaPerfil" hidden>
                         <p>Os veterinários cadastrados pela loja aparecem aqui.</p>
                     </div>
 
-                    <small id="teleconsultaNota">Carregando veterinários da loja…</small>
+                    <small id="teleconsultaNota" hidden>Carregando veterinários da loja…</small>
 
                 </section>
 
