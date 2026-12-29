@@ -1478,3 +1478,65 @@ article.aberto .cartao-pessoa-seta { transform: rotate(180deg); }
 }
 .indicador-icone { width: 52px; height: 52px; border-radius: 16px; }
 .indicadores article > div { min-width: 0; }
+
+/* Responsabilidades: linhas alinhadas e chips bonitos */
+.responsabilidade-linha {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: 14px 24px;
+    padding: 14px 18px;
+    border: 1px solid #e7e0cf;
+    border-radius: 16px;
+    background: #fffdf8;
+    margin-bottom: 10px;
+}
+.responsabilidade-servico {
+    min-width: 0;
+    font-weight: 700;
+    color: var(--color-dark-green);
+    font-size: 1rem;
+}
+.responsabilidade-opcoes { gap: 10px; }
+.responsabilidade-chip {
+    height: 44px;
+    padding: 0 18px;
+    box-sizing: border-box;
+    border: 1.5px solid #d5ddcd;
+    background: #fff;
+    font-size: .95rem;
+    box-shadow: 0 1px 4px rgba(52,74,53,.05);
+}
+.responsabilidade-chip:hover { border-color: #7ba889; }
+.responsabilidade-chip:has(input:checked) {
+    background: #344a35;
+    border-color: #344a35;
+    color: #fff;
+}
+.responsabilidade-chip input { accent-color: #b77d5b; }
+@media (max-width: 700px) {
+    .responsabilidade-linha { grid-template-columns: 1fr; padding: 14px; }
+}
+
+/* Cards de funcionário e veterinário idênticos */
+.funcionario-item, .veterinario-item {
+    border: 1px solid #e7e0cf;
+    background: #fff;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+}
+.funcionario-item .cartao-pessoa-cabecalho,
+.veterinario-item .cartao-pessoa-cabecalho {
+    display: flex; align-items: center; gap: 14px;
+}
+.funcionario-item .detalhes-pessoa,
+.veterinario-item .detalhes-pessoa {
+    list-style: none; padding: 14px 0 0; margin: 14px 0 0;
+    border-top: 1px solid #ece5d5;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 8px 24px; line-height: 1.55;
+}
+
+/* Botões de formulário com mesma altura e respiro */
+.cartao .botao { min-height: 46px; padding: 0 22px; border-radius: 12px; }
