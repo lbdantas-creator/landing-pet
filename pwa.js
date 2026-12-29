@@ -12,7 +12,12 @@
     const jaInstalado = window.matchMedia('(display-mode: standalone)').matches ||
         window.navigator.standalone === true;
 
-    if (jaInstalado) {
+    // O botão mora só nas áreas logadas: proprietária,
+    // funcionário, veterinário e Clube do cliente.
+    const areaLogada = /^\/(dono|funcionario|veterinario|clube-dengo)\//.test(
+        window.location.pathname);
+
+    if (jaInstalado || !areaLogada) {
         return;
     }
 
@@ -48,13 +53,7 @@
         botao.id = 'botao-instalar-app';
         botao.type = 'button';
         botao.textContent = 'Baixar app';
-        botao.style.cssText = [
-            'position:fixed', 'left:16px', 'bottom:88px', 'z-index:999',
-            'background:#344a35', 'color:#fff', 'border:0',
-            'border-radius:999px', 'padding:12px 20px',
-            'font:600 15px inherit', 'cursor:pointer',
-            'box-shadow:0 8px 24px rgba(0,0,0,.25)'
-        ].join(';');
+        botao.className = 'botao secundario';
 
         botao.addEventListener('click', async () => {
             if (convite) {
@@ -69,6 +68,17 @@
             window.alert(instrucoes());
         });
 
+        const sair = document.getElementById('botao-sair');
+        if (sair && sair.parentElement) {
+            sair.parentElement.insertBefore(botao, sair);
+            return;
+        }
+        const cabecalhoClube = document.querySelector(
+            '.clube-cabecalho-acoes, .cabecalho-acoes, header');
+        if (cabecalhoClube) {
+            cabecalhoClube.appendChild(botao);
+            return;
+        }
         document.body.appendChild(botao);
     }
 
