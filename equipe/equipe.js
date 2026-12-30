@@ -742,7 +742,17 @@
         // Aviso de outra aba não acompanha a troca de aba.
         limparMensagem();
         fecharMenuMovel(false);
-        document.querySelectorAll('.menu-grupo-botao').forEach(botao => {
+        document.querySelectorAll('[data-secao-alvo]').forEach(botao => {
+            botao.setAttribute('aria-pressed',
+                String(botao.dataset.secaoAlvo === chave));
+        });
+        document.querySelectorAll('[data-secao]').forEach(secao => {
+            secao.hidden = secao.dataset.secao !== chave;
+        });
+        window.scrollTo({ top: 0 });
+    }
+
+    document.querySelectorAll('.menu-grupo-botao').forEach(botao => {
         botao.addEventListener('click', () => {
             const abrir = botao.getAttribute('aria-expanded') !== 'true';
             botao.setAttribute('aria-expanded', String(abrir));
@@ -753,16 +763,6 @@
             }
         });
     });
-
-    document.querySelectorAll('[data-secao-alvo]').forEach(botao => {
-            botao.setAttribute('aria-pressed',
-                String(botao.dataset.secaoAlvo === chave));
-        });
-        document.querySelectorAll('[data-secao]').forEach(secao => {
-            secao.hidden = secao.dataset.secao !== chave;
-        });
-        window.scrollTo({ top: 0 });
-    }
 
     document.querySelectorAll('[data-secao-alvo]').forEach(botao => {
         botao.addEventListener('click', () => {
