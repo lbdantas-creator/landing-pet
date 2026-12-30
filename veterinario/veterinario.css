@@ -392,3 +392,19 @@ textarea { resize: vertical; }
 .selo-alerta{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(183,125,91,.18);color:#8a5a3b}
 .form-vacina{display:grid;gap:10px;margin-top:8px}
 .form-vacina label{display:grid;gap:5px;font-size:.9rem}
+
+/* Padrão Dengo: títulos e cards compactos */
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.25rem !important; margin: 0 0 8px; }
+h3 { font-size: 1rem !important; margin: 18px 0 8px; }
+.cartao { padding: 18px 20px; }
+.painel-dia .estado, .painel-dia p { font-size: 14px; }
+button, .botao {
+    height: 44px; padding: 0 20px; border-radius: 12px;
+    font: 600 14px "DM Sans", Arial, sans-serif;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+}
+input, select, textarea {
+    min-height: 44px; box-sizing: border-box;
+    font: 400 14px "DM Sans", Arial, sans-serif;
+}
