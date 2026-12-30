@@ -277,3 +277,10 @@
     .crm-funil-etapa .crm-barra-trilho { grid-column: 1 / -1; order: 3; }
     .crm-ranking-item { grid-template-columns: 26px minmax(0, 1fr); padding: 9px; }
 }
+
+.crm-desempenho-topo,.crm-desempenho-rodape{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:14px 0}
+.crm-desempenho-topo span,.crm-desempenho-grade span{display:block;color:#5b6470;font-size:14px}
+.crm-desempenho-taxa{display:block;font-size:30px;margin-top:4px}
+.crm-desempenho-grade{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;margin:18px 0}
+.crm-desempenho-grade strong{display:block;font-size:24px;margin-top:4px}
+@media(max-width:560px){.crm-desempenho-grade{grid-template-columns:1fr}}

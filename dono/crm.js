@@ -591,6 +591,65 @@
         });
         caixa.appendChild(indicadores);
 
+        var visitasPagina = numero(acessosResumo.total != null
+            ? acessosResumo.total : funil.acessos);
+        var taxaConversao = visitasPagina
+            ? (funil.cadastros / visitasPagina * 100) : 0;
+        var cartaoDesempenho = cartao('Desempenho comercial',
+            'Conversão de leads nos últimos ' + estado.dias + ' dias.');
+        var cabecalhoDesempenho = el('div', 'crm-desempenho-topo');
+        var blocoTaxa = el('div');
+        blocoTaxa.appendChild(el('span', null, 'Taxa de conversão'));
+        blocoTaxa.appendChild(el('strong', 'crm-desempenho-taxa',
+            taxaConversao.toFixed(1).replace('.', ',') + '%'));
+        cabecalhoDesempenho.appendChild(blocoTaxa);
+        cabecalhoDesempenho.appendChild(el('span', null,
+            'Últimos ' + estado.dias + ' dias'));
+        cartaoDesempenho.appendChild(cabecalhoDesempenho);
+        var gradeDesempenho = el('div', 'crm-desempenho-grade');
+        [
+            ['Visitas à página', visitasPagina],
+            ['Cadastros enviados', funil.cadastros],
+            ['Agendamentos', funil.agendamentos],
+            ['Pedidos concluídos', funil.compras]
+        ].forEach(function (item) {
+            var bloco = el('div');
+            bloco.appendChild(el('span', null, item[0]));
+            bloco.appendChild(el('strong', null, formatarNumero(item[1])));
+            gradeDesempenho.appendChild(bloco);
+        });
+        cartaoDesempenho.appendChild(gradeDesempenho);
+        var rodapeDesempenho = el('div', 'crm-desempenho-rodape');
+        rodapeDesempenho.appendChild(el('span', null,
+            'Visitas convertidas em cadastros'));
+        rodapeDesempenho.appendChild(el('strong', null,
+            taxaConversao.toFixed(1).replace('.', ',') + '%'));
+        cartaoDesempenho.appendChild(rodapeDesempenho);
+        var trilhoDesempenho = el('div', 'crm-barra-trilho');
+        var preencheDesempenho = el('div', 'crm-barra-preenche');
+        preencheDesempenho.style.width =
+            Math.min(100, Math.max(2, taxaConversao)) + '%';
+        trilhoDesempenho.appendChild(preencheDesempenho);
+        cartaoDesempenho.appendChild(trilhoDesempenho);
+        caixa.appendChild(cartaoDesempenho);
+
+        var cartaoFinanceiro = cartao('Controle financeiro',
+            'Pedidos e serviços concluídos no período.');
+        var gradeFinanceiro = el('div', 'crm-desempenho-grade');
+        [
+            ['Pedidos concluídos', formatarNumero(funil.compras)],
+            ['Agendamentos', formatarNumero(funil.agendamentos)],
+            ['Lucro do período', resumo.receita != null
+                ? formatarMoeda(resumo.receita) : 'R$ 0,00']
+        ].forEach(function (item) {
+            var bloco = el('div');
+            bloco.appendChild(el('span', null, item[0]));
+            bloco.appendChild(el('strong', null, item[1]));
+            gradeFinanceiro.appendChild(bloco);
+        });
+        cartaoFinanceiro.appendChild(gradeFinanceiro);
+        caixa.appendChild(cartaoFinanceiro);
+
         var grade = el('div', 'crm-grade');
 
         var cartaoFunil = cartao('Funil de conversão',
