@@ -467,3 +467,13 @@ input, select, textarea {
 }
 .grade-semanal .dia-semana, .dia-grade { padding: 14px 16px; }
 #botao-abrir-vacina { display: flex; margin-left: auto; }
+
+.acoes-direita { justify-content: center; align-items: center; }
+#lista-alertas .item { padding: 14px 20px; }
+#lista-alertas .item p { margin: 4px 0; }
+.horarios-opcoes label, .grade-semanal label {
+    padding: 6px 12px !important; min-height: 36px;
+    display: inline-flex; align-items: center; gap: 6px;
+}
+.horarios-opcoes { margin-bottom: 18px; }
+.grupo-corpo .acoes-form { margin-top: 6px; }
