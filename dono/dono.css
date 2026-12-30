@@ -1720,3 +1720,21 @@ background:transparent!important}
 .menu{gap:2px}
 .menu-grupo-botao{margin:4px 0 0!important;min-height:36px!important;cursor:pointer}
 .menu button.subitem{min-height:34px}
+
+.despesa-nova{width:100%;margin:12px 0}
+.despesa-filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}
+.despesa-filtros input,.despesa-filtros select{min-height:44px}
+.despesa-cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.despesa-cartao{border:1px solid #e3ddd2;border-radius:14px;padding:16px;background:#fff}
+.despesa-cartao span{display:block;font-size:14px}
+.despesa-cartao strong{display:block;font-size:26px;margin:6px 0}
+.despesa-cartao small{color:#6b6b6b}
+.despesa-relatorios{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.despesa-relatorio{border:1px solid #e3ddd2;border-radius:14px;padding:16px;background:#fff}
+.despesa-barra-linha{display:grid;grid-template-columns:110px 1fr 110px;gap:10px;align-items:center;margin:10px 0}
+.despesa-barra{height:10px;border-radius:99px;background:#eee7da;overflow:hidden}
+.despesa-barra i{display:block;height:100%;background:#344a35;border-radius:99px}
+.despesa-barra-linha strong{text-align:right}
+.despesa-barra-linha small{display:block;color:#6b6b6b;font-weight:400}
+.despesa-topo{display:flex;justify-content:space-between;gap:16px}
+.despesa-recorrente{display:flex;align-items:center;gap:8px}
