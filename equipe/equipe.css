@@ -1623,3 +1623,11 @@ article.aberto .cartao-pessoa-seta { transform: translateY(-50%) rotate(180deg);
 .item .cartao-pessoa-cabecalho { margin-bottom: 0 !important; }
 .servico-item { padding: 10px 20px !important; }
 .servico-item .titulo-linha { min-height: 34px; align-items: center; }
+
+/* Cards fechados baixinhos e fonte menor */
+.item { padding: 12px 20px !important; }
+.item h4 { font-size: 1rem !important; margin: 0 !important; }
+.item .titulo-linha, .item .cartao-pessoa-cabecalho {
+    min-height: 32px; align-items: center; margin-bottom: 0 !important;
+}
+.funcionario-item, .veterinario-item { padding: 12px 20px !important; }
