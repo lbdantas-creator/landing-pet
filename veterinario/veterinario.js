@@ -2658,7 +2658,7 @@
                 cartao.appendChild(criar('p', 'ajuda',
                     [quando, alerta.lida ? 'Lido' : 'Novo'].filter(Boolean).join(' · ')));
                 if (!alerta.lida) {
-                    const acoes = criar('div', 'acoes');
+                    const acoes = criar('div', 'acoes acoes-direita');
                     const marcar = criar('button', 'botao secundario', 'Marcar como lido');
                     marcar.type = 'button';
                     marcar.addEventListener('click', async () => {

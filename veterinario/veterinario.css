@@ -446,3 +446,5 @@ input, select, textarea {
 .item.aberto .cartao-seta-vet { transform: translateY(-50%) rotate(180deg); }
 .item { padding: 14px 20px; }
 .item h4 { font-size: 16px; margin: 0; }
+
+.acoes-direita { display: flex; justify-content: flex-end; }
