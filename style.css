@@ -8181,3 +8181,8 @@ a:visited {
     }
     .whatsapp-flutuante { bottom: 92px !important; }
 }
+
+@media (max-width: 760px) {
+    body { padding-bottom: 96px; }
+    .barra-agendar-movel { padding: 13px 20px; }
+}

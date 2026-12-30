@@ -1303,7 +1303,9 @@ function renderizarTabelaPrecos() {
         return;
     }
     if (servicosApi === null) {
-        listaPrecos.appendChild(linhaAvisoPrecos('Carregando preços…'));
+        /* Mantém a tabela de valores da loja já exibida na
+           página enquanto a API responde, sem piscar
+           "Carregando preços…" nem esvaziar a lista. */
         return;
     }
     if (!servicosApi.length) {
@@ -1720,7 +1722,7 @@ if (formularioContato && mensagemContatoStatus) {
 }
 
 /* Elementos dos botões de agendamento */
-const botoesAgendamento = document.querySelectorAll('.botao-principal[href="#agendamento"]');
+const botoesAgendamento = document.querySelectorAll('a[href="#agendamento"]');
 const botaoConsultarHospedagem = document.querySelector('#consultar-hospedagem');
 
 const janelaAgendamento = document.querySelector('#janela-agendamento');
