@@ -4105,3 +4105,18 @@ article.aberto .cartao-seta-clube { transform: rotate(180deg); }
 
 .teleconsulta-profissionais article { cursor: pointer; }
 .teleconsulta-perfil-conteudo .primary-button { margin-top: 14px; }
+
+/* Cabeçalho do Clube: botões mesma fonte e tamanho */
+#premiumButton, #botao-instalar-app, .notification-button,
+.header-logout-button {
+    height: 44px !important;
+    font-family: "DM Sans", Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-sizing: border-box;
+}
+#premiumButton, #botao-instalar-app, .header-logout-button {
+    padding: 0 20px !important;
+    display: inline-flex; align-items: center; gap: 7px;
+}
+.notification-button { width: 44px !important; }
