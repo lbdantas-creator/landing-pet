@@ -482,3 +482,14 @@ input, select, textarea {
 .linha-vacinas .lista { flex: 1; min-width: 0; }
 .linha-vacinas .estado { margin: 0; }
 #botao-abrir-vacina { flex: none; margin-left: 0; }
+#lista-alertas .item { position: relative; padding: 14px 190px 14px 20px; }
+#lista-alertas .acoes-direita {
+    position: absolute; right: 20px; top: 50%;
+    transform: translateY(-50%); margin: 0;
+}
+@media (max-width: 700px) {
+    #lista-alertas .item { padding: 14px 20px; }
+    #lista-alertas .acoes-direita {
+        position: static; transform: none; justify-content: flex-end;
+    }
+}
