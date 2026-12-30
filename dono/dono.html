@@ -368,6 +368,44 @@
                         <p class="estado">Carregando serviços…</p>
                     </div>
 
+                    
+                    <div class="bloco-vacinas-disponiveis">
+                        <h3>Vacinas disponíveis na loja</h3>
+                        <p>As vacinas que você tem para aplicar, com o preço de cada uma. Adicione, edite ou exclua quando quiser.</p>
+                        <div class="lista" id="lista-vacinas-disponiveis" aria-live="polite">
+                            <p class="estado">Carregando vacinas…</p>
+                        </div>
+                        <form id="formulario-vacina-disponivel" class="grade-form caixa-form" hidden>
+                            <h4 class="inteiro" id="titulo-formulario-vacina">Nova vacina</h4>
+                            <input type="hidden" id="vacina-disponivel-id">
+                            <label>Nome da vacina
+                                <input id="vacina-disponivel-nome" maxlength="120" placeholder="Ex.: V10 (polivalente)" required>
+                            </label>
+                            <label>Tipo de pet
+                                <select id="vacina-disponivel-especie">
+                                    <option value="caes">Cães</option>
+                                    <option value="gatos">Gatos</option>
+                                    <option value="caes_e_gatos">Cães e gatos</option>
+                                </select>
+                            </label>
+                            <label>Protege contra
+                                <input id="vacina-disponivel-protege" maxlength="300" placeholder="Ex.: cinomose, parvovirose…">
+                            </label>
+                            <label>Preço (R$)
+                                <input id="vacina-disponivel-preco" inputmode="decimal" placeholder="Ex.: 120,00" required>
+                            </label>
+                            <label>Reforço
+                                <input id="vacina-disponivel-reforco" maxlength="120" placeholder="Ex.: anual">
+                            </label>
+                            <label class="inteiro"><input type="checkbox" id="vacina-disponivel-ativo" checked> Disponível na loja</label>
+                            <div class="acoes inteiro">
+                                <button type="submit" class="botao">Salvar vacina</button>
+                                <button type="button" class="botao secundario" id="cancelar-vacina-disponivel">Cancelar</button>
+                            </div>
+                        </form>
+                        <button type="button" class="botao" id="botao-nova-vacina-disponivel">+ Nova vacina</button>
+                    </div>
+
                     <form id="formulario-servico" class="grade-form caixa-form" aria-describedby="nota-servicos" hidden>
                         <h4 class="inteiro" id="titulo-formulario-servico">Novo serviço</h4>
                         <input type="hidden" id="servico-id">
@@ -881,7 +919,7 @@
 
     <script src="../loja/cep.js"></script>
     <script src="../loja/identidade.js"></script>
-    <script src="../equipe/equipe.js?v=20261229-5"></script>
+    <script src="../equipe/equipe.js?v=20261229-6"></script>
     <script src="crm.js"></script>
     <script src="/pwa.js?v=20261229-6" defer></script>
 </body>

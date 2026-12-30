@@ -5762,6 +5762,114 @@
         }
     }
 
+
+    // ---------- Vacinas disponíveis na loja ----------
+    async function carregarVacinasDisponiveis() {
+        const lista = document.getElementById('lista-vacinas-disponiveis');
+        if (!lista) return;
+        try {
+            const resultado = await chamarApi(
+                '/api/admin/vacinas-disponiveis', { method: 'GET' });
+            const vacinas = resultado.vacinas || [];
+            if (!vacinas.length) {
+                estadoVazio(lista, 'Nenhuma vacina cadastrada ainda.');
+                return;
+            }
+            const rotulos = { caes: 'Cães', gatos: 'Gatos', caes_e_gatos: 'Cães e gatos' };
+            lista.replaceChildren(...vacinas.map(vacina => {
+                const cartao = criarElemento('article', 'item servico-item');
+                const cabecalho = criarElemento('div', 'titulo-linha');
+                cabecalho.appendChild(criarElemento('h4', null, vacina.nome));
+                cabecalho.appendChild(criarElemento('span',
+                    'status ' + (vacina.ativo ? 'status-confirmado' : 'status-cancelado'),
+                    vacina.ativo ? 'Disponível' : 'Indisponível'));
+                cartao.appendChild(cabecalho);
+                cartao.appendChild(criarElemento('p', null,
+                    [rotulos[vacina.especie] || vacina.especie,
+                     vacina.protege_contra,
+                     vacina.reforco ? 'Reforço ' + vacina.reforco : null]
+                        .filter(Boolean).join(' · ')));
+                cartao.appendChild(criarElemento('p', null,
+                    'Preço: ' + formatarPreco(vacina.preco_centavos)));
+                if (areaEsperada === 'dono') {
+                    const acoes = criarElemento('div', 'acoes');
+                    const editar = criarElemento('button', 'botao secundario', 'Editar');
+                    editar.type = 'button';
+                    editar.addEventListener('click', () => {
+                        document.getElementById('vacina-disponivel-id').value = vacina.id;
+                        document.getElementById('vacina-disponivel-nome').value = vacina.nome || '';
+                        document.getElementById('vacina-disponivel-especie').value = vacina.especie;
+                        document.getElementById('vacina-disponivel-protege').value = vacina.protege_contra || '';
+                        document.getElementById('vacina-disponivel-preco').value =
+                            (vacina.preco_centavos / 100).toFixed(2).replace('.', ',');
+                        document.getElementById('vacina-disponivel-reforco').value = vacina.reforco || '';
+                        document.getElementById('vacina-disponivel-ativo').checked = Boolean(vacina.ativo);
+                        document.getElementById('titulo-formulario-vacina').textContent = 'Editar vacina';
+                        const form = document.getElementById('formulario-vacina-disponivel');
+                        form.hidden = false;
+                        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                    const excluir = criarElemento('button', 'botao perigo', 'Excluir');
+                    excluir.type = 'button';
+                    excluir.addEventListener('click', async () => {
+                        if (!confirm('Excluir a vacina ' + vacina.nome + '?')) return;
+                        await chamarApi('/api/admin/vacinas-disponiveis/' + vacina.id,
+                            { method: 'DELETE' });
+                        mostrarMensagem('Vacina excluída.', 'sucesso');
+                        carregarVacinasDisponiveis();
+                    });
+                    acoes.append(editar, excluir);
+                    cartao.appendChild(acoes);
+                }
+                return tornarExpansivel(cartao, cabecalho);
+            }));
+        } catch (erro) {
+            estadoVazio(lista, 'Não foi possível carregar as vacinas: ' + erro.message);
+        }
+    }
+
+    const botaoNovaVacina = document.getElementById('botao-nova-vacina-disponivel');
+    if (botaoNovaVacina) {
+        if (areaEsperada !== 'dono') botaoNovaVacina.hidden = true;
+        botaoNovaVacina.addEventListener('click', () => {
+            const form = document.getElementById('formulario-vacina-disponivel');
+            form.reset();
+            document.getElementById('vacina-disponivel-id').value = '';
+            document.getElementById('vacina-disponivel-ativo').checked = true;
+            document.getElementById('titulo-formulario-vacina').textContent = 'Nova vacina';
+            form.hidden = false;
+            form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        document.getElementById('cancelar-vacina-disponivel')
+            .addEventListener('click', () => {
+                document.getElementById('formulario-vacina-disponivel').hidden = true;
+            });
+        document.getElementById('formulario-vacina-disponivel')
+            .addEventListener('submit', async evento => {
+                evento.preventDefault();
+                const id = document.getElementById('vacina-disponivel-id').value;
+                const precoTexto = document.getElementById('vacina-disponivel-preco')
+                    .value.replace(/[^0-9,.-]/g, '').replace('.', '').replace(',', '.');
+                const corpo = {
+                    nome: document.getElementById('vacina-disponivel-nome').value.trim(),
+                    especie: document.getElementById('vacina-disponivel-especie').value,
+                    protege_contra: document.getElementById('vacina-disponivel-protege').value.trim(),
+                    preco_centavos: Math.round(Number(precoTexto) * 100),
+                    reforco: document.getElementById('vacina-disponivel-reforco').value.trim(),
+                    ativo: document.getElementById('vacina-disponivel-ativo').checked
+                };
+                try {
+                    await chamarApi('/api/admin/vacinas-disponiveis' + (id ? '/' + id : ''),
+                        { method: id ? 'PATCH' : 'POST', body: JSON.stringify(corpo) });
+                    mostrarMensagem('Vacina salva.', 'sucesso');
+                    document.getElementById('formulario-vacina-disponivel').hidden = true;
+                    carregarVacinasDisponiveis();
+                } catch (erro) {
+                    mostrarMensagem(erro.message, 'erro');
+                }
+            });
+    }
+
     // ---------- Início ----------
 
     (async function iniciar() {
@@ -5774,6 +5882,7 @@
         carregarConfigEntregas();
         carregarConfigCorreios();
         carregarServicosAdmin();
+        carregarVacinasDisponiveis();
         carregarVeterinariosAdmin();
         carregarAgendamentosHoje();
         carregarAlertasAdmin();
