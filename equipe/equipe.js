@@ -742,7 +742,19 @@
         // Aviso de outra aba não acompanha a troca de aba.
         limparMensagem();
         fecharMenuMovel(false);
-        document.querySelectorAll('[data-secao-alvo]').forEach(botao => {
+        document.querySelectorAll('.menu-grupo-botao').forEach(botao => {
+        botao.addEventListener('click', () => {
+            const abrir = botao.getAttribute('aria-expanded') !== 'true';
+            botao.setAttribute('aria-expanded', String(abrir));
+            let proximo = botao.nextElementSibling;
+            while (proximo && proximo.classList.contains('subitem')) {
+                proximo.classList.toggle('aberto', abrir);
+                proximo = proximo.nextElementSibling;
+            }
+        });
+    });
+
+    document.querySelectorAll('[data-secao-alvo]').forEach(botao => {
             botao.setAttribute('aria-pressed',
                 String(botao.dataset.secaoAlvo === chave));
         });

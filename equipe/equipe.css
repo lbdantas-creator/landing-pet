@@ -1707,3 +1707,12 @@ section.cartao:has(> #pedidos-separar) { min-height: 0 !important; }
 font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .menu button{min-height:38px;padding:7px 11px;font-size:.92rem}
 .menu button.subitem{margin-left:14px;font-weight:600}
+
+.menu button.subitem{display:none}
+.menu button.subitem.aberto{display:flex}
+.menu-grupo-botao{display:flex!important;justify-content:space-between;align-items:center;
+width:100%;margin:12px 0 2px!important;padding:7px 11px!important;color:var(--color-beige)!important;
+font-size:.72rem!important;font-weight:700!important;letter-spacing:.14em;text-transform:uppercase;
+background:transparent!important}
+.menu-seta{font-size:18px;line-height:1;transition:transform .2s}
+.menu-grupo-botao[aria-expanded="true"] .menu-seta{transform:rotate(90deg)}
