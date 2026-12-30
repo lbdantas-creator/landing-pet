@@ -1339,6 +1339,31 @@
         abrir.addEventListener('click', () => abrirFicha(paciente.id));
         acoes.appendChild(abrir);
         cartao.appendChild(acoes);
+        const corpoPaciente = criar('div', 'cartao-corpo-vet');
+        [...cartao.children].slice(1).forEach(filho =>
+            corpoPaciente.appendChild(filho));
+        corpoPaciente.hidden = true;
+        cartao.appendChild(corpoPaciente);
+        const seta = criar('span', 'cartao-seta-vet', '▾');
+        seta.setAttribute('aria-hidden', 'true');
+        titulo.appendChild(seta);
+        titulo.classList.add('cartao-clicavel-vet');
+        titulo.setAttribute('role', 'button');
+        titulo.setAttribute('tabindex', '0');
+        titulo.setAttribute('aria-expanded', 'false');
+        titulo.title = 'Clique para ver todas as informações';
+        const alternar = () => {
+            corpoPaciente.hidden = !corpoPaciente.hidden;
+            titulo.setAttribute('aria-expanded',
+                String(!corpoPaciente.hidden));
+            cartao.classList.toggle('aberto', !corpoPaciente.hidden);
+        };
+        titulo.addEventListener('click', alternar);
+        titulo.addEventListener('keydown', evento => {
+            if (evento.key === 'Enter' || evento.key === ' ') {
+                evento.preventDefault(); alternar();
+            }
+        });
         return cartao;
     }
     function renderizarPacientes() {
