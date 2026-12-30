@@ -1716,3 +1716,7 @@ font-size:.72rem!important;font-weight:700!important;letter-spacing:.14em;text-t
 background:transparent!important}
 .menu-seta{font-size:18px;line-height:1;transition:transform .2s}
 .menu-grupo-botao[aria-expanded="true"] .menu-seta{transform:rotate(90deg)}
+
+.menu{gap:2px}
+.menu-grupo-botao{margin:4px 0 0!important;min-height:36px!important;cursor:pointer}
+.menu button.subitem{min-height:34px}
