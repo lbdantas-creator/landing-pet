@@ -408,3 +408,7 @@ input, select, textarea {
     min-height: 44px; box-sizing: border-box;
     font: 400 14px "DM Sans", Arial, sans-serif;
 }
+.painel-dia .estado { padding: 0 !important; text-align: left; margin: 0 0 4px; }
+.painel-dia h2 { font-size: 16px !important; }
+.painel-dia h3 { font-size: 16px !important; margin-top: 16px; }
+.painel-dia .lista { min-height: 0 !important; }
