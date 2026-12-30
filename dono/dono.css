@@ -1,0 +1,1740 @@
+/* ==========================================================
+   DENGO DE PATA — CENTRAL DO LOJISTA (DONO E FUNCIONÁRIO)
+
+   Estrutura e seções conforme o protótipo aprovado pela
+   Ellen (painel em tela cheia, sidebar numerada, cards de
+   indicadores), mas com a identidade visual do index:
+   Barlow Condensed nos títulos/logo, DM Sans no texto e a
+   paleta creme/bege/verde/marrom do site.
+   ========================================================== */
+
+:root {
+    --color-cream: #f8f5ed;
+    --color-beige: #eeeade;
+    --color-green: #465f4e;
+    --color-dark-green: #354d3e;
+    --color-brown: #493e35;
+    --color-white: #ffffff;
+    --color-border: #d8d2c5;
+    --color-accent: #b77d5b;
+    --color-danger: #9c3d2e;
+    --radius: 13px;
+}
+
+* { box-sizing: border-box; }
+
+/* Sem rolagem horizontal da página em nenhuma largura;
+   "clip" não cria contêiner de rolagem, então o sticky
+   da sidebar continua funcionando. */
+html, body { overflow-x: clip; }
+
+img, svg { max-width: 100%; }
+
+body {
+    margin: 0;
+    background: var(--color-cream);
+    color: var(--color-dark-green);
+    font-family: "DM Sans", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    color: var(--color-dark-green);
+    letter-spacing: .02em;
+    margin: 0 0 .5rem;
+    overflow-wrap: anywhere;
+}
+
+a { color: var(--color-green); font-weight: 700; }
+
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- Shell em tela cheia ---------- */
+.central {
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+    min-height: 100dvh;
+    align-items: start;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 28px 18px;
+    background: var(--color-dark-green);
+    color: var(--color-cream);
+}
+
+/* Topo da sidebar: marca + hambúrguer (este só no móvel). */
+.sidebar-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+.botao-menu { display: none; }
+
+.sidebar-painel { min-width: 0; }
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin-bottom: 23px;
+}
+
+.marca > div { min-width: 0; }
+
+.marca img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    padding: 3px;
+    border-radius: 9px;
+    background: var(--color-cream);
+}
+
+.marca strong {
+    display: block;
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.marca small {
+    display: block;
+    margin-top: 4px;
+    color: var(--color-beige);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+}
+
+.sidebar-rotulo {
+    margin: 0 0 8px;
+    color: var(--color-beige);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+}
+
+.menu { display: grid; gap: 6px; }
+
+.menu button {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 46px;
+    padding: 9px 11px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-cream);
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.menu button .numero {
+    display: inline-block;
+    width: 31px;
+    flex: none;
+    color: var(--color-accent);
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 1.05rem;
+}
+
+.menu button:hover,
+.menu button[aria-pressed="true"] {
+    background: var(--color-green);
+    color: var(--color-white);
+}
+
+.sidebar-rodape {
+    margin: auto 7px 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-green);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-rodape strong,
+.sidebar-rodape small { display: block; font-size: .85rem; margin: 2px 0; }
+.sidebar-rodape small { color: var(--color-beige); }
+
+/* ---------- Conteúdo ---------- */
+.conteudo {
+    min-width: 0;
+    padding: 20px clamp(20px, 3vw, 45px) 38px;
+}
+
+.topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-height: 45px;
+    margin-bottom: 12px;
+}
+
+.kicker {
+    color: var(--color-accent);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.acoes-topo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.saudacao {
+    font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.subtitulo { margin: 6px 0 22px; font-size: 1rem; color: var(--color-brown); }
+
+.mensagem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 12px;
+    padding: .8rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-beige);
+    color: var(--color-brown);
+}
+.mensagem.erro { background: #f9e3de; border-color: #e0b3aa; }
+.mensagem.sucesso { background: #e2eee2; border-color: #b9d2b9; }
+.mensagem-texto { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mensagem-fechar {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-white);
+    color: var(--color-green);
+    cursor: pointer;
+}
+.mensagem-fechar .icone-svg { width: 18px; height: 18px; }
+
+/* ---------- Cards de indicadores ---------- */
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.indicadores article {
+    min-height: 105px;
+    padding: clamp(11px, 2vw, 20px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-white);
+}
+
+.indicadores article:nth-child(3n+2) { background: var(--color-beige); }
+.indicadores article:nth-child(3n) { background: var(--color-cream); }
+
+.indicadores span {
+    display: block;
+    font-size: .92rem;
+    font-weight: 700;
+    color: var(--color-dark-green);
+}
+
+.indicadores strong {
+    display: block;
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--color-green);
+}
+
+.indicadores small { font-size: .78rem; color: var(--color-brown); }
+
+/* ---------- Cards de seção ---------- */
+.par {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.cartao {
+    padding: clamp(14px, 2vw, 22px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    margin-bottom: 12px;
+}
+
+.par .cartao { margin-bottom: 0; }
+
+.cartao h3 {
+    font-size: 1.65rem;
+    font-weight: 700;
+}
+
+.cartao h4 { font-size: 1.3rem; }
+.cartao p { margin: .35rem 0 .8rem; color: var(--color-brown); }
+
+/* ---------- Visão geral: cartões e botões alinhados ----------
+   Proprietário e funcionário têm a mesma estrutura aqui.
+   Os cartões lado a lado ocupam colunas iguais e a mesma
+   altura, e o botão de ação fica preso à base do cartão,
+   com o mesmo tamanho nos dois, mesmo quando o conteúdo
+   de um é mais alto que o do outro. Sem isto, o botão
+   seguia o fim do conteúdo e os dois ficavam desalinhados,
+   cada um com a largura do seu texto. */
+[data-secao="visao"] .indicadores { align-items: stretch; }
+[data-secao="visao"] .indicadores article {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+/* Descrição alinhada à base quando um card da linha cresce. */
+[data-secao="visao"] .indicadores small {
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+[data-secao="visao"] .par {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+}
+[data-secao="visao"] .par .cartao {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+/* Respiro mínimo entre a lista e o botão preso à base. */
+[data-secao="visao"] #pedidos-aguardando,
+[data-secao="visao"] #estoque-atencao { margin-bottom: 14px; }
+
+/* Mesmo padrão de botão em toda a Visão geral. */
+[data-secao="visao"] .par .cartao > .botao,
+[data-secao="visao"] #botao-filtrar-agenda {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    line-height: 1.2;
+    text-align: center;
+}
+[data-secao="visao"] .par .cartao > .botao {
+    width: 100%;
+    margin-top: auto;
+}
+/* Filtrar segue o padrão sem esticar pela largura toda
+   do cartão de agendamentos. */
+[data-secao="visao"] #botao-filtrar-agenda { width: min(100%, 340px); }
+
+/* Filtros da agenda com a mesma altura lado a lado. */
+[data-secao="visao"] .filtros input,
+[data-secao="visao"] .filtros select { height: 48px; }
+
+.titulo-linha {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+.nota {
+    margin-top: 14px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    background: var(--color-beige);
+    color: var(--color-brown);
+    font-size: .85rem;
+}
+
+.selo-em-breve {
+    display: inline-block;
+    padding: .15rem .7rem;
+    border-radius: 999px;
+    background: var(--color-beige);
+    border: 1px solid var(--color-border);
+    color: var(--color-brown);
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+/* ---------- Listas e itens ---------- */
+.lista { display: grid; gap: 10px; }
+
+.item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+    background: var(--color-cream);
+}
+
+.item h4 { font-size: 1.4rem; margin-bottom: .25rem; }
+.item p { margin: .2rem 0; }
+.item .acoes { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+
+.registro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--color-border);
+    padding: 11px 0;
+}
+.registro p { margin: 3px 0; }
+.registro .acoes { display: flex; flex-wrap: wrap; gap: 5px; margin-left: auto; }
+
+.status {
+    display: inline-block;
+    padding: .1rem .65rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 700;
+    background: var(--color-beige);
+    border: 1px solid var(--color-border);
+    color: var(--color-brown);
+}
+.status-confirmado { background: #dce8dc; }
+.status-concluido { background: var(--color-green); color: var(--color-white); }
+.status-cancelado { background: #f3d9d3; color: var(--color-danger); }
+.status-aguardando_confirmacao { background: #f6e7cf; }
+
+.chip {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: var(--color-beige);
+    color: var(--color-dark-green);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.produto-cabecalho { display: flex; gap: 1rem; align-items: flex-start; }
+.produto-cabecalho img,
+.foto-preview {
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    background: var(--color-beige);
+}
+.sem-foto {
+    width: 84px;
+    height: 84px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px dashed var(--color-border);
+    background: var(--color-beige);
+    color: var(--color-brown);
+    font-size: .8rem;
+    padding: .4rem;
+}
+
+.estado { padding: 1.4rem; text-align: center; color: var(--color-brown); }
+
+/* Textos longos vindos da API (nome, e-mail, URL, endereço)
+   quebram dentro do card em vez de empurrar a página. */
+.cartao, .item, .registro, .mensagem, .dica, .nota,
+.indicadores article, .titulo-com-avatar {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.par > *, .lista > *, .titulo-linha > *, .topo > *,
+.produto-cabecalho > div, .registro > div,
+.grade-form > *, .filtros > *, .precos-grade > * {
+    min-width: 0;
+}
+
+/* Se alguma lista virar tabela, a rolagem é só dela. */
+.cartao table, .item table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Detalhes/modais (se existirem) cabem na tela. */
+dialog, .modal {
+    width: min(92vw, 560px);
+    max-width: 92vw;
+    max-height: 90dvh;
+    overflow: auto;
+}
+
+/* ---------- Formulários, filtros e botões ---------- */
+.grade-form,
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.grade-form label,
+.filtros label {
+    display: grid;
+    gap: 5px;
+    align-content: start;
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--color-dark-green);
+    min-width: 0;
+}
+
+input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: .55rem .75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-white);
+    color: var(--color-brown);
+    font: inherit;
+}
+
+textarea { min-height: auto; }
+input:disabled, select:disabled, textarea:disabled {
+    background: var(--color-beige);
+    color: var(--color-brown);
+    opacity: .75;
+    cursor: not-allowed;
+}
+
+.caixa-form {
+    background: var(--color-cream);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.inteiro { grid-column: 1 / -1; }
+
+.acoes-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.campo-check {
+    display: flex !important;
+    align-items: center;
+    gap: .6rem;
+}
+.campo-check input { width: auto; min-height: auto; }
+
+.ajuda { font-size: .88rem; color: var(--color-brown); }
+
+/* Latitude/longitude do frete por km: discretas, atrás de
+   "Opções avançadas", com alvo de toque confortável. */
+.avancado-entregas summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--color-dark-green);
+}
+.avancado-entregas .grade-form { margin-bottom: 0; }
+
+.botao {
+    min-height: 43px;
+    padding: 9px 16px;
+    border: 1px solid var(--color-dark-green);
+    border-radius: 8px;
+    background: var(--color-dark-green);
+    color: var(--color-white);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.botao:hover { background: var(--color-green); }
+.botao.secundario {
+    background: var(--color-white);
+    border-color: var(--color-border);
+    color: var(--color-green);
+}
+.botao.secundario:hover { background: var(--color-beige); }
+.botao.perigo {
+    background: var(--color-white);
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+}
+.botao:disabled { opacity: .55; cursor: not-allowed; }
+
+.acoes-topo .botao,
+.acoes-topo a.botao {
+    min-height: 38px;
+    padding: 7px 12px;
+    font-size: .88rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+fieldset {
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    padding: 12px;
+    margin: 0;
+    min-width: 0;
+}
+legend { padding: 0 5px; font-weight: 700; font-size: .9rem; }
+.precos-grade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.precos-grade strong { grid-column: 1 / -1; }
+.precos-grade label {
+    display: grid;
+    gap: 5px;
+    align-content: start;
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--color-dark-green);
+}
+
+/* O bloco responsivo fica no fim do arquivo, para
+   prevalecer sobre as regras de pedidos/serviços/selo. */
+
+/* ---------- Pedidos e entregas ---------- */
+.itens-pedido-admin {
+    margin: .6rem 0;
+    padding-left: 1.15rem;
+    color: var(--color-brown);
+    line-height: 1.65;
+}
+
+/* ---------- Serviços e preços por porte ---------- */
+.servico-precos {
+    margin: .5rem 0 .2rem;
+    padding-left: 1.15rem;
+    color: var(--color-brown);
+    line-height: 1.65;
+    font-weight: 700;
+}
+
+.servico-opcoes {
+    display: grid;
+    align-content: center;
+    gap: 8px;
+}
+.servico-retorno { color: var(--color-danger); font-weight: 700; }
+.servico-retorno:empty { display: none; }
+
+/* Foto do serviço no formulário do proprietário: prévia ao
+   lado das ações, empilhando no celular sem estourar. */
+.foto-servico-bloco { display: grid; gap: 10px; }
+.foto-servico-bloco .ajuda { margin: 0; }
+.foto-servico-linha {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.foto-servico-previa {
+    flex: 0 1 180px;
+    width: 180px;
+    max-width: 100%;
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: #dce3d6;
+    color: var(--color-green);
+}
+.foto-servico-previa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.foto-servico-previa .icone-svg { width: 52px; height: 52px; }
+.foto-servico-acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 1 1 220px;
+    min-width: 0;
+}
+.foto-servico-acoes .ajuda { flex-basis: 100%; }
+
+/* Veterinários da consulta, dentro de Equipe e acessos
+   (só proprietária; funcionário não tem esta área). */
+.bloco-veterinarios {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border);
+}
+
+.veterinario-valor {
+    color: var(--color-dark-green);
+    font-weight: 700;
+}
+
+.grade-horarios-veterinario {
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 12px;
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+
+.grade-horarios-veterinario legend {
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--color-dark-green);
+    padding: 0 4px;
+}
+
+.modalidade-veterinario {
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 12px;
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+}
+.modalidade-veterinario legend {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--color-dark-green);
+    padding: 0 4px;
+}
+.opcoes-modalidade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.opcao-modalidade {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-white, #fff);
+    cursor: pointer;
+}
+.opcao-modalidade input { width: auto; min-height: auto; flex: none; }
+.opcao-modalidade span { display: grid; gap: 2px; }
+.opcao-modalidade strong { color: var(--color-dark-green); }
+.opcao-modalidade small { color: var(--color-muted, #6b6257); }
+.opcao-modalidade:has(input:checked) {
+    border-color: var(--color-dark-green);
+    box-shadow: inset 0 0 0 1px var(--color-dark-green);
+}
+@media (max-width: 640px) {
+    .opcoes-modalidade { grid-template-columns: minmax(0, 1fr); }
+}
+
+.dia-horarios-veterinario {
+    display: grid;
+    grid-template-columns: 84px auto 1fr;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.dia-horarios-veterinario strong {
+    color: var(--color-dark-green);
+    font-size: .92rem;
+}
+
+.atalhos-horarios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.atalho-horario {
+    min-height: 36px;
+    padding: 5px 10px;
+    font-size: .82rem;
+}
+
+.horas-veterinario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.hora-veterinario {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    min-height: 38px;
+    padding: 6px 9px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-white);
+    cursor: pointer;
+    font-size: .85rem;
+}
+
+.hora-veterinario input {
+    width: auto;
+    min-height: auto;
+    accent-color: var(--color-dark-green);
+}
+
+.hora-veterinario:has(input:checked) {
+    border-color: var(--color-dark-green);
+    background: var(--color-beige);
+    font-weight: 700;
+}
+
+@media (max-width: 720px) {
+    .dia-horarios-veterinario {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Selo de perfil: Proprietário x Funcionário ---------- */
+.selo-perfil {
+    display: inline-block;
+    margin: 4px 0 2px;
+    padding: .18rem .75rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+/* Proprietário: acento cheio. Funcionário: bege com borda. */
+body[data-area="dono"] .selo-perfil {
+    background: var(--color-accent);
+    color: var(--color-white);
+    border: 1px solid var(--color-accent);
+}
+body[data-area="funcionario"] .selo-perfil {
+    background: var(--color-beige);
+    color: var(--color-dark-green);
+    border: 1px solid var(--color-border);
+}
+
+.selo-perfil-topo { margin: 0; }
+.sidebar-rodape .selo-perfil { display: inline-block; }
+
+/* Avatar do pet na agenda */
+.titulo-com-avatar { display: flex; align-items: center; gap: 12px; }
+.avatar-pet {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--color-beige);
+    border: 2px solid var(--color-border);
+    display: inline-block;
+}
+.avatar-pet img, .avatar-pet svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ==========================================================
+   RESPONSIVO — 360px, 390px, 768px e desktop
+
+   Desktop (>900px): sidebar fixa como sempre.
+   Celular/tablet (<=900px): a sidebar vira barra no topo
+   (marca + hambúrguer + nome/selo sempre visíveis) e as
+   seções abrem num painel recolhível; o conteúdo fica em
+   uma coluna, sem rolagem horizontal da página.
+   ========================================================== */
+
+@media (max-width: 1050px) {
+    .central { grid-template-columns: 215px minmax(0, 1fr); }
+    .par { grid-template-columns: 1fr; }
+    .par .cartao { margin-bottom: 0; }
+    /* Visão geral empilha mantendo os botões no mesmo
+       tamanho um do outro, sem esticar pela largura toda
+       do cartão empilhado. */
+    [data-secao="visao"] .par { grid-template-columns: minmax(0, 1fr); }
+    [data-secao="visao"] .par .cartao > .botao { width: min(100%, 340px); }
+}
+
+/* ---------- Tablet e celular: menu móvel recolhível ---------- */
+@media (max-width: 900px) {
+    /* Bloco (não grade) para a barra do topo poder ficar
+       fixa (sticky) enquanto o conteúdo rola. */
+    .central { display: block; }
+
+    .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        height: auto;
+        max-height: 100dvh;
+        padding: 12px 14px;
+        box-shadow: 0 2px 10px rgba(53, 77, 62, .25);
+    }
+
+    .marca { margin-bottom: 0; }
+    .marca img { width: 40px; height: 40px; flex: none; }
+    .marca strong { font-size: 1.45rem; }
+
+    .botao-menu {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex: none;
+        min-width: 48px;
+        min-height: 48px;
+        padding: 9px 13px;
+        border: 1px solid var(--color-green);
+        border-radius: 9px;
+        background: transparent;
+        color: var(--color-cream);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .botao-menu:hover { background: var(--color-green); }
+
+    .botao-menu-icone {
+        display: grid;
+        gap: 4px;
+        width: 20px;
+    }
+    .botao-menu-icone span {
+        display: block;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--color-cream);
+        transition: transform .18s ease, opacity .18s ease;
+    }
+    /* Aberto: o hambúrguer vira um X. */
+    .sidebar.menu-aberto .botao-menu-icone span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    .sidebar.menu-aberto .botao-menu-icone span:nth-child(2) { opacity: 0; }
+    .sidebar.menu-aberto .botao-menu-icone span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Nome + selo de perfil: sempre visíveis, mesmo com o
+       menu fechado (ficam fora do painel recolhível). */
+    .sidebar-rodape {
+        order: 2;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 10px;
+        margin: 10px 2px 0;
+        padding-top: 10px;
+    }
+    .sidebar-rodape strong {
+        flex: 1 1 auto;
+        margin: 0;
+        font-size: .95rem;
+    }
+    .sidebar-rodape .selo-perfil { flex: none; margin: 0; }
+    .sidebar-rodape small {
+        flex: 1 1 100%;
+        margin: 0;
+    }
+    .sidebar-rodape small:empty { display: none; }
+
+    /* Painel de seções: fechado por padrão, abre no hambúrguer. */
+    .sidebar-painel {
+        order: 3;
+        display: none;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--color-green);
+    }
+    .sidebar.menu-aberto .sidebar-painel {
+        display: block;
+        animation: painel-menu .18s ease;
+    }
+    .menu button {
+        min-height: 50px;
+        padding: 11px 12px;
+        font-size: 1rem;
+    }
+
+    .conteudo { padding: 18px 16px 34px; }
+    .indicadores { gap: 10px; }
+}
+
+@keyframes painel-menu {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar.menu-aberto .sidebar-painel { animation: none; }
+    .botao-menu-icone span { transition: none; }
+}
+
+/* ---------- Celular: uma coluna e toque confortável ---------- */
+@media (max-width: 700px) {
+    .indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* Formulários e filtros em uma coluna: produto, serviço
+       (preços por porte), entrega, funcionário, configurações. */
+    .grade-form, .filtros { grid-template-columns: minmax(0, 1fr); }
+    .precos-grade { grid-template-columns: minmax(0, 1fr); }
+    .caixa-form { padding: 14px; }
+
+    /* 16px evita o zoom automático do iOS ao focar o campo. */
+    input, select, textarea {
+        min-height: 48px;
+        font-size: 16px;
+    }
+    textarea { min-height: auto; }
+
+    .botao, .acoes-topo .botao, .acoes-topo a.botao {
+        min-height: 48px;
+        padding: 11px 16px;
+    }
+
+    .campo-check {
+        min-height: 48px;
+        padding: 6px 0;
+    }
+    .campo-check input {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        accent-color: var(--color-green);
+    }
+
+    /* Título + botão de ação (Novo produto/serviço/área) empilham. */
+    .titulo-linha { flex-direction: column; }
+    .titulo-linha > .botao { width: 100%; }
+
+    /* Ações dos cards dividem a largura, sem estourar. */
+    .item .acoes .botao, .registro .acoes .botao {
+        flex: 1 1 140px;
+    }
+    .acoes-form .botao { flex: 1 1 150px; }
+}
+
+/* ---------- Celular estreito (360px/390px) ---------- */
+@media (max-width: 520px) {
+    .sidebar { padding: 10px 12px; }
+    .marca strong { font-size: 1.3rem; }
+    .marca small { font-size: .65rem; }
+    .botao-menu { padding: 9px 11px; }
+
+    .conteudo { padding: 14px 12px 28px; }
+
+    .topo { gap: 8px; margin-bottom: 8px; }
+    .kicker { flex: 1 1 auto; }
+    .acoes-topo {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        gap: 8px;
+    }
+    .acoes-topo .botao, .acoes-topo a.botao {
+        justify-content: center;
+        padding: 10px 6px;
+        font-size: .85rem;
+        text-align: center;
+    }
+
+    .saudacao { font-size: 2.05rem; }
+    .subtitulo { font-size: .95rem; margin-bottom: 16px; }
+
+    /* Cards da visão geral empilham em uma coluna. */
+    .indicadores { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .indicadores article { min-height: auto; padding: 13px 15px; }
+    .indicadores strong { font-size: 2.1rem; }
+
+    /* No celular os botões da Visão geral ocupam a largura
+       toda do cartão, iguais um ao outro. */
+    [data-secao="visao"] .par .cartao > .botao { width: 100%; }
+
+    .cartao { padding: 14px; }
+    .item { padding: .9rem; }
+    .dica { padding: 14px; }
+    .estado { padding: 1rem .5rem; }
+
+    /* Produto: foto menor ao lado do texto, que quebra. */
+    .produto-cabecalho { gap: .8rem; }
+    .produto-cabecalho img, .foto-preview, .sem-foto {
+        width: 72px;
+        height: 72px;
+        flex: none;
+    }
+
+    /* Registros (pedidos/estoque em espera) empilham. */
+    .registro { flex-direction: column; }
+    .registro .acoes { margin-left: 0; width: 100%; }
+
+    .avatar-pet { width: 44px; height: 44px; }
+}
+
+/* Ícones de interface em SVG próprio: não viram emoji no celular. */
+.icone-svg {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex: none;
+    vertical-align: -0.12em;
+}
+.seta-servico .icone-svg,
+.botao-redondo .icone-svg {
+    width: 1.05em;
+    height: 1.05em;
+}
+.benefit-icon .icone-svg,
+.premium-modal-icon .icone-svg {
+    width: 1.15em;
+    height: 1.15em;
+}
+.estrelas .icone-svg {
+    width: 1em;
+    height: 1em;
+    margin-right: 0.12em;
+}
+
+/* Paginação das listas e trilha de auditoria
+   (pacote de segurança). */
+.paginacao {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.paginacao:empty { display: none; }
+
+.paginacao .pagina-info {
+    color: var(--color-brown);
+    font-size: .92rem;
+}
+
+.paginacao button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.registro-auditoria p {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+    .paginacao { justify-content: space-between; }
+    .paginacao .pagina-info {
+        order: -1;
+        flex-basis: 100%;
+        text-align: center;
+    }
+    .paginacao button { flex: 1; }
+}
+
+/* Alertas, presença, link da consulta e acesso do veterinário */
+.presenca-confirmada { color: var(--color-green); font-weight: 700; }
+.item.nao-lida { border-color: var(--color-accent); }
+.form-link-consulta { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; margin-top: 10px; align-items: end; }
+.acesso-veterinario { margin-top: 10px; }
+@media (max-width: 900px) { .form-link-consulta { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Serviços inativos, identidade, equipe completa,
+   clientes do Clube e diálogo de confirmação ---------- */
+
+/* Serviço inativo: selo já existe (.status-cancelado); o
+   cartão inteiro fica esmaecido, sem esconder os botões. */
+.item.servico-inativo { opacity: .78; background: var(--color-beige); }
+.item .acoes .botao { min-height: 44px; }
+.botao.perigo-solido {
+    background: var(--color-danger);
+    border-color: var(--color-danger);
+    color: var(--color-white);
+}
+.botao.perigo-solido:hover { background: #84301f; }
+
+/* Diálogo próprio de confirmação (excluir serviço/funcionário,
+   editar nome de cliente): mesmo desenho da Central, cabe no
+   celular sem rolagem horizontal. */
+dialog.dialogo-confirmacao {
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 22px;
+    background: var(--color-cream);
+    color: var(--color-brown);
+    font-family: "DM Sans", Arial, sans-serif;
+}
+dialog.dialogo-confirmacao::backdrop { background: rgba(53, 77, 62, .55); }
+dialog.dialogo-confirmacao h3 { font-size: 1.6rem; margin-bottom: .4rem; }
+dialog.dialogo-confirmacao p { margin: .45rem 0; overflow-wrap: anywhere; }
+dialog.dialogo-confirmacao label {
+    display: grid;
+    gap: 5px;
+    margin: 10px 0;
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--color-dark-green);
+}
+.dialogo-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+.dialogo-acoes .botao { flex: 1 1 150px; min-height: 46px; }
+
+/* Foto de pessoa (funcionário) e logo da loja: prévia
+   redonda/quadrada no mesmo padrão da foto do serviço. */
+.foto-pessoa-linha {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.foto-pessoa-previa,
+.foto-loja-previa {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: #dce3d6;
+    color: var(--color-green);
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+}
+.foto-pessoa-previa { border-radius: 50%; }
+.foto-loja-previa { border-radius: 14px; background: var(--color-cream); }
+.foto-pessoa-previa img,
+.foto-loja-previa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.foto-loja-previa img { object-fit: contain; padding: 6px; }
+.foto-pessoa-previa .icone-svg { width: 44px; height: 44px; }
+
+/* Cartão de funcionário/cliente com foto ou iniciais. */
+.cartao-pessoa-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+.cartao-pessoa-cabecalho > div { min-width: 0; }
+.avatar-pessoa {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    background: #dce3d6;
+    color: var(--color-green);
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+.avatar-pessoa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.item.funcionario-inativo { opacity: .78; background: var(--color-beige); }
+.detalhes-pessoa { margin: .35rem 0 0; padding-left: 1.1rem; line-height: 1.65; }
+.chips-linha { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chips-linha .chip { margin-top: 0; }
+
+/* Seções do formulário de funcionário. */
+.secao-form-equipe { display: grid; gap: 10px; }
+.grade-form-interna { margin: 0; }
+
+@media (max-width: 700px) {
+    .foto-pessoa-previa, .foto-loja-previa { width: 80px; height: 80px; }
+    dialog.dialogo-confirmacao { padding: 18px 16px; }
+    .dialogo-acoes .botao { flex-basis: 100%; }
+}
+
+/* Veterinários em Equipe e acessos: em Serviços fica só o
+   aviso com atalho (proprietária) ou a explicação
+   (funcionário, sem botão para área que ele não tem). */
+.aviso-veterinarios-servicos {
+    margin-top: 22px;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 13px;
+    background: var(--color-cream);
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.aviso-veterinarios-servicos p { margin: 0; }
+@media (max-width: 640px) {
+    .aviso-veterinarios-servicos .botao { width: 100%; }
+}
+
+/* Gráfico de faturamento da Visão geral */
+.grafico-faturamento{display:flex;align-items:flex-end;gap:10px;overflow-x:auto;padding:14px 4px 4px}
+.grafico-coluna{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 0 44px}
+.grafico-valor{font-size:.72rem;font-weight:700;white-space:nowrap}
+.grafico-barra{width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#7ba889,#2f4a3a)}
+.grafico-rotulo{font-size:.75rem;text-transform:capitalize}
+
+/* Cards de pessoa fechados, abrem no clique */
+.cartao-pessoa-clicavel { cursor: pointer; }
+.cartao-pessoa-seta {
+    margin-left: .5rem;
+    font-size: 1.1rem;
+    color: #5b6b5d;
+    transition: transform .2s ease;
+}
+article.aberto .cartao-pessoa-seta { transform: rotate(180deg); }
+.cartao-pessoa-corpo { padding-top: .5rem; }
+
+/* Quem faz cada serviço: chips clicáveis */
+.responsabilidade-linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem 1rem;
+    padding: .7rem 0;
+    border-bottom: 1px solid #e3ddcf;
+}
+.responsabilidade-servico { min-width: 180px; }
+.responsabilidade-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.responsabilidade-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .45rem .9rem;
+    border: 1.5px solid #c9d2c4;
+    border-radius: 999px;
+    background: #fff;
+    cursor: pointer;
+    font-size: .95rem;
+    transition: background .15s ease, border-color .15s ease;
+}
+.responsabilidade-chip input {
+    width: 18px;
+    height: 18px;
+    accent-color: #344a35;
+    margin: 0;
+}
+.responsabilidade-chip:has(input:checked) {
+    background: #e4ecdd;
+    border-color: #344a35;
+    font-weight: 600;
+}
+
+/* Funcionários e veterinários: mesmo card bonito */
+.funcionario-item,
+.veterinario-item {
+    border-radius: 18px;
+    padding: 1rem 1.15rem;
+    box-shadow: 0 6px 20px rgba(52, 74, 53, .07);
+}
+.funcionario-item .cartao-pessoa-cabecalho h4,
+.veterinario-item .cartao-pessoa-cabecalho h4 {
+    margin: 0;
+    font-size: 1.12rem;
+    color: var(--color-green, #344a35);
+}
+.funcionario-item .cartao-pessoa-cabecalho p,
+.veterinario-item .cartao-pessoa-cabecalho p {
+    margin: .15rem 0 0;
+    color: #7a6a55;
+    font-size: .95rem;
+}
+.funcionario-item .detalhes-pessoa {
+    list-style: none;
+    padding: .8rem 0 0;
+    margin: .8rem 0 0;
+    border-top: 1px solid #ece5d5;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: .45rem 1.4rem;
+    line-height: 1.5;
+}
+.veterinario-item .cartao-pessoa-corpo {
+    border-top: 1px solid #ece5d5;
+    margin-top: .8rem;
+    padding-top: .8rem;
+}
+
+/* Painel do proprietário: botões iguais e cards claros */
+.acoes-topo .botao, .acoes-topo a.botao {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 7px; height: 44px; padding: 0 20px; box-sizing: border-box;
+    border-radius: 999px; font-size: 14px; font-weight: 600;
+    text-decoration: none; white-space: nowrap;
+}
+.grupo-indicadores {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 1.35rem; font-weight: 600; color: var(--color-dark-green);
+    margin: 22px 0 10px;
+}
+.grupo-indicadores:first-child { margin-top: 0; }
+.indicadores { margin-bottom: 6px; }
+.indicadores-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.indicadores article {
+    display: flex; align-items: flex-start; gap: 14px;
+    min-height: 0; padding: 18px 20px; border-radius: 18px;
+    background: #fff !important;
+    box-shadow: 0 2px 10px rgba(52, 74, 53, .06);
+}
+.indicador-icone {
+    flex: none; width: 46px; height: 46px; border-radius: 14px;
+    display: grid; place-items: center;
+    background: #eef3ea; color: #344a35;
+}
+.indicador-icone svg { width: 24px; height: 24px; }
+.indicador-destaque { background: #344a35 !important; border-color: #344a35; }
+.indicador-destaque span, .indicador-destaque strong { color: #fff !important; }
+.indicador-destaque small { color: #d9e4d4 !important; }
+.indicador-destaque .indicador-icone { background: rgba(255,255,255,.16); color: #fff; }
+.indicador-atencao .indicador-icone { background: #fbf0e4; color: #b06a2c; }
+.indicadores span { font-size: .95rem; }
+.indicadores strong { font-size: 2.1rem; }
+.indicadores small { font-size: .82rem; }
+@media (max-width: 760px) {
+    .indicadores, .indicadores-2 { grid-template-columns: 1fr; }
+}
+
+[data-secao="visao"] .indicadores article {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px;
+}
+[data-secao="visao"] .indicadores article.indicador-destaque {
+    background: #344a35 !important;
+}
+.indicador-icone { width: 52px; height: 52px; border-radius: 16px; }
+.indicadores article > div { min-width: 0; }
+
+/* Responsabilidades: linhas alinhadas e chips bonitos */
+.responsabilidade-linha {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: 14px 24px;
+    padding: 14px 18px;
+    border: 1px solid #e7e0cf;
+    border-radius: 16px;
+    background: #fffdf8;
+    margin-bottom: 10px;
+}
+.responsabilidade-servico {
+    min-width: 0;
+    font-weight: 700;
+    color: var(--color-dark-green);
+    font-size: 1rem;
+}
+.responsabilidade-opcoes { gap: 10px; }
+.responsabilidade-chip {
+    height: 44px;
+    padding: 0 18px;
+    box-sizing: border-box;
+    border: 1.5px solid #d5ddcd;
+    background: #fff;
+    font-size: .95rem;
+    box-shadow: 0 1px 4px rgba(52,74,53,.05);
+}
+.responsabilidade-chip:hover { border-color: #7ba889; }
+.responsabilidade-chip:has(input:checked) {
+    background: #344a35;
+    border-color: #344a35;
+    color: #fff;
+}
+.responsabilidade-chip input { accent-color: #b77d5b; }
+@media (max-width: 700px) {
+    .responsabilidade-linha { grid-template-columns: 1fr; padding: 14px; }
+}
+
+/* Cards de funcionário e veterinário idênticos */
+.funcionario-item, .veterinario-item {
+    border: 1px solid #e7e0cf;
+    background: #fff;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+}
+.funcionario-item .cartao-pessoa-cabecalho,
+.veterinario-item .cartao-pessoa-cabecalho {
+    display: flex; align-items: center; gap: 14px;
+}
+.funcionario-item .detalhes-pessoa,
+.veterinario-item .detalhes-pessoa {
+    list-style: none; padding: 14px 0 0; margin: 14px 0 0;
+    border-top: 1px solid #ece5d5;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 8px 24px; line-height: 1.55;
+}
+
+/* Botões de formulário com mesma altura e respiro */
+.cartao .botao { min-height: 46px; padding: 0 22px; border-radius: 12px; }
+
+/* Respiro entre botão de novo cadastro e a lista de cards */
+.cartao .botao + .lista-pessoas,
+.cartao .botao + div > .funcionario-item:first-child,
+.cartao .botao + div > .veterinario-item:first-child { margin-top: 18px; }
+
+.topo-esquerda { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.topo { margin-bottom: 18px; }
+
+/* Topo: fontes padronizadas */
+.topo .kicker { font-size: .8rem; letter-spacing: .1em; }
+.topo .selo-perfil { font-size: .8rem; margin: 0; padding: .3rem .85rem; }
+.acoes-topo .botao, .acoes-topo a.botao { font-size: .9rem; font-weight: 600; }
+
+.produto-cabecalho { align-items: center; }
+.produto-cabecalho img, .produto-cabecalho .sem-foto {
+    width: 72px; height: 72px; border-radius: 14px; object-fit: cover; flex: none;
+}
+.pedido-cabecalho { flex-wrap: wrap; }
+.pedido-cabecalho h4 { margin: 0; }
+.pedido-cabecalho p { margin: 0; }
+.pedido-total-resumo { margin-left: auto; font-variant-numeric: tabular-nums; }
+.item { border-radius: 18px; padding: 18px 22px; margin-bottom: 12px; }
+
+/* Serviços: cabeçalho limpo, selo ao lado da seta */
+.servico-item { padding: 16px 22px; }
+.servico-item .titulo-linha {
+    display: flex; align-items: center; gap: 12px;
+    justify-content: flex-start; margin: 0;
+}
+.servico-item .titulo-linha h4 { margin: 0; font-size: 1.15rem; }
+.servico-item .titulo-linha .status { margin-left: auto; }
+.servico-item .cartao-pessoa-seta { margin-left: 4px; }
+.cartao > .botao { margin: 6px 0 18px; }
+
+/* Seta de detalhes sempre no canto direito */
+.cartao-pessoa-clicavel { position: relative; padding-right: 34px; }
+.cartao-pessoa-seta {
+    position: absolute; right: 6px; top: 50%;
+    transform: translateY(-50%); margin: 0;
+}
+article.aberto .cartao-pessoa-seta { transform: translateY(-50%) rotate(180deg); }
+
+/* Espaço padrão entre botão de novo cadastro e a lista */
+.cartao > .botao { margin-bottom: 18px; }
+
+/* Botões do topo: mesma fonte */
+.acoes-topo .botao, .acoes-topo a.botao, #botao-instalar-app {
+    font-family: "DM Sans", Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+/* Espaço entre cabeçalho da seção e a lista de cards */
+.cartao .titulo-linha { margin-bottom: 18px; }
+.cartao .lista { margin-top: 18px; }
+.bloco-vacinas-disponiveis { margin-top: 34px; }
+.bloco-vacinas-disponiveis .botao { margin-top: 18px; }
+
+.bloco-vacinas-disponiveis {
+    margin-top: 22px; padding-top: 20px;
+    border-top: 1px solid #e7e0cf;
+}
+.bloco-vacinas-disponiveis h3 { margin: 0 0 6px; }
+#formulario-vacina-disponivel input[type="checkbox"] {
+    width: 20px; height: 20px; accent-color: #344a35;
+    vertical-align: middle; margin-right: 8px;
+}
+#formulario-vacina-disponivel label.inteiro {
+    display: flex; align-items: center; gap: 4px;
+}
+
+/* Cards de serviço mais baixinhos, nome centralizado na altura */
+.servico-item { padding: 12px 20px; margin-bottom: 10px; }
+.servico-item .titulo-linha { min-height: 30px; }
+.item { margin-bottom: 10px; }
+
+/* Card fechado baixinho: sem margem interna sobrando */
+.servico-item .titulo-linha,
+.item .titulo-linha,
+.item .cartao-pessoa-cabecalho { margin-bottom: 0 !important; }
+.servico-item { padding: 10px 20px !important; }
+.servico-item .titulo-linha { min-height: 34px; align-items: center; }
+
+/* Cards fechados baixinhos e fonte menor */
+.item { padding: 12px 20px !important; }
+.item h4 { font-size: 1rem !important; margin: 0 !important; }
+.item .titulo-linha, .item .cartao-pessoa-cabecalho {
+    min-height: 32px; align-items: center; margin-bottom: 0 !important;
+}
+.funcionario-item, .veterinario-item { padding: 12px 20px !important; }
+
+/* Padrão único de botões e campos em todas as janelas */
+.botao, button.botao, a.botao {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 7px; height: 44px; min-height: 44px;
+    padding: 0 20px; box-sizing: border-box;
+    border-radius: 12px;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px; font-weight: 600;
+    white-space: nowrap; text-decoration: none;
+}
+.grade-form input, .grade-form select, .grade-form textarea,
+.filtros input, .filtros select {
+    min-height: 44px; box-sizing: border-box;
+    font-family: "DM Sans", Arial, sans-serif; font-size: 14px;
+}
+.acoes-form { display: flex; align-items: flex-end; }
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* Títulos menores e bonitinhos */
+.cartao h3, .bloco-vacinas-disponiveis h3 {
+    font-size: 1.25rem !important; margin: 0 0 6px;
+}
+.cartao h4 { font-size: 1rem; }
+.bloco-vacinas-disponiveis h3 { font-size: 16px !important; }
+
+/* Indicadores: número nunca quebra */
+.indicadores article { align-items: center; }
+.indicadores strong { white-space: nowrap; flex: none; }
+.indicadores span, .indicadores small { min-width: 0; }
+.estado { text-align: left; padding: 8px 0; }
+
+/* Painel do dia alinhado e compacto */
+#painel-dia-funcionario { align-items: stretch; }
+#painel-dia-funcionario .cartao,
+section.cartao:has(> #pedidos-separar) {
+    padding: 18px 20px; margin-bottom: 18px;
+}
+#painel-dia-funcionario .cartao h3,
+section.cartao:has(> #pedidos-separar) h3 {
+    font-size: 16px; margin: 0 0 10px;
+}
+#painel-dia-funcionario .estado,
+#pedidos-separar .estado {
+    margin: 0; padding: 0; color: #6b6f66; font-size: 14px;
+}
+.indicadores { gap: 14px; margin-bottom: 18px; }
+.indicadores article {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px; min-height: 76px; box-sizing: border-box;
+}
+.indicadores span { font-size: 14px; line-height: 1.3; flex: 1; }
+.indicadores strong { font-size: 28px; line-height: 1; }
+.indicadores small { font-size: 12px; line-height: 1.3; width: 92px; }
+
+/* Alinhamento fino do painel do dia */
+#painel-dia-funcionario .cartao,
+section.cartao:has(> #pedidos-separar) { min-height: 0 !important; }
+#painel-dia-funcionario .lista, #pedidos-separar { min-height: 0 !important; }
+#painel-dia-funcionario .estado, #pedidos-separar .estado {
+    padding: 0 !important; margin: 0 !important; line-height: 1.45;
+}
+.indicadores article > * { align-self: center !important; margin: 0 !important; }
+.indicadores small { text-align: left; }
+#painel-dia-funcionario .titulo-linha { margin: 0 !important; }
+#painel-dia-funcionario .cartao { display: flex; flex-direction: column; }
+#painel-dia-funcionario .lista { margin-top: 10px; }
+
+/* Menu minimalista agrupado */
+.marca strong{font-size:1.15rem;white-space:nowrap}
+.marca img{width:36px;height:36px}
+.marca{margin-bottom:14px}
+.menu-grupo{display:block;margin:14px 11px 2px;color:var(--color-beige);
+font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.menu button{min-height:38px;padding:7px 11px;font-size:.92rem}
+.menu button.subitem{margin-left:14px;font-weight:600}
+
+.menu button.subitem{display:none}
+.menu button.subitem.aberto{display:flex}
+.menu-grupo-botao{display:flex!important;justify-content:space-between;align-items:center;
+width:100%;margin:12px 0 2px!important;padding:7px 11px!important;color:var(--color-beige)!important;
+font-size:.72rem!important;font-weight:700!important;letter-spacing:.14em;text-transform:uppercase;
+background:transparent!important}
+.menu-seta{font-size:18px;line-height:1;transition:transform .2s}
+.menu-grupo-botao[aria-expanded="true"] .menu-seta{transform:rotate(90deg)}
+
+.menu{gap:2px}
+.menu-grupo-botao{margin:4px 0 0!important;min-height:36px!important;cursor:pointer}
+.menu button.subitem{min-height:34px}
+
+.despesa-nova{width:100%;margin:12px 0}
+.despesa-filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}
+.despesa-filtros input,.despesa-filtros select{min-height:44px}
+.despesa-cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.despesa-cartao{border:1px solid #e3ddd2;border-radius:14px;padding:16px;background:#fff}
+.despesa-cartao span{display:block;font-size:14px}
+.despesa-cartao strong{display:block;font-size:26px;margin:6px 0}
+.despesa-cartao small{color:#6b6b6b}
+.despesa-relatorios{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.despesa-relatorio{border:1px solid #e3ddd2;border-radius:14px;padding:16px;background:#fff}
+.despesa-barra-linha{display:grid;grid-template-columns:110px 1fr 110px;gap:10px;align-items:center;margin:10px 0}
+.despesa-barra{height:10px;border-radius:99px;background:#eee7da;overflow:hidden}
+.despesa-barra i{display:block;height:100%;background:#344a35;border-radius:99px}
+.despesa-barra-linha strong{text-align:right}
+.despesa-barra-linha small{display:block;color:#6b6b6b;font-weight:400}
+.despesa-topo{display:flex;justify-content:space-between;gap:16px}
+.despesa-recorrente{display:flex;align-items:center;gap:8px}
