@@ -477,3 +477,8 @@ input, select, textarea {
 }
 .horarios-opcoes { margin-bottom: 18px; }
 .grupo-corpo .acoes-form { margin-top: 6px; }
+
+.linha-vacinas { display: flex; align-items: center; gap: 16px; }
+.linha-vacinas .lista { flex: 1; min-width: 0; }
+.linha-vacinas .estado { margin: 0; }
+#botao-abrir-vacina { flex: none; margin-left: 0; }
