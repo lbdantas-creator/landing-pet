@@ -434,3 +434,6 @@ input, select, textarea {
 .menu .selo-contagem { margin-left: auto; }
 .painel-dia { display: flex; flex-direction: column; gap: 18px; }
 .painel-lateral { display: flex; flex-direction: column; gap: 18px; }
+.painel-dia > *, .painel-lateral, .painel-lateral > * {
+    width: 100% !important; max-width: none !important; box-sizing: border-box;
+}
