@@ -2194,8 +2194,10 @@ function criarRotasAdmin({ pool, exigirAutenticacao }) {
     router.get('/despesas', somenteDono, async (req, res) => {
         try {
             const r = await pool.query(
-                `SELECT id, categoria, descricao, valor_centavos, data
-                   FROM despesas_loja ORDER BY data DESC, id DESC LIMIT 200`);
+                `SELECT id, categoria, descricao, valor_centavos, data,
+                        situacao, forma_pagamento, recorrente,
+                        (comprovante IS NOT NULL) AS tem_comprovante
+                   FROM despesas_loja ORDER BY data DESC, id DESC LIMIT 500`);
             const total = await pool.query(
                 `SELECT COALESCE(SUM(valor_centavos),0)::int AS total,
                         categoria
@@ -2217,6 +2219,10 @@ function criarRotasAdmin({ pool, exigirAutenticacao }) {
             const descricao = String(req.body.descricao || '').trim();
             const valor = Math.round(Number(req.body.valor || 0) * 100);
             const data = req.body.data || null;
+            const situacao = ['paga','pendente'].includes(req.body.situacao)
+                ? req.body.situacao : 'paga';
+            const forma = String(req.body.forma_pagamento || '').trim() || null;
+            const recorrente = req.body.recorrente === true;
             if (!categoria || !descricao || !(valor > 0)) {
                 return res.status(400).json({ mensagem:
                     'Informe categoria, descrição e valor.' });
@@ -2224,16 +2230,79 @@ function criarRotasAdmin({ pool, exigirAutenticacao }) {
             try {
                 const r = await pool.query(
                     `INSERT INTO despesas_loja
-                        (categoria, descricao, valor_centavos, data)
-                     VALUES ($1,$2,$3,COALESCE($4,CURRENT_DATE))
+                        (categoria, descricao, valor_centavos, data,
+                         situacao, forma_pagamento, recorrente)
+                     VALUES ($1,$2,$3,COALESCE($4,CURRENT_DATE),$5,$6,$7)
                      RETURNING id, categoria, descricao,
-                               valor_centavos, data`,
-                    [categoria, descricao, valor, data]);
+                               valor_centavos, data, situacao,
+                               forma_pagamento, recorrente`,
+                    [categoria, descricao, valor, data,
+                     situacao, forma, recorrente]);
                 return res.status(201).json({ despesa: r.rows[0] });
             } catch (erro) {
                 console.error('Erro ao criar despesa:', erro.message);
                 return res.status(500).json({
                     mensagem: 'Não foi possível salvar a despesa.' });
+            }
+        });
+
+    router.post('/despesas/:id/situacao', verificarOrigem, somenteDono,
+        async (req, res) => {
+            const situacao = req.body.situacao === 'paga' ? 'paga' : 'pendente';
+            try {
+                await pool.query(
+                    'UPDATE despesas_loja SET situacao = $1 WHERE id = $2',
+                    [situacao, Number(req.params.id)]);
+                return res.status(200).json({ ok: true });
+            } catch (erro) {
+                return res.status(500).json({
+                    mensagem: 'Não foi possível atualizar a despesa.' });
+            }
+        });
+
+    router.post('/despesas/:id/comprovante', verificarOrigem, somenteDono,
+        async (req, res) => {
+            const comprovante = String(req.body.comprovante || '');
+            if (!comprovante.startsWith('data:') ||
+                comprovante.length > 4000000) {
+                return res.status(400).json({
+                    mensagem: 'Arquivo de comprovante inválido ou grande.' });
+            }
+            try {
+                await pool.query(
+                    'UPDATE despesas_loja SET comprovante = $1 WHERE id = $2',
+                    [comprovante, Number(req.params.id)]);
+                return res.status(200).json({ ok: true });
+            } catch (erro) {
+                return res.status(500).json({
+                    mensagem: 'Não foi possível anexar o comprovante.' });
+            }
+        });
+
+    router.post('/despesas/recorrentes', verificarOrigem, somenteDono,
+        async (req, res) => {
+            try {
+                const r = await pool.query(
+                    `INSERT INTO despesas_loja
+                        (categoria, descricao, valor_centavos, data,
+                         situacao, forma_pagamento, recorrente)
+                     SELECT categoria, descricao, valor_centavos,
+                            (date_trunc('month', CURRENT_DATE)
+                             + (EXTRACT(DAY FROM data)::int - 1)
+                               * INTERVAL '1 day')::date,
+                            'pendente', forma_pagamento, true
+                       FROM despesas_loja
+                      WHERE recorrente = true
+                        AND data < date_trunc('month', CURRENT_DATE)
+                        AND NOT EXISTS (
+                            SELECT 1 FROM despesas_loja d2
+                             WHERE d2.descricao = despesas_loja.descricao
+                               AND d2.data >= date_trunc('month', CURRENT_DATE))
+                     RETURNING id`);
+                return res.status(200).json({ geradas: r.rows.length });
+            } catch (erro) {
+                return res.status(500).json({
+                    mensagem: 'Não foi possível gerar as recorrentes.' });
             }
         });
 
