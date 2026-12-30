@@ -1631,3 +1631,21 @@ article.aberto .cartao-pessoa-seta { transform: translateY(-50%) rotate(180deg);
     min-height: 32px; align-items: center; margin-bottom: 0 !important;
 }
 .funcionario-item, .veterinario-item { padding: 12px 20px !important; }
+
+/* Padrão único de botões e campos em todas as janelas */
+.botao, button.botao, a.botao {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 7px; height: 44px; min-height: 44px;
+    padding: 0 20px; box-sizing: border-box;
+    border-radius: 12px;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px; font-weight: 600;
+    white-space: nowrap; text-decoration: none;
+}
+.grade-form input, .grade-form select, .grade-form textarea,
+.filtros input, .filtros select {
+    min-height: 44px; box-sizing: border-box;
+    font-family: "DM Sans", Arial, sans-serif; font-size: 14px;
+}
+.acoes-form { display: flex; align-items: flex-end; }
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
