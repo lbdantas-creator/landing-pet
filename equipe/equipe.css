@@ -1592,3 +1592,9 @@ article.aberto .cartao-pessoa-seta { transform: translateY(-50%) rotate(180deg);
     font-size: 14px !important;
     font-weight: 600 !important;
 }
+
+/* Espaço entre cabeçalho da seção e a lista de cards */
+.cartao .titulo-linha { margin-bottom: 18px; }
+.cartao .lista { margin-top: 18px; }
+.bloco-vacinas-disponiveis { margin-top: 34px; }
+.bloco-vacinas-disponiveis .botao { margin-top: 18px; }
