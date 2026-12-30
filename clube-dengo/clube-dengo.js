@@ -4140,7 +4140,16 @@ function criarCartaoAgendamentoClube(agendamento) {
                     "quando o atendimento for concluído.";
         cartao.appendChild(linhaPontos);
     }
-    return cartao;
+    const cabecalhoAgendamento = document.createElement("div");
+    cabecalhoAgendamento.className = "agendamento-cabecalho-clube";
+    const titulosAgendamento = document.createElement("div");
+    titulosAgendamento.append(titulo, quando);
+    cabecalhoAgendamento.append(titulosAgendamento, selo);
+    const corpoAgendamento = document.createElement("div");
+    [...cartao.children].forEach(filho => corpoAgendamento.appendChild(filho));
+    cartao.appendChild(cabecalhoAgendamento);
+    return tornarCartaoExpansivelClube(
+        cartao, cabecalhoAgendamento, corpoAgendamento);
 }
 
 function mensagemAgendaClube(texto, comTentarDeNovo) {
