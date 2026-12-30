@@ -1563,3 +1563,14 @@ article.aberto .cartao-pessoa-seta { transform: rotate(180deg); }
 .pedido-cabecalho p { margin: 0; }
 .pedido-total-resumo { margin-left: auto; font-variant-numeric: tabular-nums; }
 .item { border-radius: 18px; padding: 18px 22px; margin-bottom: 12px; }
+
+/* Serviços: cabeçalho limpo, selo ao lado da seta */
+.servico-item { padding: 16px 22px; }
+.servico-item .titulo-linha {
+    display: flex; align-items: center; gap: 12px;
+    justify-content: flex-start; margin: 0;
+}
+.servico-item .titulo-linha h4 { margin: 0; font-size: 1.15rem; }
+.servico-item .titulo-linha .status { margin-left: auto; }
+.servico-item .cartao-pessoa-seta { margin-left: 4px; }
+.cartao > .botao { margin: 6px 0 18px; }
