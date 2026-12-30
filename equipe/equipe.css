@@ -1574,3 +1574,11 @@ article.aberto .cartao-pessoa-seta { transform: rotate(180deg); }
 .servico-item .titulo-linha .status { margin-left: auto; }
 .servico-item .cartao-pessoa-seta { margin-left: 4px; }
 .cartao > .botao { margin: 6px 0 18px; }
+
+/* Seta de detalhes sempre no canto direito */
+.cartao-pessoa-clicavel { position: relative; padding-right: 34px; }
+.cartao-pessoa-seta {
+    position: absolute; right: 6px; top: 50%;
+    transform: translateY(-50%); margin: 0;
+}
+article.aberto .cartao-pessoa-seta { transform: translateY(-50%) rotate(180deg); }
