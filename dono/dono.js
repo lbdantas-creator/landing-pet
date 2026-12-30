@@ -775,56 +775,228 @@
     const formularioDespesa = document.getElementById('formulario-despesa');
     const listaDespesas = document.getElementById('despesas-lista');
     const resumoDespesas = document.getElementById('despesas-resumo');
+    let todasDespesas = [];
+    let filtroRapidoDespesa = '';
 
     function moedaDespesa(centavos) {
         return 'R$ ' + (Number(centavos || 0) / 100)
-            .toFixed(2).replace('.', ',');
+            .toLocaleString('pt-BR', { minimumFractionDigits: 2 });
     }
-
+    function dataDespesa(d) {
+        return String(d || '').slice(0, 10).split('-').reverse().join('/');
+    }
+    function despesasFiltradas() {
+        const busca = (document.getElementById('despesa-busca')?.value || '')
+            .toLowerCase();
+        const mes = document.getElementById('despesa-mes')?.value || '';
+        const cat = document.getElementById('despesa-f-categoria')?.value || '';
+        const sit = document.getElementById('despesa-f-situacao')?.value || '';
+        const forma = document.getElementById('despesa-f-forma')?.value || '';
+        const hoje = new Date().toISOString().slice(0, 10);
+        return todasDespesas.filter(d => {
+            const data = String(d.data || '').slice(0, 10);
+            if (busca && !(d.descricao + ' ' + d.categoria)
+                .toLowerCase().includes(busca)) return false;
+            if (cat && d.categoria !== cat) return false;
+            if (sit && d.situacao !== sit) return false;
+            if (forma && d.forma_pagamento !== forma) return false;
+            if (filtroRapidoDespesa === 'hoje' && data !== hoje) return false;
+            if (filtroRapidoDespesa === 'atrasadas' &&
+                !(d.situacao === 'pendente' && data < hoje)) return false;
+            if (filtroRapidoDespesa === 'pagas' &&
+                d.situacao !== 'paga') return false;
+            if (filtroRapidoDespesa === 'mes' && mes &&
+                !data.startsWith(mes)) return false;
+            return true;
+        });
+    }
+    function barrasDespesa(titulo, mapa, total) {
+        const linhas = Object.entries(mapa).sort((a, b) => b[1] - a[1])
+            .map(([nome, valor]) => {
+                const pct = total ? Math.round(valor * 100 / total) : 0;
+                return '<div class="despesa-barra-linha"><span>' + nome +
+                    '</span><div class="despesa-barra"><i style="width:' +
+                    pct + '%"></i></div><strong>' + moedaDespesa(valor) +
+                    '<small>' + pct + '%</small></strong></div>';
+            }).join('');
+        return '<div class="despesa-relatorio"><h4>' + titulo + '</h4>' +
+            (linhas || '<p class="ajuda">Sem dados.</p>') + '</div>';
+    }
+    function renderizarDespesas() {
+        const lista = despesasFiltradas();
+        const total = lista.reduce((s, d) => s + d.valor_centavos, 0);
+        const pago = lista.filter(d => d.situacao === 'paga')
+            .reduce((s, d) => s + d.valor_centavos, 0);
+        const hoje = new Date().toISOString().slice(0, 10);
+        const em7 = new Date(Date.now() + 7 * 864e5)
+            .toISOString().slice(0, 10);
+        const atrasado = lista.filter(d =>
+            d.situacao === 'pendente' &&
+            String(d.data).slice(0, 10) < hoje)
+            .reduce((s, d) => s + d.valor_centavos, 0);
+        const vence7 = lista.filter(d =>
+            d.situacao === 'pendente' &&
+            String(d.data).slice(0, 10) >= hoje &&
+            String(d.data).slice(0, 10) <= em7)
+            .reduce((s, d) => s + d.valor_centavos, 0);
+        const porCat = {}, porSit = {}, porForma = {}, porMes = {};
+        lista.forEach(d => {
+            porCat[d.categoria] = (porCat[d.categoria] || 0) + d.valor_centavos;
+            const s2 = d.situacao === 'paga' ? 'Paga' : 'Pendente';
+            porSit[s2] = (porSit[s2] || 0) + d.valor_centavos;
+            const f = d.forma_pagamento || 'Sem forma';
+            porForma[f] = (porForma[f] || 0) + d.valor_centavos;
+            const m = String(d.data || '').slice(0, 7).split('-')
+                .reverse().join('/');
+            porMes[m] = (porMes[m] || 0) + d.valor_centavos;
+        });
+        const maior = Object.entries(porCat).sort((a, b) => b[1] - a[1])[0];
+        const cartao = (rotulo, valor, nota) =>
+            '<div class="despesa-cartao"><span>' + rotulo +
+            '</span><strong>' + moedaDespesa(valor) + '</strong><small>' +
+            nota + '</small></div>';
+        resumoDespesas.innerHTML =
+            '<div class="despesa-cartoes">' +
+            cartao('Total do filtro', total, lista.length + ' despesa(s)') +
+            cartao('Pago', pago, 'já saiu do caixa') +
+            cartao('Pendente', total - pago, 'a vencer') +
+            cartao('Atrasado', atrasado, 'vencido e não pago') +
+            cartao('Vence em 7 dias', vence7, 'atenção ao caixa') +
+            cartao('Maior categoria', maior ? maior[1] : 0,
+                maior ? maior[0] : '—') +
+            '</div><h4 class="despesa-relatorio-titulo">Relatório do filtro</h4>' +
+            '<div class="despesa-relatorios">' +
+            barrasDespesa('Por categoria', porCat, total) +
+            barrasDespesa('Por situação', porSit, total) +
+            barrasDespesa('Por forma de pagamento', porForma, total) +
+            barrasDespesa('Por mês de competência', porMes, total) +
+            '</div><p class="ajuda">' + lista.length +
+            ' despesa(s) no filtro · total ' + moedaDespesa(total) + '</p>';
+        listaDespesas.replaceChildren();
+        lista.forEach(despesa => {
+            const item = document.createElement('div');
+            item.className = 'item despesa-item';
+            const topo = document.createElement('div');
+            topo.className = 'despesa-topo';
+            const nome = document.createElement('strong');
+            nome.textContent = despesa.descricao + ' · ' +
+                (despesa.situacao === 'paga' ? 'Paga' : 'Pendente');
+            const valor = document.createElement('strong');
+            valor.textContent = moedaDespesa(despesa.valor_centavos);
+            topo.append(nome, valor);
+            const detalhe = document.createElement('p');
+            detalhe.className = 'ajuda';
+            detalhe.textContent = despesa.categoria + ' · vence ' +
+                dataDespesa(despesa.data) +
+                (despesa.recorrente ? ' · recorrente mensal' : '') +
+                (despesa.forma_pagamento
+                    ? ' · ' + despesa.forma_pagamento : '') +
+                (despesa.tem_comprovante ? ' · comprovante anexado' : '');
+            const acoes = document.createElement('div');
+            acoes.className = 'acoes';
+            const arquivo = document.createElement('input');
+            arquivo.type = 'file'; arquivo.hidden = true;
+            arquivo.addEventListener('change', () => {
+                const arq = arquivo.files[0]; if (!arq) return;
+                const leitor = new FileReader();
+                leitor.onload = async () => {
+                    await chamarApi('/api/admin/despesas/' + despesa.id +
+                        '/comprovante', { method: 'POST',
+                        body: JSON.stringify({ comprovante: leitor.result }) });
+                    carregarDespesas();
+                };
+                leitor.readAsDataURL(arq);
+            });
+            const anexar = document.createElement('button');
+            anexar.type = 'button'; anexar.className = 'botao';
+            anexar.textContent = 'Anexar comprovante';
+            anexar.addEventListener('click', () => arquivo.click());
+            const alternar = document.createElement('button');
+            alternar.type = 'button'; alternar.className = 'botao secundario';
+            alternar.textContent = despesa.situacao === 'paga'
+                ? 'Estornar pagamento' : 'Marcar como paga';
+            alternar.addEventListener('click', async () => {
+                await chamarApi('/api/admin/despesas/' + despesa.id +
+                    '/situacao', { method: 'POST', body: JSON.stringify({
+                    situacao: despesa.situacao === 'paga'
+                        ? 'pendente' : 'paga' }) });
+                carregarDespesas();
+            });
+            const excluir = document.createElement('button');
+            excluir.type = 'button'; excluir.className = 'botao secundario';
+            excluir.textContent = 'Excluir despesa';
+            excluir.addEventListener('click', async () => {
+                await chamarApi('/api/admin/despesas/' + despesa.id,
+                    { method: 'DELETE' });
+                carregarDespesas();
+            });
+            acoes.append(anexar, alternar, excluir, arquivo);
+            item.append(topo, detalhe, acoes);
+            listaDespesas.appendChild(item);
+        });
+        if (!lista.length) {
+            listaDespesas.textContent = 'Nenhuma despesa neste filtro.';
+        }
+    }
     async function carregarDespesas() {
         if (!listaDespesas) return;
         try {
             const dados = await chamarApi('/api/admin/despesas');
-            const porCategoria = dados.total_mes_por_categoria || [];
-            const totalMes = porCategoria.reduce(
-                (soma, item) => soma + Number(item.total || 0), 0);
-            resumoDespesas.textContent = 'Total de despesas do mês: ' +
-                moedaDespesa(totalMes) + (porCategoria.length
-                    ? ' (' + porCategoria.map(item =>
-                        item.categoria + ' ' + moedaDespesa(item.total)
-                      ).join(' · ') + ')'
-                    : '');
-            listaDespesas.replaceChildren();
-            (dados.despesas || []).forEach(despesa => {
-                const item = document.createElement('div');
-                item.className = 'item';
-                const texto = document.createElement('span');
-                texto.textContent = despesa.categoria + ' — ' +
-                    despesa.descricao + ' · ' +
-                    moedaDespesa(despesa.valor_centavos) + ' · ' +
-                    String(despesa.data || '').slice(0, 10)
-                        .split('-').reverse().join('/');
-                const excluir = document.createElement('button');
-                excluir.type = 'button';
-                excluir.className = 'botao secundario';
-                excluir.textContent = 'Excluir';
-                excluir.addEventListener('click', async () => {
-                    await chamarApi('/api/admin/despesas/' + despesa.id,
-                        { method: 'DELETE' });
-                    carregarDespesas();
-                });
-                item.append(texto, excluir);
-                listaDespesas.appendChild(item);
-            });
-            if (!(dados.despesas || []).length) {
-                listaDespesas.textContent =
-                    'Nenhuma despesa cadastrada ainda.';
+            todasDespesas = dados.despesas || [];
+            const sel = document.getElementById('despesa-f-categoria');
+            if (sel && sel.options.length === 1) {
+                [...new Set(todasDespesas.map(d => d.categoria))]
+                    .forEach(c => sel.add(new Option(c, c)));
             }
+            renderizarDespesas();
         } catch (erro) {
             listaDespesas.textContent = erro.message;
         }
     }
-
+    document.getElementById('despesa-abrir')?.addEventListener('click', () => {
+        formularioDespesa.hidden = !formularioDespesa.hidden;
+    });
+    document.querySelectorAll('[data-despesa-filtro]').forEach(b => {
+        b.addEventListener('click', () => {
+            filtroRapidoDespesa = filtroRapidoDespesa === b.dataset.despesaFiltro
+                ? '' : b.dataset.despesaFiltro;
+            renderizarDespesas();
+        });
+    });
+    ['despesa-busca', 'despesa-mes', 'despesa-f-categoria',
+     'despesa-f-situacao', 'despesa-f-forma'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input',
+            renderizarDespesas);
+        document.getElementById(id)?.addEventListener('change',
+            renderizarDespesas);
+    });
+    document.getElementById('despesa-limpar')?.addEventListener('click', () => {
+        filtroRapidoDespesa = '';
+        ['despesa-busca', 'despesa-mes', 'despesa-f-categoria',
+         'despesa-f-situacao', 'despesa-f-forma'].forEach(id => {
+            const el = document.getElementById(id); if (el) el.value = '';
+        });
+        renderizarDespesas();
+    });
+    document.getElementById('despesa-recorrentes')
+        ?.addEventListener('click', async () => {
+            const r = await chamarApi('/api/admin/despesas/recorrentes',
+                { method: 'POST', body: '{}' });
+            mostrarMensagem(r.geradas + ' despesa(s) recorrente(s) gerada(s).');
+            carregarDespesas();
+        });
+    document.getElementById('despesa-csv')?.addEventListener('click', () => {
+        const linhas = [['Categoria', 'Descrição', 'Valor', 'Vencimento',
+            'Situação', 'Forma de pagamento']].concat(
+            despesasFiltradas().map(d => [d.categoria, d.descricao,
+                (d.valor_centavos / 100).toFixed(2).replace('.', ','),
+                dataDespesa(d.data), d.situacao, d.forma_pagamento || '']));
+        const csv = linhas.map(l => l.join(';')).join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['\ufeff' + csv],
+            { type: 'text/csv' }));
+        a.download = 'despesas.csv'; a.click();
+    });
     if (formularioDespesa) {
         formularioDespesa.addEventListener('submit', async evento => {
             evento.preventDefault();
@@ -839,10 +1011,17 @@
                         valor: document.getElementById(
                             'despesa-valor').value,
                         data: document.getElementById(
-                            'despesa-data').value || null
+                            'despesa-data').value || null,
+                        situacao: document.getElementById(
+                            'despesa-situacao').value,
+                        forma_pagamento: document.getElementById(
+                            'despesa-forma').value,
+                        recorrente: document.getElementById(
+                            'despesa-recorrente').checked
                     })
                 });
                 formularioDespesa.reset();
+                formularioDespesa.hidden = true;
                 carregarDespesas();
             } catch (erro) {
                 mostrarMensagem(erro.message, 'erro');
