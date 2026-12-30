@@ -1685,3 +1685,13 @@ section.cartao:has(> #pedidos-separar) h3 {
 .indicadores span { font-size: 14px; line-height: 1.3; flex: 1; }
 .indicadores strong { font-size: 28px; line-height: 1; }
 .indicadores small { font-size: 12px; line-height: 1.3; width: 92px; }
+
+/* Alinhamento fino do painel do dia */
+#painel-dia-funcionario .cartao,
+section.cartao:has(> #pedidos-separar) { min-height: 0 !important; }
+#painel-dia-funcionario .lista, #pedidos-separar { min-height: 0 !important; }
+#painel-dia-funcionario .estado, #pedidos-separar .estado {
+    padding: 0 !important; margin: 0 !important; line-height: 1.45;
+}
+.indicadores article > * { align-self: center !important; margin: 0 !important; }
+.indicadores small { text-align: left; }
