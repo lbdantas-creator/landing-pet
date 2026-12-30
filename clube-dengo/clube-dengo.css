@@ -4120,3 +4120,11 @@ article.aberto .cartao-seta-clube { transform: rotate(180deg); }
     display: inline-flex; align-items: center; gap: 7px;
 }
 .notification-button { width: 44px !important; }
+
+.schedule-service-form[hidden] { display: none !important; }
+#scheduleServiceButton {
+    height: 44px; padding: 0 20px; border-radius: 999px;
+    font: 600 14px "DM Sans", Arial, sans-serif;
+    display: inline-flex; align-items: center; gap: 7px;
+}
+.agenda-actions { margin-bottom: 18px; }
