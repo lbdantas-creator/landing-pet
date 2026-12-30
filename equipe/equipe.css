@@ -1616,3 +1616,10 @@ article.aberto .cartao-pessoa-seta { transform: translateY(-50%) rotate(180deg);
 .servico-item { padding: 12px 20px; margin-bottom: 10px; }
 .servico-item .titulo-linha { min-height: 30px; }
 .item { margin-bottom: 10px; }
+
+/* Card fechado baixinho: sem margem interna sobrando */
+.servico-item .titulo-linha,
+.item .titulo-linha,
+.item .cartao-pessoa-cabecalho { margin-bottom: 0 !important; }
+.servico-item { padding: 10px 20px !important; }
+.servico-item .titulo-linha { min-height: 34px; align-items: center; }
