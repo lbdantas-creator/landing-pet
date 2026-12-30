@@ -1611,3 +1611,8 @@ article.aberto .cartao-pessoa-seta { transform: translateY(-50%) rotate(180deg);
 #formulario-vacina-disponivel label.inteiro {
     display: flex; align-items: center; gap: 4px;
 }
+
+/* Cards de serviço mais baixinhos, nome centralizado na altura */
+.servico-item { padding: 12px 20px; margin-bottom: 10px; }
+.servico-item .titulo-linha { min-height: 30px; }
+.item { margin-bottom: 10px; }
