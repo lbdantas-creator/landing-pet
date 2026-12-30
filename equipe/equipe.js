@@ -575,6 +575,7 @@
     // Só aceita imagem http(s) ou caminho relativo simples do próprio site.
     function imagemSegura(url) {
         if (!url || typeof url !== 'string') return null;
+        if (/^data:image\/(jpeg|png|webp);base64,/.test(url)) return url;
         if (/^(img\/|\.\.\/img\/|\/)/.test(url)) return url;
         try {
             const analisada = new URL(url);
