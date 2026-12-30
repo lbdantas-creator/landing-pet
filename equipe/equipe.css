@@ -1695,3 +1695,6 @@ section.cartao:has(> #pedidos-separar) { min-height: 0 !important; }
 }
 .indicadores article > * { align-self: center !important; margin: 0 !important; }
 .indicadores small { text-align: left; }
+#painel-dia-funcionario .titulo-linha { margin: 0 !important; }
+#painel-dia-funcionario .cartao { display: flex; flex-direction: column; }
+#painel-dia-funcionario .lista { margin-top: 10px; }
