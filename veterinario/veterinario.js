@@ -2658,6 +2658,14 @@
     }
     document.getElementById('botao-atualizar-alertas')
         .addEventListener('click', carregarAlertas);
+    document.getElementById('botao-abrir-vacina')
+        ?.addEventListener('click', evento => {
+            const formulario = document.getElementById('formulario-vacina');
+            if (!formulario) return;
+            formulario.hidden = !formulario.hidden;
+            evento.currentTarget.textContent = formulario.hidden
+                ? '+ Registrar vacina' : 'Fechar formulário';
+        });
 
     // ---------- Início ----------
     limparFormularioReceita();
