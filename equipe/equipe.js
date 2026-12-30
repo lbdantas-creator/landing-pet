@@ -4316,7 +4316,7 @@
             cartao.appendChild(criarElemento('p', 'ajuda',
                 'Nome e sobrenome são alterados pelo próprio ' +
                 'cliente, no Perfil do Clube.'));
-            return cartao;
+            return tornarExpansivel(cartao, cabecalho);
         }));
         renderizarPaginacao('paginacao-clientes', 'clientes', () => {
             if (clientesPaginadosServidor) carregarClientes();
@@ -5238,7 +5238,7 @@
             () => excluirFuncionario(funcionario, botaoExcluir));
         acoes.appendChild(botaoExcluir);
         cartao.appendChild(acoes);
-        return cartao;
+        return tornarExpansivel(cartao, cabecalho);
     }
 
     /* Excluir funcionário: confirmação forte, diferente de
