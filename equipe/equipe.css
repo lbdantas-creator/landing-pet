@@ -1545,3 +1545,6 @@ article.aberto .cartao-pessoa-seta { transform: rotate(180deg); }
 .cartao .botao + .lista-pessoas,
 .cartao .botao + div > .funcionario-item:first-child,
 .cartao .botao + div > .veterinario-item:first-child { margin-top: 18px; }
+
+.topo-esquerda { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.topo { margin-bottom: 18px; }
