@@ -437,3 +437,12 @@ input, select, textarea {
 .painel-dia > *, .painel-lateral, .painel-lateral > * {
     width: 100% !important; max-width: none !important; box-sizing: border-box;
 }
+
+.cartao-clicavel-vet { cursor: pointer; position: relative; padding-right: 34px; }
+.cartao-seta-vet {
+    position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+    color: #8a7a63; font-size: 18px; transition: transform .2s;
+}
+.item.aberto .cartao-seta-vet { transform: translateY(-50%) rotate(180deg); }
+.item { padding: 14px 20px; }
+.item h4 { font-size: 16px; margin: 0; }

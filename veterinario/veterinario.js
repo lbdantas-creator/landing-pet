@@ -1079,6 +1079,31 @@
             acoes.appendChild(ficha);
         }
         if (acoes.children.length) cartao.appendChild(acoes);
+        const corpoConsulta = criar('div', 'cartao-corpo-vet');
+        [...cartao.children].slice(2).forEach(filho =>
+            corpoConsulta.appendChild(filho));
+        corpoConsulta.hidden = true;
+        cartao.appendChild(corpoConsulta);
+        const seta = criar('span', 'cartao-seta-vet', '▾');
+        seta.setAttribute('aria-hidden', 'true');
+        titulo.appendChild(seta);
+        titulo.classList.add('cartao-clicavel-vet');
+        titulo.setAttribute('role', 'button');
+        titulo.setAttribute('tabindex', '0');
+        titulo.setAttribute('aria-expanded', 'false');
+        titulo.title = 'Clique para ver todas as informações';
+        const alternar = () => {
+            corpoConsulta.hidden = !corpoConsulta.hidden;
+            titulo.setAttribute('aria-expanded',
+                String(!corpoConsulta.hidden));
+            cartao.classList.toggle('aberto', !corpoConsulta.hidden);
+        };
+        titulo.addEventListener('click', alternar);
+        titulo.addEventListener('keydown', evento => {
+            if (evento.key === 'Enter' || evento.key === ' ') {
+                evento.preventDefault(); alternar();
+            }
+        });
         return cartao;
     }
 
