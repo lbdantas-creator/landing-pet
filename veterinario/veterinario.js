@@ -2683,6 +2683,36 @@
     }
     document.getElementById('botao-atualizar-alertas')
         .addEventListener('click', carregarAlertas);
+    document.querySelectorAll('.grupo-disponibilidade')
+        .forEach(grupo => {
+            const legenda = grupo.querySelector('legend');
+            if (!legenda) return;
+            const corpo = criar('div', 'grupo-corpo');
+            [...grupo.children].forEach(filho => {
+                if (filho !== legenda) corpo.appendChild(filho);
+            });
+            corpo.hidden = true;
+            grupo.appendChild(corpo);
+            const seta = criar('span', 'grupo-seta', '▾');
+            seta.setAttribute('aria-hidden', 'true');
+            legenda.appendChild(seta);
+            legenda.classList.add('grupo-clicavel');
+            legenda.setAttribute('role', 'button');
+            legenda.setAttribute('tabindex', '0');
+            legenda.setAttribute('aria-expanded', 'false');
+            const alternar = () => {
+                corpo.hidden = !corpo.hidden;
+                legenda.setAttribute('aria-expanded',
+                    String(!corpo.hidden));
+                grupo.classList.toggle('aberto', !corpo.hidden);
+            };
+            legenda.addEventListener('click', alternar);
+            legenda.addEventListener('keydown', evento => {
+                if (evento.key === 'Enter' || evento.key === ' ') {
+                    evento.preventDefault(); alternar();
+                }
+            });
+        });
     document.getElementById('botao-abrir-vacina')
         ?.addEventListener('click', evento => {
             const formulario = document.getElementById('formulario-vacina');
