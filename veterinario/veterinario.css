@@ -412,3 +412,15 @@ input, select, textarea {
 .painel-dia h2 { font-size: 16px !important; }
 .painel-dia h3 { font-size: 16px !important; margin-top: 16px; }
 .painel-dia .lista { min-height: 0 !important; }
+.acoes-topo { display: flex; gap: 10px; align-items: center; }
+.acoes-topo .botao, .acoes-topo #botao-instalar-app {
+    height: 44px !important; min-height: 44px;
+    padding: 0 20px !important; border-radius: 999px !important;
+    font: 600 14px "DM Sans", Arial, sans-serif !important;
+    display: inline-flex; align-items: center; gap: 7px;
+    box-sizing: border-box; text-decoration: none;
+}
+.acoes-topo #botao-instalar-app {
+    background: #b77d5b !important; border: 1px solid #b77d5b !important;
+    color: #fff !important; order: -1;
+}
