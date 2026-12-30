@@ -1598,3 +1598,16 @@ article.aberto .cartao-pessoa-seta { transform: translateY(-50%) rotate(180deg);
 .cartao .lista { margin-top: 18px; }
 .bloco-vacinas-disponiveis { margin-top: 34px; }
 .bloco-vacinas-disponiveis .botao { margin-top: 18px; }
+
+.bloco-vacinas-disponiveis {
+    margin-top: 22px; padding-top: 20px;
+    border-top: 1px solid #e7e0cf;
+}
+.bloco-vacinas-disponiveis h3 { margin: 0 0 6px; }
+#formulario-vacina-disponivel input[type="checkbox"] {
+    width: 20px; height: 20px; accent-color: #344a35;
+    vertical-align: middle; margin-right: 8px;
+}
+#formulario-vacina-disponivel label.inteiro {
+    display: flex; align-items: center; gap: 4px;
+}
