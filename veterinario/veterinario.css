@@ -432,3 +432,5 @@ input, select, textarea {
 }
 .menu .numero { width: 24px; flex: none; text-align: left; }
 .menu .selo-contagem { margin-left: auto; }
+.painel-dia { display: flex; flex-direction: column; gap: 18px; }
+.painel-lateral { display: flex; flex-direction: column; gap: 18px; }
