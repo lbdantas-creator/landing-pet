@@ -1548,3 +1548,8 @@ article.aberto .cartao-pessoa-seta { transform: rotate(180deg); }
 
 .topo-esquerda { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .topo { margin-bottom: 18px; }
+
+/* Topo: fontes padronizadas */
+.topo .kicker { font-size: .8rem; letter-spacing: .1em; }
+.topo .selo-perfil { font-size: .8rem; margin: 0; padding: .3rem .85rem; }
+.acoes-topo .botao, .acoes-topo a.botao { font-size: .9rem; font-weight: 600; }
