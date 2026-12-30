@@ -31,6 +31,10 @@ const {
     criarRotasServicos,
     criarRotasAdminServicos
 } = require('./routes/servicos');
+const {
+    criarRotasVacinasCatalogo,
+    criarRotasAdminVacinasCatalogo
+} = require('./routes/vacinas-catalogo');
 const { criarRotasPontos } = require('./routes/pontos');
 const {
     criarRotasVeterinarios,
@@ -283,6 +287,7 @@ function criarApp({
 
     // Serviços com preços por porte (vitrine pública)
     app.use('/api/servicos', criarRotasServicos({ pool }));
+    app.use('/api/vacinas-disponiveis', criarRotasVacinasCatalogo({ pool }));
 
     // Identidade pública da loja (nome, WhatsApp e logo que a
     // dona edita na Central; migração 017)
@@ -312,6 +317,10 @@ function criarApp({
     app.use(
         '/api/admin/servicos',
         criarRotasAdminServicos({ pool, exigirAutenticacao })
+    );
+    app.use(
+        '/api/admin/vacinas-disponiveis',
+        criarRotasAdminVacinasCatalogo({ pool, exigirAutenticacao })
     );
     app.use(
         '/api/admin/veterinarios',
