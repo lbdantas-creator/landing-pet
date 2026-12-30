@@ -505,3 +505,12 @@ input[type="file"]::file-selector-button {
     font: 600 14px "DM Sans", Arial, sans-serif;
 }
 input[type="file"]::file-selector-button:hover { background: #425c44; }
+#formulario-perfil {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: start; gap: 14px;
+}
+#formulario-perfil .acoes-form { align-self: end; padding-bottom: 2px; }
+#formulario-perfil label small { font-weight: 400; }
+@media (max-width: 800px) {
+    #formulario-perfil { grid-template-columns: 1fr; }
+}
