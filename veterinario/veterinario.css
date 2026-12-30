@@ -493,3 +493,15 @@ input, select, textarea {
         position: static; transform: none; justify-content: flex-end;
     }
 }
+input[type="file"] {
+    padding: 6px; background: #fff;
+    border: 1px solid #d8d2c4; border-radius: 12px;
+    font: 400 14px "DM Sans", Arial, sans-serif; color: #55584f;
+}
+input[type="file"]::file-selector-button {
+    height: 36px; padding: 0 16px; margin-right: 12px;
+    border: 1px solid #344a35; border-radius: 999px;
+    background: #344a35; color: #fff; cursor: pointer;
+    font: 600 14px "DM Sans", Arial, sans-serif;
+}
+input[type="file"]::file-selector-button:hover { background: #425c44; }
