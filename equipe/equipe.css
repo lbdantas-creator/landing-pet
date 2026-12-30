@@ -1585,3 +1585,10 @@ article.aberto .cartao-pessoa-seta { transform: translateY(-50%) rotate(180deg);
 
 /* Espaço padrão entre botão de novo cadastro e a lista */
 .cartao > .botao { margin-bottom: 18px; }
+
+/* Botões do topo: mesma fonte */
+.acoes-topo .botao, .acoes-topo a.botao, #botao-instalar-app {
+    font-family: "DM Sans", Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
