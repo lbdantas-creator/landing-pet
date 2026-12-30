@@ -633,6 +633,23 @@
         cartaoDesempenho.appendChild(trilhoDesempenho);
         caixa.appendChild(cartaoDesempenho);
 
+        var cartaoFinanceiro = cartao('Controle financeiro',
+            'Pedidos e serviços concluídos no período.');
+        var gradeFinanceiro = el('div', 'crm-desempenho-grade');
+        [
+            ['Pedidos concluídos', formatarNumero(funil.compras)],
+            ['Agendamentos', formatarNumero(funil.agendamentos)],
+            ['Lucro do período', resumo.receita != null
+                ? formatarMoeda(resumo.receita) : 'R$ 0,00']
+        ].forEach(function (item) {
+            var bloco = el('div');
+            bloco.appendChild(el('span', null, item[0]));
+            bloco.appendChild(el('strong', null, item[1]));
+            gradeFinanceiro.appendChild(bloco);
+        });
+        cartaoFinanceiro.appendChild(gradeFinanceiro);
+        caixa.appendChild(cartaoFinanceiro);
+
         var grade = el('div', 'crm-grade');
 
         var cartaoFunil = cartao('Funil de conversão',
