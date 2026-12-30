@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS despesas_loja (
+  id SERIAL PRIMARY KEY,
+  categoria TEXT NOT NULL,
+  descricao TEXT NOT NULL,
+  valor_centavos INT NOT NULL,
+  data DATE NOT NULL DEFAULT CURRENT_DATE,
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
