@@ -1698,3 +1698,12 @@ section.cartao:has(> #pedidos-separar) { min-height: 0 !important; }
 #painel-dia-funcionario .titulo-linha { margin: 0 !important; }
 #painel-dia-funcionario .cartao { display: flex; flex-direction: column; }
 #painel-dia-funcionario .lista { margin-top: 10px; }
+
+/* Menu minimalista agrupado */
+.marca strong{font-size:1.15rem;white-space:nowrap}
+.marca img{width:36px;height:36px}
+.marca{margin-bottom:14px}
+.menu-grupo{display:block;margin:14px 11px 2px;color:var(--color-beige);
+font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.menu button{min-height:38px;padding:7px 11px;font-size:.92rem}
+.menu button.subitem{margin-left:14px;font-weight:600}

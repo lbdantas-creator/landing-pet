@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../equipe/equipe.css?v=20261229-25">
+    <link rel="stylesheet" href="../equipe/equipe.css?v=20261230-1">
     <link rel="stylesheet" href="crm.css?v=20261230-1">
     <link rel="stylesheet" href="../responsividade.css">
     <style>
@@ -51,17 +51,22 @@
             <div class="sidebar-painel" id="painel-menu">
             <span class="sidebar-rotulo">Operação da loja</span>
             <div class="menu">
-                <button type="button" data-secao-alvo="visao" aria-pressed="true"><span class="numero" aria-hidden="true">01</span> Visão geral</button>
-                <button type="button" data-secao-alvo="produtos" aria-pressed="false"><span class="numero" aria-hidden="true">02</span> Produtos e estoque</button>
-                <button type="button" data-secao-alvo="pedidos" aria-pressed="false"><span class="numero" aria-hidden="true">03</span> Pedidos</button>
-                <button type="button" data-secao-alvo="servicos" aria-pressed="false"><span class="numero" aria-hidden="true">04</span> Serviços</button>
-                <button type="button" data-secao-alvo="entregas" aria-pressed="false"><span class="numero" aria-hidden="true">05</span> Entregas</button>
-                <button type="button" data-secao-alvo="clientes" aria-pressed="false"><span class="numero" aria-hidden="true">06</span> Clientes e Clube</button>
-                <button type="button" data-secao-alvo="equipe" aria-pressed="false"><span class="numero" aria-hidden="true">07</span> Equipe e acessos</button>
-                <button type="button" data-secao-alvo="config" aria-pressed="false"><span class="numero" aria-hidden="true">08</span> Configurações</button>
-                <button type="button" data-secao-alvo="auditoria" aria-pressed="false"><span class="numero" aria-hidden="true">09</span> Auditoria</button>
-                <!-- CRM: só existe nesta página da proprietária; funcionário nem recebe o botão/seção e o backend também bloqueia as rotas /api/crm/*. -->
-                <button type="button" data-secao-alvo="crm" aria-pressed="false"><span class="numero" aria-hidden="true">10</span> CRM e acessos</button>
+                <button type="button" data-secao-alvo="visao" aria-pressed="true">Visão geral</button>
+                <span class="menu-grupo">Loja</span>
+                <button type="button" class="subitem" data-secao-alvo="produtos" aria-pressed="false">Produtos e estoque</button>
+                <button type="button" class="subitem" data-secao-alvo="pedidos" aria-pressed="false">Pedidos</button>
+                <button type="button" class="subitem" data-secao-alvo="servicos" aria-pressed="false">Serviços</button>
+                <button type="button" class="subitem" data-secao-alvo="entregas" aria-pressed="false">Entregas</button>
+                <span class="menu-grupo">Clientes</span>
+                <button type="button" class="subitem" data-secao-alvo="clientes" aria-pressed="false">Clientes e Clube</button>
+                <button type="button" class="subitem" data-secao-alvo="crm" aria-pressed="false">CRM e acessos</button>
+                <span class="menu-grupo">Financeiro</span>
+                <button type="button" class="subitem" data-secao-alvo="despesas" aria-pressed="false">Despesas</button>
+                <span class="menu-grupo">Equipe</span>
+                <button type="button" class="subitem" data-secao-alvo="equipe" aria-pressed="false">Equipe e acessos</button>
+                <span class="menu-grupo">Sistema</span>
+                <button type="button" class="subitem" data-secao-alvo="config" aria-pressed="false">Configurações</button>
+                <button type="button" class="subitem" data-secao-alvo="auditoria" aria-pressed="false">Auditoria</button>
             </div>
             </div>
             <!-- Nome e selo ficam fora do painel recolhível:
@@ -907,6 +912,39 @@
                 </div>
             </section>
 
+            <section data-secao="despesas" hidden>
+                <div class="cartao">
+                    <h3>Despesas</h3>
+                    <p class="ajuda">Cadastre o que a loja gasta: água, luz, aluguel, funcionário e o que mais tiver.</p>
+                    <form id="formulario-despesa" class="grade-form">
+                        <label>Categoria
+                            <select id="despesa-categoria">
+                                <option>Água</option><option>Luz</option>
+                                <option>Aluguel</option><option>Funcionário</option>
+                                <option>Produtos e insumos</option>
+                                <option>Internet e telefone</option>
+                                <option>Impostos e taxas</option>
+                                <option>Manutenção</option><option>Outros</option>
+                            </select>
+                        </label>
+                        <label>Descrição
+                            <input id="despesa-descricao" required placeholder="Ex.: conta de luz de dezembro">
+                        </label>
+                        <label>Valor (R$)
+                            <input id="despesa-valor" type="number" step="0.01" min="0.01" required>
+                        </label>
+                        <label>Data
+                            <input id="despesa-data" type="date">
+                        </label>
+                        <div class="acoes-form">
+                            <button class="botao" type="submit">Adicionar despesa</button>
+                        </div>
+                    </form>
+                    <div id="despesas-resumo" class="ajuda"></div>
+                    <div id="despesas-lista" class="lista"></div>
+                </div>
+            </section>
+
             <!-- 10 · CRM e acessos (só proprietária; montado por dono/crm.js) -->
             <section data-secao="crm" hidden>
                 <div id="crm-raiz" aria-live="polite">
@@ -919,7 +957,7 @@
 
     <script src="../loja/cep.js"></script>
     <script src="../loja/identidade.js"></script>
-    <script src="../equipe/equipe.js?v=20261229-9"></script>
+    <script src="../equipe/equipe.js?v=20261230-1"></script>
     <script src="crm.js?v=20261230-1"></script>
     <script src="/pwa.js?v=20261229-6" defer></script>
 </body>

@@ -2191,6 +2191,65 @@ function criarRotasAdmin({ pool, exigirAutenticacao }) {
         }
     });
 
+    router.get('/despesas', somenteDono, async (req, res) => {
+        try {
+            const r = await pool.query(
+                `SELECT id, categoria, descricao, valor_centavos, data
+                   FROM despesas_loja ORDER BY data DESC, id DESC LIMIT 200`);
+            const total = await pool.query(
+                `SELECT COALESCE(SUM(valor_centavos),0)::int AS total,
+                        categoria
+                   FROM despesas_loja
+                  WHERE data >= date_trunc('month', CURRENT_DATE)
+                  GROUP BY categoria`);
+            return res.status(200).json({ despesas: r.rows,
+                total_mes_por_categoria: total.rows });
+        } catch (erro) {
+            console.error('Erro ao listar despesas:', erro.message);
+            return res.status(500).json({
+                mensagem: 'Não foi possível listar as despesas.' });
+        }
+    });
+
+    router.post('/despesas', verificarOrigem, somenteDono,
+        async (req, res) => {
+            const categoria = String(req.body.categoria || '').trim();
+            const descricao = String(req.body.descricao || '').trim();
+            const valor = Math.round(Number(req.body.valor || 0) * 100);
+            const data = req.body.data || null;
+            if (!categoria || !descricao || !(valor > 0)) {
+                return res.status(400).json({ mensagem:
+                    'Informe categoria, descrição e valor.' });
+            }
+            try {
+                const r = await pool.query(
+                    `INSERT INTO despesas_loja
+                        (categoria, descricao, valor_centavos, data)
+                     VALUES ($1,$2,$3,COALESCE($4,CURRENT_DATE))
+                     RETURNING id, categoria, descricao,
+                               valor_centavos, data`,
+                    [categoria, descricao, valor, data]);
+                return res.status(201).json({ despesa: r.rows[0] });
+            } catch (erro) {
+                console.error('Erro ao criar despesa:', erro.message);
+                return res.status(500).json({
+                    mensagem: 'Não foi possível salvar a despesa.' });
+            }
+        });
+
+    router.delete('/despesas/:id', verificarOrigem, somenteDono,
+        async (req, res) => {
+            try {
+                await pool.query(
+                    'DELETE FROM despesas_loja WHERE id = $1',
+                    [Number(req.params.id)]);
+                return res.status(200).json({ ok: true });
+            } catch (erro) {
+                return res.status(500).json({
+                    mensagem: 'Não foi possível excluir a despesa.' });
+            }
+        });
+
     return router;
 }
 

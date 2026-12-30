@@ -753,8 +753,90 @@
     }
 
     document.querySelectorAll('[data-secao-alvo]').forEach(botao => {
-        botao.addEventListener('click', () => irParaSecao(botao.dataset.secaoAlvo));
+        botao.addEventListener('click', () => {
+            irParaSecao(botao.dataset.secaoAlvo);
+            if (botao.dataset.secaoAlvo === 'despesas') carregarDespesas();
+        });
     });
+
+    // ---------- Despesas da loja (só proprietária) ----------
+    const formularioDespesa = document.getElementById('formulario-despesa');
+    const listaDespesas = document.getElementById('despesas-lista');
+    const resumoDespesas = document.getElementById('despesas-resumo');
+
+    function moedaDespesa(centavos) {
+        return 'R$ ' + (Number(centavos || 0) / 100)
+            .toFixed(2).replace('.', ',');
+    }
+
+    async function carregarDespesas() {
+        if (!listaDespesas) return;
+        try {
+            const dados = await chamarApi('/api/admin/despesas');
+            const porCategoria = dados.total_mes_por_categoria || [];
+            const totalMes = porCategoria.reduce(
+                (soma, item) => soma + Number(item.total || 0), 0);
+            resumoDespesas.textContent = 'Total de despesas do mês: ' +
+                moedaDespesa(totalMes) + (porCategoria.length
+                    ? ' (' + porCategoria.map(item =>
+                        item.categoria + ' ' + moedaDespesa(item.total)
+                      ).join(' · ') + ')'
+                    : '');
+            listaDespesas.replaceChildren();
+            (dados.despesas || []).forEach(despesa => {
+                const item = document.createElement('div');
+                item.className = 'item';
+                const texto = document.createElement('span');
+                texto.textContent = despesa.categoria + ' — ' +
+                    despesa.descricao + ' · ' +
+                    moedaDespesa(despesa.valor_centavos) + ' · ' +
+                    String(despesa.data || '').slice(0, 10)
+                        .split('-').reverse().join('/');
+                const excluir = document.createElement('button');
+                excluir.type = 'button';
+                excluir.className = 'botao secundario';
+                excluir.textContent = 'Excluir';
+                excluir.addEventListener('click', async () => {
+                    await chamarApi('/api/admin/despesas/' + despesa.id,
+                        { method: 'DELETE' });
+                    carregarDespesas();
+                });
+                item.append(texto, excluir);
+                listaDespesas.appendChild(item);
+            });
+            if (!(dados.despesas || []).length) {
+                listaDespesas.textContent =
+                    'Nenhuma despesa cadastrada ainda.';
+            }
+        } catch (erro) {
+            listaDespesas.textContent = erro.message;
+        }
+    }
+
+    if (formularioDespesa) {
+        formularioDespesa.addEventListener('submit', async evento => {
+            evento.preventDefault();
+            try {
+                await chamarApi('/api/admin/despesas', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        categoria: document.getElementById(
+                            'despesa-categoria').value,
+                        descricao: document.getElementById(
+                            'despesa-descricao').value,
+                        valor: document.getElementById(
+                            'despesa-valor').value,
+                        data: document.getElementById(
+                            'despesa-data').value || null
+                    })
+                });
+                formularioDespesa.reset();
+                carregarDespesas();
+            } catch (erro) {
+                mostrarMensagem(erro.message, 'erro');
+            }
+        });
+    }
 
     // Atalhos dos cards da Visão geral (Ver pedidos, Gerenciar estoque).
     document.querySelectorAll('[data-ir-secao]').forEach(botao => {
