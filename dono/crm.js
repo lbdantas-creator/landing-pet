@@ -591,6 +591,48 @@
         });
         caixa.appendChild(indicadores);
 
+        var visitasPagina = numero(acessosResumo.total != null
+            ? acessosResumo.total : funil.acessos);
+        var taxaConversao = visitasPagina
+            ? (funil.cadastros / visitasPagina * 100) : 0;
+        var cartaoDesempenho = cartao('Desempenho comercial',
+            'Conversão de leads nos últimos ' + estado.dias + ' dias.');
+        var cabecalhoDesempenho = el('div', 'crm-desempenho-topo');
+        var blocoTaxa = el('div');
+        blocoTaxa.appendChild(el('span', null, 'Taxa de conversão'));
+        blocoTaxa.appendChild(el('strong', 'crm-desempenho-taxa',
+            taxaConversao.toFixed(1).replace('.', ',') + '%'));
+        cabecalhoDesempenho.appendChild(blocoTaxa);
+        cabecalhoDesempenho.appendChild(el('span', null,
+            'Últimos ' + estado.dias + ' dias'));
+        cartaoDesempenho.appendChild(cabecalhoDesempenho);
+        var gradeDesempenho = el('div', 'crm-desempenho-grade');
+        [
+            ['Visitas à página', visitasPagina],
+            ['Cadastros enviados', funil.cadastros],
+            ['Agendamentos', funil.agendamentos],
+            ['Pedidos concluídos', funil.compras]
+        ].forEach(function (item) {
+            var bloco = el('div');
+            bloco.appendChild(el('span', null, item[0]));
+            bloco.appendChild(el('strong', null, formatarNumero(item[1])));
+            gradeDesempenho.appendChild(bloco);
+        });
+        cartaoDesempenho.appendChild(gradeDesempenho);
+        var rodapeDesempenho = el('div', 'crm-desempenho-rodape');
+        rodapeDesempenho.appendChild(el('span', null,
+            'Visitas convertidas em cadastros'));
+        rodapeDesempenho.appendChild(el('strong', null,
+            taxaConversao.toFixed(1).replace('.', ',') + '%'));
+        cartaoDesempenho.appendChild(rodapeDesempenho);
+        var trilhoDesempenho = el('div', 'crm-barra-trilho');
+        var preencheDesempenho = el('div', 'crm-barra-preenche');
+        preencheDesempenho.style.width =
+            Math.min(100, Math.max(2, taxaConversao)) + '%';
+        trilhoDesempenho.appendChild(preencheDesempenho);
+        cartaoDesempenho.appendChild(trilhoDesempenho);
+        caixa.appendChild(cartaoDesempenho);
+
         var grade = el('div', 'crm-grade');
 
         var cartaoFunil = cartao('Funil de conversão',
