@@ -2652,6 +2652,7 @@
             'item servico-item' +
             (servico.ativo === false ? ' servico-inativo' : ''));
         const cabecalho = criarElemento('div', 'titulo-linha');
+        if (/vacina/i.test(servico.nome || '')) cartao.dataset.servicoVacinas = 'sim';
         cabecalho.appendChild(criarElemento('h4', null, servico.nome || 'Serviço'));
         cabecalho.appendChild(criarElemento('span',
             'status ' + (servico.ativo === false ? 'status-cancelado' : 'status-confirmado'),
@@ -2737,6 +2738,13 @@
                 return;
             }
             lista.replaceChildren(...servicos.map(montarCartaoServico));
+            const blocoVacinas = document.querySelector(
+                '.bloco-vacinas-disponiveis');
+            const cartaoVacinas = lista.querySelector(
+                '[data-servico-vacinas="sim"] .cartao-pessoa-corpo');
+            if (blocoVacinas && cartaoVacinas) {
+                cartaoVacinas.appendChild(blocoVacinas);
+            }
         } catch (erro) {
             estadoVazio(lista, 'Não foi possível carregar os serviços: ' + erro.message);
         }
