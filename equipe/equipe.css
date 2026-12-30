@@ -1582,3 +1582,6 @@ article.aberto .cartao-pessoa-seta { transform: rotate(180deg); }
     transform: translateY(-50%); margin: 0;
 }
 article.aberto .cartao-pessoa-seta { transform: translateY(-50%) rotate(180deg); }
+
+/* Espaço padrão entre botão de novo cadastro e a lista */
+.cartao > .botao { margin-bottom: 18px; }
