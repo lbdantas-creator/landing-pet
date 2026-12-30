@@ -1649,3 +1649,9 @@ article.aberto .cartao-pessoa-seta { transform: translateY(-50%) rotate(180deg);
 }
 .acoes-form { display: flex; align-items: flex-end; }
 .acoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* Títulos menores e bonitinhos */
+.cartao h3, .bloco-vacinas-disponiveis h3 {
+    font-size: 1.25rem !important; margin: 0 0 6px;
+}
+.cartao h4 { font-size: 1rem; }
