@@ -448,3 +448,21 @@ input, select, textarea {
 .item h4 { font-size: 16px; margin: 0; }
 
 .acoes-direita { display: flex; justify-content: flex-end; }
+
+.grupo-disponibilidade {
+    border: 1px solid #e6e0d6; border-radius: 14px;
+    padding: 14px 18px; margin: 0 0 14px; background: #fff;
+}
+.grupo-disponibilidade legend {
+    float: left; width: 100%; padding: 0; margin: 0;
+    font-size: 16px; font-weight: 700; color: #344a35;
+    display: flex; align-items: center; gap: 8px;
+}
+.grupo-clicavel { cursor: pointer; position: relative; }
+.grupo-seta { margin-left: auto; color: #8a7a63; transition: transform .2s; }
+.grupo-disponibilidade.aberto .grupo-seta { transform: rotate(180deg); }
+.grupo-corpo { clear: both; padding-top: 12px; }
+.opcoes-modalidade label, .horarios-opcoes label, .grade-semanal label {
+    padding: 8px 14px !important; font-size: 14px; border-radius: 999px;
+}
+.grade-semanal .dia-semana, .dia-grade { padding: 14px 16px; }
