@@ -5894,7 +5894,7 @@
         carregarVeterinariosAdmin();
         carregarAgendamentosHoje();
         carregarAlertasAdmin();
-        
+        carregarMinhasTarefas();
         if (areaEsperada === 'dono') {
             carregarResumo();
             carregarClientes();

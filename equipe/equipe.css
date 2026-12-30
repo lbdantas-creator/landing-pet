@@ -1656,3 +1656,9 @@ article.aberto .cartao-pessoa-seta { transform: translateY(-50%) rotate(180deg);
 }
 .cartao h4 { font-size: 1rem; }
 .bloco-vacinas-disponiveis h3 { font-size: 16px !important; }
+
+/* Indicadores: número nunca quebra */
+.indicadores article { align-items: center; }
+.indicadores strong { white-space: nowrap; flex: none; }
+.indicadores span, .indicadores small { min-width: 0; }
+.estado { text-align: left; padding: 8px 0; }
