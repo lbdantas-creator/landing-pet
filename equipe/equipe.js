@@ -1399,7 +1399,12 @@
         });
         acoes.appendChild(botaoAlternar);
         cartao.appendChild(acoes);
-        return cartao;
+        // Fechado: foto, nome e preço. Clique abre o resto.
+        const detalhesProduto = criarElemento('div', 'produto-detalhes');
+        [...textos.children].slice(2).forEach(filho =>
+            detalhesProduto.appendChild(filho));
+        cartao.insertBefore(detalhesProduto, acoes);
+        return tornarExpansivel(cartao, cabecalho);
     }
 
     function renderizarProdutos() {
@@ -1957,7 +1962,17 @@
             acoes.appendChild(botao);
         });
         if (acoes.children.length) cartao.appendChild(acoes);
-        return cartao;
+        const cabecalhoPedido = criarElemento('div',
+            'cartao-pessoa-cabecalho pedido-cabecalho');
+        cabecalhoPedido.append(cartao.children[0], cartao.children[0]);
+        if (pedido.total_centavos !== undefined &&
+                pedido.total_centavos !== null) {
+            cabecalhoPedido.appendChild(criarElemento('strong',
+                'pedido-total-resumo',
+                formatarCentavosEquipe(pedido.total_centavos)));
+        }
+        cartao.insertBefore(cabecalhoPedido, cartao.firstChild);
+        return tornarExpansivel(cartao, cabecalhoPedido);
     }
 
     function renderizarPedidosAdmin() {
