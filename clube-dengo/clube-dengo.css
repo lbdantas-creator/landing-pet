@@ -4128,3 +4128,11 @@ article.aberto .cartao-seta-clube { transform: rotate(180deg); }
     display: inline-flex; align-items: center; gap: 7px;
 }
 .agenda-actions { margin-bottom: 18px; }
+
+.agendamento-cabecalho-clube {
+    display: flex; align-items: center; gap: 12px;
+}
+.agendamento-cabecalho-clube h3 { font-size: 16px; margin: 0; }
+.agendamento-cabecalho-clube .appointment-when { margin: 2px 0 0; font-size: 14px; }
+.agendamento-cabecalho-clube .appointment-status { margin-left: auto; }
+.appointment-card { padding: 14px 20px; }
