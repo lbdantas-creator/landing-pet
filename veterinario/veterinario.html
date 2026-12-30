@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="veterinario.css?v=20261230-1">
+    <link rel="stylesheet" href="veterinario.css?v=20261230-2">
     <link rel="stylesheet" href="../responsividade.css">
     <style>
         /* Nada da área restrita aparece antes de conferir o login. */
@@ -369,12 +369,13 @@
                                     <button type="button" class="botao secundario" id="botao-nao-atender-data">Não atender nesta data</button>
                                 </div>
                                 <div id="lista-datas-especificas" class="lista" aria-live="polite"></div>
-                            </fieldset>
-
-                            <label for="disponibilidade-justificativa">Justificativa da alteração *
+                                <label for="disponibilidade-justificativa">Justificativa da alteração *
                                 <textarea id="disponibilidade-justificativa" rows="3" minlength="5" maxlength="500" required placeholder="Ex.: Vou atender só de manhã nas próximas semanas por causa de um curso."></textarea>
                                 <small class="ajuda">A proprietária recebe uma notificação na Central com o que mudou, esta justificativa e a data e hora da alteração.</small>
                             </label>
+                            </fieldset>
+
+                            
                             <p class="ajuda">Se a alteração deixar uma consulta já marcada fora dos seus dias, horários ou modalidade, ela não será salva e nenhuma consulta será cancelada automaticamente.</p>
                             <p class="retorno" id="disponibilidade-retorno" aria-live="polite"></p>
                             <div class="acoes-form">
