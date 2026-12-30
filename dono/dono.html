@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../equipe/equipe.css?v=20261230-3">
+    <link rel="stylesheet" href="../equipe/equipe.css?v=20261230-4">
     <link rel="stylesheet" href="crm.css?v=20261230-1">
     <link rel="stylesheet" href="../responsividade.css">
     <style>
@@ -52,19 +52,19 @@
             <span class="sidebar-rotulo">Operação da loja</span>
             <div class="menu">
                 <button type="button" data-secao-alvo="visao" aria-pressed="true">Visão geral</button>
-                <button type="button" class="menu-grupo-botao" aria-expanded="false">Loja <span class="menu-seta" aria-hidden="true">›</span></button>
+                <button type="button" class="menu-grupo-botao" aria-expanded="false" onclick="alternarGrupoMenu(this)">Loja <span class="menu-seta" aria-hidden="true">›</span></button>
                 <button type="button" class="subitem" data-secao-alvo="produtos" aria-pressed="false">Produtos e estoque</button>
                 <button type="button" class="subitem" data-secao-alvo="pedidos" aria-pressed="false">Pedidos</button>
                 <button type="button" class="subitem" data-secao-alvo="servicos" aria-pressed="false">Serviços</button>
                 <button type="button" class="subitem" data-secao-alvo="entregas" aria-pressed="false">Entregas</button>
-                <button type="button" class="menu-grupo-botao" aria-expanded="false">Clientes <span class="menu-seta" aria-hidden="true">›</span></button>
+                <button type="button" class="menu-grupo-botao" aria-expanded="false" onclick="alternarGrupoMenu(this)">Clientes <span class="menu-seta" aria-hidden="true">›</span></button>
                 <button type="button" class="subitem" data-secao-alvo="clientes" aria-pressed="false">Clientes e Clube</button>
                 <button type="button" class="subitem" data-secao-alvo="crm" aria-pressed="false">CRM e acessos</button>
-                <button type="button" class="menu-grupo-botao" aria-expanded="false">Financeiro <span class="menu-seta" aria-hidden="true">›</span></button>
+                <button type="button" class="menu-grupo-botao" aria-expanded="false" onclick="alternarGrupoMenu(this)">Financeiro <span class="menu-seta" aria-hidden="true">›</span></button>
                 <button type="button" class="subitem" data-secao-alvo="despesas" aria-pressed="false">Despesas</button>
-                <button type="button" class="menu-grupo-botao" aria-expanded="false">Equipe <span class="menu-seta" aria-hidden="true">›</span></button>
+                <button type="button" class="menu-grupo-botao" aria-expanded="false" onclick="alternarGrupoMenu(this)">Equipe <span class="menu-seta" aria-hidden="true">›</span></button>
                 <button type="button" class="subitem" data-secao-alvo="equipe" aria-pressed="false">Equipe e acessos</button>
-                <button type="button" class="menu-grupo-botao" aria-expanded="false">Sistema <span class="menu-seta" aria-hidden="true">›</span></button>
+                <button type="button" class="menu-grupo-botao" aria-expanded="false" onclick="alternarGrupoMenu(this)">Sistema <span class="menu-seta" aria-hidden="true">›</span></button>
                 <button type="button" class="subitem" data-secao-alvo="config" aria-pressed="false">Configurações</button>
                 <button type="button" class="subitem" data-secao-alvo="auditoria" aria-pressed="false">Auditoria</button>
             </div>
@@ -957,8 +957,19 @@
 
     <script src="../loja/cep.js"></script>
     <script src="../loja/identidade.js"></script>
-    <script src="../equipe/equipe.js?v=20261230-3"></script>
+    <script src="../equipe/equipe.js?v=20261230-4"></script>
     <script src="crm.js?v=20261230-1"></script>
     <script src="/pwa.js?v=20261229-6" defer></script>
+<script>
+function alternarGrupoMenu(botao){
+  var abrir = botao.getAttribute('aria-expanded') !== 'true';
+  botao.setAttribute('aria-expanded', String(abrir));
+  var proximo = botao.nextElementSibling;
+  while (proximo && proximo.classList.contains('subitem')) {
+    proximo.style.display = abrir ? 'flex' : 'none';
+    proximo = proximo.nextElementSibling;
+  }
+}
+</script>
 </body>
 </html>
