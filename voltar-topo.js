@@ -10,9 +10,14 @@
     botao.addEventListener('click', () => {
         const reduzirMovimento = window.matchMedia(
             '(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({
-            top: 0,
-            behavior: reduzirMovimento ? 'auto' : 'smooth'
-        });
+        const comportamento = reduzirMovimento ? 'auto' : 'smooth';
+        const topo = document.querySelector('.header') || document.body;
+
+        if (topo && topo.scrollIntoView) {
+            topo.scrollIntoView({ behavior: comportamento, block: 'start' });
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: comportamento });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
     });
 })();
