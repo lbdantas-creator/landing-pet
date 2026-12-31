@@ -1,7 +1,7 @@
 // Dengo de Pata — aplicativo instalável (PWA).
 // Páginas e arquivos: rede primeiro (sempre atual), cache como
 // reserva sem internet. API nunca entra no cache.
-const CACHE = 'dengo-v4';
+const CACHE = 'dengo-v5';
 const ESSENCIAIS = ['/', '/manifest.webmanifest', '/img/favicon.png'];
 
 self.addEventListener('install', evento => {
