@@ -6186,7 +6186,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : '/api/auth/login';
 
             // Envia os dados e permite o uso do cookie de sessão.
-            const resposta = await fetch(`${API_BASE_URL}${rota}`, {
+            let resposta = await fetch(`${API_BASE_URL}${rota}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -6195,7 +6195,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 body: JSON.stringify(dados)
             });
 
-            const resultado = await resposta.json().catch(() => ({}));
+            let resultado = await resposta.json().catch(() => ({}));
+
+            // O servidor às vezes falha no primeiro clique e
+            // responde no segundo. No login, repete sozinho uma
+            // vez antes de mostrar erro, para a pessoa não
+            // precisar clicar de novo.
+            if (!cadastrando && !resposta.ok &&
+                (resposta.status >= 500 || !resultado.mensagem)) {
+                await new Promise(r => setTimeout(r, 1200));
+                resposta = await fetch(`${API_BASE_URL}${rota}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify(dados)
+                });
+                resultado = await resposta.json().catch(() => ({}));
+            }
 
             if (!resposta.ok) {
                 /* Cadastro com resposta genérica: nunca dizemos

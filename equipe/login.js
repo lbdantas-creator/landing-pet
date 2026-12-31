@@ -61,13 +61,24 @@
         botao.textContent = 'Entrando…';
 
         try {
-            const resposta = await fetch(API + '/api/auth/login', {
+            const enviarLogin = () => fetch(API + '/api/auth/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
                 body: JSON.stringify({ email, senha, area: 'equipe' })
             });
-            const resultado = await resposta.json().catch(() => ({}));
+            let resposta = await enviarLogin();
+            let resultado = await resposta.json().catch(() => ({}));
+
+            // Falha do servidor no primeiro clique: repete
+            // sozinho uma vez antes de mostrar erro.
+            if (!resposta.ok &&
+                (resposta.status >= 500 || !resultado.mensagem)) {
+                await new Promise(resolver =>
+                    setTimeout(resolver, 1200));
+                resposta = await enviarLogin();
+                resultado = await resposta.json().catch(() => ({}));
+            }
 
             if (!resposta.ok) {
                 mostrar(resultado.mensagem ||

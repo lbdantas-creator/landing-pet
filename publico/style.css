@@ -8191,18 +8191,18 @@ a:visited {
    página, acima do WhatsApp flutuante, e some com janela aberta. */
 .voltar_topo_flutuante {
     position: fixed;
-    right: max(20px, env(safe-area-inset-right));
+    right: max(16px, env(safe-area-inset-right));
     bottom: calc(84px + env(safe-area-inset-bottom));
     z-index: 90;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: var(--color-dark-green, #344a35);
+    background: var(--color-green, #465f4e);
     color: var(--color-cream, #f8f5ed);
     box-shadow: 0 10px 24px rgba(53, 77, 62, 0.30);
     cursor: pointer;
@@ -8233,12 +8233,15 @@ body.modal-clube-aberto .voltar_topo_flutuante {
     pointer-events: none;
 }
 
-@media (max-width: 760px) {
-    /* No celular o WhatsApp sobe por causa da barra de agendar;
-       o voltar ao topo acompanha, acima dele. */
+@media (max-width: 768px) {
+    /* No celular o WhatsApp tem 44px, fica a 10px da direita e
+       sobe por causa da barra de agendar; o voltar ao topo tem
+       o mesmo tamanho e acompanha, acima dele. */
     .voltar_topo_flutuante {
-        right: max(20px, env(safe-area-inset-right));
-        bottom: calc(160px + env(safe-area-inset-bottom));
+        width: 44px;
+        height: 44px;
+        right: max(10px, env(safe-area-inset-right));
+        bottom: calc(148px + env(safe-area-inset-bottom));
     }
 }
 
