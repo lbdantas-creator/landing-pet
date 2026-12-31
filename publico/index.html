@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dengo de Pata - Cuidado, carinho e bem-estar para o seu melhor amigo.">
+    <title>Dengo de Pata | Cuidado que abraça</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#344a35">
+    <link rel="apple-touch-icon" href="/img/favicon.png">
+    <link rel="stylesheet" href="style.css?v=20261230-1">
+    <link rel="stylesheet" href="inicio.css">
+    <link rel="stylesheet" href="acabamento.css">
+    <!-- Estilos do Leaflet, mapa do OpenStreetMap sem chave de API. -->
+    <link
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        rel="stylesheet"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="tipografia.css">
+    <link rel="stylesheet" href="responsividade.css">
+</head>
+
+<body class="pagina-inicial">
+    <a class="pular-conteudo" href="#conteudo-principal">Pular para o conteúdo</a>
+    <header class="header">
+        <a href="#" class="logo" aria-label="Dengo de Pata - Página inicial">
+            <img src="img/logo.png" alt="Logo Dengo de Pata" class="imagem-logo" data-loja-logo>
+            <span class="texto-logo">
+                <strong><span data-loja-nome-minusculo>dengo de pata</span><span>.</span></strong>
+                <small>Cuidado que abraça.</small>
+            </span>
+        </a>
+
+        <nav class="navegacao" id="navegacao-principal" aria-label="Navegação principal">
+            <a href="#sobre">Nossa essência</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#loja">Lojinha</a>
+            <a href="#clube-dengo">Clube Dengo</a>
+            <a href="#contato">Contato</a>
+            <!-- Só aparece no menu móvel, onde o botão do cabeçalho some -->
+            <a href="#agendamento" class="botao-principal link-agendar-movel">
+                Agendar um cuidado
+                <img src="img/seta-off.png" alt="">
+            </a>
+        </nav>
+
+        <div class="acoes-header">
+            <button type="button" class="carrinho" id="abrir-carrinho" aria-label="Abrir sacola">
+                <img src="img/carrinho.png" alt="">
+                <span class="quantidade-carrinho" id="quantidade-carrinho">0</span>
+            </button>
+            <button type="button" class="botao-principal botao-entrar" id="abrir-login-header">
+                Entrar
+            </button>
+
+            <!-- Logado: iniciais + nome, com menu da conta -->
+            <div class="perfil-header" id="perfil-header" hidden>
+                <button type="button" class="botao-perfil-header" id="botao-perfil-header"
+                        aria-haspopup="menu" aria-expanded="false" aria-controls="menu-perfil-header">
+                    <span class="avatar-iniciais" id="iniciais-perfil-header" aria-hidden="true"></span>
+                    <span class="nome-perfil-header" id="nome-perfil-header"></span>
+                    <span class="seta-perfil" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span>
+                </button>
+                <div class="menu-perfil-header" id="menu-perfil-header" role="menu" hidden>
+                    <div class="menu-perfil-cabecalho">
+                        <strong id="nome-completo-perfil"></strong>
+                        <small id="papel-perfil-header"></small>
+                    </div>
+                    <a id="link-painel-loja" role="menuitem" href="#" hidden>Painel da loja</a>
+                    <a id="link-area-veterinario" role="menuitem" href="veterinario/veterinario.html" hidden>Área do veterinário</a>
+                    <button type="button" id="link-meu-clube-perfil" role="menuitem" hidden>Meu Clube</button>
+                    <button type="button" id="link-meus-pets-perfil" role="menuitem" hidden>Meus Pets</button>
+                    <button type="button" id="link-meus-pedidos-perfil" role="menuitem" hidden>Meus Pedidos</button>
+                    <button type="button" class="sair-conta" id="botao-sair-conta" role="menuitem">Sair da conta</button>
+                </div>
+            </div>
+
+            <a href="#agendamento" class="botao-principal" id="abrir-agendamento">
+                        Agendar um cuidado
+                        <img src="img/seta-off.png" alt="">
+                    </a>
+
+            <!-- Menu móvel: só aparece em telas estreitas -->
+            <button type="button" class="botao-menu-movel" id="botao-menu-movel"
+                    aria-label="Abrir menu" aria-expanded="false"
+                    aria-controls="navegacao-principal">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+        </div>
+    </header>
+    <!-- Painel do carrinho -->
+    <div class="fundo-carrinho" id="fundo-carrinho" aria-hidden="true">
+        <aside class="painel-carrinho" role="dialog" aria-modal="true" aria-labelledby="titulo-carrinho">
+
+            <div class="cabecalho-carrinho">
+                <h2 id="titulo-carrinho">Sua sacola</h2>
+
+                <button type="button" id="fechar-carrinho" aria-label="Fechar carrinho">
+                    ×
+                </button>
+            </div>
+
+            <div class="itens-carrinho" id="itens-carrinho">
+                <p class="carrinho-vazio">Sua sacola ainda está vazia.</p>
+            </div>
+
+            <div class="rodape-carrinho">
+                <div class="total-carrinho">
+                    <span>Total</span>
+                    <strong id="total-carrinho">R$ 0,00</strong>
+                </div>
+
+                <button type="button" class="botao-finalizar" id="botao-finalizar-pedido" disabled>
+                    Finalizar pedido
+                </button>
+
+                <button type="button" class="link-texto botao-meus-pedidos" id="abrir-meus-pedidos">
+                    Meus pedidos
+                </button>
+
+                <small>Você só paga depois que a loja confirmar o pedido.</small>
+            </div>
+        </aside>
+    </div>
+    <div class="janela-confirmacao" id="janela-confirmacao">
+        <div class="conteudo-confirmacao">
+            <h2>Sua sacola de dengos</h2>
+
+            <div id="resumo-confirmacao"></div>
+
+            <button type="button" id="fechar-confirmacao">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout de pedidos reais da lojinha -->
+    <div class="fundo-checkout" id="fundo-checkout" aria-hidden="true">
+        <div class="conteudo-checkout" role="dialog" aria-modal="true" aria-labelledby="titulo-checkout">
+            <div class="cabecalho-checkout">
+                <div>
+                    <span class="eyebrow">Lojinha Dengo de Pata</span>
+                    <h2 id="titulo-checkout">Finalizar compra</h2>
+                </div>
+                <button type="button" id="fechar-checkout" aria-label="Fechar checkout">×</button>
+            </div>
+
+            <p class="mensagem-checkout" id="mensagem-checkout" role="status" aria-live="polite" hidden></p>
+
+            <section class="sucesso-pedido" id="sucesso-pedido" hidden>
+                <h3>Pedido recebido!</h3>
+                <p id="sucesso-pedido-detalhe"></p>
+                <p>Para a loja receber seu pedido agora, toque no botão abaixo e envie a mensagem já pronta no WhatsApp. Nada é enviado sem o seu clique.</p>
+                <a class="botao-whatsapp-pedido" id="enviar-pedido-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+                    Enviar pedido no WhatsApp
+                </a>
+                <div class="acoes-checkout">
+                    <button type="button" class="botao-secundario-checkout" id="sucesso-meus-pedidos">Ver meus pedidos</button>
+                    <button type="button" class="botao-secundario-checkout" id="sucesso-continuar">Continuar comprando</button>
+                </div>
+            </section>
+
+            <form id="formulario-checkout" novalidate>
+                <div class="grade-checkout">
+                    <div class="etapas-checkout">
+                        <fieldset class="etapa-checkout">
+                            <legend><span>01</span> Identificação</legend>
+                            <div id="checkout-identificacao" aria-live="polite">
+                                <p>Verificando sua conta…</p>
+                            </div>
+                            <button type="button" class="botao-secundario-checkout" id="checkout-entrar" hidden>
+                                Entrar ou criar conta
+                            </button>
+                        </fieldset>
+
+                        <fieldset class="etapa-checkout">
+                            <legend><span>02</span> Como quer receber?</legend>
+                            <label class="opcao-checkout">
+                                <input type="radio" name="recebimento" value="retirada" checked>
+                                <span><strong>Retirada na loja</strong><small id="checkout-retirada-info">Grátis, após a confirmação da loja.</small></span>
+                            </label>
+                            <label class="opcao-checkout">
+                                <input type="radio" name="recebimento" value="entrega">
+                                <span><strong>Entrega em Salvador</strong><small id="checkout-entrega-info">Para endereços em Salvador: frete calculado pela distância a partir do Shopping Barra, pelo CEP.</small></span>
+                            </label>
+                            <label class="opcao-checkout">
+                                <input type="radio" name="recebimento" value="correios">
+                                <span><strong>Envio pelos Correios</strong><small id="checkout-correios-info">Todo o Brasil, PAC ou SEDEX: preço e prazo oficiais calculados pelo CEP de destino, quando o envio nacional estiver ativo.</small></span>
+                            </label>
+
+                            <div id="campos-entrega" hidden>
+                                <div class="linha-cep">
+                                    <label for="checkout-cep">CEP *
+                                        <input id="checkout-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000">
+                                    </label>
+                                    <button type="button" class="botao-secundario-checkout" id="cotar-entrega">Calcular frete</button>
+                                </div>
+                                <p class="resultado-frete" id="resultado-frete" aria-live="polite"></p>
+                                <div class="grade-endereco">
+                                    <label for="checkout-rua">Rua *
+                                        <input id="checkout-rua" autocomplete="street-address" maxlength="160">
+                                    </label>
+                                    <label for="checkout-numero">Número *
+                                        <input id="checkout-numero" autocomplete="address-line2" maxlength="20">
+                                    </label>
+                                    <label for="checkout-complemento">Complemento
+                                        <input id="checkout-complemento" maxlength="80">
+                                    </label>
+                                    <label for="checkout-bairro">Bairro *
+                                        <input id="checkout-bairro" maxlength="80">
+                                    </label>
+                                    <label for="checkout-cidade">Cidade *
+                                        <input id="checkout-cidade" autocomplete="address-level2" maxlength="80">
+                                    </label>
+                                </div>
+                            </div>
+                            <div id="campos-correios" hidden>
+                                <div class="grade-endereco">
+                                    <label for="correios-destinatario">Nome de quem recebe *
+                                        <input id="correios-destinatario" autocomplete="name" maxlength="100">
+                                    </label>
+                                </div>
+                                <div class="linha-cep">
+                                    <label for="correios-cep">CEP de destino *
+                                        <input id="correios-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000">
+                                    </label>
+                                    <button type="button" class="botao-secundario-checkout" id="cotar-correios">Calcular PAC e SEDEX</button>
+                                </div>
+                                <p class="resultado-frete" id="resultado-correios" aria-live="polite"></p>
+                                <div id="opcoes-correios" role="radiogroup" aria-label="Opções de envio pelos Correios"></div>
+                                <div class="grade-endereco">
+                                    <label for="correios-rua">Rua *
+                                        <input id="correios-rua" autocomplete="street-address" maxlength="160">
+                                    </label>
+                                    <label for="correios-numero">Número *
+                                        <input id="correios-numero" maxlength="20">
+                                    </label>
+                                    <label for="correios-complemento">Complemento
+                                        <input id="correios-complemento" maxlength="80">
+                                    </label>
+                                    <label for="correios-bairro">Bairro *
+                                        <input id="correios-bairro" maxlength="80">
+                                    </label>
+                                    <label for="correios-cidade">Cidade *
+                                        <input id="correios-cidade" autocomplete="address-level2" maxlength="80">
+                                    </label>
+                                    <label for="correios-uf">UF *
+                                        <input id="correios-uf" autocomplete="address-level1" maxlength="2" placeholder="BA">
+                                    </label>
+                                    <label for="correios-referencia">Ponto de referência
+                                        <input id="correios-referencia" maxlength="120">
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="etapa-checkout">
+                            <legend><span>03</span> Pagamento</legend>
+                            <label class="opcao-checkout">
+                                <input type="radio" name="pagamento" value="pix_apos_confirmacao" checked>
+                                <span><strong>Pix após a loja confirmar</strong><small>A loja envia os dados do Pix na confirmação.</small></span>
+                            </label>
+                            <label class="opcao-checkout" id="opcao-pagar-retirada">
+                                <input type="radio" name="pagamento" value="pagar_na_retirada">
+                                <span><strong>Pagar na retirada</strong><small>Disponível somente para retirada na loja.</small></span>
+                            </label>
+                            <p class="nota-checkout">Nada é cobrado online agora. O pedido só é confirmado pela loja.</p>
+                            <label class="campo-observacoes" for="checkout-observacoes">Observações
+                                <textarea id="checkout-observacoes" rows="3" maxlength="500" placeholder="Algum cuidado especial com o pedido?"></textarea>
+                            </label>
+                        </fieldset>
+                    </div>
+
+                    <aside class="resumo-checkout" aria-labelledby="titulo-resumo-checkout">
+                        <h3 id="titulo-resumo-checkout">Resumo do pedido</h3>
+                        <div id="itens-resumo-checkout"></div>
+                        <dl>
+                            <div><dt>Produtos</dt><dd id="subtotal-checkout">R$ 0,00</dd></div>
+                            <div><dt>Frete</dt><dd id="frete-checkout">Grátis</dd></div>
+                            <div id="linha-distancia-checkout" hidden><dt>Distância</dt><dd id="distancia-checkout"></dd></div>
+                            <div class="total-resumo-checkout"><dt>Total</dt><dd id="total-checkout">R$ 0,00</dd></div>
+                        </dl>
+                        <button type="submit" class="botao-enviar-pedido" id="enviar-pedido">Enviar pedido</button>
+                        <small>Ao enviar, o pedido entra como aguardando confirmação da loja.</small>
+                    </aside>
+                </div>
+
+                <div class="resumo-agendamento" id="sucesso-agendamento" hidden>
+                    <div class="cabecalho-resumo">
+                        <span class="eyebrow">Solicitação enviada</span>
+                        <h3>Agendamento aguardando confirmação</h3>
+                        <p id="texto-sucesso-agendamento"></p>
+                    </div>
+                    <div class="informacoes-resumo" id="informacoes-sucesso-agendamento"></div>
+                    <div class="acoes-resumo">
+                        <a id="whatsapp-agendamento" href="#" target="_blank" rel="noopener noreferrer">
+                            Enviar para o WhatsApp da loja
+                        </a>
+                        <button type="button" id="concluir-agendamento">Concluir</button>
+                    </div>
+                    <p class="aviso-resumo">
+                        Para a loja receber seu agendamento agora, toque no
+                        botão acima e envie a mensagem já pronta no WhatsApp.
+                        Nada é enviado sem o seu clique.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Meus pedidos do cliente -->
+    <div class="fundo-checkout" id="fundo-meus-pedidos" aria-hidden="true">
+        <div class="conteudo-checkout conteudo-meus-pedidos" role="dialog" aria-modal="true" aria-labelledby="titulo-meus-pedidos">
+            <div class="cabecalho-checkout">
+                <div>
+                    <span class="eyebrow">Lojinha Dengo de Pata</span>
+                    <h2 id="titulo-meus-pedidos">Meus pedidos</h2>
+                </div>
+                <button type="button" id="fechar-meus-pedidos" aria-label="Fechar meus pedidos">×</button>
+            </div>
+            <p class="mensagem-checkout" id="mensagem-meus-pedidos" role="status" aria-live="polite" hidden></p>
+            <div class="lista-meus-pedidos" id="lista-meus-pedidos" aria-live="polite">
+                <p>Carregando seus pedidos…</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meus pets do cliente logado -->
+    <div class="fundo-checkout" id="fundo-meus-pets" aria-hidden="true">
+        <div class="conteudo-checkout conteudo-meus-pets" role="dialog" aria-modal="true" aria-labelledby="titulo-meus-pets">
+            <div class="cabecalho-checkout">
+                <div>
+                    <span class="eyebrow">Clube Dengo</span>
+                    <h2 id="titulo-meus-pets">Meus pets</h2>
+                </div>
+                <button type="button" id="fechar-meus-pets" aria-label="Fechar meus pets">×</button>
+            </div>
+            <p class="mensagem-checkout" id="mensagem-meus-pets" role="status" aria-live="polite" hidden></p>
+
+            <div id="vista-lista-meus-pets">
+                <div class="lista-meus-pets" id="lista-meus-pets" aria-live="polite">
+                    <p>Carregando seus pets…</p>
+                </div>
+                <button type="button" class="botao-adicionar-pet" id="adicionar-pet">
+                    Adicionar pet
+                </button>
+            </div>
+
+            <form id="formulario-meu-pet" hidden novalidate>
+                <h3 class="titulo-formulario-pet" id="titulo-formulario-pet">Adicionar pet</h3>
+
+                <div class="foto-pet-agendamento foto-meu-pet">
+                    <div class="previa-pet" id="previa-meu-pet" aria-hidden="true"></div>
+                    <div class="acoes-foto-pet">
+                        <p class="titulo-foto-pet">Imagem do pet</p>
+                        <p class="ajuda-peso-pet">
+                            Carregue a foto do seu pet ou escolha um modelo
+                            ilustrado pela raça. A foto real aparece no lugar
+                            do modelo.
+                        </p>
+                        <div class="botoes-foto-pet">
+                            <button type="button" id="carregar-foto-meu-pet">Carregar foto do pet</button>
+                            <button type="button" id="remover-foto-meu-pet" hidden>Remover foto</button>
+                            <button type="button" id="sem-modelo-meu-pet" hidden>Sem modelo</button>
+                        </div>
+                        <input type="file" id="arquivo-foto-meu-pet" accept="image/jpeg,image/png,image/webp" hidden>
+                        <p class="erro-foto-pet" id="erro-foto-meu-pet" role="alert" hidden></p>
+                    </div>
+                </div>
+
+                <div class="campo-agendamento">
+                    <span class="rotulo-modelos-pet" id="rotulo-modelos-meu-pet">Ou escolha um modelo por raça</span>
+                    <div class="grade-modelos-pet" id="grade-modelos-meu-pet" role="listbox" aria-labelledby="rotulo-modelos-meu-pet"></div>
+                </div>
+
+                <div class="grade-agendamento grade-meu-pet">
+                    <div class="campo-agendamento">
+                        <label for="nome-meu-pet">Nome do pet *</label>
+                        <input type="text" id="nome-meu-pet" placeholder="Nome do pet" maxlength="80" required>
+                    </div>
+                    <div class="campo-agendamento">
+                        <label for="especie-meu-pet">Espécie *</label>
+                        <select id="especie-meu-pet" required>
+                            <option value="">Selecione</option>
+                            <option value="Cachorro">Cachorro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="campo-agendamento">
+                        <label for="raca-meu-pet">Raça (opcional)</label>
+                        <input type="text" id="raca-meu-pet" placeholder="Ex.: Shih-tzu" maxlength="80">
+                    </div>
+                    <div class="campo-agendamento">
+                        <label for="sexo-meu-pet">Sexo (opcional)</label>
+                        <select id="sexo-meu-pet">
+                            <option value="">Selecione</option>
+                            <option value="Macho">Macho</option>
+                            <option value="Fêmea">Fêmea</option>
+                        </select>
+                    </div>
+                    <div class="campo-agendamento">
+                        <label for="nascimento-meu-pet">Nascimento (opcional)</label>
+                        <input type="date" id="nascimento-meu-pet">
+                    </div>
+                    <div class="campo-agendamento">
+                        <label for="peso-meu-pet">Peso (kg, opcional)</label>
+                        <input type="number" id="peso-meu-pet" min="0" step="0.1" placeholder="Ex.: 8,5">
+                    </div>
+                </div>
+
+                <div class="campo-agendamento">
+                    <label for="saude-meu-pet">Informações de saúde (opcional)</label>
+                    <textarea id="saude-meu-pet" rows="3" maxlength="1000" placeholder="Alergias, remédios, cuidados especiais…"></textarea>
+                </div>
+
+                <p class="erro-foto-pet erro-formulario-pet" id="erro-formulario-meu-pet" role="alert" hidden></p>
+
+                <div class="acoes-formulario-pet">
+                    <button type="submit" class="botao-salvar-pet" id="salvar-meu-pet">Salvar pet</button>
+                    <button type="button" class="botao-cancelar-pet" id="cancelar-meu-pet">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Janela de agendamento -->
+    <div class="janela-agendamento" id="janela-agendamento" aria-hidden="true">
+        <div class="conteudo-agendamento" role="dialog" aria-modal="true" aria-labelledby="titulo-agendamento">
+
+            <div class="cabecalho-agendamento">
+                <div>
+                    <span class="eyebrow">Dengo de Pata · Agendamento</span>
+                    <h2 id="titulo-agendamento">Um momento só para o seu dengo.</h2>
+                    <p>
+                        Escolha o cuidado e o melhor horário. A gente prepara o carinho.
+                    </p>
+                </div>
+
+                <button type="button" id="fechar-agendamento" aria-label="Fechar janela">
+                    ×
+                </button>
+            </div>
+
+            <form id="formulario-agendamento">
+                <p class="agendamento-nota">Você revisa tudo antes de enviar. A loja confirma a disponibilidade após a solicitação.</p>
+                <section class="agendamento-bloco" aria-labelledby="agendamento-bloco-01">
+                    <div class="agendamento-bloco__titulo"><div><h3 id="agendamento-bloco-01">Qual cuidado vamos preparar?</h3><p>Encontre o serviço ideal para o seu pet.</p></div></div>
+
+
+                <div class="campo-agendamento">
+                    <label for="servico-agendamento">Serviço</label>
+                    <select id="servico-agendamento" required>
+                        <option value="">Selecione um serviço</option>
+                        <option>Banho</option>
+                        <option>Tosa</option>
+                        <option>Banho e tosa</option>
+                        <option>Tosa higiênica</option>
+                        <option>Hidratação e estética</option>
+                        <option>Atendimento veterinário</option>
+                        <option>Vacinação</option>
+                        <option>Hospedagem</option>
+                        <option>Creche / Day care</option>
+                        <option>Adestramento</option>
+                        <option value="Táxi pet">Táxi pet (por trajeto)</option>
+                    </select>
+                </div>
+
+                <!-- Preço do serviço escolhido, vindo de GET /api/servicos -->
+                <div class="preco-servico-agendamento" id="preco-servico-agendamento" aria-live="polite" hidden></div>
+
+                <!-- Veterinários da consulta, vindos de GET /api/veterinarios:
+                     aparece só no Atendimento veterinário, com nome,
+                     especialidade e valor da consulta de cada um. -->
+                <div id="campos-veterinario" hidden>
+                    <div class="divisao-agendamento">
+                        <span>Veterinário da consulta</span>
+                    </div>
+                    <p class="ajuda-veterinario">
+                        Escolha quem vai atender seu pet. O valor da
+                        consulta é o do veterinário escolhido.
+                    </p>
+                    <div class="lista-veterinarios" id="lista-veterinarios" role="radiogroup" aria-label="Veterinários disponíveis"></div>
+                    <!-- Modalidade: só aparece quando o veterinário
+                         escolhido atende presencial e por teleconsulta. -->
+                    <div id="campos-modalidade-consulta" hidden>
+                        <p class="ajuda-veterinario" id="ajuda-modalidade-consulta">
+                            Como você quer ser atendido?
+                        </p>
+                        <div class="opcoes-modalidade-consulta" role="radiogroup" aria-label="Modalidade da consulta">
+                            <label class="modalidade-opcao">
+                                <input type="radio" name="modalidade-consulta" value="presencial">
+                                <span>Presencial</span>
+                            </label>
+                            <label class="modalidade-opcao">
+                                <input type="radio" name="modalidade-consulta" value="teleconsulta">
+                                <span>Teleconsulta</span>
+                            </label>
+                        </div>
+                    </div>
+                    <small class="ajuda-horario-agendamento" id="aviso-veterinario" aria-live="polite"></small>
+                    <label class="autorizacao-agendamento lembretes-whatsapp-agendamento" for="lembretes-whatsapp-agendamento">
+                        <input type="checkbox" id="lembretes-whatsapp-agendamento">
+                        <span>Quero receber lembretes desta consulta no meu WhatsApp (24 horas e 1 hora antes), com opção de confirmar presença. Sem marcar, nenhum lembrete é enviado.</span>
+                    </label>
+                </div>
+
+
+                <!-- =========================================
+                     DADOS ESPECÍFICOS DO TÁXI PET
+                     Esta área será exibida somente quando
+                     o cliente selecionar o serviço Táxi pet.
+                ========================================== -->
+
+                <div id="campos-taxi-pet" hidden>
+
+                    <div class="divisao-agendamento">
+                        <span>Percurso do Táxi pet</span>
+                    </div>
+
+                                    
+                    <!-- Campo de origem do Táxi Pet -->
+                    <div class="campo-agendamento campo-endereco-taxi">
+                        <label for="origem-taxi">Endereço de origem</label>
+
+                        <input
+                            type="text"
+                            id="origem-taxi"
+                            placeholder="Comece a digitar e escolha o endereço"
+                            autocomplete="off"
+                        >
+
+                        <!-- Lista de sugestões de origem -->
+                        <div
+                            id="sugestoes-origem-taxi"
+                            class="sugestoes-taxi"
+                            role="listbox"
+                            hidden
+                        ></div>
+                        <small class="ajuda-endereco-taxi">
+                            Digite rua, número ou bairro de Salvador e
+                            toque numa sugestão.
+                        </small>
+                    </div>
+
+                    <!-- Campo de destino do Táxi Pet -->
+                    <div class="campo-agendamento campo-endereco-taxi">
+                        <label for="destino-taxi">Endereço de destino</label>
+
+                        <input
+                            type="text"
+                            id="destino-taxi"
+                            placeholder="Comece a digitar e escolha o endereço"
+                            autocomplete="off"
+                        >
+
+                        <!-- Lista de sugestões de destino -->
+                        <div
+                            id="sugestoes-destino-taxi"
+                            class="sugestoes-taxi"
+                            role="listbox"
+                            hidden
+                        ></div>
+                        <small class="ajuda-endereco-taxi">
+                            Com os dois endereços escolhidos, o mapa
+                            mostra a rota e o valor do percurso.
+                        </small>
+                    </div>
+
+
+                    <div class="campo-agendamento">
+                        <label for="tipo-percurso-taxi">Tipo de percurso</label>
+                        <select id="tipo-percurso-taxi">
+                            <option value="ida">Somente ida</option>
+                            <option value="ida_volta">Ida e volta</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="calcular-taxi" class="botao-revisar-agendamento">
+                        Calcular percurso e valor
+                    </button>
+
+                    <div id="resultado-taxi" hidden aria-live="polite">
+
+                        <!-- Mapa interativo que mostrará o percurso do Táxi Pet. -->
+                        <div id="mapa-taxi" aria-label="Mapa do percurso do Táxi Pet"></div>
+
+                        <!-- Distância calculada entre os endereços. -->
+                        <p id="distancia-taxi"></p>
+
+                        <!-- Valor calculado conforme a tabela de preços da Dengo de Pata. -->
+                        <p id="valor-taxi"></p>
+
+                    </div>
+
+                </div>
+
+
+                </section>
+                <section class="agendamento-bloco" aria-labelledby="agendamento-bloco-02">
+                    <div class="agendamento-bloco__titulo"><div><h3 id="agendamento-bloco-02">Vamos conhecer seu pet</h3><p>Selecione um pet da sua conta ou cadastre um novo.</p></div></div>
+
+
+                <div class="campo-agendamento">
+                    <label for="pet-agendamento">Pet que será atendido</label>
+                    <select id="pet-agendamento">
+                        <option value="">Entre na sua conta para ver seus pets</option>
+                    </select>
+                    <small class="ajuda-horario-agendamento" id="aviso-pet-agendamento" aria-live="polite"></small>
+                </div>
+
+                <div id="cadastro-pet-agendamento" hidden>
+                    <div class="grade-agendamento">
+                        <div class="campo-agendamento">
+                            <label for="nome-pet">Nome do pet</label>
+                            <input type="text" id="nome-pet" placeholder="Nome do pet" maxlength="80">
+                        </div>
+
+                        <div class="campo-agendamento">
+                            <label for="especie-pet">Espécie</label>
+                            <select id="especie-pet">
+                                <option value="">Selecione</option>
+                                <option value="Cachorro">Cachorro</option>
+                                <option value="Gato">Gato</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-agendamento">
+                            <label for="raca-pet">Raça (opcional)</label>
+                            <input type="text" id="raca-pet" placeholder="Ex.: Shih-tzu" maxlength="80">
+                        </div>
+                    </div>
+                    <p class="ajuda-peso-pet">Ao confirmar, este pet fica cadastrado na sua conta para os próximos agendamentos.</p>
+                </div>
+
+                <div class="foto-pet-agendamento" id="foto-pet-agendamento">
+                    <div class="previa-pet" id="previa-pet" aria-hidden="true"></div>
+                    <div class="acoes-foto-pet">
+                        <p class="titulo-foto-pet">Foto do pet (opcional)</p>
+                        <p class="ajuda-peso-pet" id="ajuda-foto-pet">
+                            Envie uma foto do seu pet ou escolha um retrato ilustrativo pela raça.
+                            A foto real aparece no lugar do modelo.
+                        </p>
+                        <div class="botoes-foto-pet">
+                            <button type="button" id="carregar-foto-pet">Carregar foto</button>
+                            <button type="button" id="remover-foto-pet" hidden>Remover foto</button>
+                            <button type="button" id="sem-modelo-pet" hidden>Sem modelo</button>
+                        </div>
+                        <input type="file" id="arquivo-foto-pet" accept="image/jpeg,image/png,image/webp" hidden>
+                        <p class="erro-foto-pet" id="erro-foto-pet" role="alert" hidden></p>
+                    </div>
+                </div>
+
+                <div class="campo-agendamento">
+                    <span class="rotulo-modelos-pet" id="rotulo-modelos-pet">Escolha um retrato por raça</span>
+                    <p class="ajuda-peso-pet retratos-pet-aviso">Retratos ilustrativos gerados por IA. A foto do seu pet sempre tem prioridade.</p>
+                    <div class="grade-modelos-pet" id="grade-modelos-pet" role="listbox" aria-labelledby="rotulo-modelos-pet"></div>
+                </div>
+
+                <div class="grade-agendamento">
+                    <div class="campo-agendamento">
+                        <label for="porte-pet">Porte</label>
+                        <select id="porte-pet">
+                            <option value="">Selecione</option>
+                            <option>Pequeno</option>
+                            <option>Médio</option>
+                            <option>Grande</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-agendamento">
+                        <label for="peso-pet">Peso do pet (kg, opcional)</label>
+                        <input type="number" id="peso-pet" min="0" step="0.1" placeholder="Ex.: 8,5">
+                        <small class="ajuda-peso-pet">Com o peso, calculamos o porte: pequeno até 10 kg, médio até 25 kg e grande acima de 25 kg.</small>
+                    </div>
+                </div>
+
+                </section>
+                <section class="agendamento-bloco" aria-labelledby="agendamento-bloco-03">
+                    <div class="agendamento-bloco__titulo"><div><h3 id="agendamento-bloco-03">Quando vai ser esse dengo?</h3><p>Escolha a data e um dos horários disponíveis.</p></div></div>
+
+
+                <div class="grade-agendamento">
+                    <div class="campo-agendamento">
+                        <label for="data-agendamento">Data</label>
+                        <input type="date" id="data-agendamento" required>
+                    </div>
+
+                    <div class="campo-agendamento">
+                        <label for="horario-agendamento">Horário</label>
+                        <select id="horario-agendamento" required>
+                            <option value="">Selecione o serviço e a data</option>
+                        </select>
+                        <small class="ajuda-horario-agendamento" id="aviso-horario-agendamento" aria-live="polite"></small>
+                    </div>
+                </div>
+
+                <div class="campo-agendamento">
+                    <label for="observacoes-agendamento">Observações</label>
+                    <textarea id="observacoes-agendamento" rows="3" placeholder="Conte algo importante sobre seu pet..."></textarea>
+                </div>
+
+                </section>
+                <label class="autorizacao-agendamento">
+                    <input type="checkbox" id="autorizacao-agendamento" required>
+                    <span>
+                        Confirmo os dados acima. Sei que o agendamento fica
+                        aguardando a confirmação da loja.
+                    </span>
+                </label>
+
+                <button type="submit" class="botao-revisar-agendamento">
+                    Revisar agendamento <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+                </button>
+                <!-- Resumo da solicitação -->
+                <div class="resumo-agendamento" id="resumo-agendamento" hidden>
+
+                    <div class="cabecalho-resumo">
+                        <span class="eyebrow">Quase lá!</span>
+                        <h3>Revise seu agendamento</h3>
+                        <p>Confira se todas as informações estão corretas.</p>
+                    </div>
+
+                    <div class="informacoes-resumo" id="informacoes-resumo"></div>
+
+                    <div class="acoes-resumo">
+                        <button type="button" id="confirmar-agendamento">
+                            Confirmar agendamento <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+                        </button>
+
+                        <button type="button" id="editar-agendamento">
+                            <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg> Editar agendamento
+                        </button>
+                    </div>
+
+                    <p class="aviso-resumo" id="aviso-resumo-agendamento">
+                        Ao confirmar, o horário fica reservado para o seu pet
+                        e a solicitação aguarda a confirmação da loja.
+                    </p>
+                    <p class="erro-agendamento" id="erro-agendamento" role="alert" hidden></p>
+
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Primeiro container -->
+    <main id="conteudo-principal">
+        <section class="destaque">
+            <div class="conteudo-destaque">
+                <p class="texto-destaque">
+                    Um novo jeito de cuidar, em Salvador
+                </p>
+
+                <h1>
+                    Para quem é <br>família.
+                    <span>Para quem é dengo.</span>
+                </h1>
+
+                <p class="descricao-destaque">
+                    Mais que um pet shop. Um lugar de afeto, cuidado
+                    e bem-estar para o seu melhor amigo.
+                </p>
+
+                <div class="botoes-destaque">
+                    <a href="#agendamento" class="botao-principal">
+                        Agendar um cuidado
+                        <img src="img/seta-off.png" alt="">
+                    </a>
+
+                    <a href="#servicos" class="botao-secundario">
+                        Conheça nossos serviços
+                    </a>
+                </div>
+
+                <div class="beneficios-destaque">
+                    <span><div class="icone-coracao"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.6 0 3.1.8 4 2.1C12.9 5.8 14.4 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg></div> Cuidado com afeto</span>
+                    <span><img src="img/folha.png" alt=""> Bem-estar em primeiro lugar</span>
+                </div>
+            </div>
+            
+        </section>
+        <!-- Informações na parte inferior do destaque -->
+            <div class="rodape-destaque">
+                <span class="localizacao-destaque">
+                    Salvador, Bahia
+                </span>
+                <span class="frase-destaque">
+                    Cuidado de verdade. Um carinho em cada detalhe.
+                </span>
+
+                <a href="#essencia" class="link-deslizar">
+                    Deslize para descobrir <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg>
+                </a>
+
+            </div>
+        <section class="dengo-atalhos" id="essencia" aria-labelledby="titulo-dengo-atalhos">
+            <p class="dengo-atalhos__rotulo">Cuidado na medida certa</p>
+            <h2 id="titulo-dengo-atalhos">O que seu pet precisa hoje?</h2>
+            <ul class="dengo-atalhos__lista" role="list">
+                <li>
+                    <a href="#servicos" class="dengo-atalhos__card">
+                        <span class="dengo-atalhos__numero" aria-hidden="true">01</span>
+                        <strong>Banho e tosa</strong>
+                        <span>Do banho à hidratação.</span>
+                        <img src="img/seta.png" alt="">
+                    </a>
+                </li>
+                <li>
+                    <a href="#loja" class="dengo-atalhos__card">
+                        <span class="dengo-atalhos__numero" aria-hidden="true">02</span>
+                        <strong>Alimentação</strong>
+                        <span>Rações e petiscos para a rotina.</span>
+                        <img src="img/seta.png" alt="">
+                    </a>
+                </li>
+                <li>
+                    <a href="#servicos" class="dengo-atalhos__card">
+                        <span class="dengo-atalhos__numero" aria-hidden="true">03</span>
+                        <strong>Hospedagem</strong>
+                        <span>Hospedagem e creche para quando você precisar.</span>
+                        <img src="img/seta.png" alt="">
+                    </a>
+                </li>
+                <li>
+                    <a href="#precos" class="dengo-atalhos__card">
+                        <span class="dengo-atalhos__numero" aria-hidden="true">04</span>
+                        <strong>Saúde</strong>
+                        <span>Conheça as opções de consulta e vacinação.</span>
+                        <img src="img/seta.png" alt="">
+                    </a>
+                </li>
+            </ul>
+        </section>
+        <section id="sobre" class="section about" aria-labelledby="titulo-sobre">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="img/carinho-dengo.png" alt="Profissional cuidando com carinho de um cachorro Shih Tzu" width="1402" height="1122" loading="lazy">
+                </div>
+                <div class="about-copy">
+                    <span class="eyebrow about-rotulo">Nossa essência</span>
+                    <h2 id="titulo-sobre">O carinho tem casa.<br><span>E tem <em>nome.</em></span></h2>
+                    <p>A <strong>Dengo de Pata</strong> nasceu de uma ideia simples: cuidar de um pet é também cuidar de quem o ama. Inspirada no acolhimento baiano, nossa loja une técnica, carinho e dedicação em cada atendimento.</p>
+                    <p>Nosso propósito é transformar a rotina de cuidados em momentos de confiança. Sem pressa. Sem fórmulas prontas. Com respeito ao jeitinho de cada animal.</p>
+                    <ul class="about-valores" role="list">
+                        <li><span class="about-valores__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3.8 13C-2 7 6 1 12 7c6-6 14 0 8.2 6L12 21Z"/></svg></span><span>Muito mais que um serviço, cuidado de verdade.</span></li>
+                        <li><span class="about-valores__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></span><span>Ambiente seguro e acolhedor.</span></li>
+                        <li><span class="about-valores__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M6 22v-6a6 6 0 0 1 12 0v6M9 16v6m6-6v6M4 7a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6M2 22v-4a4 4 0 0 1 3-4m17 8v-4a4 4 0 0 0-3-4"/></svg></span><span>Equipe apaixonada por animais.</span></li>
+                        <li><span class="about-valores__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="5" cy="7" rx="2" ry="3" transform="rotate(-20 5 7)"/><ellipse cx="10" cy="4" rx="2" ry="3"/><ellipse cx="16" cy="5" rx="2" ry="3" transform="rotate(20 16 5)"/><ellipse cx="21" cy="10" rx="2" ry="3" transform="rotate(25 21 10)"/><path d="M5 17c0-3 4-8 7-8s8 6 8 9c0 5-5 3-8 3s-7 2-7-4Z"/></svg></span><span>Bem-estar em cada etapa da experiência.</span></li>
+                    </ul>
+                    <a class="text-link about-botao" href="#servicos">Descubra o que podemos fazer pelo seu pet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+                </div>
+            </div>
+        </section>
+        <!-- Seção de serviços -->
+        <section id="servicos" class="secao servicos">
+            <div class="indice-secao">
+                Um universo de cuidados
+            </div>
+
+            <div class="cabecalho-secao">
+
+                <h2>
+                    Cada necessidade.<br>
+                    <em>Um cuidado especial.</em>
+                </h2>
+
+                <p>
+                    Do banho à brincadeira, da prevenção ao descanso.<br>
+                    Tudo pensado para o bem-estar do seu pet.
+                    <br>
+                    <small>
+                        Valores por porte; na consulta veterinária, vale
+                        o valor do veterinário escolhido no agendamento.
+                    </small>
+                </p>
+
+            </div>
+
+            <div class="grade-servicos">
+
+                <div class="lista-servicos">
+                    <!-- Os serviços serão inseridos aqui pelo JavaScript -->
+                </div>
+
+                <div class="destaque-servico">
+                    <!-- Imagem, nome, descrição e preço do serviço selecionado -->
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Faixa de diferenciais -->
+        <section class="faixa-diferenciais" aria-labelledby="titulo-diferenciais">
+            <h2 id="titulo-diferenciais">O que faz a gente ser diferente</h2>
+            <div class="lista-diferenciais">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8"/></svg><strong>Olhar individual</strong></span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 2.5V11c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V5.5L12 3z"/><path d="M9 11.5l2 2 4-4.5"/></svg><strong>Segurança e higiene</strong></span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><strong>Equipe qualificada</strong></span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S4 15.8 4 9.9C4 7.2 6 5 8.5 5c1.5 0 2.8.8 3.5 2 .7-1.2 2-2 3.5-2C18 5 20 7.2 20 9.9c0 5.9-8 10.6-8 10.6z"/></svg><strong>Ambiente acolhedor</strong></span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19C5 11 10 5.5 20 4c-.5 10-5.5 15-13 15"/><path d="M5 19c2.5-5 6-8.5 10-10.5"/></svg><strong>Respeito ao bem-estar</strong></span>
+            </div>
+        </section>
+
+        <!-- Seção da loja -->
+        <section id="loja" class="secao loja">
+
+            <span class="loja-rotulo">Curadoria com carinho</span>
+
+            <div class="cabecalho-secao">
+                <h2>
+                    Pequenos mimos.<br>
+                    <em>Grandes alegrias.</em>
+                </h2>
+
+                <p>Escolhidos com o mesmo cuidado que a gente dedica ao seu pet.<br>Catálogo de compras</p>
+            </div>
+
+            <!-- Ferramentas de pesquisa e filtragem -->
+            <div class="ferramentas-loja">
+
+                <div class="filtros-loja">
+                    <button class="filtro ativo" data-categoria="todos"><span>Todos</span></button>
+
+                    <button class="filtro" data-categoria="Alimentação"><span>Alimentação</span></button>
+
+                    <button class="filtro" data-categoria="Brinquedos"><span>Brinquedos</span></button>
+
+                    <button class="filtro" data-categoria="Acessórios"><span>Acessórios</span></button>
+
+                    <button class="filtro" data-categoria="Higiene"><span>Higiene</span></button>
+                </div>
+
+                <label class="campo-busca">
+                    <span aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+                    <input
+                        type="search"
+                        id="busca-produtos"
+                        placeholder="Encontre um mimo..."
+                        aria-label="Buscar produtos"
+                    >
+                </label>
+
+            </div>
+            <p class="estado-produtos" id="estado-produtos" aria-live="polite">
+                Carregando produtos da loja…
+            </p>
+
+            <!-- Produtos reais inseridos pelo JavaScript a partir da API -->
+            <div class="grade-produtos" id="grade-produtos"></div>
+
+            <p class="mensagem-vazia" id="mensagem-vazia" hidden>
+                Nenhum mimo encontrado.
+                <button class="link-texto" id="limpar-filtros">
+                    Limpar filtros
+                </button>
+            </p>
+
+            <p class="mensagem-carrinho" id="mensagem-carrinho" aria-live="polite"></p>
+        </section>
+
+        <!-- Clube Dengo -->
+        <section id="clube-dengo" class="secao clube-dengo">
+
+            <div class="apresentacao-planos">
+
+                <span class="indice-secao">Um carinho que volta</span>
+
+                <span class="eyebrow">Um clube feito de carinho</span>
+
+                <h2>
+                    Mais cuidado,<br>
+                    mais <em>vantagens.</em>
+                </h2>
+
+                <p>
+                    Compare os benefícios sem precisar criar conta.
+                    Escolha como deseja cuidar ainda mais do seu melhor amigo.
+                </p>
+
+            </div>
+
+            <div class="planos-clube">
+
+                <!-- Plano gratuito -->
+                <article class="plano-card plano-gratis">
+
+                    <div class="plano-conteudo">
+
+                        <span class="plano-identificacao">Pra começar</span>
+
+                        <h3>Clube Dengo Grátis</h3>
+
+                        <span class="plano-status">Seu plano para começar</span>
+
+                        <div class="plano-preco">
+                            <strong>R$ 0</strong>
+                            <span>/ mês</span>
+                        </div>
+
+                        <ul class="plano-beneficios">
+                            <li>Perfil do tutor e cadastro dos pets.</li>
+                            <li>Pedidos e serviços em um só lugar.</li>
+                            <li>1 ponto a cada R$ 1 efetivamente pago.</li>
+                            <li>100 pontos valem R$ 10 de desconto em compras a partir de R$ 20.</li>
+                        </ul>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="plano-botao plano-botao-gratis"
+                        id="abrir-cadastro-clube"
+                    >
+                        Experimentar o Clube Grátis
+                    </button>
+
+                </article>
+
+                <!-- Plano Premium -->
+                <article class="plano-card plano-premium">
+                    <span class="clube-selo-premium" aria-hidden="true"><svg viewBox="0 0 64 80" fill="none"><path d="M22 38 14 74l14-7 6 9 4-34" fill="#b77d5b"/><path d="M42 38l8 36-14-7-6 9-4-34" fill="#9a6a4e"/><circle cx="32" cy="28" r="24" fill="#c9a24b"/><circle cx="32" cy="28" r="24" stroke="#e8cf8f" stroke-width="2"/><circle cx="32" cy="28" r="18.5" fill="#d9b45c" stroke="#a8823a" stroke-width="1.5"/><g fill="#354d3e"><ellipse cx="32" cy="33" rx="7" ry="5.5"/><ellipse cx="21.5" cy="26" rx="3" ry="4.2" transform="rotate(-18 21.5 26)"/><ellipse cx="27.5" cy="21.5" rx="3" ry="4.4" transform="rotate(-6 27.5 21.5)"/><ellipse cx="36.5" cy="21.5" rx="3" ry="4.4" transform="rotate(6 36.5 21.5)"/><ellipse cx="42.5" cy="26" rx="3" ry="4.2" transform="rotate(18 42.5 26)"/></g></svg></span>
+
+                    <div class="plano-conteudo">
+
+                        <span class="plano-identificacao">Para a rotina de cuidado</span>
+
+                        <h3>Dengo Premium</h3>
+
+                        <div class="plano-preco">
+                            <strong>R$ 29,90</strong>
+                            <span>/ mês</span>
+                        </div>
+
+                        <ul class="plano-beneficios">
+
+                            <li>29 pontos a cada mensalidade paga e confirmada.</li>
+                            <li>R$ 10 de crédito mensal em banho e tosa, sem acúmulo.</li>
+                            <li>Prioridade nos agendamentos de banho e tosa, conforme disponibilidade.</li>
+                            <li>15% de desconto em teleconsultas veterinárias elegíveis.</li>
+                            <li>Desconto em rações e areias selecionadas.</li>
+                        </ul>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="plano-botao plano-botao-premium"
+                        id="abrir-detalhes-premium"
+                    >
+                        Ver detalhes do Premium
+                    </button>
+
+                </article>
+
+            </div>
+
+            <p class="observacao-clube">
+                Compra, consulta veterinária e demais serviços geram
+                1 ponto a cada R$ 1. Enquanto estiverem confirmados ou
+                em andamento, os pontos ficam pendentes, sem somar no
+                saldo; só são creditados quando a compra, a consulta ou
+                o serviço for concluído. Cancelado ou recusado não gera
+                pontos. O crédito Premium de banho e tosa não acumula e
+                expira ao final do mês.
+            </p>
+        </section>
+        <!-- Janela de apresentação do Clube Dengo Premium -->
+            <div
+                class="premium-modal"
+                id="premiumModal"
+                hidden
+                aria-hidden="true">
+                <div class="premium-modal-overlay" data-action="close-premium"></div>
+
+                <div
+                    class="premium-modal-content"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="premiumModalTitle"
+                >
+                    <button
+                        type="button"
+                        class="premium-modal-close"
+                        data-action="close-premium"
+                        aria-label="Fechar janela"
+                    >
+                        <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+                    </button>
+
+                    <div class="premium-modal-header">
+                            <span class="premium-modal-eyebrow">Um cuidado ainda mais especial</span>
+
+                            <div class="premium-modal-icon"><svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg></div>
+
+                            <h2 id="premiumModalTitle">
+                                Faça parte do Clube Dengo Premium
+                            </h2>
+
+                            <p>
+                                Mais vantagens, carinho e cuidado em todos os momentos
+                                da vida do seu pet.
+                            </p>
+                        </div>
+
+                        <div class="premium-modal-price">
+                            <span>Investimento mensal</span>
+
+                            <div>
+                                <strong>R$ 29,90</strong>
+                                <small>/ mês</small>
+                            </div>
+
+                            <p>Uma assinatura para cuidar de quem faz parte da família.</p>
+                        </div>
+
+                        <div class="premium-modal-benefits">
+                            <h3>Seus benefícios exclusivos</h3>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg></span>
+                                <div>
+                                    <strong>29 pontos todo mês</strong>
+                                    <p>Receba 29 pontos após a confirmação do pagamento de cada mensalidade.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.6 0 3.1.8 4 2.1C12.9 5.8 14.4 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg></span>
+                                <div>
+                                    <strong>15% de desconto em teleconsultas</strong>
+                                    <p>Economize em consultas veterinárias on-line elegíveis enquanto sua assinatura estiver ativa.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6c-1.8-1.2-2.4-3.4-1.2-5 1.5.2 2.7 1.6 2.7 3.2 0 .7-.5 1.4-1.5 1.8zM14.2 10.8c.2-2.1 1.8-3.7 3.8-3.7.6 1.4-.2 3.1-1.7 3.8-.6.3-1.4.2-2.1-.1zM14.4 13.2c1.9-.9 4.1-.4 5.2 1.2-1 1.1-2.9 1.3-4.2.4-.6-.4-.9-1-1-1.6zM12 14.4c1.8 1.2 2.4 3.4 1.2 5-1.5-.2-2.7-1.6-2.7-3.2 0-.7.5-1.4 1.5-1.8zM9.8 13.2c-.2 2.1-1.8 3.7-3.8 3.7-.6-1.4.2-3.1 1.7-3.8.6-.3 1.4-.2 2.1.1zM9.6 10.8c-1.9.9-4.1.4-5.2-1.2 1-1.1 2.9-1.3 4.2-.4.6.4.9 1 1 1.6z"/></svg></span>
+                                <div>
+                                    <strong>R$ 10 de crédito para banho e tosa</strong>
+                                    <p>Ganhe R$ 10 de desconto por mês, exclusivamente em banho e tosa. O crédito não acumula e expira ao final do mês.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon"><svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><ellipse cx="5.2" cy="10.5" rx="1.9" ry="2.5"/><ellipse cx="9" cy="7.2" rx="2" ry="2.7"/><ellipse cx="13.4" cy="6.8" rx="2" ry="2.7"/><ellipse cx="17.6" cy="9.3" rx="1.9" ry="2.5"/></svg></span>
+                                <div>
+                                    <strong>Todos os benefícios do Clube Dengo</strong>
+                                    <p>Continue aproveitando seus pontos, histórico, agendamentos e acompanhamento dos seus pets.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon"><svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg></span>
+                                <div>
+                                    <strong>Prioridade nos agendamentos</strong>
+                                    <p>Tenha prioridade nas solicitações, conforme a disponibilidade dos horários.</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="premium-modal-example">
+                            <strong>Veja como funciona seu crédito</strong>
+                            <div>
+                                <span>Banho e tosa (pequeno)</span>
+                                <span>R$ 85,00</span>
+                            </div>
+                            <div>
+                                <span>Crédito Premium</span>
+                                <span>− R$ 10,00</span>
+                            </div>
+                            <div class="premium-modal-total">
+                                <strong>Você paga</strong>
+                                <strong>R$ 75,00</strong>
+                            </div>
+                        </div>
+
+                        <div class="premium-modal-terms">
+                            <p>
+                                Você pode cancelar sua assinatura a qualquer momento.
+                                Os benefícios permanecem disponíveis até o fim do período pago.
+                            </p>
+                        </div>
+
+                        <div class="premium-modal-actions">
+                            <button
+                                type="button"
+                                class="premium-modal-join"
+                                id="confirmPremiumButton"
+                            >
+                                Quero ser Premium — R$ 29,90/mês
+                            </button>
+
+                            <button
+                                type="button"
+                                class="premium-modal-later"
+                                data-action="close-premium"
+                            >
+                                Talvez mais tarde
+                            </button>
+                        </div>
+
+                </div>
+        </div>
+
+
+        <!-- Janela de cadastro do Clube Dengo -->
+        <div class="modal-clube" id="modal-cadastro-clube" aria-hidden="true">
+
+            <div class="conteudo-modal-clube" role="dialog" aria-modal="true" aria-labelledby="titulo-cadastro-clube">
+
+                <button
+                    type="button"
+                    class="fechar-modal-clube"
+                    id="fechar-cadastro-clube"
+                    aria-label="Fechar janela"
+                >
+                    <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+                </button>
+
+                <div class="cabecalho-modal-clube">
+
+                    <span class="identificacao-modal-clube">
+                        Clube Dengo
+                    </span>
+
+                    <h2 id="titulo-cadastro-clube">
+                        Faça parte da família!
+                    </h2>
+
+                    <p>
+                        Crie sua conta e comece a aproveitar todos os
+                        dengos e benefícios exclusivos para você e seu pet.
+                    </p>
+
+                </div>
+
+                <form id="formulario-cadastro-clube">
+
+                    <div class="campo-modal-clube">
+                        <label for="nome-clube">Nome completo</label>
+                        <input
+                            type="text"
+                            id="nome-clube"
+                            name="nome"
+                            placeholder="Como podemos te chamar?"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+                    <!-- Campo para identificação do cliente por CPF -->
+                    <div class="campo-modal-clube">
+                        <label for="cpf-clube">CPF</label>
+                        <input
+                            type="text"
+                            id="cpf-clube"
+                            name="cpf"
+                            placeholder="000.000.000-00"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            maxlength="14"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-modal-clube">
+                        <label for="email-clube">E-mail</label>
+                        <input
+                            type="email"
+                            id="email-clube"
+                            name="email"
+                            placeholder="seuemail@exemplo.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-modal-clube">
+                        <label for="whatsapp-clube">WhatsApp</label>
+                        <input
+                            type="tel"
+                            id="whatsapp-clube"
+                            name="whatsapp"
+                            placeholder="(00) 00000-0000"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-modal-clube">
+                        <label for="senha-clube">Senha</label>
+                        <input
+                            type="password"
+                            id="senha-clube"
+                            name="senha"
+                            placeholder="Crie uma senha"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-modal-clube">
+                        <label for="confirmar-senha-clube">Confirmar senha</label>
+                        <input
+                            type="password"
+                            id="confirmar-senha-clube"
+                            name="confirmar-senha"
+                            placeholder="Digite novamente sua senha"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <p class="aceite-cadastro">
+                        Ao criar sua conta, você concorda com os
+                        <a href="termos.html" target="_blank" rel="noopener noreferrer">Termos de uso</a>
+                        e reconhece a
+                        <a href="privacidade.html" target="_blank" rel="noopener noreferrer">Política de privacidade</a>
+                        da Dengo de Pata.
+                    </p>
+
+                    <button type="submit" class="botao-cadastro-clube">
+                        Criar minha conta
+                        <img src="img/seta-off.png" alt="" width="10px">
+                    </button>
+
+                </form>
+
+                <div class="acesso-clube">
+                    <span>Já é cliente?</span>
+
+                    <button type="button" id="abrir-login-clube">
+                        Entrar na minha conta
+                    </button>
+                </div>
+
+                <p class="rodape-modal-clube">
+                    É um prazer ter você e seu melhor amigo na nossa família.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Seção de preços -->
+        <section id="precos" class="secao precos">
+
+            <div class="indice-secao">
+                Cuidado sem surpresas
+            </div>
+
+            <div class="cabecalho-secao">
+                <h2>
+                    Transparência também<br>
+                    é uma forma de <em>carinho.</em>
+                </h2>
+
+                <p>
+                    Veja exemplos de valores por porte e conheça as formas de cobrança de cada cuidado.
+                </p>
+            </div>
+
+            <div class="portes-guia" aria-label="Referência de porte"><span><strong>Pequeno</strong> Até 10 kg</span><span><strong>Médio</strong> Acima de 10 até 25 kg</span><span><strong>Grande</strong> Acima de 25 kg</span></div>
+            <p class="aviso-precos-demo"><strong>Valores por porte</strong> Preços da loja; na consulta, vale o valor do veterinário escolhido.</p>
+            <div class="tabela-precos">
+                <table>
+                    <caption class="somente-leitor">Valores dos serviços por porte do pet</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Serviço</th>
+                            <th scope="col">Pequeno</th>
+                            <th scope="col">Médio</th>
+                            <th scope="col">Grande</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-precos">
+                        <tr><th scope="row">Banho<small>por atendimento</small></th><td>R$ 45,00</td><td>R$ 60,00</td><td>R$ 75,00</td></tr>
+                        <tr><th scope="row">Tosa<small>por atendimento</small></th><td>R$ 60,00</td><td>R$ 75,00</td><td>R$ 90,00</td></tr>
+                        <tr><th scope="row">Banho e tosa<small>por atendimento</small></th><td>R$ 85,00</td><td>R$ 105,00</td><td>R$ 125,00</td></tr>
+                        <tr><th scope="row">Tosa higiênica<small>por atendimento</small></th><td>R$ 35,00</td><td>R$ 45,00</td><td>R$ 55,00</td></tr>
+                        <tr><th scope="row">Hidratação e estética<small>por atendimento</small></th><td>R$ 50,00</td><td>R$ 65,00</td><td>R$ 80,00</td></tr>
+                        <tr><th scope="row">Consulta veterinária<small>por consulta</small></th><td colspan="3">A partir de R$ 120,00</td></tr>
+                        <tr><th scope="row">Vacinação<small>por aplicação</small></th><td colspan="3">A partir de R$ 80,00</td></tr>
+                        <tr><th scope="row">Hospedagem<small>por diária</small></th><td colspan="3">Valor combinado com a loja</td></tr>
+                        <tr><th scope="row">Creche / Day Care<small>por diária</small></th><td>R$ 60,00</td><td>R$ 70,00</td><td>R$ 80,00</td></tr>
+                        <tr><th scope="row">Adestramento<small>por sessão</small></th><td colspan="3">R$ 100,00</td></tr>
+                        <tr><th scope="row">Passeio<small>por atendimento · 45 minutos</small></th><td>R$ 35,00</td><td>R$ 40,00</td><td>R$ 50,00</td></tr>
+                        <tr><th scope="row">Táxi pet<small>por trajeto</small></th><td colspan="3">R$ 7,00 + R$ 3,00/km, mínimo de R$ 15,00</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <details class="explicacao-precos"><summary>Como interpretar os valores e confirmar o atendimento <span aria-hidden="true">+</span></summary><p class="observacao-precos">
+                Cobrança por diária ou sessão e &ldquo;a partir de&rdquo; aparecem junto ao valor.
+                Na consulta veterinária, o valor é o do veterinário
+                escolhido no agendamento; quando aparece &ldquo;a partir
+                de&rdquo;, é o menor valor entre os veterinários ativos.
+                O preço do seu pet é confirmado pela loja no agendamento.
+            </p></details>
+            <div class="precos-proximo"><p><strong>Encontrou o cuidado para o seu pet?</strong><br>Escolha o serviço e revise os dados antes de enviar. A loja confirma sua solicitação.</p><a class="botao-principal" href="#agendamento">Agendar um cuidado <span aria-hidden="true">→</span></a></div>
+
+        </section>
+
+
+
+
+
+        <!-- Seção da galeria -->
+        <section id="galeria" class="secao galeria">
+
+            <div class="indice-secao">
+                Retratos de um cuidado
+            </div>
+
+            <div class="cabecalho-secao">
+                <h2>
+                    A vida fica melhor<br>
+                    <em>com eles por perto.</em>
+                </h2>
+
+                <p>
+                    Afeto na companhia, atenção no cuidado e alegria na rotina.
+                    <br>
+                    <small>Fotografias ilustrativas.</small>
+                </p>
+            </div>
+
+            <div class="grade-galeria">
+
+                <button class="item-galeria" type="button"
+                    data-imagem="img/galeria-companhia.jpg"
+                    data-descricao="Homem abraçando um cachorro">
+
+                    <img src="img/galeria-companhia.jpg"
+                        alt="Homem abraçando um cachorro" loading="lazy">
+
+                    <span>Companhia <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+                </button>
+
+                <button class="item-galeria" type="button"
+                    data-imagem="img/galeria-cuidado.jpg"
+                    data-descricao="Cuidado e banho">
+
+                    <img src="img/galeria-cuidado.jpg"
+                        alt="Cuidado e banho" loading="lazy">
+
+                    <span>Cuidado <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+                </button>
+
+                <button class="item-galeria" type="button"
+                    data-imagem="img/galeria-produtos.jpg"
+                    data-descricao="Pequenos mimos">
+
+                    <img src="img/galeria-produtos.jpg"
+                        alt="Curadoria de produtos" loading="lazy">
+
+                    <span>Pequenos mimos <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+                </button>
+
+                <button class="item-galeria" type="button"
+                    data-imagem="img/galeria-brincadeira.jpg"
+                    data-descricao="Brincadeira">
+
+                    <img src="img/galeria-brincadeira.jpg"
+                        alt="Cães brincando" loading="lazy">
+
+                    <span>Brincadeira <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Ampliação da fotografia -->
+        <div class="ampliacao-foto" id="ampliacao-foto" aria-hidden="true">
+
+            <div class="conteudo-ampliacao" role="dialog"
+                aria-modal="true" aria-label="Fotografia ampliada">
+
+                <button class="fechar-ampliacao" id="fechar-ampliacao"
+                    type="button" aria-label="Fechar fotografia">
+                    ×
+                </button>
+
+                <p>Universo Dengo • Fotografia ilustrativa</p>
+
+                <img id="foto-ampliada" src="" alt="">
+
+            </div>
+
+        </div>
+
+
+        <!-- Seção de avaliações -->
+        <section class="secao avaliacoes" id="historias">
+
+            <div class="conteudo-avaliacoes">
+
+                <span class="indice-secao">
+                    Histórias de afeto
+                </span>
+
+                <h2>
+                    Quem ama,<br>
+                    <em>reconhece o cuidado.</em>
+                </h2>
+
+                <small>
+                    Avaliações de clientes que <br>aprovaram o nosso cuidado.
+                </small>
+
+            </div>
+
+            <article class="cartao-avaliacao">
+
+                <div class="estrelas" aria-label="Cinco estrelas">
+                    <svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
+                </div>
+
+
+
+                <blockquote id="texto-avaliacao">
+                    <!-- Depoimento inserido pelo JavaScript -->
+                </blockquote>
+                <a class="historia-convite" href="#contato">Quero compartilhar minha experiência <span aria-hidden="true">→</span></a>
+
+                <div class="pessoa-avaliacao">
+
+                    <img id="imagem-avaliacao" alt="">
+
+                    <div>
+                        <strong id="nome-avaliacao"></strong>
+                        <small id="pet-avaliacao"></small>
+                    </div>
+
+                    <div class="acoes-carrossel">
+                        <button class="botao-redondo" id="avaliacao-anterior"
+                            type="button" aria-label="História anterior">
+                            <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+                        </button>
+
+                        <button class="botao-redondo" id="proxima-avaliacao"
+                            type="button" aria-label="Próxima história">
+                            <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+                        </button>
+                    </div>
+
+                </div>
+
+                <small class="contador-avaliacoes" id="contador-avaliacoes"></small>
+
+            </article>
+
+        </section>
+
+
+        <!-- Seção de perguntas frequentes -->
+        <section id="faq" class="secao faq">
+
+            <div class="indice-secao">
+                Tire suas dúvidas
+            </div>
+
+            <div class="organizacao-faq">
+
+                <h2>
+                    Antes de chegar,<br>
+                    <em>vamos conversar?</em>
+                </h2>
+
+                <div class="lista-perguntas">
+
+                    <details>
+                        <summary>
+                            Quais serviços a Dengo de Pata oferece?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            Banho, tosa, banho e tosa, tosa higiênica,
+                            hidratação e estética, atendimento veterinário,
+                            vacinação, hospedagem, creche, adestramento e
+                            táxi pet — além da lojinha, com rações,
+                            petiscos, brinquedos, acessórios e higiene.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Como faço para agendar um atendimento?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            Pelo site: toque em &ldquo;Agendar um cuidado&rdquo;,
+                            escolha o serviço, o seu pet, o dia e um horário
+                            livre (horário ocupado já aparece marcado),
+                            revise e confirme. A solicitação fica aguardando
+                            a confirmação da loja; no fim, você também pode
+                            enviar a mensagem já pronta para o WhatsApp da
+                            loja, se quiser.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Vocês atendem cães e gatos?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            Atendemos cães e gatos, com cuidados individualizados.
+                            Para outros animais, consulte a equipe antes de solicitar o atendimento.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            É necessário apresentar a carteira de vacinação?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            Para hospedagem e creche, a vacinação
+                            atualizada é um requisito.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Como funciona o táxi pet?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            No agendamento, escolha &ldquo;Táxi pet&rdquo; e
+                            informe o endereço de origem e o de destino,
+                            tocando numa sugestão de cada um. O mapa mostra
+                            a rota, a distância e o valor do percurso (ida
+                            ou ida e volta). Depois é só escolher o pet, a
+                            data e o horário, confirmar a solicitação e, se
+                            quiser, enviar a mensagem já pronta para o
+                            WhatsApp da loja. A loja confirma o transporte
+                            depois do envio.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            O valor muda conforme o porte?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            Sim. Banho, tosa e os demais cuidados por porte
+                            seguem a tabela de preços (pequeno até 10 kg,
+                            médio até 25 kg e grande acima de 25 kg). Na
+                            consulta veterinária, vale o valor do
+                            veterinário escolhido no agendamento — quando
+                            aparece &ldquo;a partir de&rdquo;, é o menor valor
+                            entre os veterinários ativos. Pelagem,
+                            comportamento e necessidades específicas também
+                            podem influenciar a avaliação da loja.
+                        </p>
+                    </details>
+
+                <details><summary>Como funciona a compra na lojinha?<span>+</span></summary><p>Escolha os produtos, adicione à sacola e confira o pedido. Você paga depois que a loja confirmar. Há retirada no Shopping Barra, em Salvador, e a disponibilidade de entrega e o frete são informados no fechamento do pedido.</p></details>
+                    <details><summary>Preciso ter uma conta para conhecer o site?<span>+</span></summary><p>Você pode explorar os serviços, consultar preços e comparar os planos sem criar conta. Para gerenciar seus pets e acompanhar pedidos e solicitações, entre na sua conta ou faça o cadastro gratuito.</p></details>
+                    <details><summary>O que informar antes do atendimento?<span>+</span></summary><p>Conte o porte, a idade e as necessidades do pet. Informe alergias, uso de medicamentos, sensibilidades ou mudanças de comportamento no campo de observações. A equipe confirma os detalhes do cuidado com você.</p></details>
+                </div>
+
+            </div>
+
+        </section>
+        <!-- Seção de newsletter -->
+        <section class="secao newsletter" id="novidades">
+
+            <div class="conteudo-newsletter">
+
+                <span class="eyebrow">
+                    Um dengo na sua caixa de entrada
+                </span>
+
+                <h2>
+                    Boas ideias.<br>
+                    <em>Mais cuidado.</em>
+                </h2>
+
+                <p>
+                    Receba dicas de cuidados e novidades da Dengo de Pata. Escolha os assuntos que combinam com a rotina do seu pet.
+                </p>
+
+            </div>
+
+            <form class="formulario-newsletter" id="formulario-newsletter">
+
+                <div class="campos-newsletter">
+
+                    <div class="campo-newsletter">
+                        <label for="nome-newsletter">Seu nome</label>
+                        <input
+                            type="text"
+                            id="nome-newsletter"
+                            name="nome"
+                            placeholder="Como podemos te chamar?"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-newsletter">
+                        <label for="email-newsletter">Seu e-mail</label>
+                        <input
+                            type="email"
+                            id="email-newsletter"
+                            name="email"
+                            placeholder="seuemail@exemplo.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-newsletter">
+                        <label for="whatsapp-newsletter">Seu WhatsApp</label>
+                        <input
+                            type="tel"
+                            id="whatsapp-newsletter"
+                            name="whatsapp"
+                            placeholder="(00) 00000-0000"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-newsletter">
+                        <label for="preferencia-newsletter">Quero saber sobre:</label>
+
+                        <select
+                            id="preferencia-newsletter"
+                            name="preferencia"
+                            required
+                        >
+                            <option value="" disabled selected>Escolha uma opção</option>
+                            <option value="bem-estar-e-cuidados">Bem-estar e cuidados</option>
+                            <option value="novidades-da-marca">Novidades da marca</option>
+                            <option value="conteudos">Todos os conteúdos</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <label class="opcao-newsletter">
+                    <input type="checkbox" id="autorizacao-newsletter" required>
+                    Autorizo o uso dos meus dados para receber os conteúdos escolhidos, conforme a Política de Privacidade.
+                </label>
+
+                <button type="submit" class="botao-principal">
+                    Quero receber um dengo
+                    <span aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+                </button>
+
+                <p id="mensagem-newsletter" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+        <!-- Seção de contato -->
+        <section id="contato" class="secao contato">
+
+            <div class="indice-secao">
+                Vamos conversar?
+            </div>
+
+            <div class="grade-contato">
+
+                <!-- Informações de contato -->
+                <div class="informacoes-contato">
+
+                    <h2>
+                        Tem sempre espaço<br>
+                        para mais um <em>dengo.</em>
+                    </h2>
+
+                    <p class="contato-introducao">Tire dúvidas sobre serviços, combine os detalhes do atendimento ou acompanhe seu pedido com a equipe.</p>
+                    <div class="dados-contato">
+
+                        <div class="item-contato">
+                            <span>Retirada de pedidos</span>
+                            <p>
+                                Shopping Barra<br>
+                                Salvador, Bahia
+                            </p>
+                        </div>
+
+                        <div class="item-contato">
+                            <span>Horário de funcionamento</span>
+                            <p>
+                                Segunda a sábado: 8h às 18h
+                            </p>
+                        </div>
+
+                        <div class="item-contato">
+                            <span>WhatsApp da loja</span>
+                            <p>
+                                <a href="https://wa.me/5574981119595?text=Ol%C3%A1%21%20Quero%20conhecer%20a%20Dengo%20de%20Pata."
+                                   data-whatsapp-loja
+                                   target="_blank"
+                                   rel="noopener noreferrer" data-whatsapp-loja-numero>(74) 98111-9595</a>
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <a
+                        class="link-texto"
+                        href="https://wa.me/5574981119595?text=Ol%C3%A1%21%20Quero%20conhecer%20a%20Dengo%20de%20Pata." data-whatsapp-loja
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Conversar no WhatsApp <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                    </a>
+
+                    <small class="observacao-contato">
+                        Este mapa indica o ponto de retirada de pedidos. Para atendimento, horários e disponibilidade, confirme os detalhes com a equipe.
+                    </small>
+
+                </div>
+
+                <!-- Mapa do ponto de retirada -->
+                <div class="mapa-localizacao">
+                    <iframe
+                        src="https://www.google.com/maps?q=Shopping%20Barra%2C%20Salvador%2C%20Bahia&output=embed"
+                        width="100%"
+                        height="430"
+                        style="border:0;"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Shopping Barra, em Salvador, ponto de retirada da Dengo de Pata">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Rodapé -->
+    <footer class="rodape">
+        <div class="conteudo-rodape">
+            <div class="marca-rodape">
+                <a href="#" class="logo" aria-label="Dengo de Pata - Página inicial">
+                    <img src="img/logo.png" alt="Logo Dengo de Pata" class="imagem-logo" data-loja-logo>
+                    <span class="texto-logo">
+                        <strong><span data-loja-nome-minusculo>dengo de pata</span><span>.</span></strong>
+                        <small>Cuidado que abraça.</small>
+                    </span>
+                </a>
+            </div>
+            <div class="texto-rodape">
+                <p>Banho, tosa, lojinha e clube para o seu pet, em Salvador.</p>
+                <p>Retirada no Shopping Barra · seg a sáb, das 8h às 18h. Domingos e feriados fechados.</p>
+            </div>
+        </div>
+        <div class="rodape-inferior">
+            <span>© 2026 <span data-loja-nome>Dengo de Pata</span></span>
+            <span class="rodape-legal">
+                <a href="privacidade.html">Privacidade</a>
+                <a href="termos.html">Termos de uso</a>
+                <button type="button" id="preferencias-cookies">Cookies</button>
+            </span>
+        </div>
+    </footer>
+
+    <dialog id="guia-dengo" class="guia-dengo" aria-labelledby="guia-titulo" aria-describedby="guia-descricao">
+        <button type="button" class="guia-fechar" data-fechar-guia aria-label="Fechar apresentação">×</button>
+        <span class="guia-rotulo">Bem-vindo à Dengo de Pata</span>
+        <div class="guia-progresso" role="progressbar" aria-label="Progresso da apresentação" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span></span></div>
+        <span class="guia-passo"></span>
+        <h2 id="guia-titulo" tabindex="-1"></h2>
+        <p id="guia-descricao"></p>
+        <a class="guia-explorar" href="#servicos">Explorar serviços →</a>
+        <div class="guia-acoes"><button type="button" data-guia-voltar>Voltar</button><button type="button" data-guia-avancar>Próximo →</button></div>
+        <button type="button" class="guia-pular" data-fechar-guia>Prefiro explorar por conta própria</button>
+    </dialog>
+
+    <!-- Cookies do site: só o cookie essencial de sessão do
+         login, sem rastreamento e sem preferência para ajustar. -->
+    <dialog class="dialogo-cookies" id="dialogo-cookies"
+        aria-labelledby="titulo-cookies">
+        <h2 id="titulo-cookies">Cookies do site</h2>
+        <p>
+            A Dengo de Pata usa apenas o cookie essencial de
+            sessão, que mantém você conectado à sua conta depois
+            do login. Não usamos cookies de publicidade nem de
+            rastreamento, então não há o que ligar ou desligar
+            por aqui.
+        </p>
+        <p>
+            Se preferir, você pode apagar os cookies do site nas
+            configurações do seu navegador — nesse caso, será
+            preciso entrar de novo na próxima visita. Saiba mais
+            na <a href="privacidade.html">Política de privacidade</a>.
+        </p>
+        <button type="button" class="botao-principal"
+            data-fechar-cookies>Entendi</button>
+    </dialog>
+
+    <!-- WhatsApp flutuante da loja (número atualizado por loja/pedidos.js) -->
+    <a class="whatsapp-flutuante"
+       href="https://wa.me/5574981119595?text=Ol%C3%A1%21%20Quero%20conhecer%20a%20Dengo%20de%20Pata."
+       data-whatsapp-loja
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Conversar com a Dengo de Pata no WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/>
+        </svg></a>
+
+        <!-- Leaflet: mapa interativo do OpenStreetMap, sem chave. -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="anonymous"></script>
+
+    <!-- Código principal do site. -->
+    <script src="loja/cep.js"></script>
+    <script src="loja/identidade.js"></script>
+    <script src="loja/analytics.js"></script>
+    <script src="script.js?v=20261230-1"></script>
+    <script src="loja/pedidos.js"></script>
+    <script src="experiencia.js"></script>
+    <a class="barra-agendar-movel" href="#agendamento">Agendar um cuidado</a>
+    <script src="/pwa.js?v=20261229-6" defer></script>
+</body>
+</html>

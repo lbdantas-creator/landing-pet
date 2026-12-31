@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta
+        name="description"
+        content="Clube Dengo - Sua área exclusiva de cuidado, carinho e benefícios para seu pet."
+    >
+
+    <title>Clube Dengo | Dengo de Pata</title>
+
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="stylesheet" href="clube-dengo.css?v=20261229-8">
+
+    <script src="../loja/cep.js" defer></script>
+    <script src="../loja/identidade.js" defer></script>
+    <script src="../loja/analytics.js" defer></script>
+    <script src="clube-dengo.js?v=20261229-7" defer></script>
+    <link rel="stylesheet" href="../responsividade.css">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#344a35">
+</head>
+
+<body>
+
+    <!-- Main customer area -->
+    <div class="clube-container">
+
+        <!-- Header -->
+        <header class="clube-header">
+
+            <div class="clube-brand">
+
+                <a href="../index.html" class="clube-logo">
+                    <img src="../img/logo.png" alt="Logo Dengo de Pata" data-loja-logo>
+                </a>
+
+                <span class="texto-logo">
+                    <strong>Clube Dengo</strong>
+                    <small data-loja-nome-minusculo>dengo de pata</small>
+                </span>
+
+            </div>
+
+            <div class="header-actions">
+
+                <!-- Visible only for free members -->
+                <button
+                    class="premium-button"
+                    id="premiumButton"
+                    type="button"
+                    data-action="open-premium"
+                >
+                    <span><svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg></span>
+                    Tornar-se Premium
+                </button>
+
+                <!-- Visible only for Premium members -->
+                <span class="premium-label" id="premiumLabel" hidden>
+                    <svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg> Clube Dengo Premium
+                </span>
+
+                <!-- Notifications -->
+                <button
+                    class="notification-button"
+                    id="notificationButton"
+                    type="button"
+                    aria-label="Notificações"
+                >
+                    <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.6 0 3.1.8 4 2.1C12.9 5.8 14.4 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg>
+                    <span class="notification-count" id="notificationCount" hidden></span>
+                </button>
+
+                <!-- Logout -->
+                <button
+                    class="header-logout-button"
+                    id="headerLogoutButton"
+                    type="button"
+                    aria-label="Sair da conta"
+                    title="Sair da conta"
+                >
+                    <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9"/></svg>
+                    <span class="header-logout-text">Sair</span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Conteúdo principal -->
+        <main class="clube-main">
+
+            <!-- Aviso de e-mail não verificado: não trava o Clube -->
+            <div
+                class="aviso-verificar-email-clube"
+                id="avisoEmailNaoVerificado"
+                role="status"
+                hidden
+            >
+                <p id="textoAvisoEmailNaoVerificado">
+                    Seu e-mail ainda não foi verificado. Confirme
+                    pelo link que enviamos para proteger sua conta —
+                    você pode continuar usando o Clube normalmente.
+                </p>
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="reenviarVerificacaoButton"
+                >
+                    Reenviar link de verificação
+                </button>
+            </div>
+
+            <!-- Seção inicial -->
+            <section
+                class="content-section active"
+                id="inicio"
+                data-section="inicio"
+            >
+
+                <div class="welcome-area">
+
+                    <p class="welcome-subtitle">
+                        Seu cantinho de cuidado e carinho está aqui.
+                    </p>
+
+                    <h1>
+                        Olá, <span id="customerName">Cliente</span>! <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.6 0 3.1.8 4 2.1C12.9 5.8 14.4 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg>
+                    </h1>
+
+                </div>
+
+
+                <!-- Resumo de pontos -->
+                <article class="points-card">
+
+                    <div class="points-card-content">
+
+                        <span>Seus pontos</span>
+
+                        <h2>
+                            <span id="homePoints">—</span>
+                            pontos
+                        </h2>
+
+                        <p>
+                            Equivalentes a
+                            <strong id="homePointsValue">—</strong>
+                            em descontos.
+                        </p>
+
+                        <button
+                            type="button"
+                            data-navigate="pontos"
+                        >
+                            Ver meus pontos <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Destaque para as consultas veterinárias -->
+                <section class="teleconsulta-destaque">
+
+                    <div class="teleconsulta-texto">
+                        <span class="teleconsulta-etiqueta">Clube Dengo • Consultas veterinárias</span>
+
+                        <h2>Consulta presencial ou por teleconsulta.</h2>
+
+                        <p>
+                            Conte com veterinários parceiros para cuidar da saúde
+                            do seu pet com praticidade, carinho e atenção.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="primary-button"
+                            id="conhecerVeterinariosButton"
+                            aria-expanded="false">
+                            Conhecer os veterinários
+                        </button>
+                    </div>
+
+                    <!-- Preenchido só com veterinários cadastrados
+                         na loja (GET /api/veterinarios). -->
+                    <div class="teleconsulta-profissionais" id="teleconsultaProfissionais" hidden>
+                        <p class="veterinarios-vazio">Carregando veterinários da loja…</p>
+                    </div>
+                    <!-- Informações do veterinário selecionado -->
+                    <div class="teleconsulta-perfil" id="teleconsultaPerfil" hidden>
+                        <p>Os veterinários cadastrados pela loja aparecem aqui.</p>
+                    </div>
+
+                    <small id="teleconsultaNota" hidden>Carregando veterinários da loja…</small>
+
+                </section>
+
+
+
+                <!-- Acesso rápido -->
+                <section class="home-block">
+
+                    <h2>Acesse rapidamente</h2>
+
+                    <div class="quick-access-grid">
+
+                        <button
+                            class="quick-access-card"
+                            type="button"
+                            data-navigate="pets"
+                        >
+                            <img class="quick-icon"  src="../img/pets.png" alt="">
+                            <span>Meus pets</span>
+                        </button>
+
+                        <button
+                            class="quick-access-card"
+                            type="button"
+                            data-navigate="agenda"
+                        >
+                            <img class="quick-icon"  src="../img/agenda.png" alt="">
+                            <span>Agendamentos</span>
+                        </button>
+
+                        <button
+                            class="quick-access-card"
+                            type="button"
+                            data-navigate="compras"
+                        >
+                            <img class="quick-icon" src="../img/compra.png" alt="">
+                            <span>Minhas compras</span>
+                        </button>
+
+                        <button
+                            class="quick-access-card"
+                            type="button"
+                            data-navigate="meu-clube"
+                        >
+                            <img class="quick-icon"  src="../img/ponto.png" alt="">
+                            <span>Meu Clube</span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Próximos agendamentos -->
+                <section class="home-block">
+
+                    <div class="section-heading">
+
+                        <h2>Próximos agendamentos</h2>
+
+                        <div class="section-heading-acoes">
+                            <button type="button" class="botao-padrao-menor"
+                                data-conhecer-servicos>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                                Agendar
+                            </button>
+                            <button type="button" data-navigate="agenda">
+                                Ver todos
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="appointments-preview"
+                        id="homeAppointments"
+                    >
+
+                        <div class="empty-state">
+                            <img class="quick-icon"  src="../img/pets.png" alt="">
+                            <p>Você ainda não tem agendamentos.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Pets cadastrados -->
+                <section class="home-block">
+
+                    <div class="section-heading">
+
+                        <h2>Minha família de quatro patas</h2>
+
+                        <div class="section-heading-acoes">
+                            <button type="button" class="botao-padrao-menor"
+                                id="addPetHomeButton">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                                Cadastrar pet
+                            </button>
+                            <button type="button" data-navigate="pets">
+                                Ver todos
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="pets-preview" id="homePets">
+
+                        <div class="empty-state">
+                            <img class="quick-icon"  src="../img/pets.png" alt="">
+                            <p>Cadastre seu primeiro pet!</p>
+                            <button
+                                type="button"
+                                id="addFirstPetButton">
+                                Cadastrar pet
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- Compras recentes -->
+                <section class="home-block">
+
+                    <div class="section-heading">
+
+                        <h2>Minhas compras</h2>
+
+                        <div class="section-heading-acoes">
+                            <button type="button" class="botao-padrao-menor"
+                                id="fazerCompraHomeButton">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                                Fazer compra
+                            </button>
+                            <button type="button" data-navigate="compras">
+                                Ver histórico
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div id="homePurchases">
+
+                        <div class="empty-state">
+                            <img class="quick-icon" src="../img/compra.png" alt="">
+                            <p>Suas compras aparecerão aqui.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Novidades e ofertas -->
+                <section class="home-block news-block">
+
+                    <h2>Novidades e ofertas da Dengo</h2>
+
+                    <p>
+                        Fique por dentro das novidades, campanhas,
+                        lançamentos e benefícios do Clube Dengo.
+                    </p>
+
+                    <div class="news-list" id="newsList">
+
+                        <!-- As campanhas promocionais serão carregadas aqui -->
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- Seção dos pets -->
+            <section
+                class="content-section"
+                id="pets"
+                data-section="pets"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Meus pets <img class="quick-icon"  src="../img/pets.png" alt=""></h1>
+
+                    <p>
+                        Cada pet tem seu próprio espaço de cuidado.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-button"
+                    type="button"
+                    id="addPetButton"
+                >
+                    + Adicionar pet
+                </button>
+
+
+                <!-- Cadastro de pet -->
+                <div class="form-card" id="petFormContainer" hidden>
+
+                    <h2>Cadastrar novo pet</h2>
+
+                    <form id="petForm" novalidate>
+
+                        <!-- Imagem do pet: foto própria ou modelo
+                             ilustrado por raça, como na página
+                             principal (Meus pets). -->
+                        <div class="foto-pet-clube">
+                            <div
+                                class="previa-pet-clube"
+                                id="petPhotoPreview"
+                                aria-hidden="true"
+                            ></div>
+                            <div class="acoes-foto-pet-clube">
+                                <p class="titulo-foto-pet-clube">Imagem do pet</p>
+                                <p class="ajuda-foto-pet-clube">
+                                    Carregue a foto do seu pet ou escolha um
+                                    modelo ilustrado pela raça. A foto real
+                                    aparece no lugar do modelo.
+                                </p>
+                                <div class="botoes-foto-pet-clube">
+                                    <button
+                                        type="button"
+                                        id="uploadPetPhotoButton"
+                                    >
+                                        Carregar foto do pet
+                                    </button>
+                                    <button
+                                        type="button"
+                                        id="removePetPhotoButton"
+                                        hidden
+                                    >
+                                        Remover foto
+                                    </button>
+                                    <button
+                                        type="button"
+                                        id="removePetModelButton"
+                                        hidden
+                                    >
+                                        Sem modelo
+                                    </button>
+                                </div>
+                                <input
+                                    type="file"
+                                    id="petPhotoFile"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    hidden
+                                >
+                                <p
+                                    class="erro-foto-pet-clube"
+                                    id="petPhotoError"
+                                    role="alert"
+                                    hidden
+                                ></p>
+                            </div>
+                        </div>
+
+                        <div class="modelos-pet-clube">
+                            <span
+                                class="rotulo-modelos-pet-clube"
+                                id="petModelsLabel"
+                            >
+                                Ou escolha um modelo por raça
+                            </span>
+                            <div
+                                class="grade-modelos-pet-clube"
+                                id="petModelGrid"
+                                role="listbox"
+                                aria-labelledby="petModelsLabel"
+                            ></div>
+                        </div>
+
+                        <label for="petName">Nome do pet</label>
+                        <input
+                            type="text"
+                            id="petName"
+                            name="petName"
+                            required
+                        >
+
+                        <label for="petSpecies">Espécie</label>
+                        <select
+                            id="petSpecies"
+                            name="petSpecies"
+                            required
+                        >
+                            <option value="">Selecione</option>
+                            <option value="Cachorro">Cachorro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+
+                        <label for="petBreed">Raça</label>
+                        <input
+                            type="text"
+                            id="petBreed"
+                            name="petBreed"
+                        >
+
+                        <label for="petSex">Sexo</label>
+                        <select id="petSex" name="petSex">
+                            <option value="">Selecione</option>
+                            <option value="Macho">Macho</option>
+                            <option value="Fêmea">Fêmea</option>
+                        </select>
+
+                        <label for="petBirth">Data de nascimento</label>
+                        <input
+                            type="date"
+                            id="petBirth"
+                            name="petBirth"
+                        >
+
+                        <label for="petWeight">Peso (kg)</label>
+                        <input
+                            type="number"
+                            id="petWeight"
+                            name="petWeight"
+                            step="0.1"
+                            min="0"
+                        >
+
+                        <label for="petHealth">Informações importantes</label>
+                        <textarea
+                            id="petHealth"
+                            name="petHealth"
+                            placeholder="Alergias, condições de saúde, comportamento e outras observações..."
+                        ></textarea>
+
+                        <div class="form-actions">
+
+                            <button
+                                type="button"
+                                class="secondary-button"
+                                id="cancelPetButton"
+                            >
+                                Cancelar
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="primary-button"
+                            >
+                                Salvar pet
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Cartões dos pets -->
+                <div class="pets-list" id="petsList">
+
+                    <div class="empty-state">
+                        <img class="quick-icon"  src="../img/pets.png" alt="">
+                        <p>Nenhum pet cadastrado ainda.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Histórico de saúde do pet selecionado -->
+                <section
+                    class="pet-health-section"
+                    id="petHealthSection"
+                    hidden
+                >
+
+                    <h2>Histórico de saúde</h2>
+
+                    <p>
+                        Acompanhe os registros e documentos do seu pet.
+                    </p>
+
+                    <div class="health-records" id="healthRecords">
+
+                        <!-- Os registros de saúde do pet serão carregados aqui -->
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="addHealthRecordButton"
+                    >
+                        + Adicionar registro
+                    </button>
+
+                </section>
+
+            </section>
+
+
+            <!-- Seção de agendamentos -->
+            <section
+                class="content-section"
+                id="agenda"
+                data-section="agenda"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Minha agenda</h1>
+
+                    <p>
+                        Todos os cuidados do seu pet em um só lugar.
+                    </p>
+
+                </div>
+
+                <div class="agenda-actions">
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="scheduleServiceButton"
+                        aria-expanded="false"
+                        aria-controls="scheduleServiceForm"
+                    >
+                        <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                        Novo agendamento
+                    </button>
+                </div>
+
+                <!-- Novo agendamento de serviço, sem sair da Agenda -->
+                <form
+                    class="schedule-service-form"
+                    id="scheduleServiceForm"
+                    novalidate
+                    hidden
+                >
+                    <h2>Agendar um serviço</h2>
+
+                    <label for="scheduleService">Serviço</label>
+                    <select id="scheduleService" required>
+                        <option value="">Escolha o serviço</option>
+                    </select>
+
+                    <label for="schedulePet">Pet</label>
+                    <select id="schedulePet" required>
+                        <option value="">Escolha o pet</option>
+                    </select>
+
+                    <label for="scheduleDate">Data</label>
+                    <input type="date" id="scheduleDate" required>
+
+                    <div class="available-times">
+                        <h3>Horário</h3>
+                        <div id="scheduleTimes">
+                            <p class="available-times-aviso">
+                                Escolha o serviço e a data para ver
+                                os horários livres.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="schedule-summary" id="scheduleSummary"></p>
+                    <p
+                        class="schedule-result"
+                        id="scheduleResult"
+                        aria-live="polite"
+                    ></p>
+
+                    <div class="schedule-actions">
+                        <button
+                            type="submit"
+                            class="primary-button"
+                            id="scheduleSubmit"
+                        >
+                            Confirmar agendamento
+                        </button>
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="scheduleCancel"
+                        >
+                            Fechar
+                        </button>
+                    </div>
+
+                    <p class="schedule-note">
+                        Para consulta veterinária, use a aba Consultas.
+                    </p>
+                </form>
+
+
+                <!-- Filtros de agendamentos -->
+                <div class="filter-area">
+
+                    <div class="filter-group">
+                        <label for="appointmentPetFilter">Pet</label>
+                        <select id="appointmentPetFilter">
+                            <option value="">Todos os pets</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="appointmentServiceFilter">Serviço</label>
+                        <select id="appointmentServiceFilter">
+                            <option value="">Todos os serviços</option>
+                            <option value="Banho e tosa">Banho e tosa</option>
+                            <option value="Tosa higiênica">Tosa higiênica</option>
+                            <option value="Hidratação e estética">Hidratação e estética</option>
+                            <option value="Consulta veterinária">Consulta veterinária</option>
+                            <option value="Vacinação">Vacinação</option>
+                            <option value="Hospedagem">Hospedagem</option>
+                            <option value="Creche/Day Care">Creche/Day Care</option>
+                            <option value="Adestramento">Adestramento</option>
+                            <option value="Taxi pet">Táxi Pet</option>
+                            <option value="Racoes e acessorios">Rações e acessórios</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="appointmentStatusFilter">Situação</label>
+                        <select id="appointmentStatusFilter">
+                            <option value="">Todas</option>
+                            <option value="Aguardando confirmação">Aguardando confirmação</option>
+                            <option value="Confirmado">Confirmado</option>
+                            <option value="Concluído">Concluído</option>
+                            <option value="Cancelado">Cancelado</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- Lista de agendamentos -->
+                <div
+                    class="appointments-list"
+                    id="appointmentsList"
+                >
+
+                    <div class="empty-state">
+                        <img class="quick-icon"  src="../img/agenda.png" alt="">
+                        <p>Você ainda não tem agendamentos.</p>
+                    </div>
+
+                </div>
+
+
+
+            </section>
+
+
+            <!-- Seção de consultas veterinárias -->
+            <section
+                class="content-section"
+                id="consultas"
+                data-section="consultas"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Consultas veterinárias</h1>
+
+                    <p>
+                        Encontre profissionais para cuidar de quem
+                        faz parte da sua família.
+                    </p>
+
+                </div>
+
+
+                <section class="consultation-modality-tab" aria-labelledby="consultationModalityTabTitle">
+                    <h2 id="consultationModalityTabTitle">Como você quer ser atendido?</h2>
+                    <p>Escolha a modalidade para ver os veterinários que atendem desse jeito.</p>
+                    <div class="consultation-modality-options" role="radiogroup" aria-label="Modalidade da consulta">
+                        <label class="consultation-modality-option selecionado">
+                            <input type="radio" name="consultationTabModality" value="presencial" checked>
+                            <span>Presencial</span>
+                        </label>
+                        <label class="consultation-modality-option">
+                            <input type="radio" name="consultationTabModality" value="teleconsulta">
+                            <span>Teleconsulta</span>
+                        </label>
+                    </div>
+                    <p class="consultation-modality-note" id="consultationModalityNote"></p>
+                </section>
+
+                <!-- Aviso de desconto Premium -->
+                <div class="consultation-benefit" id="consultationBenefit">
+
+                    <p>
+                        <svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg> Assinantes Premium têm 15% de desconto
+                        nas consultas elegíveis.
+                    </p>
+
+                </div>
+
+
+                <!-- Lista de veterinários -->
+                <div
+                    class="veterinarians-list"
+                    id="veterinariansList"
+                >
+
+                    <!-- Os cartões dos veterinários serão carregados aqui -->
+
+                </div>
+
+
+                <!-- Veterinário selecionado -->
+                <div
+                    class="veterinarian-profile"
+                    id="veterinarianProfile"
+                    hidden
+                >
+
+                    <button
+                        type="button"
+                        class="back-button"
+                        data-action="back-to-veterinarians"
+                    >
+                        <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg> Voltar aos veterinários
+                    </button>
+
+                    <div id="veterinarianProfileContent">
+
+                        <!-- Informações do veterinário selecionado -->
+
+                    </div>
+
+                    <div class="veterinarian-reviews" id="veterinarianReviews">
+
+                        <!-- Avaliações publicadas -->
+
+                    </div>
+
+                </div>
+
+
+                <!-- Agendamento de consulta -->
+                <section
+                    class="consultation-booking"
+                    id="consultationBooking"
+                    hidden
+                >
+
+                    <h2>Agendar consulta</h2>
+
+                    <form id="consultationForm" novalidate>
+
+                        <label for="consultationVeterinarian">
+                            Veterinário da consulta
+                        </label>
+
+                        <select
+                            id="consultationVeterinarian"
+                            name="consultationVeterinarian"
+                        >
+                            <option value="">Carregando veterinários…</option>
+                        </select>
+
+                        <div id="consultationModality" hidden>
+                            <p>Como você quer ser atendido?</p>
+                            <div class="consultation-modality-options" role="radiogroup" aria-label="Modalidade da consulta">
+                                <label class="consultation-modality-option">
+                                    <input type="radio" name="consultationModalityChoice" value="presencial">
+                                    <span>Presencial</span>
+                                </label>
+                                <label class="consultation-modality-option">
+                                    <input type="radio" name="consultationModalityChoice" value="teleconsulta">
+                                    <span>Teleconsulta</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <label for="consultationPet">
+                            Qual pet será atendido?
+                        </label>
+
+                        <select
+                            id="consultationPet"
+                            name="consultationPet"
+                            required
+                        >
+                            <option value="">Selecione seu pet</option>
+                        </select>
+
+                        <label for="consultationDate">
+                            Escolha a data
+                        </label>
+
+                        <input
+                            type="date"
+                            id="consultationDate"
+                            name="consultationDate"
+                            required
+                        >
+
+                        <div class="available-times">
+
+                            <h3>Horários disponíveis</h3>
+
+                            <div id="availableTimes">
+
+                                <!-- Os horários disponíveis serão carregados aqui -->
+
+                            </div>
+
+                        </div>
+
+                        <div class="consultation-price">
+
+                            <p>Valor da consulta</p>
+
+                            <strong id="consultationPrice">
+                                A confirmar
+                            </strong>
+
+                            <p id="consultationDiscount"></p>
+
+                            <p id="consultationSummary"></p>
+
+                            <p>
+                                O valor é o do veterinário escolhido.
+                                Sem escolha, mostramos a partir do
+                                menor valor entre os veterinários
+                                ativos da loja.
+                            </p>
+
+                            <p>
+                                A loja confirma o agendamento depois
+                                do envio da solicitação.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Política de cancelamento -->
+                        <div class="cancellation-policy">
+
+                            <h3>Política de cancelamento</h3>
+
+                            <p>
+                                Cancelamentos realizados com pelo menos
+                                24 horas de antecedência terão reembolso
+                                integral, conforme as condições aplicáveis.
+                            </p>
+
+                            <p>
+                                Para cancelamentos com menos de 24 horas
+                                ou não comparecimento, poderá haver retenção
+                                de 50% do valor pago, conforme os termos
+                                previamente informados.
+                            </p>
+
+                        </div>
+
+                        <label class="checkbox-label" for="consultationWhatsappReminders">
+                            <input
+                                type="checkbox"
+                                id="consultationWhatsappReminders"
+                            >
+                            Quero receber lembretes desta consulta no meu WhatsApp (24 horas e 1 hora antes), com opção de confirmar presença. Sem marcar, nenhum lembrete é enviado.
+                        </label>
+
+                        <label class="checkbox-label">
+                            <input
+                                type="checkbox"
+                                id="acceptConsultationPolicy"
+                                required
+                            >
+
+                            Li e compreendi as condições de agendamento
+                            e cancelamento.
+                        </label>
+
+                        <p id="consultationResult" aria-live="polite"></p>
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                            id="consultationSubmit"
+                        >
+                            Solicitar agendamento
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <section class="my-consultations" aria-labelledby="myConsultationsTitle">
+                    <h2 id="myConsultationsTitle">Suas consultas</h2>
+                    <div class="appointments-list" id="consultationAppointments">
+                        <div class="empty-state"><p>Carregando suas consultas…</p></div>
+                    </div>
+                </section>
+
+            </section>
+
+
+            <!-- Seção de pontos -->
+            <section
+                class="content-section"
+                id="pontos"
+                data-section="pontos"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Meus pontos</h1>
+
+                    <p>
+                        Quanto mais você cuida, mais pontos acumula!
+                    </p>
+
+                </div>
+
+
+                <article class="points-card">
+
+                    <span>Seu saldo disponível</span>
+
+                    <h2>
+                        <span id="pointsBalance">—</span>
+                        pontos
+                    </h2>
+
+                    <p>
+                        Equivalentes a
+                        <strong id="pointsDiscountValue">—</strong>
+                        em descontos. Pontos pendentes não estão
+                        incluídos neste saldo.
+                    </p>
+
+                </article>
+
+
+                <!-- Regras dos pontos -->
+                <section class="points-rules">
+
+                    <h2>Como funcionam os pontos?</h2>
+
+                    <div class="rule-item">
+                        <span>1</span>
+                        <p>Compra, consulta veterinária e demais serviços geram 1 ponto a cada R$ 1, arredondando para baixo (R$ 377,44 = 377 pontos). Enquanto a compra, a consulta ou o serviço estiver confirmado ou em andamento, os pontos ficam pendentes, visíveis aqui, sem somar no saldo disponível. Eles só somam no saldo quando a compra, a consulta ou o serviço for concluído. Compra, consulta ou serviço cancelado ou recusado não gera pontos.</p>
+                    </div>
+
+                    <div class="rule-item">
+                        <span>2</span>
+                        <p>100 pontos equivalem a R$ 10 de desconto.</p>
+                    </div>
+
+                    <div class="rule-item">
+                        <span>3</span>
+                        <p>Use seus pontos diretamente na finalização da compra.</p>
+                    </div>
+
+                </section>
+
+
+                <!-- Pontos pendentes -->
+                <section class="home-block">
+
+                    <h2>Pontos pendentes</h2>
+
+                    <p>
+                        Pontos de compras, consultas e serviços
+                        confirmados ou em andamento. Eles ficam
+                        pendentes, sem somar no saldo disponível, e
+                        só entram no saldo quando cada compra,
+                        consulta ou serviço for concluído.
+                    </p>
+
+                    <p>
+                        Total pendente:
+                        <strong id="pendingPoints">— pontos</strong>
+                    </p>
+
+                    <div
+                        id="pendingPointsDetail"
+                        class="pending-points-detail"
+                    ></div>
+
+                </section>
+
+
+                <!-- Histórico de pontos -->
+                <section class="home-block">
+
+                    <h2>Histórico de pontos</h2>
+
+                    <p>
+                        Aqui aparecem só os pontos já creditados no
+                        saldo e os estornos. Pontos pendentes ficam
+                        na seção acima, sem somar no saldo.
+                    </p>
+
+                    <div id="pointsHistory">
+
+                        <div class="empty-state">
+                            <p>Seu histórico de pontos aparecerá aqui.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- Seção do perfil -->
+            <section
+                class="content-section"
+                id="perfil"
+                data-section="perfil"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Meu perfil</h1>
+
+                    <p>
+                        Gerencie sua conta e suas preferências.
+                    </p>
+
+                </div>
+
+
+                <!-- Dados pessoais -->
+                <section class="profile-menu-section">
+
+                    <h2>Minha conta</h2>
+
+                    <button
+                        type="button"
+                        data-navigate="meus-dados"
+                    >
+                        <img class="quick-icon"  src="../img/perfil.png" alt="">
+                        Meus dados
+                        <span><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span>
+                    </button>
+
+                    <button
+                        type="button"
+                        data-navigate="compras"
+                    >
+                        <img class="quick-icon"  src="../img/compra.png" alt="">
+                        Minhas compras
+                        <span><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span>
+                    </button>
+
+                </section>
+
+
+                <!-- Atendimento ao cliente -->
+                <section class="profile-menu-section">
+
+                    <h2>Atendimento</h2>
+
+                    <button
+                        type="button"
+                        data-navigate="central-ajuda"
+                    >
+                        <img class="quick-icon"  src="../img/ajuda.png" alt="">
+                        Central de ajuda
+                        <span><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span>
+                    </button>
+
+                    <button
+                        type="button"
+                        data-navigate="meus-atendimentos"
+                    >
+                        <img class="quick-icon"  src="../img/atendimento.png" alt="">
+                        Meus atendimentos
+                        <span><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span>
+                    </button>
+
+                </section>
+
+
+                <!-- Configurações -->
+                <section class="profile-menu-section">
+
+                    <h2>Configurações</h2>
+
+                    <button
+                        type="button"
+                        data-navigate="notificacoes"
+                    >
+                        <img class="quick-icon"  src="../img/notificação.png" alt="">
+                        Preferências de notificações
+                        <span><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span>
+                    </button>
+
+                    <button
+                        type="button"
+                        data-navigate="seguranca"
+                    >
+                        <img class="quick-icon"  src="../img/seguranca.png" alt="">
+                        Segurança da conta
+                        <span><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span>
+                    </button>
+
+                </section>
+
+
+                <button
+                    type="button"
+                    class="logout-button"
+                    id="logoutButton"
+                >
+                    Sair da conta
+                </button>
+
+            </section>
+
+
+            <!-- Subseção de dados pessoais -->
+            <section
+                class="content-section"
+                id="meus-dados"
+                data-section="meus-dados"
+                hidden
+            >
+
+                <button
+                    type="button"
+                    class="back-button"
+                    data-navigate="perfil"
+                >
+                    <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg> Voltar ao perfil
+                </button>
+
+                <h1>Meus dados</h1>
+
+                <form id="personalDataForm" novalidate>
+
+                    <label for="customerFirstName">Nome</label>
+                    <input
+                        type="text"
+                        id="customerFirstName"
+                        autocomplete="given-name"
+                        maxlength="60"
+                        required
+                    >
+
+                    <label for="customerLastName">Sobrenome</label>
+                    <input
+                        type="text"
+                        id="customerLastName"
+                        autocomplete="family-name"
+                        maxlength="80"
+                        required
+                    >
+
+                    <p class="personal-data-note">
+                        Só você altera seu nome e sobrenome, aqui no
+                        seu Perfil. A loja não altera seu nome por você.
+                        E-mail, WhatsApp e CPF não mudam nesta tela.
+                    </p>
+
+                    <p
+                        class="personal-data-status"
+                        id="personalDataStatus"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                    <label for="customerEmail">E-mail</label>
+                    <input
+                        type="email"
+                        id="customerEmail"
+                        readonly
+                    >
+
+                    <button
+                        type="button"
+                        data-action="change-email"
+                    >
+                        Alterar e-mail
+                    </button>
+
+                    <label for="customerPhone">WhatsApp</label>
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        readonly
+                    >
+
+                    <button
+                        type="button"
+                        data-action="change-phone"
+                    >
+                        Alterar WhatsApp
+                    </button>
+
+                    <label for="customerCPF">CPF</label>
+                    <input
+                        type="text"
+                        id="customerCPF"
+                        readonly
+                    >
+
+                    <label for="customerBirth">
+                        Data de nascimento
+                    </label>
+
+                    <input
+                        type="date"
+                        id="customerBirth"
+                    >
+
+                    <label for="customerAddress">
+                        Endereço
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerAddress"
+                    >
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        id="savePersonalDataButton"
+                    >
+                        Salvar nome
+                    </button>
+
+                </form>
+
+                <div class="delete-account-area">
+
+                    <h2>Excluir minha conta</h2>
+
+                    <p>
+                        Ao excluir, sua conta é encerrada e seus
+                        dados pessoais são removidos ou anonimizados.
+                        Registros que a lei obriga a loja a conservar
+                        (como pedidos e notas) são mantidos pelo
+                        prazo legal, sem identificar você além do
+                        necessário. Pontos e benefícios do Clube são
+                        perdidos e essa ação não pode ser desfeita.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="danger-button"
+                        id="deleteAccountButton"
+                        aria-expanded="false"
+                        aria-controls="deleteAccountForm"
+                    >
+                        Excluir minha conta
+                    </button>
+
+                    <form id="deleteAccountForm" hidden novalidate>
+                        <label for="deleteAccountPassword">
+                            Confirme sua senha para continuar
+                        </label>
+                        <input
+                            type="password"
+                            id="deleteAccountPassword"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <label class="delete-account-confirm">
+                            <input
+                                type="checkbox"
+                                id="deleteAccountUnderstanding"
+                            >
+                            Entendo que a exclusão é definitiva e
+                            que alguns registros serão conservados
+                            pelo prazo legal.
+                        </label>
+
+                        <p
+                            class="delete-account-status"
+                            id="deleteAccountStatus"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                        <div class="delete-account-actions">
+                            <button
+                                type="submit"
+                                class="danger-button"
+                                id="confirmDeleteAccountButton"
+                            >
+                                Confirmar exclusão definitiva
+                            </button>
+                            <button
+                                type="button"
+                                id="cancelDeleteAccountButton"
+                            >
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+
+            </section>
+           
+            <!-- Seção do Clube Dengo -->
+            <section
+                class="content-section"
+                id="meu-clube"
+                data-section="meu-clube"
+                hidden
+            >
+                <div class="page-heading">
+                    <h1>Meu Clube Dengo</h1>
+                    <p>Mais carinho, vantagens e cuidado para o seu pet.</p>
+                </div>
+
+                <div class="membership-plans">
+
+                    <!-- Plano gratuito -->
+                    <article class="membership-plan free-plan">
+                        <div class="plan-heading">
+                            <span class="plan-eyebrow">Para começar</span>
+                            <h2>Clube Dengo</h2>
+                            <p>Seu cuidado começa aqui.</p>
+                            <div class="plan-price">
+                                <strong>Grátis</strong>
+                                <span>para sempre</span>
+                            </div>
+                        </div>
+
+                        <div id="freeMembershipContent">
+                            <h3>O que está incluído</h3>
+
+                            <ul class="plan-benefits">
+                                <li>Cadastro de múltiplos pets.</li>
+                                <li>Histórico de compras e agendamentos.</li>
+                                <li>1 ponto a cada R$ 1 elegível.</li>
+                                <li>Resgate de pontos em compras.</li>
+                                <li>Acesso às consultas veterinárias.</li>
+                            </ul>
+
+                            <div class="plan-current" id="freePlanCurrent">
+                                <span><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span> Você está neste plano
+                            </div>
+
+                            <button
+                                type="button"
+                                class="premium-button"
+                                data-action="open-premium"
+                            >
+                                Conhecer o Premium
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Plano Premium -->
+                    <article class="membership-plan premium-plan">
+                        <div class="premium-plan-ribbon">Mais vantagens para seu pet</div>
+
+                        <div class="plan-heading">
+                            <span class="plan-eyebrow">Clube Dengo</span>
+                            <h2><svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg> Premium</h2>
+                            <p>Um cuidado especial em cada detalhe.</p>
+
+                            <div class="plan-price">
+                                <strong>R$ 29,90</strong>
+                                <span>/ mês</span>
+                            </div>
+                        </div>
+
+                        <div id="premiumMembershipContent" hidden>
+                            <div class="plan-current">
+                                <span><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span> Você já é Premium
+                            </div>
+                        </div>
+
+                        <div class="premium-benefits">
+                            <h3>Seus benefícios Premium</h3>
+
+                            <ul class="plan-benefits">
+                                <li>Todos os benefícios do plano gratuito.</li>
+                                <li>29 pontos após cada mensalidade paga e confirmada.</li>
+                                <li>15% de desconto em teleconsultas elegíveis.</li>
+                                <li>R$ 10 de crédito mensal para banho e tosa.</li>
+                                <li>Prioridade nas solicitações de agendamento, sujeita à disponibilidade.</li>
+                                <li>Condições especiais em produtos e serviços elegíveis.</li>
+                            </ul>
+
+                            <div class="premium-credit-note">
+                                <strong>Seu crédito de banho e tosa</strong>
+                                <p>
+                                    R$ 10 de desconto por mês, exclusivamente em banho e tosa.
+                                    Não acumula, não é transferível e expira ao final do mês
+                                    se não for utilizado.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="premium-button premium-join-button"
+                            data-action="open-premium"
+                            id="premiumJoinButton"
+                        >
+                            Tornar-se Premium
+                        </button>
+                    </article>
+
+                </div>
+
+                <p class="membership-footer-note">
+                    Você pode cancelar sua assinatura a qualquer momento.
+                    Os benefícios Premium permanecem disponíveis até o fim do período pago.
+                </p>
+            </section>
+
+            <!-- Seção de compras -->
+            <section
+                class="content-section"
+                id="compras"
+                data-section="compras"
+                hidden
+            >
+
+                <div class="page-heading compras-heading">
+
+                    <div>
+                        <h1>Minhas compras</h1>
+
+                        <p>
+                            Acompanhe seus pedidos e histórico de compras.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="primary-button nova-compra-button"
+                        id="novaCompraButton"
+                        aria-haspopup="dialog"
+                    >
+                        <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                        Nova compra
+                    </button>
+
+                </div>
+
+                <label for="purchaseStatusFilter">
+                    Filtrar pedidos
+                </label>
+
+                <select id="purchaseStatusFilter">
+                    <option value="">Todos os pedidos</option>
+                    <option value="pendente">Pendentes</option>
+                    <option value="aprovada">Aprovadas</option>
+                    <option value="concluido">Concluídos</option>
+                    <option value="cancelado">Cancelados ou recusados</option>
+                </select>
+
+
+                <div class="purchases-list" id="purchasesList">
+
+                    <div class="empty-state">
+                        <img class="quick-icon"  src="../img/compra.png" alt="">
+                        <p>Você ainda não realizou compras.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Detalhes do pedido selecionado -->
+                <div
+                    class="purchase-details"
+                    id="purchaseDetails"
+                    hidden
+                >
+
+                    <button
+                        type="button"
+                        data-action="back-to-purchases"
+                    >
+                        <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg> Voltar às compras
+                    </button>
+
+                    <h2>Detalhes do pedido</h2>
+
+                    <div id="purchaseTimeline">
+
+                        <!-- A linha do tempo do pedido será carregada aqui -->
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Seção de atendimento ao cliente -->
+            <section
+                class="content-section"
+                id="central-ajuda"
+                data-section="central-ajuda"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Central de ajuda</h1>
+
+                    <p>
+                        Estamos aqui para ajudar você.
+                    </p>
+
+                </div>
+
+
+                <!-- Perguntas frequentes -->
+                <section class="home-block">
+
+                    <h2>Perguntas frequentes</h2>
+
+                    <div class="faq-list" id="faqList">
+
+                        <!-- As perguntas frequentes serão carregadas aqui -->
+
+                    </div>
+
+                </section>
+
+
+                <!-- Formulário de contato -->
+                <section class="form-card">
+
+                    <h2>Envie sua solicitação</h2>
+
+                    <form id="supportForm" novalidate>
+
+                        <label for="supportSubject">
+                            Assunto
+                        </label>
+
+                        <select
+                            id="supportSubject"
+                            name="subject"
+                            required
+                        >
+                            <option value="">Selecione</option>
+                            <option value="Compras">Compras</option>
+                            <option value="Agendamentos">Agendamentos</option>
+                            <option value="Pagamentos">Pagamentos</option>
+                            <option value="Clube Dengo">Clube Dengo</option>
+                            <option value="Pets">Pets</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+
+                        <label for="supportDescription">
+                            Como podemos ajudar?
+                        </label>
+
+                        <textarea
+                            id="supportDescription"
+                            name="description"
+                            required
+                        ></textarea>
+
+                        <label for="supportAttachments">
+                            Anexar arquivos
+                        </label>
+
+                        <input
+                            type="file"
+                            id="supportAttachments"
+                            name="attachments"
+                            accept=".jpg,.jpeg,.png,.webp,.pdf"
+                            multiple
+                        >
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
+                            Enviar solicitação
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- Atendimento pelo WhatsApp -->
+                <section class="whatsapp-support">
+
+                    <h2>Prefere conversar?</h2>
+
+                    <p>
+                        Entre em contato diretamente com nossa equipe.
+                    </p>
+
+                    <a
+                        href="https://wa.me/5574981119595?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20minha%20conta%20no%20Clube%20Dengo."
+                        data-whatsapp-loja
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="whatsapp-button"
+                    >
+                        Falar pelo WhatsApp
+                    </a>
+
+                </section>
+
+            </section>
+
+
+            <!-- Solicitações de atendimento -->
+            <section
+                class="content-section"
+                id="meus-atendimentos"
+                data-section="meus-atendimentos"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Meus atendimentos</h1>
+
+                    <p>
+                        Acompanhe suas solicitações e conversas.
+                    </p>
+
+                </div>
+
+                <div class="support-tickets" id="supportTickets">
+
+                    <div class="empty-state">
+                        <p>Você ainda não possui solicitações.</p>
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="support-conversation"
+                    id="supportConversation"
+                    hidden
+                >
+
+                    <div id="supportMessages">
+
+                        <!-- As mensagens da conversa serão carregadas aqui -->
+
+                    </div>
+
+                    <form id="supportReplyForm" novalidate>
+
+                        <textarea
+                            id="supportReply"
+                            aria-label="Sua mensagem"
+                            placeholder="Digite sua mensagem..."
+                            required
+                        ></textarea>
+
+                        <input
+                            type="file"
+                            id="supportReplyAttachments"
+                            accept=".jpg,.jpeg,.png,.webp,.pdf"
+                            multiple
+                        >
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
+                            Enviar resposta
+                        </button>
+
+                    </form>
+
+                    <div class="support-rating">
+
+                        <h3>Avalie seu atendimento</h3>
+
+                        <div id="supportRatingStars">
+
+                            <!-- Os controles de avaliação serão carregados aqui -->
+
+                        </div>
+
+                        <textarea
+                            id="supportRatingComment"
+                            placeholder="Deixe um comentário opcional..."
+                        ></textarea>
+
+                        <button
+                            type="button"
+                            id="submitSupportRating"
+                        >
+                            Enviar avaliação
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Seção de notificações -->
+            <section
+                class="content-section"
+                id="notificacoes"
+                data-section="notificacoes"
+            
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Notificações</h1>
+
+                    <p>
+                        Acompanhe as novidades da sua conta.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="markAllNotificationsRead"
+                    hidden
+                >
+                    Marcar todas como lidas
+                </button>
+
+                <p class="notifications-status" id="notificationsStatus" role="status" hidden></p>
+
+                <div class="notifications-list" id="notificationsList" aria-live="polite">
+                    <p class="notifications-loading">Carregando suas notificações...</p>
+                </div>
+
+                <section class="notification-preferences">
+
+                    <h2>Preferências de comunicação</h2>
+
+                    <p>
+                        Escolha se quer receber novidades e ofertas
+                        quando houver campanhas. Sua preferência fica
+                        guardada na sua conta; por enquanto, ainda não
+                        enviamos ofertas por e-mail nem por WhatsApp.
+                    </p>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="emailPromotions"
+                            aria-describedby="notificationPreferencesStatus"
+                            disabled
+                        >
+                        Receber ofertas por e-mail
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="whatsappPromotions"
+                            aria-describedby="notificationPreferencesStatus"
+                            disabled
+                        >
+                        Receber ofertas por WhatsApp
+                    </label>
+
+                    <p
+                        class="notification-preferences-status"
+                        id="notificationPreferencesStatus"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        Carregando suas preferências...
+                    </p>
+
+                    <div class="notification-preferences-actions">
+
+                        <button
+                            type="button"
+                            id="saveNotificationPreferences"
+                            disabled
+                        >
+                            Salvar preferências
+                        </button>
+
+                        <button
+                            type="button"
+                            id="retryNotificationPreferences"
+                            hidden
+                        >
+                            Tentar carregar de novo
+                        </button>
+
+                        <a
+                            class="notification-preferences-login"
+                            id="notificationPreferencesLogin"
+                            href="../index.html"
+                            hidden
+                        >
+                            Entrar na minha conta
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- Segurança da conta -->
+            <section
+                class="content-section"
+                id="seguranca"
+                data-section="seguranca"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <h1>Segurança da conta</h1>
+
+                    <p>
+                        Gerencie o acesso à sua conta.
+                    </p>
+
+                </div>
+
+                <div class="profile-menu-section">
+
+                    <button
+                        type="button"
+                        data-action="change-password"
+                    >
+                        Alterar senha <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="logoutAllButton"
+                    >
+                        Encerrar sessões em outros aparelhos <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+        
+        <!-- Navegação principal do Clube Dengo -->
+        <nav class="bottom-navigation" aria-label="Navegação principal">
+
+            <button type="button" class="nav-item active"
+                data-navigate="inicio" aria-current="page">
+                <img src="../img/logo.png" class="nav-icon" alt="">
+                <span>Início</span>
+            </button>
+
+            <button type="button" class="nav-item"
+                data-navigate="pets">
+                <img src="../img/pets.png" class="nav-icon" alt="">
+                <span>Pets</span>
+            </button>
+
+            <button type="button" class="nav-item"
+                data-navigate="consultas">
+                <img src="../img/vet.png" class="nav-icon" alt="">
+                <span>Consultas</span>
+            </button>
+
+            <button type="button" class="nav-item"
+                data-navigate="agenda">
+                <img src="../img/agenda.png" class="nav-icon" alt="">
+                <span>Agenda</span>
+            </button>
+
+            <button type="button" class="nav-item"
+                data-navigate="pontos">
+                <img src="../img/ponto.png" class="nav-icon" alt="">
+                <span>Pontos</span>
+            </button>
+
+            <button type="button" class="nav-item"
+                data-navigate="perfil">
+                <img src="../img/perfil.png" class="nav-icon" alt="">
+                <span>Perfil</span>
+            </button>
+
+        </nav>
+
+
+        <!-- Nova compra dentro do Clube: produtos, sacola e
+             finalização na mesma janela, sem sair para a
+             página inicial. -->
+        <dialog class="nova-compra-dialog" id="novaCompraDialog"
+            aria-labelledby="novaCompraTitulo">
+            <div class="nova-compra-cabecalho">
+                <div>
+                    <h2 id="novaCompraTitulo">Nova compra</h2>
+                    <p>Escolha os produtos, monte sua sacola e finalize aqui mesmo, sem sair do Clube.</p>
+                </div>
+                <button type="button" class="nova-compra-fechar"
+                    id="novaCompraFechar" aria-label="Fechar nova compra">
+                    <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+                </button>
+            </div>
+
+            <section class="nova-compra-sucesso" id="novaCompraSucesso" hidden>
+                <h3>Pedido recebido!</h3>
+                <p id="novaCompraSucessoDetalhe" aria-live="polite"></p>
+                <p>Para a loja receber seu pedido agora, toque no botão abaixo e envie a mensagem já pronta no WhatsApp. Nada é enviado sem o seu clique.</p>
+                <div class="nova-compra-acoes">
+                    <a class="primary-button nova-compra-whatsapp"
+                        id="novaCompraWhatsapp" href="#" target="_blank"
+                        rel="noopener noreferrer">Enviar pedido no WhatsApp</a>
+                    <button type="button" class="primary-button"
+                        id="novaCompraVerPedidos">Ver em Minhas compras</button>
+                    <button type="button" class="nova-compra-secundario"
+                        id="novaCompraContinuar">Continuar no Clube</button>
+                </div>
+            </section>
+
+            <form id="novaCompraForm" novalidate>
+                <p class="nova-compra-mensagem" id="novaCompraMensagem"
+                    role="status" aria-live="polite" hidden></p>
+
+                <fieldset class="nova-compra-etapa">
+                    <legend>Produtos da loja</legend>
+                    <div class="nova-compra-filtros">
+                        <label for="novaCompraBusca">Buscar produto
+                            <input id="novaCompraBusca" type="search"
+                                placeholder="Nome, marca ou categoria">
+                        </label>
+                        <label for="novaCompraCategoria">Categoria
+                            <select id="novaCompraCategoria">
+                                <option value="">Todas as categorias</option>
+                            </select>
+                        </label>
+                        <label class="nova-compra-check" for="novaCompraSoDisponiveis">
+                            <input id="novaCompraSoDisponiveis" type="checkbox">
+                            Só disponíveis
+                        </label>
+                    </div>
+                    <div class="nova-compra-produtos" id="novaCompraProdutos"
+                        aria-live="polite">
+                        <p class="empty-state">Carregando produtos…</p>
+                    </div>
+                </fieldset>
+
+                <fieldset class="nova-compra-etapa">
+                    <legend>Sua sacola</legend>
+                    <div id="novaCompraSacola" aria-live="polite">
+                        <p>Sua sacola está vazia. Adicione produtos acima.</p>
+                    </div>
+                </fieldset>
+
+                <fieldset class="nova-compra-etapa">
+                    <legend>Como quer receber?</legend>
+                    <label class="nova-compra-opcao">
+                        <input type="radio" name="novaCompraRecebimento"
+                            value="retirada" checked>
+                        <span><strong>Retirada na loja</strong>
+                        <small id="novaCompraRetiradaInfo">Grátis no Shopping Barra, após a confirmação da loja.</small></span>
+                    </label>
+                    <label class="nova-compra-opcao">
+                        <input type="radio" name="novaCompraRecebimento"
+                            value="entrega">
+                        <span><strong>Entrega em Salvador</strong>
+                        <small id="novaCompraEntregaInfo">Frete calculado pela distância a partir do Shopping Barra, pelo CEP.</small></span>
+                    </label>
+                    <label class="nova-compra-opcao">
+                        <input type="radio" name="novaCompraRecebimento"
+                            value="correios">
+                        <span><strong>Envio pelos Correios</strong>
+                        <small>Todo o Brasil, PAC ou SEDEX: preço e prazo oficiais calculados pelo CEP de destino, quando o envio nacional estiver ativo.</small></span>
+                    </label>
+
+                    <div id="novaCompraCamposEntrega" hidden>
+                        <div class="nova-compra-linha-cep">
+                            <label for="novaCompraCep">CEP *
+                                <input id="novaCompraCep" inputmode="numeric"
+                                    autocomplete="postal-code" maxlength="9"
+                                    placeholder="00000-000">
+                            </label>
+                            <button type="button" class="nova-compra-secundario"
+                                id="novaCompraCotarEntrega">Calcular frete</button>
+                        </div>
+                        <p class="nova-compra-resultado" id="novaCompraResultadoFrete"
+                            aria-live="polite"></p>
+                        <div class="nova-compra-grade">
+                            <label for="novaCompraRua">Rua *
+                                <input id="novaCompraRua" autocomplete="street-address" maxlength="160">
+                            </label>
+                            <label for="novaCompraNumero">Número *
+                                <input id="novaCompraNumero" autocomplete="address-line2" maxlength="20">
+                            </label>
+                            <label for="novaCompraComplemento">Complemento
+                                <input id="novaCompraComplemento" maxlength="80">
+                            </label>
+                            <label for="novaCompraBairro">Bairro *
+                                <input id="novaCompraBairro" maxlength="80">
+                            </label>
+                            <label for="novaCompraCidade">Cidade *
+                                <input id="novaCompraCidade" autocomplete="address-level2" maxlength="80">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="novaCompraCamposCorreios" hidden>
+                        <div class="nova-compra-grade">
+                            <label for="novaCompraCorreiosDestinatario">Nome de quem recebe *
+                                <input id="novaCompraCorreiosDestinatario" autocomplete="name" maxlength="100">
+                            </label>
+                        </div>
+                        <div class="nova-compra-linha-cep">
+                            <label for="novaCompraCorreiosCep">CEP de destino *
+                                <input id="novaCompraCorreiosCep" inputmode="numeric"
+                                    autocomplete="postal-code" maxlength="9"
+                                    placeholder="00000-000">
+                            </label>
+                            <button type="button" class="nova-compra-secundario"
+                                id="novaCompraCotarCorreios">Calcular PAC e SEDEX</button>
+                        </div>
+                        <p class="nova-compra-resultado" id="novaCompraResultadoCorreios"
+                            aria-live="polite"></p>
+                        <div id="novaCompraOpcoesCorreios" role="radiogroup"
+                            aria-label="Opções de envio pelos Correios"></div>
+                        <div class="nova-compra-grade">
+                            <label for="novaCompraCorreiosRua">Rua *
+                                <input id="novaCompraCorreiosRua" autocomplete="street-address" maxlength="160">
+                            </label>
+                            <label for="novaCompraCorreiosNumero">Número *
+                                <input id="novaCompraCorreiosNumero" maxlength="20">
+                            </label>
+                            <label for="novaCompraCorreiosComplemento">Complemento
+                                <input id="novaCompraCorreiosComplemento" maxlength="80">
+                            </label>
+                            <label for="novaCompraCorreiosBairro">Bairro *
+                                <input id="novaCompraCorreiosBairro" maxlength="80">
+                            </label>
+                            <label for="novaCompraCorreiosCidade">Cidade *
+                                <input id="novaCompraCorreiosCidade" autocomplete="address-level2" maxlength="80">
+                            </label>
+                            <label for="novaCompraCorreiosUf">UF *
+                                <input id="novaCompraCorreiosUf" autocomplete="address-level1" maxlength="2" placeholder="BA">
+                            </label>
+                            <label for="novaCompraCorreiosReferencia">Ponto de referência
+                                <input id="novaCompraCorreiosReferencia" maxlength="120">
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="nova-compra-etapa">
+                    <legend>Pagamento</legend>
+                    <label class="nova-compra-opcao">
+                        <input type="radio" name="novaCompraPagamento"
+                            value="pix_apos_confirmacao" checked>
+                        <span><strong>Pix após a loja confirmar</strong>
+                        <small>A loja envia os dados do Pix na confirmação.</small></span>
+                    </label>
+                    <label class="nova-compra-opcao">
+                        <input type="radio" name="novaCompraPagamento"
+                            value="pagar_na_retirada">
+                        <span><strong>Pagar na retirada</strong>
+                        <small>Disponível somente para retirada na loja.</small></span>
+                    </label>
+                    <p class="nova-compra-nota">Nada é cobrado online agora. O pedido entra como pendente e só é confirmado pela loja.</p>
+                    <label for="novaCompraObservacoes">Observações
+                        <textarea id="novaCompraObservacoes" rows="3"
+                            maxlength="500"
+                            placeholder="Algum cuidado especial com o pedido?"></textarea>
+                    </label>
+                </fieldset>
+
+                <section class="nova-compra-resumo" aria-labelledby="novaCompraResumoTitulo">
+                    <h3 id="novaCompraResumoTitulo">Resumo</h3>
+                    <dl>
+                        <div><dt>Produtos</dt><dd id="novaCompraSubtotal">R$ 0,00</dd></div>
+                        <div><dt>Frete</dt><dd id="novaCompraFrete">Grátis</dd></div>
+                        <div class="nova-compra-total"><dt>Total</dt><dd id="novaCompraTotal">R$ 0,00</dd></div>
+                    </dl>
+                    <p class="nova-compra-pontos" id="novaCompraPontos"></p>
+                    <div class="nova-compra-acoes">
+                        <button type="submit" class="primary-button"
+                            id="novaCompraEnviar" disabled>Enviar pedido</button>
+                        <button type="button" class="nova-compra-secundario"
+                            id="novaCompraCancelar">Cancelar e voltar ao Clube</button>
+                    </div>
+                    <p class="nova-compra-nota">Fechar ou cancelar não apaga sua sacola nesta janela e você continua no Clube.</p>
+                </section>
+            </form>
+        </dialog>
+
+        <!-- Janela de apresentação do Clube Dengo Premium -->
+            <div
+                class="premium-modal"
+                id="premiumModal"
+                hidden
+                aria-hidden="true">
+                <div class="premium-modal-overlay" data-action="close-premium"></div>
+
+                <div
+                    class="premium-modal-content"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="premiumModalTitle"
+                >
+                    <button
+                        type="button"
+                        class="premium-modal-close"
+                        data-action="close-premium"
+                        aria-label="Fechar janela"
+                    >
+                        <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+                    </button>
+
+                    <div class="premium-modal-header">
+                            <span class="premium-modal-eyebrow">Um cuidado ainda mais especial</span>
+
+                            <div class="premium-modal-icon"><svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg></div>
+
+                            <h2 id="premiumModalTitle">
+                                Faça parte do Clube Dengo Premium
+                            </h2>
+
+                            <p>
+                                Mais vantagens, carinho e cuidado em todos os momentos
+                                da vida do seu pet.
+                            </p>
+                        </div>
+
+                        <div class="premium-modal-price">
+                            <span>Investimento mensal</span>
+
+                            <div>
+                                <strong>R$ 29,90</strong>
+                                <small>/ mês</small>
+                            </div>
+
+                            <p>Uma assinatura para cuidar de quem faz parte da família.</p>
+                        </div>
+
+                        <div class="premium-modal-benefits">
+                            <h3>Seus benefícios exclusivos</h3>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg></span>
+                                <div>
+                                    <strong>29 pontos todo mês</strong>
+                                    <p>Receba 29 pontos após a confirmação do pagamento de cada mensalidade.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.6 0 3.1.8 4 2.1C12.9 5.8 14.4 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg></span>
+                                <div>
+                                    <strong>15% de desconto em teleconsultas</strong>
+                                    <p>Economize em consultas veterinárias elegíveis enquanto sua assinatura estiver ativa.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6c-1.8-1.2-2.4-3.4-1.2-5 1.5.2 2.7 1.6 2.7 3.2 0 .7-.5 1.4-1.5 1.8zM14.2 10.8c.2-2.1 1.8-3.7 3.8-3.7.6 1.4-.2 3.1-1.7 3.8-.6.3-1.4.2-2.1-.1zM14.4 13.2c1.9-.9 4.1-.4 5.2 1.2-1 1.1-2.9 1.3-4.2.4-.6-.4-.9-1-1-1.6zM12 14.4c1.8 1.2 2.4 3.4 1.2 5-1.5-.2-2.7-1.6-2.7-3.2 0-.7.5-1.4 1.5-1.8zM9.8 13.2c-.2 2.1-1.8 3.7-3.8 3.7-.6-1.4.2-3.1 1.7-3.8.6-.3 1.4-.2 2.1.1zM9.6 10.8c-1.9.9-4.1.4-5.2-1.2 1-1.1 2.9-1.3 4.2-.4.6.4.9 1 1 1.6z"/></svg></span>
+                                <div>
+                                    <strong>R$ 10 de crédito para banho e tosa</strong>
+                                    <p>Ganhe R$ 10 de desconto por mês, exclusivamente em banho e tosa. O crédito não acumula e expira ao final do mês.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <img class="benefit-icon" src="../img/pets.png" alt="">
+                                <div>
+                                    <strong>Todos os benefícios do Clube Dengo</strong>
+                                    <p>Continue aproveitando seus pontos, histórico, agendamentos e acompanhamento dos seus pets.</p>
+                                </div>
+                            </article>
+
+                            <article class="premium-modal-benefit">
+                                <span class="benefit-icon"><svg class="icone-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg></span>
+                                <div>
+                                    <strong>Prioridade nos agendamentos</strong>
+                                    <p>Tenha prioridade nas solicitações, conforme a disponibilidade dos horários.</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="premium-modal-example">
+                            <strong>Veja como funciona seu crédito</strong>
+                            <div>
+                                <span>Banho e tosa</span>
+                                <span>R$ 60,00</span>
+                            </div>
+                            <div>
+                                <span>Crédito Premium</span>
+                                <span>− R$ 10,00</span>
+                            </div>
+                            <div class="premium-modal-total">
+                                <strong>Você paga</strong>
+                                <strong>R$ 50,00</strong>
+                            </div>
+                        </div>
+
+                        <div class="premium-modal-terms">
+                            <p>
+                                Você pode cancelar sua assinatura a qualquer momento.
+                                Os benefícios permanecem disponíveis até o fim do período pago.
+                            </p>
+                        </div>
+
+                        <div class="premium-modal-actions">
+                            <button
+                                type="button"
+                                class="premium-modal-join"
+                                id="confirmPremiumButton"
+                            >
+                                Quero ser Premium — R$ 29,90/mês
+                            </button>
+
+                            <button
+                                type="button"
+                                class="premium-modal-later"
+                                data-action="close-premium"
+                            >
+                                Talvez mais tarde
+                            </button>
+                        </div>
+
+                </div>
+        </div>
+
+    </div>
+
+    <div id="areaImpressaoClube" aria-hidden="true"></div>
+    <script src="/pwa.js?v=20261229-6" defer></script>
+</body>
+
+</html>

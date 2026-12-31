@@ -61,6 +61,12 @@ function preparar(env) {
 export default {
     async fetch(request, env) {
         try {
+            const url = new URL(request.url);
+            if (url.pathname.startsWith('/img/') ||
+                url.pathname.startsWith('/videos/')) {
+                return fetch('https://landing-pet-kappa.vercel.app' +
+                    url.pathname);
+            }
             return await despachar(preparar(env), request);
         } catch (erro) {
             console.error('Erro no Worker:', erro.message);

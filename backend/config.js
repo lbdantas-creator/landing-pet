@@ -29,6 +29,7 @@ const emProducao = process.env.NODE_ENV === 'production';
 function origensParaAmbiente(env = process.env) {
     const origens = [
         'https://landing-pet-kappa.vercel.app',
+        'https://petshop.verticecorptech.com.br',
         'https://lbdantas-creator.github.io'
     ];
 

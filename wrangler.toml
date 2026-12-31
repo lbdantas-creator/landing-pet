@@ -15,4 +15,9 @@ crons = ["* * * * *"]
 # (Settings > Variables and Secrets), nunca neste arquivo.
 [vars]
 NODE_ENV = "production"
-APP_URL = "https://landing-pet-kappa.vercel.app"
+APP_URL = "https://petshop.verticecorptech.com.br"
+
+[assets]
+directory = "./publico"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/health"]

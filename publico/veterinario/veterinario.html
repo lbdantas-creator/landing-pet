@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do veterinário — Dengo de Pata</title>
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="veterinario.css?v=20261230-6">
+    <link rel="stylesheet" href="../responsividade.css">
+    <style>
+        /* Nada da área restrita aparece antes de conferir o login. */
+        body.verificando-acesso > *:not(.verificando-tela) { visibility: hidden; }
+        .verificando-tela {
+            position: fixed; inset: 0; display: none;
+            align-items: center; justify-content: center;
+            background: #f8f5ed; color: #2f4a3a;
+            font-family: 'DM Sans', sans-serif; font-size: 15px;
+            z-index: 9999;
+        }
+        body.verificando-acesso .verificando-tela { display: flex; }
+    </style>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#344a35">
+</head>
+<body class="verificando-acesso">
+    <div class="verificando-tela" role="status">Verificando seu acesso…</div>
+    <div class="area-veterinario">
+        <nav class="sidebar" aria-label="Área do veterinário">
+            <div class="sidebar-topo">
+                <div class="marca">
+                    <img src="../img/logo.png" alt="Logo Dengo de Pata" data-loja-logo>
+                    <div>
+                        <strong data-loja-nome>Dengo de Pata</strong>
+                        <small>Área do veterinário</small>
+                    </div>
+                </div>
+                <button class="botao-menu" id="botao-menu" type="button" aria-expanded="false" aria-controls="painel-menu" aria-label="Abrir menu da área do veterinário">
+                    <span class="botao-menu-icone" aria-hidden="true"><span></span><span></span><span></span></span>
+                    Menu
+                </button>
+            </div>
+            <div class="sidebar-painel" id="painel-menu">
+                <span class="sidebar-rotulo">Atendimento</span>
+                <div class="menu">
+                    <button type="button" data-secao-alvo="agenda" aria-pressed="true"><span class="numero" aria-hidden="true">01</span> Minha agenda</button>
+                    <button type="button" data-secao-alvo="pacientes" aria-pressed="false"><span class="numero" aria-hidden="true">02</span> Pacientes</button>
+                    <button type="button" data-secao-alvo="alertas" aria-pressed="false"><span class="numero" aria-hidden="true">03</span> Alertas <span class="selo-contagem" id="selo-alertas" hidden>0</span></button>
+                    <button type="button" data-secao-alvo="disponibilidade" aria-pressed="false"><span class="numero" aria-hidden="true">04</span> Disponibilidade</button>
+                    <button type="button" data-secao-alvo="perfil" aria-pressed="false"><span class="numero" aria-hidden="true">05</span> Meu perfil</button>
+                </div>
+                <!-- Só nome e selo no menu lateral, sem e-mail
+                     embaixo; o e-mail fica em Meu perfil. -->
+                <div class="sidebar-usuario">
+                    <strong id="nome-usuario">Carregando…</strong>
+                    <span class="selo-perfil" id="papel-usuario">Veterinário</span>
+                </div>
+            </div>
+        </nav>
+
+        <main class="conteudo-principal">
+            <div class="topo">
+                <span class="selo-perfil selo-perfil-topo" id="selo-perfil-topo">Veterinário</span>
+                <div class="acoes-topo">
+                    <a class="botao secundario" href="../index.html">Voltar ao site</a>
+                    <button class="botao secundario" id="botao-sair" type="button">Sair</button>
+                </div>
+            </div>
+            <h1 class="saudacao" id="saudacao">Olá!</h1>
+            <p class="mensagem" id="mensagem" role="status" aria-live="polite" hidden></p>
+
+            <section class="cartao" id="acesso-negado" hidden>
+                <h2>Área do veterinário</h2>
+                <p id="acesso-negado-texto">Esta área é só para contas de veterinário vinculadas pela proprietária.</p>
+                <p><a id="link-area-certa" href="../index.html">Ir para a minha área</a></p>
+            </section>
+
+            <div id="conteudo" hidden>
+                <section data-secao="agenda">
+
+                    <div class="painel-dia" id="painel-dia">
+                        <section class="cartao painel-coluna">
+                            <h2>Consultas de hoje</h2>
+                            <div class="lista" id="painel-consultas"><p class="estado">Carregando…</p></div>
+                            <h3 class="painel-subtitulo">Prontuários resumidos</h3>
+                            <div class="lista" id="painel-prontuarios"><p class="estado">Carregando…</p></div>
+                        </section>
+                        <div class="painel-lateral">
+                            <section class="cartao">
+                                <div class="titulo-linha">
+                                    <h2>Vacinas vencendo</h2>
+                                    <span class="selo-alerta">próximos 30 dias</span>
+                                </div>
+                                <div class="linha-vacinas">
+                                    <div class="lista" id="painel-vacinas"><p class="estado">Carregando…</p></div>
+                                    <button type="button" class="botao" id="botao-abrir-vacina">+ Registrar vacina</button>
+                                </div>
+                                <form id="formulario-vacina" class="form-vacina" hidden>
+                                    <h3 class="painel-subtitulo">Registrar vacina</h3>
+                                    <label>Paciente
+                                        <select id="vacina-paciente" required></select>
+                                    </label>
+                                    <label>Vacina
+                                        <input id="vacina-nome" maxlength="120" placeholder="Ex.: antirrábica, V10" required>
+                                    </label>
+                                    <label>Aplicada em
+                                        <input id="vacina-aplicada" type="date">
+                                    </label>
+                                    <label>Vence em
+                                        <input id="vacina-vence" type="date" required>
+                                    </label>
+                                    <button type="submit" class="botao">Registrar vacina</button>
+                                </form>
+                            </section>
+                            <section class="cartao">
+                                <h2>Retornos para confirmar</h2>
+                                <div class="lista" id="painel-retornos"><p class="estado">Carregando…</p></div>
+                            </section>
+                        </div>
+                    </div>
+                    <section class="cartao">
+                        <div class="titulo-linha">
+                            <div>
+                                <h2>Minha agenda</h2>
+                                <p>Só as suas consultas aparecem aqui. Confirme, conclua ou cancele, veja a presença confirmada pelo tutor e ajuste o link de cada teleconsulta.</p>
+                            </div>
+                        </div>
+                        <form id="formulario-filtros-agenda" class="filtros">
+                            <label for="filtro-status-agenda">Situação
+                                <select id="filtro-status-agenda">
+                                    <option value="">Todas</option>
+                                    <option value="aguardando_confirmacao">Aguardando confirmação</option>
+                                    <option value="confirmado">Confirmado</option>
+                                    <option value="em_andamento">Em andamento</option>
+                                    <option value="concluido">Concluído</option>
+                                    <option value="cancelado">Cancelado</option>
+                                </select>
+                            </label>
+                            <label for="filtro-agenda-de">De
+                                <input type="date" id="filtro-agenda-de">
+                            </label>
+                            <label for="filtro-agenda-ate">Até
+                                <input type="date" id="filtro-agenda-ate">
+                            </label>
+                            <div class="acoes-form">
+                                <button type="submit" class="botao" id="botao-filtrar-agenda">Filtrar agenda</button>
+                                <button type="button" class="botao secundario" id="botao-limpar-agenda">Limpar filtros</button>
+                            </div>
+                        </form>
+                        <div class="lista" id="lista-agenda" aria-live="polite">
+                            <p class="estado">Carregando sua agenda…</p>
+                        </div>
+                    </section>
+                </section>
+
+                <section data-secao="pacientes" hidden>
+                    <section class="cartao">
+                        <div class="titulo-linha">
+                            <div>
+                                <h2>Pacientes</h2>
+                                <p>Pets que já tiveram ou têm consulta com você. Abra a ficha para ver o prontuário em linha do tempo e registrar atendimento, receita, arquivo ou foto pelos botões de novo registro.</p>
+                            </div>
+                        </div>
+                        <label class="campo-busca" for="busca-paciente">Buscar paciente ou tutor
+                            <input id="busca-paciente" type="search" placeholder="Nome do pet ou do tutor">
+                        </label>
+                        <div class="lista" id="lista-pacientes" aria-live="polite">
+                            <p class="estado">Carregando pacientes…</p>
+                        </div>
+                    </section>
+
+                    <section class="cartao" id="ficha-paciente" hidden aria-labelledby="titulo-ficha-paciente">
+                        <div class="titulo-linha">
+                            <div>
+                                <h2 id="titulo-ficha-paciente">Ficha do paciente</h2>
+                                <p id="resumo-ficha-paciente">Carregando ficha…</p>
+                            </div>
+                            <button type="button" class="botao secundario" id="botao-fechar-ficha">Fechar ficha</button>
+                        </div>
+                        <div id="detalhe-ficha-paciente" aria-live="polite"></div>
+
+                        <div class="titulo-linha titulo-prontuario">
+                            <div>
+                                <h3>Prontuário</h3>
+                                <p>Linha do tempo única, da data mais recente para a mais antiga: consultas, atendimentos, receitas, arquivos, fotos, exames, retornos e revisões, tudo junto. Observação interna aparece marcada e só você vê.</p>
+                            </div>
+                        </div>
+                        <div class="acoes-clinicas" aria-label="Novo registro no prontuário">
+                            <button type="button" class="botao" id="botao-novo-atendimento" aria-expanded="false" aria-controls="formulario-prontuario"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Novo atendimento</button>
+                            <button type="button" class="botao" id="botao-nova-receita" aria-expanded="false" aria-controls="formulario-receita"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Nova receita</button>
+                            <button type="button" class="botao secundario" id="botao-novo-arquivo" aria-expanded="false" aria-controls="formulario-arquivo"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V4"/><path d="M6 10l6-6 6 6"/><path d="M4 20h16"/></svg> Novo arquivo</button>
+                            <button type="button" class="botao secundario" id="botao-nova-foto" aria-expanded="false" aria-controls="formulario-arquivo"><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-2.5h5L16 7"/></svg> Nova foto</button>
+                        </div>
+                        <p class="ajuda" id="nota-linha-tempo" aria-live="polite"></p>
+                        <div class="linha-tempo" id="lista-linha-tempo-prontuario" aria-live="polite">
+                            <p class="estado">Abra a ficha para ver o prontuário.</p>
+                        </div>
+
+                        <form id="formulario-prontuario" class="grade-form caixa-form" hidden>
+                            <h4 class="inteiro" id="titulo-formulario-prontuario">Novo atendimento</h4>
+                            <input type="hidden" id="prontuario-id">
+                            <label class="inteiro" for="prontuario-consulta">Consulta
+                                <select id="prontuario-consulta" required></select>
+                            </label>
+                            <label for="prontuario-motivo">Motivo da consulta *
+                                <textarea id="prontuario-motivo" rows="2" maxlength="2000" required></textarea>
+                            </label>
+                            <label for="prontuario-exame">Observações do exame
+                                <textarea id="prontuario-exame" rows="3" maxlength="5000"></textarea>
+                            </label>
+                            <label for="prontuario-diagnostico">Diagnóstico
+                                <textarea id="prontuario-diagnostico" rows="2" maxlength="3000"></textarea>
+                            </label>
+                            <label for="prontuario-conduta">Conduta
+                                <textarea id="prontuario-conduta" rows="3" maxlength="5000"></textarea>
+                            </label>
+                            <label for="prontuario-retorno">Retorno recomendado
+                                <input id="prontuario-retorno" maxlength="500" placeholder="Ex.: retorno em 15 dias">
+                            </label>
+                            <label for="prontuario-interna">Observação interna (o tutor não vê)
+                                <textarea id="prontuario-interna" rows="2" maxlength="5000"></textarea>
+                            </label>
+                            <p class="retorno inteiro" id="prontuario-retorno-mensagem" aria-live="polite"></p>
+                            <div class="inteiro acoes-form">
+                                <button type="submit" class="botao" id="botao-salvar-prontuario">Salvar atendimento</button>
+                                <button type="button" class="botao secundario" id="botao-cancelar-prontuario">Cancelar</button>
+                            </div>
+                        </form>
+
+                        <form id="formulario-receita" class="grade-form caixa-form" hidden>
+                            <h4 class="inteiro" id="titulo-formulario-receita">Nova receita</h4>
+                            <input type="hidden" id="receita-id">
+                            <label class="inteiro" for="receita-atendimento">Atendimento relacionado (opcional)
+                                <select id="receita-atendimento"></select>
+                                <small class="ajuda">Escolha para a receita ficar agrupada com esse atendimento no prontuário. Ao criar a partir de um atendimento, ele já vem selecionado.</small>
+                            </label>
+                            <div class="inteiro abas-receita" role="tablist" aria-label="Tipo de receita">
+                                <button type="button" role="tab" id="aba-receita-estruturada" aria-selected="true" aria-controls="painel-receita-estruturada">Receita estruturada</button>
+                                <button type="button" role="tab" id="aba-receita-arquivo" aria-selected="false" aria-controls="painel-receita-arquivo" tabindex="-1">Enviar arquivo da receita</button>
+                            </div>
+                            <div class="inteiro painel-receita" id="painel-receita-estruturada" role="tabpanel" aria-labelledby="aba-receita-estruturada">
+                                <div class="grade-form grade-form-interna">
+                                    <label class="inteiro" for="receita-consulta">Consulta
+                                        <select id="receita-consulta" required></select>
+                                    </label>
+                                    <label class="inteiro" for="receita-orientacoes">Orientações gerais
+                                        <textarea id="receita-orientacoes" rows="2" maxlength="3000"></textarea>
+                                    </label>
+                                    <div class="inteiro">
+                                        <p class="rotulo-itens">Medicamentos (de 1 a 30 itens)</p>
+                                        <div id="itens-receita" class="itens-receita"></div>
+                                        <button type="button" class="botao secundario" id="botao-adicionar-item-receita">
+                                            <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                                            Adicionar medicamento
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="inteiro painel-receita" id="painel-receita-arquivo" role="tabpanel" aria-labelledby="aba-receita-arquivo" hidden>
+                                <p class="ajuda">Envie o PDF ou a foto da receita já pronta. O tutor vê e baixa no Clube, junto do prontuário.</p>
+                                <div class="grade-form grade-form-interna">
+                                    <label for="receita-arquivo-titulo">Título da receita *
+                                        <input id="receita-arquivo-titulo" maxlength="160" placeholder="Ex.: Receita de 19 de dezembro">
+                                    </label>
+                                    <label for="receita-arquivo-data">Data da receita *
+                                        <input id="receita-arquivo-data" type="date">
+                                    </label>
+                                    <label class="inteiro" for="receita-arquivo-arquivo">Arquivo da receita (PDF, JPEG, PNG ou WebP, até 5 MB) *
+                                        <input id="receita-arquivo-arquivo" type="file" accept="application/pdf,image/jpeg,image/png,image/webp">
+                                    </label>
+                                    <p class="ajuda inteiro" id="receita-arquivo-previa" aria-live="polite">Nenhum arquivo escolhido ainda.</p>
+                                </div>
+                            </div>
+                            <p class="retorno inteiro" id="receita-retorno-mensagem" aria-live="polite"></p>
+                            <div class="inteiro acoes-form">
+                                <button type="submit" class="botao" id="botao-salvar-receita">Salvar receita</button>
+                                <button type="button" class="botao secundario" id="botao-cancelar-receita">Cancelar</button>
+                            </div>
+                        </form>
+
+                        <form id="formulario-arquivo" class="grade-form caixa-form" hidden>
+                            <h4 class="inteiro" id="titulo-formulario-arquivo">Novo arquivo</h4>
+                            <label for="arquivo-titulo">Título do arquivo *
+                                <input id="arquivo-titulo" required maxlength="160" placeholder="Ex.: Exame de sangue de julho">
+                            </label>
+                            <label for="arquivo-clinico"><span id="rotulo-arquivo-clinico">Arquivo (JPEG, PNG, WebP ou PDF, até 5 MB) *</span>
+                                <input id="arquivo-clinico" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
+                            </label>
+                            <p class="ajuda inteiro" id="arquivo-previa" aria-live="polite">Nenhum arquivo escolhido ainda.</p>
+                            <label for="arquivo-consulta">Consulta (opcional)
+                                <select id="arquivo-consulta"></select>
+                            </label>
+                            <label for="arquivo-prontuario">Atendimento relacionado (opcional)
+                                <select id="arquivo-prontuario"></select>
+                            </label>
+                            <p class="ajuda inteiro">Ao escolher o atendimento relacionado, o arquivo ou a foto fica agrupado com ele no prontuário. Ao criar a partir de um atendimento, ele já vem selecionado.</p>
+                            <p class="retorno inteiro" id="arquivo-retorno-mensagem" aria-live="polite"></p>
+                            <div class="inteiro acoes-form">
+                                <button type="submit" class="botao" id="botao-enviar-arquivo">Enviar arquivo</button>
+                                <button type="button" class="botao secundario" id="botao-cancelar-arquivo">Cancelar</button>
+                            </div>
+                        </form>
+                    </section>
+                </section>
+
+                <section data-secao="alertas" hidden>
+                    <section class="cartao">
+                        <div class="titulo-linha">
+                            <div>
+                                <h2>Alertas</h2>
+                                <p>Presença confirmada pelos tutores e outros avisos das suas consultas.</p>
+                            </div>
+                            <button type="button" class="botao secundario" id="botao-atualizar-alertas">Atualizar alertas</button>
+                        </div>
+                        <div class="lista" id="lista-alertas" aria-live="polite">
+                            <p class="estado">Carregando alertas…</p>
+                        </div>
+                    </section>
+                </section>
+
+
+                <section data-secao="disponibilidade" hidden>
+                    <section class="cartao">
+                        <div class="titulo-linha">
+                            <div>
+                                <h2>Disponibilidade</h2>
+                                <p>Escolha os dias, horários e a modalidade em que você atende. O agendamento do cliente passa a respeitar o que estiver salvo aqui.</p>
+                            </div>
+                        </div>
+                        <form id="formulario-disponibilidade" class="disponibilidade-form">
+                            <fieldset class="grupo-disponibilidade">
+                                <legend><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg> Modalidade geral</legend>
+                                <p class="ajuda">Em “Presencial e teleconsulta”, o cliente escolhe o formato ao agendar.</p>
+                                <div class="opcoes-modalidade" id="opcoes-modalidade">
+                                    <label><input type="radio" name="disponibilidade-modalidade" value="presencial"> Presencial</label>
+                                    <label><input type="radio" name="disponibilidade-modalidade" value="teleconsulta"> Teleconsulta</label>
+                                    <label><input type="radio" name="disponibilidade-modalidade" value="ambos"> Presencial e teleconsulta</label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="grupo-disponibilidade">
+                                <legend><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> Dias e horários da semana</legend>
+                                <p class="ajuda">Toque nos horários de início em que você pode atender, de segunda a sábado, das 08:00 às 17:00. Dia sem horário marcado é dia sem atendimento.</p>
+                                <div class="acoes-form">
+                                    <button type="button" class="botao secundario" id="botao-grade-padrao">Usar segunda a sábado, 08:00 às 17:00</button>
+                                </div>
+                                <div id="grade-semanal" class="grade-semanal" aria-live="polite"></div>
+                            </fieldset>
+
+                            <fieldset class="grupo-disponibilidade">
+                                <legend><svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Datas específicas</legend>
+                                <p class="ajuda">Para folga, plantão ou um dia diferente: escolha a data e os horários dela. Essa data vale no lugar da grade semanal. Sem nenhum horário, você não atende naquela data.</p>
+                                <div class="data-especifica-form">
+                                    <label for="data-especifica">Data
+                                        <input id="data-especifica" type="date">
+                                    </label>
+                                    <label for="data-especifica-modalidade">Modalidade nessa data
+                                        <select id="data-especifica-modalidade">
+                                            <option value="">Usar a modalidade geral</option>
+                                            <option value="presencial">Presencial</option>
+                                            <option value="teleconsulta">Teleconsulta</option>
+                                            <option value="ambos">Presencial e teleconsulta</option>
+                                        </select>
+                                    </label>
+                                </div>
+                                <div id="horarios-data-especifica" class="horarios-opcoes" aria-label="Horários da data específica"></div>
+                                <div class="acoes-form">
+                                    <button type="button" class="botao secundario" id="botao-adicionar-data">Adicionar ou atualizar esta data</button>
+                                    <button type="button" class="botao secundario" id="botao-nao-atender-data">Não atender nesta data</button>
+                                </div>
+                                <div id="lista-datas-especificas" class="lista" aria-live="polite"></div>
+                                <label for="disponibilidade-justificativa">Justificativa da alteração *
+                                <textarea id="disponibilidade-justificativa" rows="3" minlength="5" maxlength="500" required placeholder="Ex.: Vou atender só de manhã nas próximas semanas por causa de um curso."></textarea>
+                                <small class="ajuda">A proprietária recebe uma notificação na Central com o que mudou, esta justificativa e a data e hora da alteração.</small>
+                            </label>
+                            </fieldset>
+
+                            
+                            <p class="ajuda">Se a alteração deixar uma consulta já marcada fora dos seus dias, horários ou modalidade, ela não será salva e nenhuma consulta será cancelada automaticamente.</p>
+                            <p class="retorno" id="disponibilidade-retorno" aria-live="polite"></p>
+                            <div class="acoes-form">
+                                <button type="submit" class="botao" id="botao-salvar-disponibilidade">Salvar disponibilidade</button>
+                            </div>
+                        </form>
+                    </section>
+                </section>
+
+                <section data-secao="perfil" hidden>
+                    <section class="cartao">
+                        <h2>Meu perfil</h2>
+                        <div id="resumo-perfil" aria-live="polite">
+                            <p class="estado">Carregando seu perfil…</p>
+                        </div>
+                        <form id="formulario-perfil" class="grade-form caixa-form">
+                            <label for="perfil-whatsapp">WhatsApp para avisos
+                                <input id="perfil-whatsapp" type="tel" inputmode="tel" maxlength="24" placeholder="DDD + número" autocomplete="tel">
+                                <small class="ajuda">É para este número que vão os avisos de presença confirmada.</small>
+                            </label>
+                            <label for="perfil-link-padrao">Link padrão da teleconsulta
+                                <input id="perfil-link-padrao" type="url" inputmode="url" maxlength="500" placeholder="https://…" autocomplete="off">
+                                <small class="ajuda">Usado quando uma consulta não tem link próprio. Deixe vazio para remover. Só endereço https.</small>
+                            </label>
+                            <p class="retorno inteiro" id="perfil-retorno" aria-live="polite"></p>
+                            <div class="inteiro acoes-form">
+                                <button type="submit" class="botao" id="botao-salvar-perfil">Salvar perfil</button>
+                            </div>
+                        </form>
+                        <form id="formulario-assinatura" class="grade-form caixa-form">
+                            <h3 class="inteiro">Assinatura para receitas</h3>
+                            <p class="ajuda inteiro">Envie a imagem da sua assinatura (PNG, JPG ou WebP, até 5 MB). Ela aparece nas receitas estruturadas no Clube do tutor e na receita impressa, com seu nome, especialidade e CRMV quando cadastrados. Sem assinatura enviada, a receita mostra a linha para assinar.</p>
+                            <div class="inteiro previa-assinatura" id="previa-assinatura" aria-live="polite">
+                                <p class="estado">Nenhuma assinatura enviada ainda.</p>
+                            </div>
+                            <label class="inteiro" for="assinatura-arquivo">Imagem da assinatura (PNG, JPG ou WebP, até 5 MB)
+                                <input id="assinatura-arquivo" type="file" accept="image/png,image/jpeg,image/webp">
+                            </label>
+                            <p class="ajuda inteiro" id="assinatura-previa-texto" aria-live="polite"></p>
+                            <p class="retorno inteiro" id="assinatura-retorno" aria-live="polite"></p>
+                            <div class="inteiro acoes-form">
+                                <button type="submit" class="botao" id="botao-salvar-assinatura" disabled>Salvar assinatura</button>
+                                <button type="button" class="botao secundario" id="botao-cancelar-assinatura" hidden>Cancelar troca</button>
+                                <button type="button" class="botao perigo" id="botao-remover-assinatura" hidden>Remover assinatura</button>
+                            </div>
+                        </form>
+                        <p class="nota">Nome, especialidade e valor da consulta são alterados pela proprietária em Equipe e acessos, na Central do lojista. Dias, horários e modalidade você altera em Disponibilidade. Seu e-mail de acesso aparece aqui em Meu perfil, não no menu lateral.</p>
+                    </section>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="area-impressao" aria-hidden="true"></div>
+    <script src="../loja/identidade.js"></script>
+    <script src="veterinario.js?v=20261229-6"></script>
+    <script src="/pwa.js?v=20261229-6" defer></script>
+</body>
+</html>

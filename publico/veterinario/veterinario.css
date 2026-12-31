@@ -1,0 +1,516 @@
+/* Área do veterinário — identidade do index:
+   Barlow Condensed + DM Sans, creme/bege/verde/marrom. */
+:root {
+    --color-cream: #f8f5ed;
+    --color-beige: #eeeade;
+    --color-green: #465f4e;
+    --color-dark-green: #354d3e;
+    --color-brown: #493e35;
+    --color-white: #ffffff;
+    --color-border: #d8d2c5;
+    --color-accent: #b77d5b;
+    --color-danger: #9c3d2e;
+    --radius: 13px;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+img, svg { max-width: 100%; }
+body {
+    margin: 0; background: var(--color-cream); color: var(--color-dark-green);
+    font-family: "DM Sans", Arial, sans-serif; line-height: 1.5;
+}
+h1, h2, h3, h4 {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    color: var(--color-dark-green); letter-spacing: .02em;
+    margin: 0 0 .5rem; overflow-wrap: anywhere;
+}
+h2 { font-size: 2rem; } h3 { font-size: 1.55rem; margin-top: 1.6rem; }
+h4 { font-size: 1.3rem; }
+a { color: var(--color-green); font-weight: 700; }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.icone-svg { width: 1em; height: 1em; vertical-align: -.12em; }
+
+.area-veterinario {
+    display: grid; grid-template-columns: 255px minmax(0, 1fr);
+    min-height: 100dvh; align-items: start;
+}
+.sidebar {
+    position: sticky; top: 0; height: 100dvh; overflow: auto;
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 28px 18px; background: var(--color-dark-green); color: var(--color-cream);
+}
+.sidebar-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.botao-menu { display: none; }
+.sidebar-painel { min-width: 0; display: flex; flex-direction: column; flex: 1; }
+.marca { display: flex; align-items: center; gap: 10px; min-width: 0; margin-bottom: 23px; }
+.marca > div { min-width: 0; }
+.marca img { width: 44px; height: 44px; object-fit: contain; padding: 3px; border-radius: 9px; background: var(--color-cream); }
+.marca strong { display: block; font-family: "Barlow Condensed", Arial, sans-serif; font-size: 1.7rem; font-weight: 700; line-height: 1.05; }
+.marca small { display: block; margin-top: 4px; color: var(--color-beige); font-size: .72rem; font-weight: 700; letter-spacing: .1em; }
+.sidebar-rotulo { margin: 0 0 8px; color: var(--color-beige); font-size: .68rem; font-weight: 700; letter-spacing: .14em; }
+.menu { display: grid; gap: 6px; }
+.menu button {
+    display: flex; align-items: center; gap: .35rem; min-height: 46px;
+    padding: 9px 11px; border: 0; border-radius: 8px; background: transparent;
+    color: var(--color-cream); font: inherit; font-size: .95rem; font-weight: 700;
+    text-align: left; cursor: pointer;
+}
+.menu button .numero { display: inline-block; width: 31px; flex: none; color: var(--color-accent); }
+.menu button[aria-pressed="true"] { background: var(--color-green); }
+.menu button:hover { background: var(--color-green); }
+.selo-contagem {
+    margin-left: auto; min-width: 24px; padding: 1px 7px; border-radius: 999px;
+    background: var(--color-accent); color: #fff; font-size: .78rem; text-align: center;
+}
+.sidebar-usuario { margin-top: auto; padding-top: 18px; display: grid; gap: 5px; min-width: 0; overflow-wrap: anywhere; }
+.sidebar-usuario small { color: var(--color-beige); }
+.selo-perfil {
+    display: inline-block; width: fit-content; padding: 2px 10px; border-radius: 999px;
+    background: var(--color-beige); color: var(--color-dark-green);
+    font-size: .78rem; font-weight: 700;
+}
+.selo-perfil-topo { background: var(--color-green); color: var(--color-cream); }
+
+.conteudo-principal { min-width: 0; padding: 24px clamp(14px, 4vw, 42px) 48px; }
+.topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.acoes-topo { display: flex; flex-wrap: wrap; gap: .5rem; }
+.saudacao { font-size: clamp(2rem, 5vw, 3rem); margin: 14px 0 6px; }
+.mensagem { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--radius); background: var(--color-beige); }
+.mensagem.sucesso { background: #e5eddf; color: var(--color-dark-green); }
+.mensagem.erro { background: #f5e6df; color: var(--color-danger); }
+.cartao {
+    background: var(--color-white); border: 1px solid var(--color-border);
+    border-radius: var(--radius); padding: clamp(16px, 3vw, 28px); margin-top: 18px; min-width: 0;
+}
+.titulo-linha { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.titulo-linha > div { min-width: 0; }
+.lista { display: grid; gap: 10px; margin-top: 14px; }
+.item {
+    border: 1px solid var(--color-border); border-radius: var(--radius);
+    padding: 14px 16px; background: var(--color-cream); min-width: 0; overflow-wrap: anywhere;
+}
+.item h4 { margin-bottom: .25rem; }
+.item p { margin: .2rem 0; }
+.item .acoes { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+.item.nao-lida { border-color: var(--color-accent); background: #fbf3ec; }
+.estado { padding: 1.4rem; text-align: center; color: var(--color-brown); }
+.nota, .ajuda { color: var(--color-brown); font-size: .92rem; }
+.retorno { min-height: 1.2em; color: var(--color-danger); font-weight: 700; }
+.titulo-com-avatar { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.avatar-pet {
+    flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden;
+    background: var(--color-beige); display: grid; place-items: center;
+    font-family: "Barlow Condensed", Arial, sans-serif; font-weight: 700; color: var(--color-green);
+}
+.avatar-pet img { width: 100%; height: 100%; object-fit: cover; }
+.status {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    background: var(--color-beige); color: var(--color-dark-green);
+    font-size: .8rem; font-weight: 700;
+}
+.status-confirmado, .status-concluido { background: #e5eddf; }
+.status-cancelado { background: #f5e6df; color: var(--color-danger); }
+.presenca-confirmada { color: var(--color-green); font-weight: 700; }
+
+.filtros, .grade-form {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 14px; align-items: end; margin-top: 14px;
+}
+.grade-form { align-items: start; }
+.grade-form > *, .filtros > *, .lista > * { min-width: 0; }
+.inteiro { grid-column: 1 / -1; }
+label { display: grid; gap: 6px; font-weight: 700; min-width: 0; }
+input, select, textarea {
+    width: 100%; min-width: 0; padding: 10px 12px; font: inherit; font-weight: 400;
+    color: var(--color-brown); background: #fff;
+    border: 1px solid var(--color-border); border-radius: 9px;
+}
+textarea { resize: vertical; }
+.caixa-form {
+    border: 1px solid var(--color-border); border-radius: var(--radius);
+    padding: 16px; background: var(--color-cream); margin-top: 14px;
+}
+.acoes-form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.campo-busca { margin-top: 14px; max-width: 480px; }
+.botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+    min-height: 42px; padding: 9px 16px; border: 1px solid var(--color-dark-green);
+    border-radius: 9px; background: var(--color-dark-green); color: var(--color-cream);
+    font: inherit; font-weight: 700; cursor: pointer; text-decoration: none;
+}
+.botao:hover { background: var(--color-green); }
+.botao.secundario { background: transparent; color: var(--color-dark-green); border-color: var(--color-border); }
+.botao.secundario:hover { background: var(--color-beige); }
+.botao.perigo { background: transparent; color: var(--color-danger); border-color: var(--color-danger); }
+.botao.perigo:hover { background: #f5e6df; }
+.botao:disabled { opacity: .55; cursor: not-allowed; }
+
+.form-link-consulta { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; margin-top: 10px; align-items: end; }
+.itens-receita { display: grid; gap: 12px; margin: 8px 0 12px; }
+.item-receita {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    gap: 10px; border: 1px solid var(--color-border); border-radius: 10px;
+    padding: 12px; background: #fff;
+}
+.rotulo-itens { font-weight: 700; margin: 0; }
+.detalhe-clinico { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lista-medicamentos { margin: .4rem 0; padding-left: 1.2rem; }
+#area-impressao { display: none; }
+
+@media (max-width: 900px) {
+    .area-veterinario { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { position: static; height: auto; padding: 16px; }
+    .marca { margin-bottom: 0; }
+    .botao-menu {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 42px;
+        padding: 8px 14px; border: 1px solid var(--color-beige); border-radius: 9px;
+        background: transparent; color: var(--color-cream); font: inherit; font-weight: 700; cursor: pointer;
+    }
+    .botao-menu-icone { display: grid; gap: 4px; }
+    .botao-menu-icone span { display: block; width: 20px; height: 2px; background: currentColor; }
+    .sidebar-painel { display: none; padding-top: 16px; }
+    .sidebar.menu-aberto .sidebar-painel { display: flex; }
+    .sidebar-usuario { margin-top: 16px; }
+    .form-link-consulta { grid-template-columns: minmax(0, 1fr); }
+    .botao { width: auto; }
+    .acoes .botao, .acoes-form .botao { flex: 1 1 140px; }
+}
+@media print {
+    body > .area-veterinario { display: none !important; }
+    #area-impressao { display: block; color: #000; font-family: "DM Sans", Arial, sans-serif; padding: 24px; }
+    #area-impressao h1 { font-family: "Barlow Condensed", Arial, sans-serif; }
+    #area-impressao .detalhe-clinico { white-space: pre-wrap; }
+}
+
+.mensagem-texto { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mensagem-fechar { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--color-border, #d8d2c5); border-radius: 50%; background: #fff; color: var(--color-green); cursor: pointer; }
+.mensagem-fechar .icone-svg { width: 18px; height: 18px; }
+
+/* Prontuário em linha do tempo agrupada por atendimento,
+   formulários clínicos fechados por padrão e abas da
+   receita (estruturada ou arquivo). */
+.titulo-prontuario { margin-top: 22px; }
+.titulo-prontuario h3 { margin-top: 0; }
+.acoes-clinicas {
+    display: flex; flex-wrap: wrap; gap: .5rem; margin: 12px 0 4px;
+}
+.linha-tempo { display: grid; gap: 14px; margin-top: 14px; min-width: 0; }
+.dia-linha-tempo {
+    margin: 10px 0 0; padding-bottom: 6px;
+    border-bottom: 2px solid var(--color-beige);
+}
+.grupo-linha-tempo {
+    border: 1px solid var(--color-border); border-radius: var(--radius);
+    background: #fff; padding: 14px 16px; min-width: 0;
+    overflow-wrap: anywhere;
+}
+.cabecalho-grupo-linha-tempo h4 { margin-bottom: .15rem; }
+.cabecalho-grupo-linha-tempo p { margin: .15rem 0; }
+.lista-grupo-linha-tempo { margin-top: 10px; }
+.cabecalho-linha-tempo {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
+}
+.selo-tipo {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    background: var(--color-beige); color: var(--color-dark-green);
+    font-size: .78rem; font-weight: 700;
+}
+.selo-tipo-receita, .selo-tipo-receita_arquivo {
+    background: #e5eddf;
+}
+.selo-tipo-atendimento, .selo-tipo-prontuario {
+    background: var(--color-green); color: var(--color-cream);
+}
+.selo-interno { background: #f5e6df; color: var(--color-danger); }
+.observacao-interna {
+    border-left: 4px solid var(--color-accent);
+    background: #fbf3ec; padding: 10px 12px; border-radius: 8px;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.acoes-grupo-linha-tempo {
+    display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 12px;
+}
+.abas-receita {
+    display: flex; flex-wrap: wrap; gap: 8px;
+}
+.abas-receita [role="tab"] {
+    min-height: 42px; padding: 9px 16px; font: inherit; font-weight: 700;
+    border: 1px solid var(--color-border); border-radius: 999px;
+    background: transparent; color: var(--color-dark-green); cursor: pointer;
+}
+.abas-receita [role="tab"][aria-selected="true"] {
+    background: var(--color-dark-green); color: var(--color-cream);
+    border-color: var(--color-dark-green);
+}
+.abas-receita [role="tab"]:disabled { opacity: .5; cursor: not-allowed; }
+.grade-form-interna { margin-top: 0; }
+@media (max-width: 640px) {
+    .acoes-clinicas .botao,
+    .acoes-grupo-linha-tempo .botao,
+    .abas-receita [role="tab"] { flex: 1 1 150px; }
+    .grupo-linha-tempo { padding: 12px; }
+}
+
+/* Assinatura em Meu perfil */
+.previa-assinatura {
+    border: 1px dashed var(--color-border); border-radius: var(--radius);
+    background: #fff; padding: 14px; display: grid; gap: 8px;
+    justify-items: start; min-width: 0;
+}
+.imagem-assinatura-previa {
+    max-width: min(320px, 100%); max-height: 120px; object-fit: contain;
+}
+.bloco-assinatura { margin-top: 28px; max-width: 340px; }
+.imagem-assinatura {
+    display: block; max-width: 280px; max-height: 90px;
+    object-fit: contain; margin-bottom: 4px;
+}
+.linha-assinatura {
+    border-bottom: 1.5px solid var(--color-brown);
+    height: 44px; margin-bottom: 6px;
+}
+.identificacao-assinatura { margin: 0; font-size: .92rem; }
+
+/* Receita impressa no padrão Dengo */
+@page { size: A4; margin: 12mm; }
+@media print {
+    body > .area-veterinario { display: none !important; }
+    #area-impressao {
+        display: block; padding: 0; color: #493e35;
+        font-family: "DM Sans", Arial, sans-serif;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .receita-impressa {
+        border: 1.5px solid #465f4e; border-radius: 14px;
+        padding: 26px 30px; background: #fffdf8;
+    }
+    .receita-cabecalho {
+        display: flex; align-items: center; gap: 16px;
+        border-bottom: 3px solid #b77d5b; padding-bottom: 16px;
+    }
+    .receita-logo { width: 64px; height: 64px; object-fit: contain; }
+    .receita-loja {
+        margin: 0; color: #465f4e; font-weight: 700;
+        letter-spacing: .04em;
+    }
+    .receita-cabecalho h1 {
+        margin: 0; font-family: "Barlow Condensed", Arial, sans-serif;
+        font-size: 2.2rem; color: #354d3e; line-height: 1.05;
+    }
+    .receita-meta {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 12px 18px; margin: 20px 0 6px;
+        background: #f8f5ed; border-radius: 10px; padding: 14px 16px;
+    }
+    .receita-meta dt {
+        font-size: .78rem; font-weight: 700; color: #b77d5b;
+        letter-spacing: .05em;
+    }
+    .receita-meta dd { margin: 2px 0 0; font-weight: 700; color: #354d3e; }
+    .receita-secao {
+        font-family: "Barlow Condensed", Arial, sans-serif;
+        font-size: 1.5rem; color: #354d3e; margin: 22px 0 8px;
+    }
+    .receita-medicamentos { margin: 0; padding-left: 1.4rem; }
+    .receita-medicamento { margin-bottom: 12px; line-height: 1.45; }
+    .receita-medicamento strong { display: block; color: #354d3e; }
+    .receita-orientacoes { white-space: pre-wrap; line-height: 1.55; }
+    .receita-impressa .bloco-assinatura { margin-top: 36px; }
+    .receita-rodape {
+        margin-top: 30px; border-top: 1px solid #d8d2c5;
+        padding-top: 12px; text-align: center;
+        color: #465f4e; font-size: .88rem; font-weight: 700;
+    }
+}
+
+/* Minha disponibilidade: modalidade, grade semanal e datas. */
+.disponibilidade-form { display: grid; gap: 16px; margin-top: 16px; }
+.grupo-disponibilidade {
+    min-width: 0; margin: 0; padding: 16px;
+    border: 1px solid var(--color-border); border-radius: var(--radius);
+    background: var(--color-cream);
+}
+.grupo-disponibilidade legend {
+    padding: 0 6px; font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 1.35rem; font-weight: 700; color: var(--color-dark-green);
+}
+.opcoes-modalidade {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    gap: 10px; margin-top: 10px;
+}
+.opcoes-modalidade label, .horario-opcao {
+    display: flex; align-items: center; gap: 8px; min-height: 44px;
+    padding: 9px 12px; border: 1px solid var(--color-border);
+    border-radius: 999px; background: #fff; cursor: pointer;
+}
+.opcoes-modalidade input, .horario-opcao input {
+    width: auto; flex: none; accent-color: var(--color-dark-green);
+}
+.opcoes-modalidade label:has(input:checked),
+.horario-opcao:has(input:checked) {
+    border-color: var(--color-dark-green); background: #e5eddf;
+    color: var(--color-dark-green);
+}
+.grade-semanal { display: grid; gap: 12px; margin-top: 14px; }
+.dia-disponibilidade {
+    padding: 14px; border: 1px solid var(--color-border);
+    border-radius: var(--radius); background: #fff;
+}
+.cabecalho-dia-disponibilidade {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 8px; margin-bottom: 10px;
+}
+.cabecalho-dia-disponibilidade h3 { margin: 0; font-size: 1.35rem; }
+.botao-texto {
+    border: 0; background: transparent; color: var(--color-green);
+    font: inherit; font-weight: 700; cursor: pointer; padding: 6px;
+}
+.horarios-opcoes {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 8px;
+}
+.horario-opcao { justify-content: center; padding: 8px; }
+.data-especifica-form {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 14px; margin: 12px 0;
+}
+.data-especifica-item .acoes { margin-top: .6rem; }
+@media (max-width: 640px) {
+    .grupo-disponibilidade { padding: 13px; }
+    .horarios-opcoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .disponibilidade-form .acoes-form .botao { flex: 1 1 100%; }
+}
+
+/* Painel do dia do veterinário */
+.painel-dia{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start;margin-bottom:18px}
+@media(max-width:900px){.painel-dia{grid-template-columns:1fr}}
+.painel-lateral{display:grid;gap:18px}
+.painel-subtitulo{margin:20px 0 10px}
+.item-painel{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.item-painel-texto{display:flex;flex-direction:column;gap:2px;min-width:0}
+.selo-alerta{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(183,125,91,.18);color:#8a5a3b}
+.form-vacina{display:grid;gap:10px;margin-top:8px}
+.form-vacina label{display:grid;gap:5px;font-size:.9rem}
+
+/* Padrão Dengo: títulos e cards compactos */
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.25rem !important; margin: 0 0 8px; }
+h3 { font-size: 1rem !important; margin: 18px 0 8px; }
+.cartao { padding: 18px 20px; }
+.painel-dia .estado, .painel-dia p { font-size: 14px; }
+button, .botao {
+    height: 44px; padding: 0 20px; border-radius: 12px;
+    font: 600 14px "DM Sans", Arial, sans-serif;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+}
+input, select, textarea {
+    min-height: 44px; box-sizing: border-box;
+    font: 400 14px "DM Sans", Arial, sans-serif;
+}
+.painel-dia .estado { padding: 0 !important; text-align: left; margin: 0 0 4px; }
+.painel-dia h2 { font-size: 16px !important; }
+.painel-dia h3 { font-size: 16px !important; margin-top: 16px; }
+.painel-dia .lista { min-height: 0 !important; }
+.acoes-topo { display: flex; gap: 10px; align-items: center; }
+.acoes-topo .botao, .acoes-topo #botao-instalar-app {
+    height: 44px !important; min-height: 44px;
+    padding: 0 20px !important; border-radius: 999px !important;
+    font: 600 14px "DM Sans", Arial, sans-serif !important;
+    display: inline-flex; align-items: center; gap: 7px;
+    box-sizing: border-box; text-decoration: none;
+}
+.acoes-topo #botao-instalar-app {
+    background: #b77d5b !important; border: 1px solid #b77d5b !important;
+    color: #fff !important; order: -1;
+}
+.menu button {
+    display: flex !important; justify-content: flex-start !important;
+    align-items: center; gap: 14px; width: 100%;
+    height: auto; min-height: 48px; padding: 12px 16px;
+    text-align: left;
+}
+.menu .numero { width: 24px; flex: none; text-align: left; }
+.menu .selo-contagem { margin-left: auto; }
+.painel-dia { display: flex; flex-direction: column; gap: 18px; }
+.painel-lateral { display: flex; flex-direction: column; gap: 18px; }
+.painel-dia > *, .painel-lateral, .painel-lateral > * {
+    width: 100% !important; max-width: none !important; box-sizing: border-box;
+}
+
+.cartao-clicavel-vet { cursor: pointer; position: relative; padding-right: 34px; }
+.cartao-seta-vet {
+    position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+    color: #8a7a63; font-size: 18px; transition: transform .2s;
+}
+.item.aberto .cartao-seta-vet { transform: translateY(-50%) rotate(180deg); }
+.item { padding: 14px 20px; }
+.item h4 { font-size: 16px; margin: 0; }
+
+.acoes-direita { display: flex; justify-content: flex-end; }
+
+.grupo-disponibilidade {
+    border: 1px solid #e6e0d6; border-radius: 14px;
+    padding: 14px 18px; margin: 0 0 14px; background: #fff;
+}
+.grupo-disponibilidade legend {
+    float: left; width: 100%; padding: 0; margin: 0;
+    font-size: 16px; font-weight: 700; color: #344a35;
+    display: flex; align-items: center; gap: 8px;
+}
+.grupo-clicavel { cursor: pointer; position: relative; }
+.grupo-seta { margin-left: auto; color: #8a7a63; transition: transform .2s; }
+.grupo-disponibilidade.aberto .grupo-seta { transform: rotate(180deg); }
+.grupo-corpo { clear: both; padding-top: 12px; }
+.opcoes-modalidade label, .horarios-opcoes label, .grade-semanal label {
+    padding: 8px 14px !important; font-size: 14px; border-radius: 999px;
+}
+.grade-semanal .dia-semana, .dia-grade { padding: 14px 16px; }
+#botao-abrir-vacina { display: flex; margin-left: auto; }
+
+.acoes-direita { justify-content: center; align-items: center; }
+#lista-alertas .item { padding: 14px 20px; }
+#lista-alertas .item p { margin: 4px 0; }
+.horarios-opcoes label, .grade-semanal label {
+    padding: 6px 12px !important; min-height: 36px;
+    display: inline-flex; align-items: center; gap: 6px;
+}
+.horarios-opcoes { margin-bottom: 18px; }
+.grupo-corpo .acoes-form { margin-top: 6px; }
+
+.linha-vacinas { display: flex; align-items: center; gap: 16px; }
+.linha-vacinas .lista { flex: 1; min-width: 0; }
+.linha-vacinas .estado { margin: 0; }
+#botao-abrir-vacina { flex: none; margin-left: 0; }
+#lista-alertas .item { position: relative; padding: 14px 190px 14px 20px; }
+#lista-alertas .acoes-direita {
+    position: absolute; right: 20px; top: 50%;
+    transform: translateY(-50%); margin: 0;
+}
+@media (max-width: 700px) {
+    #lista-alertas .item { padding: 14px 20px; }
+    #lista-alertas .acoes-direita {
+        position: static; transform: none; justify-content: flex-end;
+    }
+}
+input[type="file"] {
+    padding: 6px; background: #fff;
+    border: 1px solid #d8d2c4; border-radius: 12px;
+    font: 400 14px "DM Sans", Arial, sans-serif; color: #55584f;
+}
+input[type="file"]::file-selector-button {
+    height: 36px; padding: 0 16px; margin-right: 12px;
+    border: 1px solid #344a35; border-radius: 999px;
+    background: #344a35; color: #fff; cursor: pointer;
+    font: 600 14px "DM Sans", Arial, sans-serif;
+}
+input[type="file"]::file-selector-button:hover { background: #425c44; }
+#formulario-perfil {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: start; gap: 14px;
+}
+#formulario-perfil .acoes-form { align-self: end; padding-bottom: 2px; }
+#formulario-perfil label small { font-weight: 400; }
+@media (max-width: 800px) {
+    #formulario-perfil { grid-template-columns: 1fr; }
+}
