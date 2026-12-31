@@ -3,6 +3,12 @@
    Ellen pediu. Arquivo próprio para não depender do script
    principal da loja. */
 (function ligarVoltarAoTopo() {
+    // O botão fica depois deste script no HTML; espera a página
+    // montar para encontrar o botão.
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', ligarVoltarAoTopo);
+        return;
+    }
     const botao = document.querySelector('.voltar_topo_flutuante');
     if (!botao) return;
 
