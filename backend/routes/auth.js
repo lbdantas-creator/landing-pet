@@ -83,7 +83,14 @@ const configuracaoCookie = {
 // cadastrados e demorar (por causa do bcrypt) para os cadastrados permitiria
 // descobrir quais e-mails têm conta medindo o tempo da resposta.
 // O valor é aleatório e o resultado da comparação é sempre descartado.
-const HASH_DUMMY = bcrypt.hashSync(crypto.randomBytes(32).toString('hex'), 12);
+let HASH_DUMMY = null;
+function hashDummy() {
+    if (!HASH_DUMMY) {
+        HASH_DUMMY = bcrypt.hashSync(
+            crypto.randomBytes(32).toString('hex'), 12);
+    }
+    return HASH_DUMMY;
+}
 
 // Lê o cookie enviado pelo navegador
 function obterToken(req) {
@@ -741,7 +748,7 @@ function criarRotasAuth({
             // existe. A mensagem de erro é a mesma nos dois casos.
             const senhaCorreta = await bcrypt.compare(
                 senha,
-                cliente ? cliente.password_hash : HASH_DUMMY
+                cliente ? cliente.password_hash : hashDummy()
             );
 
             // Conta anonimizada (exclusão LGPD) não entra mais, e
