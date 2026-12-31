@@ -42,7 +42,7 @@
         window.location.hostname === '127.0.0.1'
             ? 'http://localhost:3000'
             : window.location.hostname.endsWith('.github.io')
-                ? 'https://landing-pet.onrender.com'
+                ? 'https://petshop.verticecorptech.com.br'
                 : '';
 
     // Número atual do WhatsApp da loja. A fonte é a

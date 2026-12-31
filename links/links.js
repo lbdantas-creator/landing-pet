@@ -45,7 +45,7 @@
   var alternar = document.getElementById('clubeAlternar');
   var modo = 'login';
   var API = location.hostname.endsWith('.github.io')
-    ? 'https://landing-pet.onrender.com'
+    ? 'https://petshop.verticecorptech.com.br'
     : location.hostname === 'localhost' ? 'http://localhost:3000' : '';
 
   function mostrarMensagem(t, sucesso) {

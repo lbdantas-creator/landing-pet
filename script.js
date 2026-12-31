@@ -10,7 +10,7 @@ const API_BASE_URL =
     window.location.hostname === '127.0.0.1'
         ? 'http://localhost:3000'
         : window.location.hostname.endsWith('.github.io')
-            ? 'https://landing-pet.onrender.com'
+            ? 'https://petshop.verticecorptech.com.br'
             : '';
 
 // WhatsApp público da loja (74 98111-9595), em formato

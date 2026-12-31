@@ -1,5 +1,5 @@
 document.querySelector('#compartilhar').onclick=async()=>{const d={title:document.title,url:location.href};try{if(navigator.share)await navigator.share(d);else await navigator.clipboard.writeText(location.href)}catch(e){}};
-const API=location.hostname.endsWith('.github.io')?'https://landing-pet.onrender.com':location.hostname==='localhost'?'http://localhost:3000':'';
+const API=location.hostname.endsWith('.github.io')?'https://petshop.verticecorptech.com.br':location.hostname==='localhost'?'http://localhost:3000':'';
 const dinheiro=c=>Number(c)>0?(Number(c)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):null;
 async function api(caminho,opcoes={}){const metodo=(opcoes.method||'GET').toUpperCase();let ultimoErro;for(let tentativa=1;tentativa<=4;tentativa++){try{const controle=new AbortController();const limite=setTimeout(()=>controle.abort(),45000);const r=await fetch(API+caminho,{credentials:'include',cache:'no-store',...opcoes,signal:controle.signal});clearTimeout(limite);const corpo=await r.json().catch(()=>({}));if(!r.ok)throw new Error(corpo.mensagem||'Não foi possível concluir agora.');return corpo}catch(e){ultimoErro=e;if(metodo!=='GET'||tentativa===4)throw e;await new Promise(resolver=>setTimeout(resolver,3000))}}throw ultimoErro}
 
