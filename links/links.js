@@ -137,13 +137,21 @@
     var enviar = formulario.querySelector('button[type="submit"]');
     if (enviar) enviar.disabled = true;
     try {
-      var resposta = await fetch(API + (cadastrando ? '/api/auth/register' : '/api/auth/login'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify(dados)
-      });
+      var enviarAuth = function () {
+        return fetch(API + (cadastrando ? '/api/auth/register' : '/api/auth/login'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(dados)
+        });
+      };
+      var resposta = await enviarAuth();
       var resultado = await resposta.json().catch(function () { return {}; });
+      if (!cadastrando && !resposta.ok && (resposta.status >= 500 || !resultado.mensagem)) {
+        await new Promise(function (r) { setTimeout(r, 1200); });
+        resposta = await enviarAuth();
+        resultado = await resposta.json().catch(function () { return {}; });
+      }
       if (!resposta.ok) {
         if (cadastrando && resposta.status === 409 && resultado.codigo === 'cadastro_nao_concluido') {
           mostrarMensagem('Não foi possível concluir com esses dados. Se você já tiver conta, entre com seu e-mail; se acabou de se cadastrar, confira sua caixa de entrada para verificar o e-mail.');

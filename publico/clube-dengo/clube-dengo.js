@@ -257,7 +257,7 @@ function mostrarFormularioEntradaClube(modoInicial, mensagemInicial) {
         if (botaoEnviar) botaoEnviar.disabled = true;
 
         try {
-            const resposta = await fetch(
+            const enviarAuth = () => fetch(
                 API_BASE_URL_CLUBE + (cadastrando
                     ? '/api/auth/register'
                     : '/api/auth/login'),
@@ -267,7 +267,17 @@ function mostrarFormularioEntradaClube(modoInicial, mensagemInicial) {
                     credentials: 'include',
                     body: JSON.stringify(dados)
                 });
-            const resultado = await resposta.json().catch(() => ({}));
+            let resposta = await enviarAuth();
+            let resultado = await resposta.json().catch(() => ({}));
+
+            // Falha do servidor no primeiro clique: no login,
+            // repete sozinho uma vez antes de mostrar erro.
+            if (!cadastrando && !resposta.ok &&
+                (resposta.status >= 500 || !resultado.mensagem)) {
+                await new Promise(r => setTimeout(r, 1200));
+                resposta = await enviarAuth();
+                resultado = await resposta.json().catch(() => ({}));
+            }
 
             if (!resposta.ok) {
                 if (cadastrando && resposta.status === 409 &&
