@@ -32,8 +32,15 @@ async function despachar(app, request) {
     socket.encrypted = url.protocol === 'https:';
     req.socket = socket;
     req.connection = socket;
-    if (corpo && corpo.length) req.push(corpo);
-    req.push(null);
+    // Entrega o corpo só quando o Express começar a ler: empurrar
+    // antes faz o stream descartar os dados no Worker.
+    let entregue = false;
+    req._read = () => {
+        if (entregue) return;
+        entregue = true;
+        if (corpo && corpo.length) req.push(corpo);
+        req.push(null);
+    };
     // express.json/raw leem o stream; declarar o tamanho ajuda.
     if (corpo) req.headers['content-length'] = String(corpo.length);
 
