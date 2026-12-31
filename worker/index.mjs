@@ -3,23 +3,23 @@
 // o banco continua o mesmo Neon, pelo driver serverless (Pool
 // compatível com o pg, inclusive connect()/transações).
 import { Pool } from '@neondatabase/serverless';
-import { createRequire } from 'node:module';
-const require = createRequire(import.meta.url);
-const { despachar } = require('./adaptador.js');
+import adaptador from './adaptador.js';
+import appBackend from '../backend/app.js';
+import configuracaoProducao from '../backend/utils/configuracao-producao.js';
+import whatsappUtil from '../backend/utils/whatsapp.js';
+import migrarCpfs from '../backend/utils/migrar-cpfs.js';
+const { despachar } = adaptador;
 // O backend é carregado só depois de copiar env -> process.env,
 // porque backend/config.js lê APP_URL/origens na importação.
 let backend = null;
 function carregarBackend() {
     if (!backend) {
         backend = {
-            criarApp: require('../backend/app.js').criarApp,
-            validarConfiguracaoProducao: require(
-                '../backend/utils/configuracao-producao.js')
-                .validarConfiguracaoProducao,
-            processarWhatsapp: require('../backend/utils/whatsapp.js')
-                .processarWhatsapp,
-            migrarCpfsAntigos: require('../backend/utils/migrar-cpfs.js')
-                .migrarCpfsAntigos
+            criarApp: appBackend.criarApp,
+            validarConfiguracaoProducao:
+                configuracaoProducao.validarConfiguracaoProducao,
+            processarWhatsapp: whatsappUtil.processarWhatsapp,
+            migrarCpfsAntigos: migrarCpfs.migrarCpfsAntigos
         };
     }
     return backend;
