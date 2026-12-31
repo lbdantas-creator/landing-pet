@@ -160,6 +160,10 @@
       }
       var sessao = await fetch(API + '/api/auth/me', { credentials: 'include' });
       if (!sessao.ok) {
+        await new Promise(function (r) { setTimeout(r, 800); });
+        sessao = await fetch(API + '/api/auth/me', { credentials: 'include' });
+      }
+      if (!sessao.ok) {
         mostrarMensagem('Seu login foi aceito, mas o navegador não guardou a sessão. Tente pelo endereço oficial da loja ou permita os cookies deste site e entre novamente.');
         return;
       }
