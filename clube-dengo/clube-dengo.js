@@ -38,6 +38,40 @@ const API_BASE_URL_CLUBE =
             ? 'https://petshop.verticecorptech.com.br'
             : '';
 
+/* O servidor às vezes falha na primeira busca e responde na
+   segunda. Buscas de leitura (GET) da API repetem sozinhas
+   até três vezes antes de mostrar erro, para a pessoa não
+   precisar clicar em "Tentar de novo". */
+(function repetirBuscasDaApi() {
+    const fetchOriginal = window.fetch.bind(window);
+    window.fetch = async function (recurso, opcoes) {
+        const metodo = ((opcoes && opcoes.method) || 'GET')
+            .toUpperCase();
+        const url = typeof recurso === 'string'
+            ? recurso : (recurso && recurso.url) || '';
+        const podeRepetir = url.includes('/api/') &&
+            (metodo === 'GET' || url.includes('/api/auth/logout'));
+        if (!podeRepetir) {
+            return fetchOriginal(recurso, opcoes);
+        }
+        let ultimoErro = null;
+        for (let tentativa = 1; tentativa <= 3; tentativa++) {
+            try {
+                const resposta =
+                    await fetchOriginal(recurso, opcoes);
+                if (resposta.status < 500 || tentativa === 3) {
+                    return resposta;
+                }
+            } catch (erro) {
+                ultimoErro = erro;
+                if (tentativa === 3) throw erro;
+            }
+            await new Promise(r => setTimeout(r, 1200));
+        }
+        throw ultimoErro;
+    };
+})();
+
 /* Segurança da conta (pacote de segurança). Contrato
    exato do backend — ver docs/seguranca-frontend-ci.md:
    - POST /api/auth/logout

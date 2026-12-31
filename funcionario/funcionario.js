@@ -179,11 +179,30 @@
     // Chama a API sempre com o cookie de sessão e devolve o JSON.
     // Em erro, lança Error com a mensagem vinda da API, se houver.
     async function chamarApi(caminho, opcoes) {
-        const resposta = await fetch(API_BASE_URL + caminho, {
-            credentials: 'include',
-            headers: { 'Content-Type': 'application/json' },
-            ...opcoes
-        });
+        // Leitura repete sozinha se o servidor falhar na
+        // primeira tentativa; escrita nunca repete.
+        const metodo = ((opcoes && opcoes.method) || 'GET')
+            .toUpperCase();
+        let resposta = null;
+        let ultimoErro = null;
+        const tentativas = (metodo === 'GET' ||
+            caminho === '/api/auth/logout') ? 3 : 1;
+        for (let tentativa = 1; tentativa <= tentativas; tentativa++) {
+            try {
+                resposta = await fetch(API_BASE_URL + caminho, {
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    ...opcoes
+                });
+                if (resposta.status < 500 ||
+                    tentativa === tentativas) break;
+            } catch (erro) {
+                ultimoErro = erro;
+                if (tentativa === tentativas) throw erro;
+            }
+            await new Promise(r => setTimeout(r, 1200));
+        }
+        if (!resposta) throw ultimoErro;
 
         let resultado = null;
         try {

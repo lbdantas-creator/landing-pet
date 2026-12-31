@@ -235,11 +235,30 @@
             var nomeEtiqueta = decodeURIComponent(m[2]);
             caminho = m[1] + '/' + encodeURIComponent(etiquetasPorNome[nomeEtiqueta] || nomeEtiqueta);
         }
-        var resposta = await fetch(API_BASE_URL + caminho, {
-            credentials: 'include',
-            headers: { 'Content-Type': 'application/json' },
-            ...opcoes
-        });
+        var metodoCrm = ((opcoes && opcoes.method) || 'GET')
+            .toUpperCase();
+        var tentativasCrm = metodoCrm === 'GET' ? 3 : 1;
+        var resposta = null;
+        var ultimoErroCrm = null;
+        for (var tentativaCrm = 1;
+            tentativaCrm <= tentativasCrm; tentativaCrm++) {
+            try {
+                resposta = await fetch(API_BASE_URL + caminho, {
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    ...opcoes
+                });
+                if (resposta.status < 500 ||
+                    tentativaCrm === tentativasCrm) break;
+            } catch (erroCrm) {
+                ultimoErroCrm = erroCrm;
+                if (tentativaCrm === tentativasCrm) throw erroCrm;
+            }
+            await new Promise(function (r) {
+                setTimeout(r, 1200);
+            });
+        }
+        if (!resposta) throw ultimoErroCrm;
         var resultado = null;
         try { resultado = await resposta.json(); } catch (erro) { resultado = null; }
         if (!resposta.ok) {

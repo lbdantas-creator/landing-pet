@@ -13,6 +13,40 @@ const API_BASE_URL =
             ? 'https://petshop.verticecorptech.com.br'
             : '';
 
+/* O servidor às vezes falha na primeira busca e responde na
+   segunda. Buscas de leitura (GET) da API repetem sozinhas
+   até três vezes antes de mostrar erro, para a pessoa não
+   precisar clicar em "Tentar de novo". */
+(function repetirBuscasDaApi() {
+    const fetchOriginal = window.fetch.bind(window);
+    window.fetch = async function (recurso, opcoes) {
+        const metodo = ((opcoes && opcoes.method) || 'GET')
+            .toUpperCase();
+        const url = typeof recurso === 'string'
+            ? recurso : (recurso && recurso.url) || '';
+        const podeRepetir = url.includes('/api/') &&
+            (metodo === 'GET' || url.includes('/api/auth/logout'));
+        if (!podeRepetir) {
+            return fetchOriginal(recurso, opcoes);
+        }
+        let ultimoErro = null;
+        for (let tentativa = 1; tentativa <= 3; tentativa++) {
+            try {
+                const resposta =
+                    await fetchOriginal(recurso, opcoes);
+                if (resposta.status < 500 || tentativa === 3) {
+                    return resposta;
+                }
+            } catch (erro) {
+                ultimoErro = erro;
+                if (tentativa === 3) throw erro;
+            }
+            await new Promise(r => setTimeout(r, 1200));
+        }
+        throw ultimoErro;
+    };
+})();
+
 // WhatsApp público da loja (74 98111-9595), em formato
 // internacional, como reserva. A identidade editável na
 // Central (GET /api/loja/identidade, via loja/identidade.js)
