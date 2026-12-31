@@ -55,7 +55,7 @@ function criarRotasPontos({ pool, exigirAutenticacao }) {
                  FROM pontos_movimentos
                  WHERE customer_id = $1`,
                 [req.cliente.id]
-            );
+            ),
 
                 // Compras ainda não concluídas: pontos pendentes.
                 pool.query(
@@ -64,7 +64,7 @@ function criarRotasPontos({ pool, exigirAutenticacao }) {
                    AND status = ANY($2::text[])
                  ORDER BY created_at ASC, id ASC`,
                 [req.cliente.id, STATUS_COMPRA_PONTOS_PENDENTES]
-            );
+            ),
 
             // Agendamentos ainda não concluídos, com o valor
             // calculável (consulta pelo valor guardado; demais
@@ -93,7 +93,7 @@ function criarRotasPontos({ pool, exigirAutenticacao }) {
                  ORDER BY appointments.data_hora ASC,
                           appointments.id ASC`,
                 [req.cliente.id, STATUS_AGENDAMENTO_PONTOS_PENDENTES]
-            );
+            ),
 
                 pool.query(
                 `SELECT id, tipo, pontos, descricao, order_id,
