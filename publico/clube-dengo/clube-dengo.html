@@ -13,12 +13,21 @@
     <title>Clube Dengo | Dengo de Pata</title>
 
     <link rel="icon" type="image/png" href="../img/favicon.png">
-    <link rel="stylesheet" href="clube-dengo.css?v=20261229-8">
+    <link rel="stylesheet" href="clube-dengo.css?v=20261231-1">
+    <link
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        rel="stylesheet"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="anonymous"
+    >
 
     <script src="../loja/cep.js" defer></script>
     <script src="../loja/identidade.js" defer></script>
     <script src="../loja/analytics.js" defer></script>
-    <script src="clube-dengo.js?v=20261231-3" defer></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="anonymous" defer></script>
+    <script src="clube-dengo.js?v=20261231-4" defer></script>
     <link rel="stylesheet" href="../responsividade.css">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#344a35">
@@ -653,6 +662,76 @@
                     <select id="schedulePet" required>
                         <option value="">Escolha o pet</option>
                     </select>
+
+
+                    <!-- Táxi Pet dentro do Clube: percurso, mapa e valor -->
+                    <div id="camposTaxiClube" hidden>
+                        <label for="origemTaxiClube">Endereço de origem</label>
+                        <div class="campo-endereco-taxi">
+                            <input
+                                type="text"
+                                id="origemTaxiClube"
+                                placeholder="Comece a digitar e escolha o endereço"
+                                autocomplete="off"
+                            >
+                            <div
+                                id="sugestoesOrigemTaxiClube"
+                                class="sugestoes-taxi"
+                                role="listbox"
+                                hidden
+                            ></div>
+                        </div>
+                        <small class="ajuda-endereco-taxi">
+                            Digite rua, número ou bairro de Salvador e
+                            toque numa sugestão.
+                        </small>
+
+                        <label for="destinoTaxiClube">Endereço de destino</label>
+                        <div class="campo-endereco-taxi">
+                            <input
+                                type="text"
+                                id="destinoTaxiClube"
+                                placeholder="Comece a digitar e escolha o endereço"
+                                autocomplete="off"
+                            >
+                            <div
+                                id="sugestoesDestinoTaxiClube"
+                                class="sugestoes-taxi"
+                                role="listbox"
+                                hidden
+                            ></div>
+                        </div>
+                        <small class="ajuda-endereco-taxi">
+                            Com os dois endereços escolhidos, o mapa
+                            mostra a rota e o valor do percurso.
+                        </small>
+
+                        <label for="tipoPercursoTaxiClube">Tipo de percurso</label>
+                        <select id="tipoPercursoTaxiClube">
+                            <option value="ida">Somente ida</option>
+                            <option value="ida_volta">Ida e volta</option>
+                        </select>
+
+                        <label for="horarioTaxiClube">Horário desejado (opcional)</label>
+                        <input type="time" id="horarioTaxiClube">
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="calcularTaxiClube"
+                        >
+                            Calcular percurso e valor
+                        </button>
+
+                        <div id="resultadoTaxiClube" hidden aria-live="polite">
+                            <div
+                                id="mapaTaxiClube"
+                                aria-label="Mapa do percurso do Táxi Pet"
+                            ></div>
+                            <p id="distanciaTaxiClube"></p>
+                            <p id="valorTaxiClube"></p>
+                        </div>
+                    </div>
 
                     <label for="scheduleDate">Data</label>
                     <input type="date" id="scheduleDate" required>
