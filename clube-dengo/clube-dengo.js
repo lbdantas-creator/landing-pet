@@ -93,14 +93,6 @@ function mostrarFormularioEntradaClube(modoInicial, mensagemInicial) {
     overlay.innerHTML = `
         <div class="clube-entrada-cartao" role="dialog"
              aria-modal="true" aria-labelledby="clubeEntradaTitulo">
-            <button type="button" class="clube-entrada-fechar"
-                    aria-label="Voltar para a página inicial">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2"
-                     stroke-linecap="round" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6L6 18"/>
-                </svg>
-            </button>
             <span class="clube-entrada-selo">Clube Dengo</span>
             <h2 id="clubeEntradaTitulo"></h2>
             <p class="clube-entrada-texto"></p>
@@ -192,16 +184,6 @@ function mostrarFormularioEntradaClube(modoInicial, mensagemInicial) {
         const primeiroCampo = formulario.querySelector('input');
         if (primeiroCampo) primeiroCampo.focus();
     }
-
-    overlay.querySelector('.clube-entrada-fechar')
-        .addEventListener('click', () => {
-            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
-        });
-    overlay.addEventListener('click', evento => {
-        if (evento.target === overlay) {
-            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
-        }
-    });
 
     formulario.addEventListener('submit', async evento => {
         evento.preventDefault();
@@ -430,7 +412,7 @@ async function loadCustomerInformation() {
             if (chegouParaEntrarClube) {
                 mostrarFormularioEntradaClube('login');
             } else {
-                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
+                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : 'clube-dengo.html?entrar=1');
             }
             return false;
         }
@@ -1102,7 +1084,7 @@ function renderizarNotificacoes() {
     if (estadoNotificacoesClube === "deslogado") {
         const entrar = document.createElement("a");
         entrar.className = "notifications-action";
-        entrar.href = "../index.html";
+        entrar.href = "clube-dengo.html?entrar=1";
         entrar.textContent = "Entrar na minha conta";
         lista.appendChild(estadoVazioNotificacoes(
             "Entre para ver suas notificações",
@@ -2039,7 +2021,7 @@ function renderPets() {
         if (estadoPetsClube === 'carregando') {
             petsList.appendChild(mensagemEstadoPets('Carregando seus pets…'));
         } else if (estadoPetsClube === 'deslogado') {
-            petsList.appendChild(mensagemEstadoPets('Entre na sua conta para ver seus pets.', 'Entrar', () => { window.location.href='../index.html'; }));
+            petsList.appendChild(mensagemEstadoPets('Entre na sua conta para ver seus pets.', 'Entrar', () => { window.location.href='clube-dengo.html?entrar=1'; }));
         } else if (estadoPetsClube === 'erro') {
             petsList.appendChild(mensagemEstadoPets('Não foi possível carregar seus pets agora. Isso não quer dizer que você não tenha pet cadastrado.', 'Tentar de novo', loadPetsClube));
         } else if (registeredPets.length === 0) {
@@ -2229,7 +2211,7 @@ if (petForm) {
                 method:'POST', credentials:'include',
                 headers:{'Content-Type':'application/json'}, body: JSON.stringify(corpo)
             });
-            if (r.status === 401) { mostrarErroFormularioClube(petForm, 'Entre na sua conta para cadastrar o pet.'); window.location.href='../index.html'; return; }
+            if (r.status === 401) { mostrarErroFormularioClube(petForm, 'Entre na sua conta para cadastrar o pet.'); window.location.href='clube-dengo.html?entrar=1'; return; }
             const dados = await r.json().catch(() => ({}));
             if (!r.ok) { mostrarErroFormularioClube(petForm, dados.mensagem || 'Não foi possível cadastrar o pet.'); return; }
             closePetForm();
@@ -2492,7 +2474,7 @@ async function encerrarSessaoClube(botao) {
         if (!resposta.ok && resposta.status !== 401) {
             throw new Error("logout recusado");
         }
-        window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
+        window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : 'clube-dengo.html?entrar=1');
     } catch (erro) {
         console.error("Erro ao sair da conta:", erro);
         alert(
@@ -2674,7 +2656,7 @@ if (deleteAccountButton && deleteAccountForm) {
                 "obriga a conservar ficam guardados pelo prazo " +
                 "legal. Obrigado por ter feito parte do Clube Dengo."
             );
-            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
+            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : 'clube-dengo.html?entrar=1');
         } catch (erro) {
             if (status) {
                 status.textContent =
@@ -3860,7 +3842,7 @@ if (consultationForm) {
             const corpo = await resposta.json().catch(() => ({}));
             if (resposta.status === 401) {
                 avisar("Entre na sua conta para solicitar a consulta.");
-                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
+                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : 'clube-dengo.html?entrar=1');
                 return;
             }
             if (!resposta.ok) {
@@ -4434,7 +4416,7 @@ async function carregarProntuarioPetClube(pet, caixa) {
             { credentials: "include" });
         const corpo = await resposta.json().catch(() => ({}));
         if (resposta.status === 401) {
-            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
+            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : 'clube-dengo.html?entrar=1');
             return false;
         }
         if (resposta.ok && Array.isArray(corpo.itens)) {
@@ -4452,7 +4434,7 @@ async function carregarProntuarioPetClube(pet, caixa) {
             const corpoAntigo =
                 await respostaAntiga.json().catch(() => ({}));
             if (respostaAntiga.status === 401) {
-                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
+                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : 'clube-dengo.html?entrar=1');
                 return false;
             }
             if (!respostaAntiga.ok) {
@@ -6983,7 +6965,7 @@ async function prepararAgendarClube() {
             const corpo = await resposta.json().catch(() => ({}));
             if (resposta.status === 401) {
                 avisar("Entre na sua conta para agendar.");
-                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
+                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : 'clube-dengo.html?entrar=1');
                 return;
             }
             if (!resposta.ok) {
