@@ -35,7 +35,7 @@ $('modo-entrar').onclick=()=>modo(false);$('modo-criar').onclick=()=>modo(true);
 ['servico','vet','porte','data'].forEach(id=>$(id).addEventListener('change',()=>{if($('servico').value==='__taxi_pet__'){location.href='/links/taxi-pet.html';return}atualizarVet();mostrarPreco();horarios();atualizarWhats()}));
 document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',atualizarWhats));
 $('form').onsubmit=async e=>{e.preventDefault();const aviso=$('aviso');aviso.className='aviso';aviso.textContent='Enviando…';$('enviar').disabled=true;
-try{if(!sessao){const dados=criando?{nome:$('tutor').value.trim(),cpf:$('cpf').value.replace(/\D/g,''),email:$('email').value.trim(),whatsapp:$('whatsapp').value.trim(),senha:$('senha').value}:{email:$('email').value.trim(),senha:$('senha').value};
+try{if(!sessao){const dados=criando?{nome:$('tutor').value.trim(),cpf:$('cpf').value.replace(/\D/g,''),email:$('email').value.trim(),whatsapp:$('whatsapp').value.trim(),senha:$('senha').value}:{email:$('email').value.trim(),senha:$('senha').value,area:'cliente'};
 const c=await api(criando?'/api/auth/register':'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)});sessao=c.cliente||c;$('conta').hidden=true}
 let petId=null;try{const c=await api('/api/pets');const existente=(c.pets||[]).find(p=>p.nome.toLowerCase()===$('pet').value.trim().toLowerCase());if(existente)petId=existente.id}catch(e){}
 if(!petId){const peso=$('peso').value?Number($('peso').value):null;const c=await api('/api/pets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('pet').value.trim(),especie:$('especie').value,peso_kg:peso})});petId=c.pet.id}

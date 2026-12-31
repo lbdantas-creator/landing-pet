@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área da equipe — Dengo de Pata</title>
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#344a35">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css?v=20261231-1">
+</head>
+<body>
+    <main class="cartao">
+        <img class="logo" src="../img/logo.png" alt="Dengo de Pata">
+        <p class="rotulo">Dengo de Pata</p>
+        <h1>Área da equipe</h1>
+        <p class="sub">Proprietária, funcionários e veterinários entram por aqui.</p>
+
+        <form id="formulario-equipe" novalidate>
+            <label for="email">E-mail</label>
+            <input id="email" type="email" autocomplete="username"
+                placeholder="seuemail@exemplo.com" required>
+
+            <label for="senha">Senha</label>
+            <input id="senha" type="password"
+                autocomplete="current-password"
+                placeholder="Digite sua senha" required>
+
+            <div class="linha-esqueci">
+                <button type="button" id="esqueci-senha"
+                    class="link-esqueci">Esqueci minha senha</button>
+            </div>
+
+            <button type="submit" id="botao-entrar"
+                class="botao-entrar">Entrar</button>
+
+            <p class="mensagem" id="mensagem" role="alert"></p>
+        </form>
+
+        <p class="ajuda">É cliente? Entre pelo
+            <a href="../index.html">Clube Dengo</a>.</p>
+    </main>
+
+    <script src="login.js?v=20261231-1"></script>
+    <script src="/pwa.js?v=20261229-6" defer></script>
+</body>
+</html>

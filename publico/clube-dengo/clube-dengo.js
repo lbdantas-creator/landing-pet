@@ -242,7 +242,8 @@ function mostrarFormularioEntradaClube(modoInicial, mensagemInicial) {
         } else {
             dados = {
                 email: valor('clubeEntradaEmail'),
-                senha: valor('clubeEntradaSenha')
+                senha: valor('clubeEntradaSenha'),
+                area: 'cliente'
             };
             if (!dados.email || !dados.senha) {
                 mostrarMensagemEntrada(

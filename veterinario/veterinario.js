@@ -438,7 +438,7 @@
     async function sair() {
         try {
             await chamarApi('/api/auth/logout', { method: 'POST' });
-            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
+            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../equipe/login.html');
         } catch (erro) { mostrarMensagem(erro.message, 'erro'); }
     }
     document.getElementById('botao-sair').addEventListener('click', sair);
@@ -450,7 +450,7 @@
             resultado = await chamarApi('/api/auth/me', { method: 'GET' });
         } catch (erro) {
             if (erro.status === 401) {
-                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
+                window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../equipe/login.html');
                 return false;
             }
             mostrarMensagem('Não foi possível verificar sua conta agora. Tente novamente em instantes.', 'erro');

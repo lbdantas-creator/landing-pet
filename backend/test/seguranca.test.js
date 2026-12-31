@@ -391,3 +391,51 @@ test('dono vê cliente com CPF mascarado, nunca o completo', async (t) => {
     assert.ok(!('cpf_hash' in clientes[0]));
     assert.ok(!('cpf_ultimos_digitos' in clientes[0]));
 });
+
+test('login separa a porta do cliente da porta da equipe', async (t) => {
+    const pool = new PoolFake();
+    semearConta(pool, { email: 'dona@exemplo.com', role: 'dono' });
+    semearConta(pool, { email: 'cliente@exemplo.com' });
+    const { base } = await iniciarApi(t, { pool });
+
+    // Equipe pela porta do cliente: recusado, sem sessão.
+    const donaNoClube = await post(base, '/api/auth/login', {
+        email: 'dona@exemplo.com',
+        senha: 'senha-antiga',
+        area: 'cliente'
+    });
+    assert.equal(donaNoClube.status, 403);
+    assert.equal(donaNoClube.headers.get('set-cookie'), null);
+
+    // Cliente pela porta da equipe: recusado, sem sessão.
+    const clienteNaEquipe = await post(base, '/api/auth/login', {
+        email: 'cliente@exemplo.com',
+        senha: 'senha-antiga',
+        area: 'equipe'
+    });
+    assert.equal(clienteNaEquipe.status, 403);
+    assert.equal(clienteNaEquipe.headers.get('set-cookie'), null);
+
+    // Cada um pela sua porta: entra.
+    const donaNaEquipe = await post(base, '/api/auth/login', {
+        email: 'dona@exemplo.com',
+        senha: 'senha-antiga',
+        area: 'equipe'
+    });
+    assert.equal(donaNaEquipe.status, 200);
+
+    const clienteNoClube = await post(base, '/api/auth/login', {
+        email: 'cliente@exemplo.com',
+        senha: 'senha-antiga',
+        area: 'cliente'
+    });
+    assert.equal(clienteNoClube.status, 200);
+
+    // Área desconhecida não passa.
+    const areaEstranha = await post(base, '/api/auth/login', {
+        email: 'dona@exemplo.com',
+        senha: 'senha-antiga',
+        area: 'admin'
+    });
+    assert.equal(areaEstranha.status, 400);
+});

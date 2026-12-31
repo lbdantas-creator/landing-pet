@@ -8186,3 +8186,62 @@ a:visited {
     body { padding-bottom: 96px; }
     .barra-agendar-movel { padding: 13px 20px; }
 }
+
+/* Botão flutuante de voltar ao topo: aparece depois de rolar a
+   página, acima do WhatsApp flutuante, e some com janela aberta. */
+.voltar_topo_flutuante {
+    position: fixed;
+    right: max(20px, env(safe-area-inset-right));
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-dark-green, #344a35);
+    color: var(--color-cream, #f8f5ed);
+    box-shadow: 0 10px 24px rgba(53, 77, 62, 0.30);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.voltar_topo_flutuante.visivel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.voltar_topo_flutuante:hover { transform: translateY(-2px); }
+
+.voltar_topo_flutuante:focus-visible {
+    outline: 3px solid #b77d5b;
+    outline-offset: 2px;
+}
+
+body.modal-aberto .voltar_topo_flutuante,
+body.modal-clube-aberto .voltar_topo_flutuante {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@media (max-width: 760px) {
+    /* No celular o WhatsApp sobe por causa da barra de agendar;
+       o voltar ao topo acompanha, acima dele. */
+    .voltar_topo_flutuante {
+        right: max(20px, env(safe-area-inset-right));
+        bottom: calc(160px + env(safe-area-inset-bottom));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .voltar_topo_flutuante { transition: none; }
+}

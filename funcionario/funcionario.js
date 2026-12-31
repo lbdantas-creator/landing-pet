@@ -622,7 +622,7 @@
                 // Volta para a página inicial avisando o motivo,
                 // em vez de simplesmente 'cair' nela sem sessão.
                 window.location.href =
-                    '../index.html?sessao=nao-reconhecida';
+                    '../equipe/login.html';
                 return false;
             }
             mostrarMensagem(
@@ -675,7 +675,7 @@
     async function sair() {
         try {
             await chamarApi('/api/auth/logout', { method: 'POST' });
-            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../index.html');
+            window.location.href = (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ? '/app/' : '../equipe/login.html');
         } catch (erro) {
             mostrarMensagem(erro.message, 'erro');
         }

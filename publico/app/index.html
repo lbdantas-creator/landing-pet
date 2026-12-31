@@ -39,6 +39,16 @@
         button:disabled { opacity: .6; cursor: wait; }
         .erro { color: #a33; min-height: 1.2em; margin: 14px 0 0; }
         .ajuda { color: #5b6b5d; font-size: .92rem; margin-top: 20px; }
+        .escolha-area { display: flex; gap: 8px; margin: 4px 0 8px; }
+        .escolha-area button {
+            flex: 1; height: 44px; margin: 0; padding: 0 10px;
+            border: 1.5px solid #c9d2c4; border-radius: 999px;
+            background: #fff; color: #344a35;
+            font-size: 14px; font-weight: 700;
+        }
+        .escolha-area button[aria-pressed="true"] {
+            background: #344a35; border-color: #344a35; color: #fff;
+        }
     </style>
 </head>
 <body>
@@ -46,6 +56,10 @@
         <img src="/img/logo.png" alt="Dengo de Pata">
         <h1>Dengo de Pata</h1>
         <p class="sub">Entre para a sua área</p>
+        <div class="escolha-area" role="group" aria-label="Quem está entrando">
+            <button type="button" id="area-cliente" aria-pressed="true">Cliente</button>
+            <button type="button" id="area-equipe" aria-pressed="false">Equipe</button>
+        </div>
         <form id="formulario-entrar">
             <label for="email">E-mail</label>
             <input id="email" type="email" autocomplete="username" required>
@@ -54,9 +68,9 @@
             <button type="submit" id="botao-entrar">Entrar</button>
             <p class="erro" id="erro" role="alert"></p>
         </form>
-        <p class="ajuda">Cliente, proprietária, funcionário e veterinário entram por aqui — o app abre direto na área de cada um.</p>
+        <p class="ajuda">Cliente entra como Cliente; proprietária, funcionário e veterinário entram como Equipe. O app abre direto na área de cada um.</p>
     </main>
-    <script src="/app/app.js" defer></script>
+    <script src="/app/app.js?v=20261231-1" defer></script>
     <script src="/pwa.js?v=20261229-6" defer></script>
 </body>
 </html>
