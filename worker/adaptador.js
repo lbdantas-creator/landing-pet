@@ -14,6 +14,10 @@ async function despachar(app, request) {
         : Buffer.from(await request.arrayBuffer());
 
     const req = new IncomingMessage();
+    // O Express lê o corpo como stream; sem isto o IncomingMessage
+    // nasce "encerrado" e o corpo some.
+    req.complete = false;
+    req.readable = true;
     req.method = request.method;
     req.url = url.pathname + url.search;
     req.httpVersion = '1.1';
@@ -32,17 +36,20 @@ async function despachar(app, request) {
     socket.encrypted = url.protocol === 'https:';
     req.socket = socket;
     req.connection = socket;
-    // Entrega o corpo só quando o Express começar a ler: empurrar
-    // antes faz o stream descartar os dados no Worker.
-    let entregue = false;
-    req._read = () => {
-        if (entregue) return;
-        entregue = true;
-        if (corpo && corpo.length) req.push(corpo);
-        req.push(null);
-    };
-    // express.json/raw leem o stream; declarar o tamanho ajuda.
     if (corpo) req.headers['content-length'] = String(corpo.length);
+    // O leitor de JSON do Express não enxerga corpo empurrado num
+    // IncomingMessage sintético; entregamos já lido, como o
+    // body-parser faria, e marcamos para ele não reler.
+    const tipo = String(req.headers['content-type'] || '');
+    if (corpo && corpo.length && tipo.includes('application/json')) {
+        try { req.body = JSON.parse(corpo.toString('utf8')); }
+        catch { req.body = {}; }
+        req._body = true;
+    } else if (corpo && corpo.length) {
+        req.rawBody = corpo;
+    }
+    if (corpo && corpo.length) req.push(corpo);
+    req.push(null);
 
     const res = new ServerResponse(req);
     const pedacos = [];
