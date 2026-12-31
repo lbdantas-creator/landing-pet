@@ -6642,12 +6642,9 @@ function servicoAgendarSelecionado() {
 }
 
 /* Táxi Pet é por trajeto, sem reserva de horário na Agenda:
-   ele entra na lista de serviços para agendar e, ao ser
-   escolhido, leva ao fluxo da página principal (endereços,
-   mapa, rota e valor), que abre já com o Táxi Pet. */
+   o fluxo completo (endereços, mapa, rota e valor) fica
+   dentro do Clube, sem voltar para a vitrine. */
 const VALOR_TAXI_AGENDAR_CLUBE = "__taxi_pet__";
-const URL_TAXI_PET_CLUBE =
-    "../index.html?servico=taxi-pet#agendamento";
 
 function ehTaxiAgendarClube(valor) {
     return valor === VALOR_TAXI_AGENDAR_CLUBE ||
@@ -6668,28 +6665,10 @@ function garantirOpcaoTaxiAgendarClube(servico) {
     servico.appendChild(opcao);
 }
 
-function levarAoTaxiPetClube() {
-    const { resultado } = elementosAgendarClube();
+function mostrarTaxiClube() {
     horarioAgendarClube = null;
-    preencherHorariosAgendarClube([],
-        "Táxi Pet é por trajeto: informe os endereços na " +
-        "página principal para ver a rota e o valor. " +
-        "Não é reserva de horário.");
-    if (resultado) {
-        resultado.replaceChildren();
-        const texto = document.createElement("span");
-        texto.textContent = "Abrindo o Táxi Pet na página " +
-            "principal… Se não abrir, toque aqui: ";
-        const link = document.createElement("a");
-        link.href = URL_TAXI_PET_CLUBE;
-        link.textContent = "Abrir o Táxi Pet (por trajeto)";
-        resultado.append(texto, link);
-    }
-    try {
-        window.location.href = URL_TAXI_PET_CLUBE;
-    } catch (erro) {
-        /* O link acima continua valendo. */
-    }
+    mostrarCamposTaxiClube(true);
+    atualizarResumoAgendarClube();
 }
 
 function textoValorServicoClube(servico) {
@@ -6716,8 +6695,14 @@ function atualizarResumoAgendarClube() {
     if (!resumo) return;
     const partes = [];
     if (servico && ehTaxiAgendarClube(servico.value)) {
-        resumo.textContent = "Resumo: Táxi Pet (por trajeto) — " +
-            "o valor sai pela rota, na página principal.";
+        resumo.textContent = calculoTaxiClube
+            ? "Resumo: Táxi Pet (por trajeto) · " +
+                formatarKmTaxiClube(calculoTaxiClube.distanciaTotalKm) +
+                " · Valor estimado: " +
+                formatarReaisTaxiClube(calculoTaxiClube.valor) +
+                (calculoTaxiClube.idaEVolta ? " (ida e volta)" : "") + "."
+            : "Resumo: Táxi Pet (por trajeto) — informe origem e " +
+                "destino para ver a rota e o valor.";
         return;
     }
     if (servico && servico.value) partes.push(servico.value);
@@ -6774,10 +6759,11 @@ async function atualizarHorariosAgendarClube() {
     if (!servico || !data) return;
     const consulta = ++consultaDisponibilidadeAgendar;
     if (ehTaxiAgendarClube(servico.value)) {
-        levarAoTaxiPetClube();
+        mostrarTaxiClube();
         atualizarResumoAgendarClube();
         return;
     }
+    mostrarCamposTaxiClube(false);
     if (!servico.value || !data.value) {
         preencherHorariosAgendarClube([],
             "Escolha o serviço e a data para ver os horários livres.");
@@ -6882,6 +6868,545 @@ async function prepararAgendarClube() {
     atualizarResumoAgendarClube();
 }
 
+
+/* =========================================================
+   TÁXI PET DENTRO DO CLUBE
+
+   Mesmo fluxo da vitrine, sem sair da área do cliente:
+   endereços com sugestões (Photon/OpenStreetMap, Nominatim
+   de reserva), rota pelas ruas (OSRM), mapa Leaflet e valor
+   pela tabela da loja. O envio é direto para a loja no
+   WhatsApp, como na vitrine.
+========================================================= */
+
+const TAXA_INICIAL_TAXI_CLUBE = 7;
+const VALOR_POR_KM_TAXI_CLUBE = 3;
+const VALOR_MINIMO_TAXI_CLUBE = 15;
+const CENTRO_SALVADOR_TAXI_CLUBE = { lat: -12.973, lon: -38.5014 };
+const BBOX_SALVADOR_TAXI_CLUBE = "-38.65,-13.05,-38.30,-12.80";
+const VIEWBOX_TAXI_CLUBE = "-38.65,-12.80,-38.30,-13.05";
+
+let mapaTaxiClube = null;
+let camadasTaxiClube = [];
+let calculoTaxiClube = null;
+const temporizadoresTaxiClube = new WeakMap();
+const buscasTaxiClube = new WeakMap();
+
+function elementosTaxiClube() {
+    return {
+        caixa: document.getElementById("camposTaxiClube"),
+        origem: document.getElementById("origemTaxiClube"),
+        destino: document.getElementById("destinoTaxiClube"),
+        sugestoesOrigem:
+            document.getElementById("sugestoesOrigemTaxiClube"),
+        sugestoesDestino:
+            document.getElementById("sugestoesDestinoTaxiClube"),
+        tipo: document.getElementById("tipoPercursoTaxiClube"),
+        horario: document.getElementById("horarioTaxiClube"),
+        calcular: document.getElementById("calcularTaxiClube"),
+        resultado: document.getElementById("resultadoTaxiClube"),
+        distancia: document.getElementById("distanciaTaxiClube"),
+        valor: document.getElementById("valorTaxiClube")
+    };
+}
+
+function mostrarCamposTaxiClube(mostrar) {
+    const { caixa } = elementosTaxiClube();
+    if (caixa) caixa.hidden = !mostrar;
+    const horarios = document.querySelector(
+        "#scheduleServiceForm .available-times");
+    if (horarios) horarios.hidden = mostrar;
+    const { enviar } = elementosAgendarClube();
+    if (enviar) {
+        enviar.textContent = mostrar
+            ? "Enviar para a loja no WhatsApp"
+            : "Confirmar agendamento";
+    }
+    if (!mostrar) calculoTaxiClube = null;
+}
+
+function formatarReaisTaxiClube(valor) {
+    return valor.toLocaleString("pt-BR", {
+        style: "currency", currency: "BRL"
+    });
+}
+
+function formatarKmTaxiClube(km) {
+    return km.toFixed(2).replace(".", ",") + " km";
+}
+
+function mostrarStatusSugestoesTaxiClube(lista, texto) {
+    lista.replaceChildren();
+    const mensagem = document.createElement("div");
+    mensagem.className = "sugestao-taxi-status";
+    mensagem.textContent = texto;
+    lista.appendChild(mensagem);
+    lista.hidden = false;
+}
+
+function textoEnderecoPhotonClube(propriedades) {
+    const partes = [];
+    const rua = propriedades.street || propriedades.name;
+    if (rua) {
+        partes.push(propriedades.housenumber
+            ? rua + ", " + propriedades.housenumber : rua);
+    }
+    if (propriedades.name && propriedades.street &&
+        propriedades.name !== propriedades.street) {
+        partes.unshift(propriedades.name);
+    }
+    [propriedades.district, propriedades.city,
+        propriedades.state, propriedades.postcode]
+        .forEach(parte => {
+            if (parte && !partes.includes(parte)) partes.push(parte);
+        });
+    return partes.join(", ");
+}
+
+async function buscarNoPhotonTaxiClube(texto, sinal) {
+    const parametros = new URLSearchParams({
+        q: texto,
+        limit: "6",
+        lat: String(CENTRO_SALVADOR_TAXI_CLUBE.lat),
+        lon: String(CENTRO_SALVADOR_TAXI_CLUBE.lon),
+        bbox: BBOX_SALVADOR_TAXI_CLUBE
+    });
+    const resposta = await fetch(
+        "https://photon.komoot.io/api/?" + parametros,
+        { signal: sinal });
+    if (!resposta.ok) throw new Error("Photon indisponível.");
+    const dados = await resposta.json();
+    const vistos = new Set();
+    return (dados.features || [])
+        .map(item => ({
+            texto: textoEnderecoPhotonClube(item.properties || {}),
+            coordenadas: item.geometry && item.geometry.coordinates
+        }))
+        .filter(item => {
+            if (!item.texto || !item.coordenadas ||
+                vistos.has(item.texto)) return false;
+            vistos.add(item.texto);
+            return true;
+        });
+}
+
+async function buscarNoNominatimTaxiClube(texto, sinal) {
+    const parametros = new URLSearchParams({
+        format: "jsonv2",
+        limit: "6",
+        countrycodes: "br",
+        "accept-language": "pt-BR",
+        viewbox: VIEWBOX_TAXI_CLUBE,
+        q: texto
+    });
+    const resposta = await fetch(
+        "https://nominatim.openstreetmap.org/search?" + parametros,
+        { signal: sinal });
+    if (!resposta.ok) throw new Error("Nominatim indisponível.");
+    const dados = await resposta.json();
+    if (!Array.isArray(dados)) throw new Error("Resposta inválida.");
+    return dados.map(endereco => ({
+        texto: endereco.display_name,
+        coordenadas: [Number(endereco.lon), Number(endereco.lat)]
+    }));
+}
+
+async function buscarSugestoesTaxiClube(campo, lista, texto) {
+    const anterior = buscasTaxiClube.get(campo);
+    if (anterior) anterior.abort();
+    const controle = new AbortController();
+    buscasTaxiClube.set(campo, controle);
+    try {
+        let sugestoes;
+        try {
+            sugestoes = await buscarNoPhotonTaxiClube(
+                texto, controle.signal);
+        } catch (erroPhoton) {
+            if (erroPhoton.name === "AbortError") return;
+            sugestoes = await buscarNoNominatimTaxiClube(
+                texto, controle.signal);
+        }
+        if (campo.value.trim() !== texto) return;
+        if (!sugestoes.length) {
+            mostrarStatusSugestoesTaxiClube(lista,
+                "Nenhum endereço encontrado. Confira a escrita " +
+                "ou digite o bairro.");
+            return;
+        }
+        lista.replaceChildren();
+        sugestoes.forEach(sugestao => {
+            const opcao = document.createElement("button");
+            opcao.type = "button";
+            opcao.className = "sugestao-taxi-opcao";
+            opcao.setAttribute("role", "option");
+            opcao.textContent = sugestao.texto;
+            opcao.addEventListener("click", () => {
+                selecionarEnderecoTaxiClube(campo, lista, sugestao);
+            });
+            lista.appendChild(opcao);
+        });
+        lista.hidden = false;
+    } catch (erro) {
+        if (erro.name === "AbortError") return;
+        if (campo.value.trim() !== texto) return;
+        mostrarStatusSugestoesTaxiClube(lista,
+            "Não foi possível buscar endereços agora. " +
+            "Confira sua conexão e tente de novo.");
+    }
+}
+
+function selecionarEnderecoTaxiClube(campo, lista, sugestao) {
+    const { origem, destino } = elementosTaxiClube();
+    campo.value = sugestao.texto;
+    campo.dataset.coordenadas = JSON.stringify(sugestao.coordenadas);
+    lista.hidden = true;
+    lista.replaceChildren();
+    calculoTaxiClube = null;
+    if (origem.dataset.coordenadas && destino.dataset.coordenadas) {
+        calcularPercursoTaxiClube();
+    } else {
+        mostrarPontoTaxiClube(sugestao.coordenadas,
+            campo === origem ? "Origem" : "Destino");
+        const outro = campo === origem ? destino : origem;
+        if (!outro.value.trim()) outro.focus();
+    }
+}
+
+function prepararCampoEnderecoTaxiClube(campo, lista) {
+    if (!campo || !lista) return;
+    lista.hidden = true;
+    campo.addEventListener("input", () => {
+        delete campo.dataset.coordenadas;
+        calculoTaxiClube = null;
+        clearTimeout(temporizadoresTaxiClube.get(campo));
+        const texto = campo.value.trim();
+        if (texto.length < 3) {
+            lista.hidden = true;
+            lista.replaceChildren();
+            return;
+        }
+        mostrarStatusSugestoesTaxiClube(lista, "Buscando endereços...");
+        temporizadoresTaxiClube.set(campo, setTimeout(() => {
+            buscarSugestoesTaxiClube(campo, lista, texto);
+        }, 300));
+    });
+    campo.addEventListener("keydown", evento => {
+        if (evento.key === "Escape") lista.hidden = true;
+        if (evento.key === "ArrowDown") {
+            const primeira = lista.querySelector(".sugestao-taxi-opcao");
+            if (primeira) {
+                evento.preventDefault();
+                primeira.focus();
+            }
+        }
+    });
+    campo.addEventListener("blur", () => {
+        setTimeout(() => { lista.hidden = true; }, 180);
+    });
+}
+
+async function obterCoordenadasTaxiClube(campo) {
+    if (campo.dataset.coordenadas) {
+        return JSON.parse(campo.dataset.coordenadas);
+    }
+    const texto = campo.value.trim();
+    if (!texto) throw new Error("Informe a origem e o destino.");
+    let sugestoes;
+    try {
+        sugestoes = await buscarNoPhotonTaxiClube(texto);
+    } catch (erro) {
+        sugestoes = await buscarNoNominatimTaxiClube(texto);
+    }
+    if (!sugestoes.length) {
+        throw new Error(
+            "Não encontramos esse endereço. Escolha uma das " +
+            "sugestões que aparecem ao digitar.");
+    }
+    campo.dataset.coordenadas =
+        JSON.stringify(sugestoes[0].coordenadas);
+    return sugestoes[0].coordenadas;
+}
+
+async function consultarRotaTaxiClube(origem, destino) {
+    const url = "https://router.project-osrm.org/route/v1/driving/" +
+        origem[0] + "," + origem[1] + ";" +
+        destino[0] + "," + destino[1] +
+        "?overview=full&geometries=geojson";
+    const resposta = await fetch(url);
+    const dados = await resposta.json();
+    if (!resposta.ok || dados.code !== "Ok" ||
+        !dados.routes || !dados.routes.length) {
+        throw new Error("Não foi possível calcular o percurso.");
+    }
+    return dados.routes[0];
+}
+
+function prepararMapaTaxiClube() {
+    const { resultado } = elementosTaxiClube();
+    if (typeof L === "undefined") {
+        throw new Error("Não foi possível carregar o mapa.");
+    }
+    if (resultado) resultado.hidden = false;
+    if (!mapaTaxiClube) {
+        mapaTaxiClube = L.map("mapaTaxiClube").setView(
+            [CENTRO_SALVADOR_TAXI_CLUBE.lat,
+                CENTRO_SALVADOR_TAXI_CLUBE.lon], 11);
+        L.tileLayer(
+            "https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                maxZoom: 19,
+                attribution:
+                    '&copy; <a href="https://www.openstreetmap.org/copyright">' +
+                    "OpenStreetMap</a>"
+            }).addTo(mapaTaxiClube);
+    }
+    setTimeout(() => mapaTaxiClube.invalidateSize(), 60);
+    return mapaTaxiClube;
+}
+
+function limparMapaTaxiClube() {
+    camadasTaxiClube.forEach(camada => camada.remove());
+    camadasTaxiClube = [];
+}
+
+function marcadorTaxiClube(coordenadas, rotulo, cor) {
+    const marcador = L.circleMarker(
+        [coordenadas[1], coordenadas[0]], {
+            radius: 11, color: "#ffffff", weight: 3,
+            fillColor: cor, fillOpacity: 1
+        }).bindPopup(rotulo);
+    if (typeof marcador.bindTooltip === "function") {
+        marcador.bindTooltip(rotulo, {
+            permanent: true, direction: "top",
+            offset: [0, -12], className: "rotulo-marcador-taxi"
+        });
+    }
+    return marcador;
+}
+
+function mostrarPontoTaxiClube(coordenadas, rotulo) {
+    try {
+        const { distancia, valor } = elementosTaxiClube();
+        const mapa = prepararMapaTaxiClube();
+        limparMapaTaxiClube();
+        camadasTaxiClube.push(marcadorTaxiClube(coordenadas, rotulo,
+            rotulo === "Origem" ? "#465f4e" : "#b77d5b").addTo(mapa));
+        mapa.setView([coordenadas[1], coordenadas[0]], 14);
+        if (distancia) {
+            distancia.textContent =
+                "Agora informe o outro endereço para ver a rota e o valor.";
+        }
+        if (valor) valor.textContent = "";
+    } catch (erro) {
+        console.error("Erro ao mostrar o ponto no mapa:", erro);
+    }
+}
+
+function desenharRotasTaxiClube(rotas, origem, destino) {
+    const mapa = prepararMapaTaxiClube();
+    limparMapaTaxiClube();
+    const limites = L.latLngBounds([]);
+    rotas.forEach((rota, indice) => {
+        const pontos = rota.geometry.coordinates.map(
+            coordenada => [coordenada[1], coordenada[0]]);
+        camadasTaxiClube.push(L.polyline(pontos, {
+            color: "#ffffff", weight: 11, opacity: 0.9
+        }).addTo(mapa));
+        camadasTaxiClube.push(L.polyline(pontos, {
+            color: indice === 0 ? "#465f4e" : "#b77d5b",
+            weight: 6, opacity: 1,
+            dashArray: indice === 0 ? null : "2 7"
+        }).addTo(mapa));
+        pontos.forEach(ponto => limites.extend(ponto));
+    });
+    camadasTaxiClube.push(
+        marcadorTaxiClube(origem, "Origem", "#465f4e").addTo(mapa));
+    camadasTaxiClube.push(
+        marcadorTaxiClube(destino, "Destino", "#b77d5b").addTo(mapa));
+    mapa.fitBounds(limites, { padding: [40, 40], maxZoom: 15 });
+    setTimeout(() => mapa.invalidateSize(), 300);
+}
+
+async function calcularPercursoTaxiClube() {
+    const { origem, destino, tipo, calcular, resultado,
+        distancia, valor } = elementosTaxiClube();
+    try {
+        if (!origem.value.trim() || !destino.value.trim()) {
+            throw new Error("Informe a origem e o destino.");
+        }
+        if (resultado) resultado.hidden = false;
+        if (calcular) {
+            calcular.disabled = true;
+            calcular.textContent = "Calculando percurso...";
+        }
+        if (distancia) distancia.textContent = "Calculando distância...";
+        if (valor) valor.textContent = "";
+
+        const coordenadasOrigem =
+            await obterCoordenadasTaxiClube(origem);
+        const coordenadasDestino =
+            await obterCoordenadasTaxiClube(destino);
+        const rotaIda = await consultarRotaTaxiClube(
+            coordenadasOrigem, coordenadasDestino);
+        const idaEVolta = tipo && tipo.value === "ida_volta";
+        const rotas = [rotaIda];
+        if (idaEVolta) {
+            rotas.push({
+                ...rotaIda,
+                geometry: {
+                    ...rotaIda.geometry,
+                    coordinates:
+                        [...rotaIda.geometry.coordinates].reverse()
+                }
+            });
+        }
+        const distanciaIdaKm = rotaIda.distance / 1000;
+        const distanciaTotalKm =
+            idaEVolta ? distanciaIdaKm * 2 : distanciaIdaKm;
+        const valorCalculado = Math.max(VALOR_MINIMO_TAXI_CLUBE,
+            TAXA_INICIAL_TAXI_CLUBE +
+            VALOR_POR_KM_TAXI_CLUBE * distanciaTotalKm);
+
+        desenharRotasTaxiClube(
+            rotas, coordenadasOrigem, coordenadasDestino);
+
+        calculoTaxiClube = {
+            distanciaIdaKm, distanciaTotalKm,
+            valor: valorCalculado, idaEVolta
+        };
+        if (distancia) {
+            distancia.textContent = idaEVolta
+                ? "Distância total: " +
+                    formatarKmTaxiClube(distanciaTotalKm) +
+                    " (ida e volta: 2 × " +
+                    formatarKmTaxiClube(distanciaIdaKm) + " por trajeto)"
+                : "Distância total: " +
+                    formatarKmTaxiClube(distanciaTotalKm);
+        }
+        if (valor) {
+            valor.textContent = "Valor estimado do percurso: " +
+                formatarReaisTaxiClube(valorCalculado) +
+                (idaEVolta ? " (ida e volta)" : "");
+        }
+        atualizarResumoAgendarClube();
+        return calculoTaxiClube;
+    } catch (erro) {
+        console.error("Erro no cálculo do Táxi Pet:", erro);
+        calculoTaxiClube = null;
+        if (resultado) resultado.hidden = false;
+        if (distancia) {
+            distancia.textContent =
+                "Não foi possível calcular o percurso.";
+        }
+        if (valor) valor.textContent = erro.message;
+        throw erro;
+    } finally {
+        if (calcular) {
+            calcular.disabled = false;
+            calcular.textContent = "Calcular percurso e valor";
+        }
+    }
+}
+
+(function ligarTaxiClube() {
+    const { origem, destino, sugestoesOrigem, sugestoesDestino,
+        tipo, calcular } = elementosTaxiClube();
+    prepararCampoEnderecoTaxiClube(origem, sugestoesOrigem);
+    prepararCampoEnderecoTaxiClube(destino, sugestoesDestino);
+    if (calcular) {
+        calcular.addEventListener("click", () => {
+            calcularPercursoTaxiClube().catch(() => {});
+        });
+    }
+    if (tipo) {
+        tipo.addEventListener("change", () => {
+            calculoTaxiClube = null;
+            if (origem.dataset.coordenadas &&
+                destino.dataset.coordenadas) {
+                calcularPercursoTaxiClube().catch(() => {});
+            }
+            atualizarResumoAgendarClube();
+        });
+    }
+})();
+
+
+async function enviarTaxiClube(avisar) {
+    const { pet, data, resultado, enviar } = elementosAgendarClube();
+    const taxi = elementosTaxiClube();
+    if (!pet || !pet.value) {
+        avisar("Escolha o pet que vai no Táxi Pet.");
+        pet?.focus();
+        return;
+    }
+    if (!taxi.origem.value.trim()) {
+        avisar("Informe o endereço de origem do Táxi Pet.");
+        taxi.origem.focus();
+        return;
+    }
+    if (!taxi.destino.value.trim()) {
+        avisar("Informe o endereço de destino do Táxi Pet.");
+        taxi.destino.focus();
+        return;
+    }
+    if (!data || !data.value) {
+        avisar("Escolha a data do percurso.");
+        data?.focus();
+        return;
+    }
+    if (enviar) {
+        enviar.disabled = true;
+        enviar.textContent = "Calculando o percurso…";
+    }
+    try {
+        const calculo = calculoTaxiClube ||
+            await calcularPercursoTaxiClube();
+        const petNome = pet.selectedOptions[0]
+            ? pet.selectedOptions[0].textContent.trim() : "";
+        const linhas = [
+            ["Serviço", "Táxi Pet (por trajeto)"],
+            ...(petNome ? [["Pet", petNome]] : []),
+            ...(clubeConfig.customerFullName
+                ? [["Tutor", clubeConfig.customerFullName]] : []),
+            ["Origem", taxi.origem.value.trim()],
+            ["Destino", taxi.destino.value.trim()],
+            ["Percurso", calculo.idaEVolta
+                ? "Ida e volta" : "Somente ida"],
+            ["Distância", formatarKmTaxiClube(
+                calculo.distanciaTotalKm)],
+            ["Valor estimado", formatarReaisTaxiClube(calculo.valor)],
+            ["Data", data.value.split("-").reverse().join("/")],
+            ["Horário", taxi.horario && taxi.horario.value
+                ? taxi.horario.value : "A combinar com a loja"]
+        ];
+        if (resultado) {
+            resultado.replaceChildren();
+            const titulo = document.createElement("strong");
+            titulo.textContent = "Percurso calculado! ";
+            const detalhe = document.createElement("span");
+            detalhe.textContent = linhas
+                .map(([rotulo, valorLinha]) =>
+                    rotulo + ": " + valorLinha)
+                .join(" · ") + ". ";
+            resultado.append(titulo, detalhe,
+                criarBotaoWhatsAppAgendamentoClube(linhas));
+        }
+        const botaoWhats = resultado
+            ? resultado.querySelector("a") : null;
+        if (botaoWhats) {
+            window.open(botaoWhats.href, "_blank",
+                "noopener,noreferrer");
+        }
+    } catch (erro) {
+        avisar("Não foi possível calcular o percurso. " +
+            "Confira os endereços e tente de novo.");
+    } finally {
+        if (enviar) {
+            enviar.disabled = false;
+            enviar.textContent = "Enviar para a loja no WhatsApp";
+        }
+    }
+}
+
 (function ligarAgendarClube() {
     const { botao, formulario, servico, pet, data, resultado,
         enviar, fechar } = elementosAgendarClube();
@@ -6930,7 +7455,7 @@ async function prepararAgendarClube() {
             return;
         }
         if (ehTaxiAgendarClube(servico.value)) {
-            levarAoTaxiPetClube();
+            await enviarTaxiClube(avisar);
             return;
         }
         if (!pet || !pet.value) {
