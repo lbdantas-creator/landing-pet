@@ -1,0 +1,18 @@
+# Worker da API da Dengo de Pata (conta Cloudflare da Vértice).
+# Só a API: o site estático continua onde está (Vercel) e o
+# rewrite /api/* passa a apontar para este Worker. Servir a raiz
+# como assets exporia a pasta backend/ como arquivo público.
+name = "dengo-de-pata"
+main = "worker/index.mjs"
+compatibility_date = "2026-12-30"
+compatibility_flags = ["nodejs_compat"]
+
+# Substitui o setInterval de lembretes do WhatsApp (server.js).
+[triggers]
+crons = ["* * * * *"]
+
+# Variáveis NÃO secretas podem ir aqui; segredos vão pelo painel
+# (Settings > Variables and Secrets), nunca neste arquivo.
+[vars]
+NODE_ENV = "production"
+APP_URL = "https://landing-pet-kappa.vercel.app"
