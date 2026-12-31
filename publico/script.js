@@ -3955,12 +3955,16 @@ function abrirJanelaAgendamento(servico = '') {
     carregarSessaoEPetsAgendamento();
 }
 
-/* Botões normais de agendamento */
-botoesAgendamento.forEach(botao => {
-    botao.addEventListener('click', event => {
-        event.preventDefault();
-        abrirJanelaAgendamento();
-    });
+/* Botões de agendamento: clique ouvido na página inteira,
+   para alcançar também a barra flutuante do celular, que fica
+   depois deste código no HTML e não era encontrada na busca
+   inicial de botões. */
+document.addEventListener('click', event => {
+    const botao = event.target.closest &&
+        event.target.closest('a[href="#agendamento"]');
+    if (!botao) return;
+    event.preventDefault();
+    abrirJanelaAgendamento();
 });
 
 /* Vindo da bio (?agendar=1): abre direto o formulário de
