@@ -22,6 +22,12 @@
     window.addEventListener('scroll', atualizar, { passive: true });
     document.addEventListener('scroll', atualizar, { passive: true });
     window.addEventListener('resize', atualizar);
+    if ('IntersectionObserver' in window && segundaSecao) {
+        new IntersectionObserver(atualizar).observe(segundaSecao);
+    }
+    // Conferência periódica: garante que o botão acompanha a
+    // rolagem mesmo quando o navegador não avisa o evento.
+    setInterval(atualizar, 400);
     atualizar();
 
     botao.addEventListener('click', () => {
