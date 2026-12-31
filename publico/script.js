@@ -814,14 +814,33 @@ async function carregarProdutosLoja() {
         estadoProdutos.textContent = 'Carregando produtos da loja…';
     }
     try {
-        const resposta = await fetch(`${API_BASE_URL}/api/produtos`, {
-            method: 'GET',
-            credentials: 'include'
-        });
-        const resultado = await resposta.json().catch(() => null);
-        if (!resposta.ok) {
-            throw new Error((resultado && resultado.mensagem) || 'Não foi possível carregar os produtos.');
+        // Tenta até três vezes: uma falha passageira do servidor
+        // não pode deixar a lojinha vazia na tela.
+        let resultado = null;
+        let ultimoErro = null;
+        for (let tentativa = 1; tentativa <= 3; tentativa++) {
+            try {
+                const resposta = await fetch(
+                    `${API_BASE_URL}/api/produtos`, {
+                        method: 'GET',
+                        credentials: 'include'
+                    });
+                resultado = await resposta.json().catch(() => null);
+                if (!resposta.ok) {
+                    throw new Error((resultado &&
+                        resultado.mensagem) ||
+                        'Não foi possível carregar os produtos.');
+                }
+                ultimoErro = null;
+                break;
+            } catch (erroTentativa) {
+                ultimoErro = erroTentativa;
+                if (tentativa < 3) {
+                    await new Promise(r => setTimeout(r, 1500));
+                }
+            }
         }
+        if (ultimoErro) throw ultimoErro;
         catalogoDisponivel = true;
         produtos = (resultado.produtos || []).filter(produto =>
             produto.publicado && produto.preco_centavos !== null &&
