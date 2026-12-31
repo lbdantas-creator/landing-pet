@@ -6268,7 +6268,11 @@ document.addEventListener('DOMContentLoaded', () => {
             // de redirecionar. Se o cookie tiver sido bloqueado
             // (cookie de terceiros), avisa em vez de fechar a
             // janela e voltar sem login e sem explicação.
-            const sessaoConfirmada = await verificarSessaoCliente();
+            let sessaoConfirmada = await verificarSessaoCliente();
+            if (!sessaoConfirmada) {
+                await new Promise(r => setTimeout(r, 800));
+                sessaoConfirmada = await verificarSessaoCliente();
+            }
             if (!sessaoConfirmada) {
                 clienteAutenticado = false;
                 clienteSessao = null;
