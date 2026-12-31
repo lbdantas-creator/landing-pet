@@ -1,0 +1,4138 @@
+/* ========================================
+   CLUBE DENGO - VISUAL STYLES
+======================================== */
+/* Importação das fontes do Google */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --cream: #f9f6ef;
+    --cream-dark: #eee9df;
+    --sage: #485e4d;
+    --sage-light: #e8eee7;
+    --brown: #473b32;
+    --brown-light: #75685d;
+    --terracotta: #a56851;
+    --white: #ffffff;
+    --border: #e6e0d6;
+    --success: #465f4e;
+    --danger: #a94f45;
+    --shadow: 0 5px 20px rgba(71, 59, 50, 0.07);
+    --radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: clip;
+    background: var(--cream);
+    color: var(--brown);
+    font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(165, 104, 81, 0.35);
+    outline-offset: 3px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+[hidden] {
+    display: none !important;
+}
+
+/* Main layout */
+
+.clube-container {
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 100px;
+}
+
+.clube-main {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding: 30px 35px;
+}
+
+.content-section[hidden] {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+/* Header */
+
+.clube-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    min-height: 82px;
+    padding: 12px max(35px, calc((100% - 1100px) / 2));
+    background: rgba(249, 246, 239, 0.96);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    backdrop-filter: blur(12px);
+}
+
+.clube-logo {
+    display: flex;
+    align-items: center;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+/* Identidade visual do Clube Dengo */
+/* Agrupa o ícone e o nome do Clube Dengo à esquerda */
+.clube-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.clube-logo img {
+    display: block;
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+/* Nome e identificação do Clube */
+.texto-logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.texto-logo strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--success);
+}
+
+.texto-logo small {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 6px;
+    color: var(--brown);
+}
+
+.premium-button {
+    border: none;
+    border-radius: 30px;
+    height: 44px;
+    padding: 0 19px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    background: var(--terracotta);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.premium-button:hover {
+    background: var(--brown);
+    transform: translateY(-2px);
+}
+
+.premium-label {
+    color: var(--terracotta);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.notification-button {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--brown);
+    font-size: 22px;
+    transition: 0.2s ease;
+}
+
+.notification-button:hover {
+    background: var(--sage-light);
+}
+
+.notification-count {
+    position: absolute;
+    top: -4px;
+    right: -3px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: var(--terracotta);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-count[hidden] {
+    display: none;
+}
+
+/* Welcome */
+
+.welcome-area {
+    margin-bottom: 28px;
+}
+
+.welcome-area h1 {
+    color: var(--brown);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 500;
+}
+
+.welcome-subtitle {
+    margin-bottom: 5px;
+    color: var(--brown-light);
+    font-size: 14px;
+}
+
+/* General headings */
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    margin-bottom: 6px;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: clamp(27px, 4vw, 35px);
+    font-weight: 500;
+}
+
+.page-heading p {
+    color: var(--brown-light);
+    font-size: 14px;
+}
+
+.home-block {
+    margin-top: 35px;
+}
+
+.home-block h2,
+.section-heading h2,
+.profile-menu-section h2 {
+    margin-bottom: 16px;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.section-heading button {
+    border: none;
+    background: none;
+    color: var(--sage);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Points cards */
+
+.points-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 190px;
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--sage);
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.points-card::after {
+    content: "";
+    position: absolute;
+    right: 25px;
+    bottom: -40px;
+    width: 170px;
+    height: 170px;
+    opacity: 0.10;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+}
+
+.points-card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.points-card span {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.points-card h2 #homePoints,
+.points-card h2 #pointsBalance {
+    display: inline-block;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.points-card h2 {
+    margin: 8px 0;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 34px;
+    font-weight: 500;
+}
+
+.points-card p {
+    font-size: 14px;
+}
+
+.points-card button {
+    margin-top: 17px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 25px;
+    padding: 8px 15px;
+    background: transparent;
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.points-card button:hover {
+    background: rgba(255, 255, 255, 0.13);
+}
+
+/* Quick access */
+
+.quick-access-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.quick-access-card {
+    min-height: 115px;
+    padding: 18px 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--white);
+    color: var(--brown);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.quick-access-card:hover {
+    border-color: var(--sage);
+    background: var(--sage-light);
+    transform: translateY(-3px);
+}
+
+.quick-icon {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    display: block;
+    font-size: 27px;
+}
+
+.consultation-card .quick-icon {
+    width: 33px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   NOTIFICAÇÕES
+======================================== */
+
+#notificacoes {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho da página */
+#notificacoes .page-heading {
+    margin-bottom: 25px;
+}
+
+#notificacoes .page-heading h1 {
+    margin-bottom: 8px;
+    color: var(--brown);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 34px;
+    font-weight: 500;
+}
+
+#notificacoes .page-heading p {
+    color: var(--brown-light);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Botão marcar notificações como lidas */
+#markAllNotificationsRead {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 17px;
+    margin-bottom: 20px;
+    border: 1px solid #d9c9ba;
+    border-radius: 30px;
+    background: transparent;
+    color: var(--brown);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#markAllNotificationsRead:hover {
+    background: var(--sage-light);
+    border-color: var(--sage);
+}
+
+/* Lista de notificações */
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 28px;
+}
+
+/* Estado vazio das notificações */
+.notifications-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 38px 20px;
+    margin-bottom: 25px;
+    background: #fff;
+    border: 1px solid #eee8dd;
+    border-radius: 16px;
+}
+
+.notifications-empty-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    background: var(--sage-light);
+    color: var(--sage);
+    font-size: 30px;
+}
+
+.notifications-empty h3 {
+    margin: 0 0 8px;
+    color: var(--brown);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.notifications-empty p {
+    max-width: 390px;
+    margin: 0;
+    color: var(--brown-light);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Itens e estados da lista de notificações */
+.notifications-loading {
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--brown-light);
+    font-size: 14px;
+}
+
+.notifications-status {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 1px solid #e5cfc4;
+    border-radius: 12px;
+    background: #fdf3ec;
+    color: var(--brown);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.notification-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 18px;
+    border: 1px solid #eee8dd;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--brown);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.notification-item:hover {
+    border-color: var(--sage);
+}
+
+.notification-item.nao-lida {
+    border-color: #d9c9ba;
+    border-left: 4px solid var(--terracotta);
+    background: var(--sage-light);
+}
+
+.notification-item-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--terracotta);
+}
+
+.notification-item-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.notification-item-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.notification-new-tag {
+    padding: 2px 9px;
+    border-radius: 20px;
+    background: var(--terracotta);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.notification-item-message {
+    color: var(--brown-light);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.notification-item-date {
+    color: var(--brown-light);
+    font-size: 12px;
+}
+
+.notifications-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    margin-top: 16px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 30px;
+    background: var(--sage);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.notifications-action:hover {
+    background: var(--brown);
+}
+
+#markAllNotificationsRead[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .notification-item {
+        padding: 14px;
+        gap: 11px;
+    }
+
+    .notification-item-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .notifications-action {
+        width: 100%;
+    }
+}
+
+/* Cartão de preferências */
+.notification-preferences {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 28px;
+    margin-top: 20px;
+    background: #fff;
+    border: 1px solid #eee8dd;
+    border-radius: 18px;
+}
+
+.notification-preferences h2 {
+    margin: 0 0 9px;
+    color: var(--brown);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.notification-preferences > p {
+    margin: 0 0 22px;
+    color: var(--brown-light);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Opções de comunicação */
+.notification-preferences label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 14px;
+    margin-bottom: 10px;
+    border: 1px solid #eee8dd;
+    border-radius: 11px;
+    background: #fcfaf6;
+    color: var(--brown);
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.notification-preferences label:hover {
+    border-color: var(--sage);
+    background: #f7f8f3;
+}
+
+/* Checkbox */
+.notification-preferences input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--sage);
+    cursor: pointer;
+}
+
+/* Botão salvar */
+#saveNotificationPreferences {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 0 25px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 30px;
+    background: var(--sage);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#saveNotificationPreferences:hover {
+    background: var(--brown);
+    transform: translateY(-1px);
+}
+
+#saveNotificationPreferences:disabled {
+    transform: none;
+}
+
+/* Rótulo com a caixa desativada (carregando, sem login
+   ou salvando): sem fingir um valor já conhecido. */
+.notification-preferences label:has(input:disabled) {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.notification-preferences label:has(input:disabled):hover {
+    border-color: #eee8dd;
+    background: #fcfaf6;
+}
+
+/* Aviso de estado: carregando, salvo, erro ou login */
+.notification-preferences-status {
+    margin: 14px 0 0;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: #fcfaf6;
+    color: var(--brown-light);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.notification-preferences-status[data-tipo="sucesso"] {
+    border-color: var(--sage);
+    background: var(--sage-light);
+    color: var(--success);
+}
+
+.notification-preferences-status[data-tipo="erro"] {
+    border-color: #e9c9c4;
+    background: #fdf3f1;
+    color: var(--danger);
+}
+
+/* Salvar, tentar de novo e entrar */
+.notification-preferences-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification-preferences-actions #saveNotificationPreferences {
+    margin-top: 12px;
+}
+
+#retryNotificationPreferences,
+.notification-preferences-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 0 22px;
+    margin-top: 12px;
+    border: 1px solid var(--sage);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--sage);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#retryNotificationPreferences:hover,
+.notification-preferences-login:hover {
+    background: var(--sage-light);
+}
+
+#retryNotificationPreferences[hidden],
+.notification-preferences-login[hidden] {
+    display: none;
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    #notificacoes .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .notification-preferences {
+        padding: 20px 16px;
+    }
+
+    .notification-preferences h2 {
+        font-size: 20px;
+    }
+
+    #saveNotificationPreferences {
+        width: 100%;
+    }
+
+    #retryNotificationPreferences,
+    .notification-preferences-login {
+        width: 100%;
+    }
+}
+/* Empty states */
+
+.empty-state {
+    min-height: 130px;
+    padding: 25px;
+    border: 1px dashed #d7d0c5;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--brown-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.empty-state > span {
+    font-size: 30px;
+}
+
+.empty-state a,
+.empty-state button {
+    border: none;
+    background: none;
+    color: var(--sage);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* News */
+
+.news-block {
+    padding: 25px;
+    border-radius: var(--radius);
+    background: var(--cream-dark);
+}
+
+.news-block > p {
+    color: var(--brown-light);
+    font-size: 14px;
+}
+
+.news-list {
+    margin-top: 18px;
+}
+
+/* Buttons */
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.primary-button {
+    border: 1px solid var(--sage);
+    background: var(--sage);
+    color: var(--white);
+}
+
+.primary-button:hover {
+    background: #354a3a;
+}
+
+/* Botão fixo de cadastrar pet na seção da família de quatro patas */
+.add-pet-home-button {
+    gap: 8px;
+    min-height: 48px;
+    margin-top: 16px;
+}
+
+.add-pet-home-button svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+@media (max-width: 560px) {
+    .add-pet-home-button {
+        width: 100%;
+    }
+}
+
+.secondary-button {
+    border: 1px solid var(--sage);
+    background: transparent;
+    color: var(--sage);
+}
+
+.secondary-button:hover {
+    background: var(--sage-light);
+}
+
+.danger-button,
+.logout-button {
+    border: 1px solid var(--danger);
+    background: transparent;
+    color: var(--danger);
+}
+
+.danger-button:hover,
+.logout-button:hover {
+    background: #faeeec;
+}
+
+/* Forms */
+
+.form-card {
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.form-card h2 {
+    margin-bottom: 20px;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-weight: 500;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    margin-top: 8px;
+    color: var(--brown);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fffefa;
+    color: var(--brown);
+    font-size: 14px;
+}
+
+input[readonly] {
+    background: #f0ede7;
+    color: var(--brown-light);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="checkbox"] {
+    width: 17px;
+    min-height: 17px;
+    accent-color: var(--sage);
+}
+
+input[type="file"] {
+    padding: 9px;
+}
+
+.form-actions {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Pets */
+
+.pets-list,
+.appointments-list,
+.purchases-list,
+.veterinarians-list,
+.support-tickets,
+.notifications-list {
+    margin-top: 20px;
+    display: grid;
+    gap: 15px;
+}
+
+.pet-health-section {
+    margin-top: 30px;
+}
+
+.pet-health-section h2 {
+    margin-bottom: 8px;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-weight: 500;
+}
+
+.health-records {
+    margin: 20px 0;
+}
+
+/* Filters */
+
+.filter-area {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--white);
+}
+
+/* Consultation */
+
+.consultation-card,
+.consultation-benefit {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: var(--radius);
+    background: var(--sage-light);
+}
+
+.consultation-card > span {
+    font-size: 30px;
+}
+
+.consultation-card h2 {
+    margin: 8px 0;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-weight: 500;
+}
+
+.consultation-card p,
+.consultation-benefit p {
+    margin-bottom: 15px;
+    color: var(--brown-light);
+    font-size: 14px;
+}
+
+.consultation-booking {
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.consultation-booking h2 {
+    margin-bottom: 20px;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-weight: 500;
+}
+
+.available-times {
+    margin: 15px 0;
+}
+
+.available-times h3 {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.consultation-price,
+.cancellation-policy {
+    margin: 20px 0;
+    padding: 18px;
+    border-radius: 12px;
+    background: var(--cream);
+}
+
+.consultation-price strong {
+    color: var(--sage);
+    font-size: 25px;
+}
+
+.cancellation-policy h3 {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.cancellation-policy p {
+    margin-top: 8px;
+    color: var(--brown-light);
+    font-size: 13px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 400;
+}
+
+.checkbox-label input {
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+/* Points */
+
+.points-rules {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.points-rules h2 {
+    margin-bottom: 15px;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-weight: 500;
+}
+
+.rule-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 13px;
+}
+
+.rule-item > span {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--sage-light);
+    color: var(--sage);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.rule-item p {
+    font-size: 14px;
+}
+
+/* Profile */
+
+.profile-menu-section {
+    margin-top: 25px;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.profile-menu-section button {
+    width: 100%;
+    min-height: 55px;
+    padding: 12px 5px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: var(--brown);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.profile-menu-section button:last-child {
+    border-bottom: none;
+}
+
+.profile-menu-section button span:last-child {
+    margin-left: auto;
+    color: var(--sage);
+}
+
+.profile-menu-section button:hover {
+    color: var(--sage);
+}
+
+.logout-button {
+    margin-top: 30px;
+}
+
+/* Membership */
+
+.membership-card {
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--sage-light);
+}
+
+.membership-card h2 {
+    margin: 10px 0 20px;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-weight: 500;
+}
+
+.membership-card ul {
+    margin: 15px 0 20px;
+    padding-left: 22px;
+}
+
+.membership-card li {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+/* Support */
+
+.whatsapp-support {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: var(--radius);
+    background: var(--sage-light);
+}
+
+.whatsapp-support h2 {
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-weight: 500;
+}
+
+.whatsapp-button {
+    display: inline-flex;
+    margin-top: 15px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: var(--sage);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.support-conversation {
+    margin-top: 25px;
+}
+
+.support-rating {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--cream-dark);
+}
+
+/* Notifications */
+
+.notification-preferences {
+    margin-top: 30px;
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.notification-preferences h2 {
+    margin-bottom: 8px;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-weight: 500;
+}
+
+.notification-preferences label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Delete account */
+
+.delete-account-area {
+    margin-top: 35px;
+    padding: 22px;
+    border: 1px solid #e9c9c4;
+    border-radius: var(--radius);
+}
+
+.delete-account-area h2 {
+    margin-bottom: 8px;
+    color: var(--danger);
+    font-size: 17px;
+}
+
+.delete-account-area p {
+    margin-bottom: 15px;
+    color: var(--brown-light);
+    font-size: 13px;
+}
+
+/* Back button */
+
+.back-button {
+    margin-bottom: 20px;
+    border: none;
+    background: none;
+    color: var(--sage);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Bottom navigation */
+
+.bottom-navigation {
+    position: fixed;
+    z-index: 200;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    min-height: 75px;
+    padding: 8px max(12px, calc((100% - 700px) / 2));
+    border-top: 1px solid var(--border);
+    background: rgba(255, 254, 250, 0.97);
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    backdrop-filter: blur(12px);
+}
+
+.nav-item {
+    min-width: 0;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--brown-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.nav-icon {
+    font-size: 22px;
+    line-height: 1.2;
+    
+}
+
+.nav-item.active {
+    background: var(--sage-light);
+    color: var(--sage);
+    font-weight: 700;
+}
+
+/* ========================================
+   DESTAQUE DE TELECONSULTA VETERINÁRIA
+======================================== */
+
+.teleconsulta-destaque {
+    position: relative;
+    overflow: hidden;
+    margin-top: 30px;
+    padding: 30px;
+    border: 1px solid #dce5da;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #edf2e9, #f9f6ef);
+    box-shadow: 0 5px 20px rgba(71, 59, 50, 0.06);
+}
+
+.teleconsulta-texto {
+    max-width: 650px;
+}
+
+.teleconsulta-etiqueta {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--sage);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.teleconsulta-texto h2 {
+    max-width: 550px;
+    margin-bottom: 10px;
+    color: var(--brown);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.teleconsulta-texto p {
+    max-width: 540px;
+    margin-bottom: 20px;
+    color: var(--brown-light);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.teleconsulta-texto .primary-button {
+    min-height: 46px;
+    padding: 12px 22px;
+}
+
+/* Cartões dos veterinários */
+
+.teleconsulta-profissionais {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.teleconsulta-profissionais article {
+    min-height: 125px;
+    padding: 18px 12px;
+    border: 1px solid rgba(72, 94, 77, 0.13);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.teleconsulta-profissionais article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(71, 59, 50, 0.08);
+}
+
+.teleconsulta-avatar {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 5px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.teleconsulta-profissionais strong {
+    color: var(--brown);
+    font-size: 13px;
+}
+
+.teleconsulta-profissionais article span:last-child {
+    color: var(--brown-light);
+    font-size: 12px;
+}
+
+.teleconsulta-destaque > small {
+    display: block;
+    margin-top: 15px;
+    color: var(--brown-light);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* Adaptação para celulares */
+
+@media (max-width: 600px) {
+
+    .teleconsulta-destaque {
+        padding: 22px 17px;
+    }
+
+    .teleconsulta-texto h2 {
+        font-size: 26px;
+    }
+
+    .teleconsulta-profissionais {
+        gap: 8px;
+    }
+
+    .teleconsulta-profissionais article {
+        min-height: 125px;
+        padding: 12px 5px;
+    }
+
+    .teleconsulta-avatar {
+        width: 43px;
+        height: 43px;
+        font-size: 14px;
+    }
+
+    .teleconsulta-profissionais strong {
+        font-size: 11px;
+    }
+
+    .teleconsulta-profissionais article span:last-child {
+        font-size: 10px;
+    }
+
+}
+
+/* Cartões dos veterinários cadastrados */
+
+.veterinarian-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: var(--shadow);
+}
+
+.veterinarian-avatar {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--sage-light);
+    color: var(--sage);
+    display: grid;
+    place-items: center;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.veterinarian-information {
+    flex: 1;
+}
+
+.veterinarian-information h3 {
+    margin-bottom: 4px;
+    color: var(--brown);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.veterinarian-information p {
+    color: var(--brown-light);
+    font-size: 13px;
+}
+
+.veterinarian-information .veterinarian-meta {
+    margin-top: 3px;
+    font-size: 12px;
+}
+
+.teleconsulta-meta {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.consultation-modality-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 8px 0 15px;
+}
+
+.consultation-modality-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--cream);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.consultation-modality-option.selecionado {
+    border-color: var(--sage);
+    background: var(--sage-light);
+    box-shadow: inset 0 0 0 1px var(--sage);
+}
+
+.consultation-modality-option input {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--sage);
+}
+
+.available-times-grade {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.available-time {
+    min-height: 44px;
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--brown);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.available-time:hover:not(:disabled) { border-color: var(--sage); }
+
+.available-time.selecionado {
+    border-color: var(--sage);
+    background: var(--sage-light);
+    box-shadow: inset 0 0 0 1px var(--sage);
+}
+
+.available-time:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.available-times-aviso {
+    margin-bottom: 9px;
+    color: var(--brown-light);
+    font-size: 13px;
+}
+
+#consultationSummary {
+    margin-top: 6px;
+    color: var(--brown);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#consultationResult {
+    margin: 14px 0;
+    color: var(--brown);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#consultationResult:empty { display: none; }
+
+#consultationResult a {
+    color: var(--sage);
+    font-weight: 700;
+}
+
+.veterinarian-information .veterinarian-price {
+    margin-top: 7px;
+    color: var(--sage);
+    font-weight: 700;
+}
+
+#veterinarianProfile {
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+#veterinarianProfileContent {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+#veterinarianProfileContent h2 {
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-weight: 500;
+}
+
+#veterinarianProfileContent p {
+    color: var(--brown-light);
+    font-size: 14px;
+}
+
+#veterinarianReviews {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    color: var(--brown-light);
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+
+    .veterinarian-card {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .veterinarian-information {
+        min-width: 0;
+    }
+
+    .veterinarian-card > button {
+        width: 100%;
+    }
+
+}
+/* PERFIL DO VETERINÁRIO NA PÁGINA INICIAL */
+.teleconsulta-profissionais article {
+    cursor: pointer;
+}
+
+.teleconsulta-profissionais article:hover {
+    border-color: var(--sage);
+    transform: translateY(-4px);
+}
+
+.teleconsulta-perfil {
+    display: none;
+    margin-top: 20px;
+    padding: 22px;
+    border: 1px solid #dce5da;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.teleconsulta-perfil.ativo {
+    display: block;
+    animation: aparecerPerfil .3s ease;
+}
+
+.teleconsulta-perfil-conteudo h3 {
+    margin: 8px 0;
+    color: var(--brown);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 22px;
+}
+
+.teleconsulta-perfil-conteudo strong {
+    color: var(--sage);
+    font-size: 14px;
+}
+
+.teleconsulta-perfil-conteudo p {
+    margin: 12px 0;
+    color: var(--brown-light);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.teleconsulta-perfil-conteudo > span:last-child {
+    color: var(--sage);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.teleconsulta-perfil-etiqueta {
+    color: var(--terracotta);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+@keyframes aparecerPerfil {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   Janela de apresentação do Clube Dengo Premium
+======================================== */
+
+.premium-modal[hidden] {
+    display: none !important;
+}
+
+.premium-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.premium-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(39, 33, 28, 0.68);
+    backdrop-filter: blur(5px);
+}
+
+.premium-modal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 38px;
+    background: var(--cream, #f9f6ef);
+    border: 1px solid rgba(165, 104, 81, 0.25);
+    border-radius: 24px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+    animation: premiumModalEnter 0.3s ease;
+}
+
+@keyframes premiumModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.premium-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(72, 94, 77, 0.09);
+    color: var(--brown, #473b32);
+    font-size: 25px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.premium-modal-close:hover {
+    background: rgba(72, 94, 77, 0.18);
+}
+
+.premium-modal-header {
+    text-align: center;
+    padding: 8px 12px 24px;
+}
+
+.premium-modal-eyebrow {
+    color: var(--terracotta, #a56851);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.premium-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin: 18px auto;
+    border-radius: 50%;
+    background: #e9dfcc;
+    color: #a56851;
+    font-size: 30px;
+}
+
+.premium-modal-header h2 {
+    margin: 0 0 12px;
+    color: var(--brown, #473b32);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: clamp(25px, 5vw, 34px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.premium-modal-header p {
+    max-width: 390px;
+    margin: 0 auto;
+    color: #766b61;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.premium-modal-price {
+    padding: 22px;
+    text-align: center;
+    background: #ece8dc;
+    border: 1px solid #dfd5c2;
+    border-radius: 16px;
+}
+
+.premium-modal-price > span {
+    color: #83766a;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.premium-modal-price div {
+    margin: 8px 0;
+}
+
+.premium-modal-price strong {
+    color: var(--sage, #485e4d);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 36px;
+}
+
+.premium-modal-price small {
+    color: #766b61;
+    font-size: 14px;
+}
+
+.premium-modal-price p {
+    margin: 0;
+    color: #766b61;
+    font-size: 12px;
+}
+
+.premium-modal-benefits {
+    padding: 26px 0 10px;
+}
+
+.premium-modal-benefits h3 {
+    margin: 0 0 18px;
+    color: var(--brown, #473b32);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.premium-modal-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(71, 59, 50, 0.10);
+}
+
+.nav-item {
+    min-width: 0;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--brown-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 4px;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.nav-icon {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.nav-item.active {
+    background: var(--sage-light);
+    color: var(--sage);
+    font-weight: 700;
+}
+
+.nav-item.active .nav-icon {
+    transform: scale(1.08);
+}
+
+.benefit-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e9dfcc;
+    color: var(--terracotta, #a56851);
+    font-size: 18px;
+}
+
+.premium-modal-benefit strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--brown, #473b32);
+    font-size: 14px;
+}
+
+.premium-modal-benefit p {
+    margin: 0;
+    color: #766b61;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.premium-modal-example {
+    margin-top: 18px;
+    padding: 20px;
+    background: #f0ebe1;
+    border-radius: 14px;
+}
+
+.premium-modal-example > strong {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--brown, #473b32);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 17px;
+}
+
+.premium-modal-example div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    color: #766b61;
+    font-size: 13px;
+}
+
+.premium-modal-example .premium-modal-total {
+    margin-top: 8px;
+    padding-top: 13px;
+    border-top: 1px solid #d8cdbb;
+    color: var(--sage, #485e4d);
+    font-size: 15px;
+}
+
+.premium-modal-terms {
+    padding: 16px 0;
+}
+
+.premium-modal-terms p {
+    margin: 0;
+    color: #82776c;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.premium-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.premium-modal-join {
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 30px;
+    background: var(--sage, #485e4d);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.premium-modal-join:hover {
+    background: #354a3a;
+    transform: translateY(-2px);
+}
+
+.premium-modal-later {
+    padding: 12px;
+    border: none;
+    background: transparent;
+    color: #82776c;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.premium-modal-later:hover {
+    color: var(--brown, #473b32);
+}
+
+/* Ajustes para telas menores */
+@media (max-width: 600px) {
+    .premium-modal {
+        align-items: flex-end;
+        padding: 10px;
+    }
+
+    .premium-modal-content {
+        max-height: 92vh;
+        padding: 28px 20px;
+        border-radius: 22px;
+    }
+
+    .premium-modal-header h2 {
+        font-size: 27px;
+    }
+
+    .premium-modal-price strong {
+        font-size: 32px;
+    }
+}
+/* Impede a rolagem da página enquanto a janela estiver aberta */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+
+    .clube-main {
+        padding: 25px 22px;
+    }
+
+    .clube-header {
+        min-height: 72px;
+        padding: 10px 22px;
+    }
+
+    .clube-logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .quick-access-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-area {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    .clube-container {
+        padding-bottom: 85px;
+    }
+
+    .clube-main {
+        padding: 23px 16px;
+    }
+
+    .clube-header {
+        min-height: 67px;
+        padding: 9px 15px;
+        gap: 8px;
+    }
+
+    .clube-logo img {
+        width: 44px;
+        height: 44px;
+        max-height: 44px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .premium-button {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
+    .premium-label {
+        max-width: 110px;
+        font-size: 10px;
+        text-align: right;
+    }
+
+    .notification-button {
+        width: 37px;
+        height: 37px;
+        font-size: 19px;
+    }
+
+    .welcome-area h1 {
+        font-size: 28px;
+    }
+
+    .points-card {
+        min-height: 175px;
+        padding: 22px;
+    }
+
+    .points-card h2 {
+        font-size: 29px;
+    }
+
+    .quick-access-grid {
+        gap: 10px;
+    }
+
+    .quick-access-card {
+        min-height: 100px;
+        font-size: 12px;
+    }
+
+    .home-block {
+        margin-top: 28px;
+    }
+
+    .home-block h2,
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .form-card,
+    .consultation-booking,
+    .membership-card {
+        padding: 19px;
+    }
+
+    .bottom-navigation {
+        min-height: 68px;
+        padding: 6px 5px;
+    }
+
+    .nav-item {
+        font-size: 10px;
+    }
+
+    .nav-icon {
+        font-size: 20px;
+    }
+
+}
+
+/* ========================================
+   RESPONSIVIDADE (360px / 390px / 768px / desktop)
+   Ajustes finais: nada de rolagem horizontal, alvos de
+   toque de pelo menos 44px e texto legível no celular.
+======================================== */
+
+/* Títulos em Barlow Condensed pedem corpo um pouco maior */
+.welcome-area h1,
+.page-heading h1,
+#notificacoes .page-heading h1 {
+    font-size: clamp(32px, 5vw, 42px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.2px;
+}
+
+.home-block h2,
+.section-heading h2,
+.profile-menu-section h2,
+.form-card h2,
+.consultation-card h2,
+.consultation-booking h2,
+.points-rules h2,
+.membership-card h2,
+.whatsapp-support h2,
+.notification-preferences h2,
+.pet-health-section h2,
+.teleconsulta-perfil-conteudo h3,
+.premium-modal-benefits h3 {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.points-card h2,
+.points-card h2 #homePoints,
+.points-card h2 #pointsBalance {
+    font-size: 40px;
+    font-weight: 600;
+}
+
+.teleconsulta-texto h2 {
+    font-size: clamp(30px, 4.5vw, 38px);
+    font-weight: 600;
+}
+
+.premium-modal-header h2 {
+    font-size: clamp(30px, 5vw, 38px);
+    font-weight: 600;
+}
+
+.premium-modal-price strong {
+    font-size: 44px;
+    font-weight: 600;
+}
+
+.veterinarian-information h3,
+.notifications-empty h3 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Nenhum bloco pode empurrar a largura da tela */
+.clube-main,
+.content-section,
+.filter-group,
+.veterinarian-information,
+.teleconsulta-perfil-conteudo,
+.premium-modal-benefit > div {
+    min-width: 0;
+}
+
+h1, h2, h3, p, li, label, button, a {
+    overflow-wrap: break-word;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.logout-button,
+.premium-button,
+.whatsapp-button {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+}
+
+/* Ícones sempre proporcionais, mesmo sem atributo width */
+.quick-access-card img,
+.empty-state img,
+.consultation-card > img,
+.profile-menu-section button img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.page-heading h1 .quick-icon {
+    display: inline-block;
+    vertical-align: -3px;
+    margin-left: 4px;
+}
+
+img.benefit-icon {
+    object-fit: contain;
+    padding: 5px;
+}
+
+/* Campos: 16px evita o zoom automático do iPhone ao focar */
+input,
+select,
+textarea {
+    min-height: 48px;
+    font-size: 16px;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    min-height: 20px;
+}
+
+/* Alvos de toque confortáveis nos botões pequenos */
+.section-heading button,
+.back-button,
+.empty-state a,
+.empty-state button,
+.points-card button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: 13px;
+}
+
+.points-card button {
+    padding: 10px 18px;
+}
+
+.premium-button,
+#markAllNotificationsRead {
+    min-height: 44px;
+}
+
+.notification-button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+}
+
+.premium-modal-close {
+    width: 44px;
+    height: 44px;
+    top: 12px;
+    right: 12px;
+}
+
+.premium-modal-later {
+    min-height: 44px;
+}
+
+.premium-modal-join {
+    min-height: 52px;
+    white-space: normal;
+    line-height: 1.3;
+}
+
+/* Botões que estavam sem estilo (dados pessoais, pedido, avaliação) */
+#personalDataForm > button:not(.primary-button),
+.purchase-details > button,
+#submitSupportRating {
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--sage);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--sage);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.purchase-details {
+    margin-top: 25px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.purchase-details h2 {
+    margin: 14px 0;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+#meus-dados > h1 {
+    margin-bottom: 18px;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: clamp(32px, 5vw, 42px);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+/* Cartão de pet criado pelo JS: texto longo não estoura */
+.pet-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Cabeçalho de seção pode quebrar sem cortar o botão */
+.section-heading {
+    flex-wrap: wrap;
+}
+
+.section-heading h2 {
+    min-width: 0;
+}
+
+/* Navegação inferior respeita a área segura do aparelho */
+.bottom-navigation {
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+}
+
+.nav-item {
+    min-height: 56px;
+    font-size: 12px;
+}
+
+.clube-container {
+    padding-bottom: calc(105px + env(safe-area-inset-bottom));
+}
+
+/* Modal: cabe na altura real do celular e rola por dentro */
+.premium-modal {
+    padding: 16px;
+}
+
+.premium-modal-content {
+    width: min(560px, 100%);
+    max-height: min(90dvh, 100%);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.premium-modal-header {
+    padding-inline: 30px;
+}
+
+.premium-modal-example div {
+    flex-wrap: wrap;
+}
+
+.premium-modal-benefit p {
+    font-size: 13px;
+}
+
+.premium-modal-terms p {
+    font-size: 12px;
+}
+
+.teleconsulta-etiqueta,
+.premium-modal-eyebrow,
+.premium-modal-price > span,
+.teleconsulta-perfil-etiqueta {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.teleconsulta-destaque > small {
+    font-size: 12px;
+}
+
+/* ========================================
+   MEU CLUBE: planos (antes sem nenhum estilo)
+======================================== */
+
+.membership-plans {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.membership-plan {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.premium-plan {
+    border-color: var(--sage);
+    background: var(--sage-light);
+}
+
+.premium-plan-ribbon {
+    align-self: flex-start;
+    margin-bottom: 16px;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: var(--terracotta);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.plan-eyebrow {
+    color: var(--terracotta);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.plan-heading h2 {
+    margin: 6px 0 4px;
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.plan-heading p {
+    color: var(--brown-light);
+    font-size: 14px;
+}
+
+.plan-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    margin: 16px 0 20px;
+}
+
+.plan-price strong {
+    color: var(--sage);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.plan-price span {
+    color: var(--brown-light);
+    font-size: 13px;
+}
+
+.membership-plan h3 {
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.plan-benefits {
+    margin: 0 0 20px;
+    padding-left: 20px;
+}
+
+.plan-benefits li {
+    margin: 8px 0;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.plan-current {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 9px 14px;
+    border-radius: 30px;
+    background: var(--sage-light);
+    color: var(--sage);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.premium-plan .plan-current {
+    background: var(--white);
+}
+
+.premium-credit-note {
+    margin-bottom: 20px;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.premium-credit-note p {
+    margin-top: 6px;
+    color: var(--brown-light);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.membership-plan .premium-button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: auto;
+    font-size: 14px;
+}
+
+.membership-footer-note {
+    max-width: 640px;
+    margin: 22px auto 0;
+    color: var(--brown-light);
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Tablet e celular grande */
+@media (max-width: 768px) {
+    .clube-header {
+        padding-inline: 20px;
+    }
+
+    .texto-logo strong {
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 640px) {
+    .membership-plans {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .membership-plan {
+        padding: 22px 18px;
+    }
+}
+
+/* Celular: cabeçalho compacto sem cortar marca nem botões */
+@media (max-width: 600px) {
+    .clube-header {
+        min-height: 64px;
+        padding: 9px 14px;
+        gap: 8px;
+    }
+
+    .clube-brand {
+        gap: 8px;
+        min-width: 0;
+        flex-shrink: 1;
+    }
+
+    .texto-logo strong {
+        font-size: 24px;
+        white-space: nowrap;
+    }
+
+    .texto-logo small {
+        margin-top: 3px;
+        font-size: 10px;
+        letter-spacing: 1.6px;
+        white-space: nowrap;
+    }
+
+    .header-actions {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .premium-button {
+        padding: 8px 12px;
+        font-size: 12px;
+        line-height: 1.2;
+    }
+
+    .premium-label {
+        max-width: 118px;
+        font-size: 12px;
+        line-height: 1.3;
+        text-align: right;
+    }
+
+    /* Veterinários em uma coluna: nome e especialidade legíveis */
+    .teleconsulta-profissionais {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .teleconsulta-profissionais article {
+        min-height: 0;
+        padding: 16px 12px;
+    }
+
+    .teleconsulta-profissionais strong {
+        font-size: 14px;
+    }
+
+    .teleconsulta-profissionais article span:last-child {
+        font-size: 13px;
+    }
+
+    .teleconsulta-avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 16px;
+    }
+
+    .premium-modal {
+        padding: 10px;
+    }
+
+    .premium-modal-content {
+        max-height: calc(100dvh - 20px);
+        padding: 26px 18px calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .premium-modal-header {
+        padding-inline: 26px;
+    }
+
+    .premium-modal-price strong {
+        font-size: 40px;
+    }
+
+    .form-actions .primary-button,
+    .form-actions .secondary-button {
+        flex: 1 1 140px;
+    }
+
+    .veterinarian-information {
+        flex: 1 1 180px;
+    }
+
+    #veterinarianProfile,
+    .teleconsulta-perfil,
+    .purchase-details {
+        padding: 18px 16px;
+    }
+}
+
+/* Celular pequeno (360px–390px) */
+@media (max-width: 480px) {
+    .clube-main {
+        padding: 22px 15px;
+    }
+
+    .points-card {
+        padding: 22px 18px;
+    }
+
+    .points-card h2,
+    .points-card h2 #homePoints,
+.points-card h2 #pointsBalance {
+        font-size: 34px;
+    }
+
+    .news-block,
+    .points-rules,
+    .consultation-card,
+    .consultation-benefit,
+    .whatsapp-support,
+    .profile-menu-section,
+    .delete-account-area,
+    .notification-preferences,
+    .support-rating {
+        padding: 20px 16px;
+    }
+
+    .quick-access-card {
+        font-size: 13px;
+        padding: 16px 8px;
+    }
+
+    .bottom-navigation {
+        padding-inline: 4px;
+    }
+
+    .nav-item {
+        padding-inline: 2px;
+    }
+
+    .filter-area {
+        padding: 16px;
+    }
+}
+
+/* Ícones de interface em SVG próprio: não viram emoji no celular. */
+.icone-svg {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex: none;
+    vertical-align: -0.12em;
+}
+.seta-servico .icone-svg,
+.botao-redondo .icone-svg {
+    width: 1.05em;
+    height: 1.05em;
+}
+.benefit-icon .icone-svg,
+.premium-modal-icon .icone-svg {
+    width: 1.15em;
+    height: 1.15em;
+}
+.estrelas .icone-svg {
+    width: 1em;
+    height: 1em;
+    margin-right: 0.12em;
+}
+
+.pet-card-foto{width:84px;height:84px;border-radius:50%;overflow:hidden;background:#eeeade;flex:none}
+.pet-card-foto img,.pet-card-foto svg{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Imagem do pet no cadastro do clube: foto própria ou modelo
+   ilustrado por raça, na identidade do index (cores da loja,
+   caixa normal), como na página principal. */
+.foto-pet-clube {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-top: 8px;
+}
+.previa-pet-clube {
+    flex-shrink: 0;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #eeeade;
+    border: 2px solid var(--border);
+}
+.previa-pet-clube img,
+.previa-pet-clube svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.titulo-foto-pet-clube {
+    margin: 0 0 4px;
+    color: var(--brown);
+    font-size: 13px;
+    font-weight: 700;
+}
+.ajuda-foto-pet-clube {
+    margin: 0;
+    color: var(--brown-light);
+    font-size: 13px;
+}
+.botoes-foto-pet-clube {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+.botoes-foto-pet-clube button {
+    min-height: 44px;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--sage);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+.botoes-foto-pet-clube button:hover {
+    background: var(--sage-light);
+}
+.erro-foto-pet-clube {
+    margin-top: 8px;
+    color: #8f5743;
+    font-size: 12px;
+}
+.modelos-pet-clube {
+    margin-top: 8px;
+}
+.rotulo-modelos-pet-clube {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--brown);
+    font-size: 13px;
+    font-weight: 700;
+}
+.grade-modelos-pet-clube {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 10px;
+}
+.modelo-pet-clube {
+    min-height: 44px;
+    padding: 8px 4px 6px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: var(--brown);
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+}
+.modelo-pet-clube svg {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+}
+.modelo-pet-clube:hover {
+    border-color: var(--terracotta);
+}
+.modelo-pet-clube.selecionado {
+    border-color: var(--sage);
+    background: var(--sage-light);
+}
+@media (max-width: 480px) {
+    .foto-pet-clube {
+        gap: 12px;
+    }
+    .previa-pet-clube {
+        width: 68px;
+        height: 68px;
+    }
+    .grade-modelos-pet-clube {
+        grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+        gap: 8px;
+    }
+}
+
+/* Veterinários: estado carregando/vazio, sem perfil inventado. */
+.veterinarios-vazio {
+    margin: 0;
+    padding: 18px;
+    color: var(--brown-light, #766b61);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Modal Premium em telas estreitas (360–540px): cabe na
+   altura visível, rola por dentro e o botão fica alcançável. */
+.premium-modal {
+    box-sizing: border-box;
+    padding: 16px;
+}
+.premium-modal-content {
+    box-sizing: border-box;
+    width: min(560px, 100%);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+.premium-modal-actions {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (max-width: 540px) {
+    .premium-modal {
+        align-items: flex-end;
+        padding: 10px;
+    }
+    .premium-modal-content {
+        max-height: calc(100dvh - 20px);
+        padding: 26px 18px;
+    }
+    .premium-modal-join,
+    .premium-modal-later {
+        min-height: 48px;
+        width: 100%;
+    }
+}
+
+/* Minha agenda: cartões dos agendamentos reais */
+.appointments-preview{display:grid;gap:12px}
+.appointment-card{background:var(--white,#fff);border:1px solid var(--border,#d8d2c5);border-radius:14px;padding:16px;min-width:0;overflow-wrap:anywhere}
+.appointment-card h3{margin:0 0 6px;font-family:'Barlow Condensed','DM Sans',sans-serif;font-size:20px;font-weight:600;color:var(--brown,#493e35)}
+.appointment-card p{margin:0 0 6px;font-size:14px;color:var(--brown-light,#6b5d52)}
+.appointment-card .appointment-when{font-weight:700;color:var(--sage,#465f4e)}
+.appointment-status{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;background:#eeeade;color:#354d3e;font-size:12px;font-weight:700}
+.appointment-status.status-cancelado{background:#f3e2e2;color:#8a3b3b}
+.appointment-status.status-concluido{background:#e2eee4;color:#354d3e}
+
+
+/* Aba Consultas veterinárias: escolha de modalidade e suas consultas */
+.consultation-modality-tab,
+.my-consultations {
+    margin: 22px 0;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--white);
+}
+.consultation-modality-tab h2,
+.my-consultations h2 {
+    margin-bottom: 6px;
+    color: var(--brown);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+}
+.consultation-modality-tab p {
+    color: var(--brown-light);
+    font-size: 14px;
+}
+.consultation-modality-note { font-weight: 600; }
+@media (max-width: 560px) {
+    .bottom-navigation { padding-inline: 2px; }
+    .nav-item { font-size: 10px; padding-inline: 1px; }
+    .nav-icon { width: 23px; height: 23px; }
+    .consultation-modality-tab,
+    .my-consultations { padding: 18px 16px; }
+    .consultation-modality-tab .consultation-modality-option {
+        flex: 1 1 130px;
+        justify-content: center;
+    }
+}
+
+/* Minhas compras reais, pontos e agendar pela Agenda */
+.agenda-actions{margin:18px 0}
+.schedule-service-form{margin:0 0 22px;padding:22px;border:1px solid var(--border);border-radius:18px;background:var(--white);display:grid;gap:10px}
+.schedule-service-form[hidden]{display:none}
+.schedule-service-form h2{margin:0;font-family:'Barlow Condensed','DM Sans',sans-serif;font-weight:600;color:var(--brown)}
+.schedule-service-form label{font-weight:700;font-size:14px;color:var(--brown)}
+.schedule-service-form select,.schedule-service-form input{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--cream);color:var(--brown)}
+.schedule-summary{font-weight:600;color:var(--sage)}
+.schedule-summary:empty,.schedule-result:empty{display:none}
+.schedule-result{color:var(--brown);font-size:14px;line-height:1.6}
+.schedule-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.schedule-actions .primary-button,.schedule-actions .secondary-button{min-height:48px}
+.compras-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.nova-compra-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.nova-compra-button .icone-svg{width:18px;height:18px}
+@media (max-width:600px){.compras-heading{align-items:stretch}.nova-compra-button{width:100%}}
+#compras>label{display:block;font-weight:700;font-size:14px;color:var(--brown);margin-bottom:8px}
+.schedule-note{font-size:13px;color:var(--brown-light)}
+.whatsapp-agendamento-clube{display:block;margin-top:12px}
+.whatsapp-button-clube{display:inline-flex;margin-top:10px;background:#1f7a4d;color:#fff;text-decoration:none}
+.whatsapp-button-clube:hover{background:#17603c}
+.purchase-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;overflow-wrap:anywhere}
+.purchase-card-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.purchase-card h3{margin:0;font-family:'Barlow Condensed','DM Sans',sans-serif;font-size:20px;font-weight:600;color:var(--brown)}
+.purchase-card p{margin:6px 0 0;font-size:14px;color:var(--brown-light)}
+.purchase-card .purchase-when{font-weight:700;color:var(--sage)}
+.purchase-status{display:inline-block;padding:3px 10px;border-radius:999px;background:#f3ead2;color:#6b5420;font-size:12px;font-weight:700}
+.purchase-status.status-aprovada,.purchase-status.status-concluido{background:#e2eee4;color:#354d3e}
+.purchase-status.status-cancelado{background:#f3e2e2;color:#8a3b3b}
+.purchase-items{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--brown)}
+.purchase-card .purchase-total{font-size:16px;font-weight:700;color:var(--brown)}
+.purchase-card .purchase-points{font-weight:700;color:var(--sage)}
+.points-history-item{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--brown)}
+.points-history-item:last-child{border-bottom:0}
+.points-plus{color:var(--sage)}
+.points-minus{color:var(--danger)}
+@media (max-width:560px){.schedule-service-form{padding:16px}.schedule-actions .primary-button,.schedule-actions button{width:100%}}
+
+/* Pontos pendentes por origem e pontos no agendamento */
+.pending-points-detail{margin-top:14px;display:grid;gap:16px;min-width:0}
+.pending-points-note{margin:0;font-size:14px;color:var(--brown-light)}
+.pending-points-group{min-width:0}
+.pending-points-group h3{margin:0 0 6px;font-family:'Barlow Condensed','DM Sans',sans-serif;font-size:18px;font-weight:600;color:var(--brown)}
+.pending-points-list{list-style:none;margin:0;padding:0}
+.pending-points-list li{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--brown);overflow-wrap:anywhere}
+.pending-points-list li:last-child{border-bottom:0}
+.pending-points-list strong{color:var(--sage);white-space:nowrap}
+.appointment-card .appointment-points{margin-top:8px;font-weight:700;color:var(--sage)}
+@media (max-width:560px){.pending-points-list li{flex-direction:column;gap:2px}.pending-points-list strong{white-space:normal}}
+
+/* ========================================
+   AUDITORIA DO CLUBE: âncoras, links, modal
+   contido, botões e validação na própria tela
+======================================== */
+
+/* O cabeçalho fixo não cobre o título ao rolar até uma
+   seção ou formulário (scrollIntoView e âncoras). */
+html {
+    scroll-padding-top: 98px;
+}
+
+.content-section,
+#petFormContainer,
+#scheduleServiceForm,
+#veterinarianProfile,
+#consultationBooking,
+#purchaseDetails {
+    scroll-margin-top: 98px;
+}
+
+@media (max-width: 600px) {
+    html {
+        scroll-padding-top: 80px;
+    }
+
+    .content-section,
+    #petFormContainer,
+    #scheduleServiceForm,
+    #veterinarianProfile,
+    #consultationBooking,
+    #purchaseDetails {
+        scroll-margin-top: 80px;
+    }
+}
+
+/* Link já visitado mantém a cor da loja, sem roxo. */
+a:visited {
+    color: inherit;
+}
+
+.primary-button:visited,
+.whatsapp-button:visited,
+.whatsapp-button-clube:visited,
+.notifications-action:visited {
+    color: var(--white);
+}
+
+.empty-state a:visited,
+.notification-preferences-login:visited,
+#consultationResult a:visited,
+.schedule-result a:visited {
+    color: var(--sage);
+}
+
+/* Ícone e texto lado a lado sempre com respiro. */
+.premium-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.welcome-area h1 .icone-svg {
+    margin-left: 6px;
+}
+
+.back-button,
+.section-heading button,
+.empty-state a,
+.empty-state button {
+    gap: 6px;
+}
+
+/* Botões padronizados: mesmo alvo de toque e respiro,
+   inclusive os criados pelo JavaScript. */
+button {
+    color: inherit;
+}
+
+.back-button,
+.purchase-details > button,
+#submitSupportRating,
+#personalDataForm > button:not(.primary-button),
+.notifications-action,
+.available-time,
+.modelo-pet-clube {
+    min-height: 44px;
+}
+
+.premium-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Modal alto contido: uma rolagem só, por dentro, com o
+   botão de fechar e as ações sempre alcançáveis. */
+body.modal-open {
+    overflow: hidden;
+}
+
+.premium-modal {
+    overscroll-behavior: contain;
+}
+
+.premium-modal-content {
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 0;
+}
+
+.premium-modal-close {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    margin: 0 0 -44px auto;
+}
+
+.premium-modal-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    margin-top: 10px;
+    padding: 14px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+    background: var(--cream);
+    box-shadow: 0 -14px 20px rgba(249, 246, 239, 0.92);
+}
+
+@media (max-width: 540px) {
+    .premium-modal-content {
+        max-height: calc(100dvh - 20px);
+    }
+}
+
+/* Validação e avisos na própria tela, sem popup nativo. */
+.form-erro-clube,
+.form-aviso-clube {
+    margin: 10px 0 0;
+    padding: 11px 14px;
+    border: 1px solid #e9c9c4;
+    border-radius: 11px;
+    background: #fdf3f1;
+    color: #8a3b3b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.form-aviso-clube {
+    border-color: var(--border);
+    background: #fcfaf6;
+    color: var(--brown);
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+    border-color: var(--danger);
+    box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+/* Celular pequeno (360px–390px): cabeçalho sem cortar. */
+@media (max-width: 480px) {
+    .clube-logo img {
+        width: 40px;
+        height: 40px;
+        max-height: 40px;
+    }
+
+    .texto-logo strong {
+        font-size: 22px;
+    }
+
+    .premium-button {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .premium-label {
+        max-width: 104px;
+    }
+}
+
+/* Aviso de e-mail não verificado e exclusão de conta
+   (pacote de segurança). */
+.aviso-verificar-email-clube {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 16px 0 4px;
+    padding: 14px 16px;
+    background: var(--sage-light);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--sage);
+    border-radius: var(--radius);
+    color: var(--brown);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.aviso-verificar-email-clube p {
+    flex: 1;
+    min-width: 0;
+}
+
+.aviso-verificar-email-clube .primary-button {
+    flex-shrink: 0;
+    width: auto;
+}
+
+#deleteAccountForm {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+#deleteAccountForm label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--brown);
+}
+
+#deleteAccountForm input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--brown);
+    font: inherit;
+}
+
+.delete-account-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.delete-account-confirm input {
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.delete-account-status {
+    min-height: 1.2em;
+    color: var(--danger);
+}
+
+.delete-account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.delete-account-actions button {
+    flex: 1 1 180px;
+}
+
+#cancelDeleteAccountButton {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--brown);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .aviso-verificar-email-clube {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .aviso-verificar-email-clube .primary-button {
+        width: 100%;
+    }
+}
+
+/* Consulta: presença, lembretes, teleconsulta e área clínica */
+.appointment-presence { color: var(--success, #465f4e); font-weight: 700; }
+.appointment-reminders { color: var(--brown-light, #75685d); font-size: .92rem; }
+.appointment-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.appointment-tele-link { text-decoration: none; }
+.appointment-confirm-presence {
+    min-height: 42px; padding: 9px 16px; border: 1px solid var(--border, #d8d2c5);
+    border-radius: 9px; background: transparent; color: var(--brown, #493e35);
+    font: inherit; font-weight: 700; cursor: pointer;
+}
+.appointment-confirm-presence:hover { background: var(--cream-dark, #eeeade); }
+.appointment-confirm-presence:disabled { opacity: .55; cursor: not-allowed; }
+.clinico-pet { margin-top: 28px; min-width: 0; }
+.clinico-pet-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 14px 0; }
+.clinico-pet-form label { display: grid; gap: 6px; font-weight: 700; flex: 1 1 220px; min-width: 0; }
+.clinico-pet-form select {
+    width: 100%; min-width: 0; padding: 10px 12px; font: inherit;
+    border: 1px solid var(--border, #d8d2c5); border-radius: 9px; background: #fff;
+}
+.clinico-card { margin-bottom: 10px; }
+.clinico-detalhe { white-space: pre-wrap; overflow-wrap: anywhere; }
+.clinico-medicamentos { padding-left: 1.2rem; margin: .4rem 0; }
+#areaImpressaoClube { display: none; }
+@media print {
+    body > .clube-container, body > .premium-modal { display: none !important; }
+    #areaImpressaoClube { display: block; color: #000; padding: 24px; font-family: 'DM Sans', Arial, sans-serif; }
+    #areaImpressaoClube h1 { font-family: 'Barlow Condensed', Arial, sans-serif; }
+    #areaImpressaoClube .clinico-detalhe { white-space: pre-wrap; }
+}
+
+/* Editar nome e sobrenome em Meus dados */
+.personal-data-note { color: var(--muted, #6f6357); font-size: 14px; margin: 4px 0 10px; }
+.personal-data-status { font-weight: 700; margin: 6px 0 12px; overflow-wrap: anywhere; }
+.personal-data-status:empty { display: none; }
+
+/* Prontuário do tutor: seletor de pet alinhado e linha do
+   tempo agrupada por atendimento. O campo Pet é normal
+   (largura coerente, mesma altura do botão), sem ficar
+   estreito, deslocado ou com altura estranha. */
+.clinico-pet { min-width: 0; }
+.clinico-pet-form {
+    display: grid;
+    grid-template-columns: minmax(220px, 420px) auto;
+    gap: 12px;
+    align-items: end;
+    justify-content: start;
+    width: 100%;
+    margin: 14px 0;
+}
+.clinico-pet-form label {
+    display: grid; gap: 6px; font-weight: 700;
+    min-width: 0; width: 100%;
+}
+.clinico-pet-form select {
+    box-sizing: border-box;
+    width: 100%; min-width: 0; min-height: 48px;
+    padding: 11px 14px; font: inherit; line-height: 1.3;
+    color: var(--brown, #493e35);
+    border: 1px solid var(--border, #d8d2c5);
+    border-radius: 12px; background: #fff;
+}
+.clinico-pet-form .primary-button {
+    min-height: 48px; white-space: nowrap; align-self: end;
+}
+@media (max-width: 640px) {
+    .clinico-pet-form {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+    }
+    .clinico-pet-form .primary-button { width: 100%; }
+}
+.clinico-dia {
+    margin: 22px 0 10px; padding-bottom: 6px;
+    border-bottom: 2px solid var(--cream-dark, #eeeade);
+    font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 22px; font-weight: 600; color: var(--brown, #493e35);
+}
+.clinico-grupo {
+    border: 1px solid var(--border, #d8d2c5); border-radius: 14px;
+    background: var(--cream, #f8f5ed); padding: 14px;
+    margin-bottom: 14px; min-width: 0; overflow-wrap: anywhere;
+}
+.clinico-grupo-cabecalho { margin-bottom: 10px; }
+.clinico-grupo-cabecalho h4 {
+    margin: 0; font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+    font-size: 20px; font-weight: 600; color: var(--brown, #493e35);
+}
+.clinico-meta { color: var(--brown-light, #6b5d52); font-size: 14px; margin: 2px 0 0; }
+.clinico-item { margin-bottom: 10px; }
+.clinico-item:last-child { margin-bottom: 0; }
+.clinico-selo {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    background: var(--cream-dark, #eeeade); color: var(--sage, #465f4e);
+    font-size: 12px; font-weight: 700; margin-bottom: 8px;
+}
+.clinico-selo-atendimento, .clinico-selo-prontuario {
+    background: var(--sage, #465f4e); color: #fff;
+}
+.clinico-selo-receita, .clinico-selo-receita_arquivo {
+    background: var(--sage-light, #e5eddf);
+}
+
+/* Prontuário dentro do card do pet, assinatura e receita
+   impressa no Clube. */
+.pet-prontuario { margin-top: 12px; min-width: 0; }
+.pet-prontuario-botao {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; width: 100%; min-height: 46px; padding: 10px 16px;
+    border: 1px solid var(--sage, #485e4d); border-radius: 12px;
+    background: var(--sage-light, #e8eee7);
+    color: var(--sage, #485e4d); font: inherit; font-weight: 700;
+    cursor: pointer;
+}
+.pet-prontuario-botao:hover { background: var(--cream-dark, #eee9df); }
+.pet-prontuario-botao .icone-svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.pet-prontuario-botao:focus-visible,
+.nova-compra-dialog :focus-visible {
+    outline: 3px solid var(--terracotta, #a56851); outline-offset: 2px;
+}
+.pet-prontuario-painel {
+    margin-top: 12px; min-width: 0; overflow-wrap: anywhere;
+}
+.pet-prontuario-painel[hidden] { display: none; }
+.bloco-assinatura { margin-top: 20px; max-width: 340px; }
+.imagem-assinatura {
+    display: block; max-width: min(280px, 100%); max-height: 90px;
+    object-fit: contain; margin-bottom: 4px;
+}
+.linha-assinatura {
+    border-bottom: 1.5px solid var(--brown, #473b32);
+    height: 44px; margin-bottom: 6px;
+}
+.identificacao-assinatura { margin: 0; font-size: .92rem; }
+
+@page { size: A4; margin: 12mm; }
+@media print {
+    body > *:not(#areaImpressaoClube) { display: none !important; }
+    #areaImpressaoClube {
+        display: block !important; padding: 0; color: #473b32;
+        font-family: "DM Sans", Arial, sans-serif;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .receita-impressa {
+        border: 1.5px solid #485e4d; border-radius: 14px;
+        padding: 26px 30px; background: #fffdf8;
+    }
+    .receita-cabecalho {
+        display: flex; align-items: center; gap: 16px;
+        border-bottom: 3px solid #a56851; padding-bottom: 16px;
+    }
+    .receita-logo { width: 64px; height: 64px; object-fit: contain; }
+    .receita-loja {
+        margin: 0; color: #485e4d; font-weight: 700;
+        letter-spacing: .04em;
+    }
+    .receita-cabecalho h1 {
+        margin: 0; font-family: "Barlow Condensed", Arial, sans-serif;
+        font-size: 2.2rem; color: #354d3e; line-height: 1.05;
+    }
+    .receita-meta {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 12px 18px; margin: 20px 0 6px;
+        background: #f9f6ef; border-radius: 10px; padding: 14px 16px;
+    }
+    .receita-meta dt {
+        font-size: .78rem; font-weight: 700; color: #a56851;
+        letter-spacing: .05em;
+    }
+    .receita-meta dd { margin: 2px 0 0; font-weight: 700; color: #354d3e; }
+    .receita-secao {
+        font-family: "Barlow Condensed", Arial, sans-serif;
+        font-size: 1.5rem; color: #354d3e; margin: 22px 0 8px;
+    }
+    .receita-medicamentos { margin: 0; padding-left: 1.4rem; }
+    .receita-medicamento { margin-bottom: 12px; line-height: 1.45; }
+    .receita-medicamento strong { display: block; color: #354d3e; }
+    .receita-orientacoes { white-space: pre-wrap; line-height: 1.55; }
+    .receita-impressa .bloco-assinatura { margin-top: 36px; }
+    .receita-rodape {
+        margin-top: 30px; border-top: 1px solid #e6e0d6;
+        padding-top: 12px; text-align: center;
+        color: #485e4d; font-size: .88rem; font-weight: 700;
+    }
+}
+
+/* Nova compra dentro do Clube: modal responsivo com
+   produtos, sacola e finalização na mesma janela. */
+.nova-compra-dialog {
+    box-sizing: border-box;
+    width: min(980px, calc(100vw - 24px));
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--border, #e6e0d6);
+    border-radius: 20px;
+    background: var(--cream, #f9f6ef);
+    color: var(--brown, #473b32);
+    box-shadow: 0 18px 55px rgba(71, 59, 50, .28);
+}
+.nova-compra-dialog::backdrop { background: rgba(71, 59, 50, .58); }
+.nova-compra-dialog[open] { display: block; }
+.nova-compra-cabecalho {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 16px; padding: 20px 22px 14px;
+    border-bottom: 1px solid var(--border, #e6e0d6);
+    background: var(--cream, #f9f6ef);
+}
+.nova-compra-cabecalho h2 {
+    margin: 0; font-family: "Barlow Condensed", "DM Sans", sans-serif;
+    font-size: 2rem; line-height: 1.05; color: var(--sage, #485e4d);
+}
+.nova-compra-cabecalho p { margin: 4px 0 0; color: var(--brown-light, #75685d); }
+.nova-compra-fechar {
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: 0 0 auto; width: 44px; height: 44px; padding: 0;
+    border: 1px solid var(--border, #e6e0d6); border-radius: 999px;
+    background: var(--white, #fff); color: var(--brown, #473b32);
+    cursor: pointer;
+}
+.nova-compra-fechar .icone-svg { width: 22px; height: 22px; }
+#novaCompraForm, .nova-compra-sucesso { padding: 16px 22px 22px; }
+#novaCompraForm[hidden], .nova-compra-sucesso[hidden] { display: none; }
+.nova-compra-mensagem {
+    margin: 0 0 14px; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--danger, #a94f45);
+    background: #fff; color: var(--danger, #a94f45); font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.nova-compra-mensagem[hidden] { display: none; }
+.nova-compra-etapa {
+    min-width: 0; margin: 0 0 18px; padding: 16px;
+    border: 1px solid var(--border, #e6e0d6); border-radius: 16px;
+    background: var(--white, #fff);
+}
+.nova-compra-etapa legend {
+    padding: 0 6px;
+    font-family: "Barlow Condensed", "DM Sans", sans-serif;
+    font-size: 1.35rem; font-weight: 600; color: var(--sage, #485e4d);
+}
+.nova-compra-filtros {
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+    gap: 12px; align-items: end; margin-bottom: 14px;
+}
+.nova-compra-dialog label {
+    display: grid; gap: 6px; min-width: 0; font-weight: 700;
+}
+.nova-compra-dialog input:not([type="checkbox"]):not([type="radio"]),
+.nova-compra-dialog select,
+.nova-compra-dialog textarea {
+    box-sizing: border-box; width: 100%; min-width: 0; min-height: 46px;
+    padding: 10px 12px; border: 1px solid var(--border, #e6e0d6);
+    border-radius: 11px; background: #fff; color: var(--brown, #473b32);
+    font: inherit; font-weight: 400;
+}
+.nova-compra-dialog textarea { min-height: 76px; resize: vertical; }
+.nova-compra-check {
+    display: inline-flex !important; align-items: center; gap: 8px;
+    min-height: 46px; white-space: nowrap;
+}
+.nova-compra-check input,
+.nova-compra-opcao input {
+    width: 20px; height: 20px; accent-color: var(--sage, #485e4d);
+    flex: 0 0 auto;
+}
+.nova-compra-produtos {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.nova-compra-produto {
+    display: flex; flex-direction: column; min-width: 0;
+    overflow: hidden; border: 1px solid var(--border, #e6e0d6);
+    border-radius: 14px; background: var(--cream, #f9f6ef);
+}
+.nova-compra-produto.indisponivel { opacity: .78; }
+.nova-compra-foto {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 132px; background: var(--cream-dark, #eee9df);
+}
+.nova-compra-foto img {
+    width: 100%; height: 150px; object-fit: cover; display: block;
+}
+.nova-compra-sem-foto { color: var(--brown-light, #75685d); font-weight: 700; }
+.nova-compra-produto-info {
+    display: grid; gap: 3px; flex: 1; padding: 12px;
+    overflow-wrap: anywhere;
+}
+.nova-compra-produto-info h4, .nova-compra-produto-info p { margin: 0; }
+.nova-compra-categoria {
+    color: var(--terracotta, #a56851); font-weight: 700;
+}
+.nova-compra-preco { color: var(--sage, #485e4d); font-size: 1.12rem; }
+.nova-compra-estoque { color: var(--brown-light, #75685d); font-size: .92rem; }
+.nova-compra-quantidade {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; padding: 0 12px 12px;
+}
+.nova-compra-adicionar { width: 100%; }
+.nova-compra-qtd-botao {
+    width: 44px; height: 44px; padding: 0; border-radius: 999px;
+    border: 1px solid var(--sage, #485e4d);
+    background: var(--sage-light, #e8eee7);
+    color: var(--sage, #485e4d); font: inherit; font-size: 1.35rem;
+    font-weight: 700; cursor: pointer;
+}
+.nova-compra-qtd-botao:disabled { opacity: .45; cursor: not-allowed; }
+.nova-compra-qtd-valor { min-width: 2ch; text-align: center; font-weight: 700; }
+.nova-compra-indisponivel {
+    width: 100%; padding: 10px; border-radius: 999px; text-align: center;
+    background: var(--cream-dark, #eee9df);
+    color: var(--brown-light, #75685d); font-weight: 700;
+}
+.nova-compra-sacola-item {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 12px; align-items: center; padding: 10px 0;
+    border-bottom: 1px solid var(--border, #e6e0d6);
+    overflow-wrap: anywhere;
+}
+.nova-compra-sacola-item:last-child { border-bottom: 0; }
+.nova-compra-remover {
+    border: 0; background: transparent; color: var(--danger, #a94f45);
+    font: inherit; font-weight: 700; cursor: pointer; padding: 8px;
+}
+.nova-compra-opcao {
+    display: flex !important; align-items: flex-start; gap: 10px;
+    margin: 10px 0; padding: 12px; cursor: pointer;
+    border: 1px solid var(--border, #e6e0d6); border-radius: 12px;
+    background: var(--cream, #f9f6ef); overflow-wrap: anywhere;
+}
+.nova-compra-opcao span { display: grid; gap: 2px; min-width: 0; }
+.nova-compra-opcao small { color: var(--brown-light, #75685d); font-weight: 400; }
+.nova-compra-grade {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px; margin-top: 12px;
+}
+.nova-compra-linha-cep {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px; align-items: end; margin-top: 14px;
+}
+.nova-compra-resultado {
+    min-height: 1.4em; margin: 10px 0 0; font-weight: 700;
+    color: var(--sage, #485e4d); overflow-wrap: anywhere;
+}
+.nova-compra-nota { color: var(--brown-light, #75685d); }
+.nova-compra-resumo {
+    padding: 16px; border: 1px solid var(--sage, #485e4d);
+    border-radius: 16px; background: var(--sage-light, #e8eee7);
+}
+.nova-compra-resumo h3 {
+    margin: 0 0 10px;
+    font-family: "Barlow Condensed", "DM Sans", sans-serif;
+    font-size: 1.5rem; color: var(--sage, #485e4d);
+}
+.nova-compra-resumo dl { margin: 0; }
+.nova-compra-resumo dl div {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 6px 0;
+}
+.nova-compra-resumo dt, .nova-compra-resumo dd { margin: 0; }
+.nova-compra-resumo .nova-compra-total {
+    margin-top: 6px; padding-top: 12px;
+    border-top: 1px solid var(--sage, #485e4d);
+    font-size: 1.15rem; font-weight: 700;
+}
+.nova-compra-pontos { font-weight: 700; color: var(--sage, #485e4d); }
+.nova-compra-acoes {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;
+}
+.nova-compra-acoes > * { flex: 1 1 210px; text-align: center; }
+.nova-compra-secundario {
+    min-height: 46px; padding: 10px 16px;
+    border: 1px solid var(--sage, #485e4d); border-radius: 999px;
+    background: #fff; color: var(--sage, #485e4d);
+    font: inherit; font-weight: 700; cursor: pointer;
+}
+.nova-compra-secundario:disabled { opacity: .55; cursor: not-allowed; }
+.nova-compra-dialog .primary-button:disabled {
+    opacity: .55; cursor: not-allowed;
+}
+.nova-compra-sucesso h3 {
+    margin: 0 0 8px;
+    font-family: "Barlow Condensed", "DM Sans", sans-serif;
+    font-size: 1.8rem; color: var(--sage, #485e4d);
+}
+.nova-compra-whatsapp { text-decoration: none; }
+
+@media (max-width: 820px) {
+    .nova-compra-produtos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nova-compra-filtros { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .nova-compra-check { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+    .nova-compra-dialog {
+        width: calc(100vw - 12px); max-height: calc(100dvh - 12px);
+        border-radius: 16px;
+    }
+    .nova-compra-cabecalho { padding: 16px 14px 12px; }
+    #novaCompraForm, .nova-compra-sucesso { padding: 12px 12px 16px; }
+    .nova-compra-etapa { padding: 13px; }
+    .nova-compra-produtos { grid-template-columns: minmax(0, 1fr); }
+    .nova-compra-filtros, .nova-compra-grade,
+    .nova-compra-linha-cep { grid-template-columns: minmax(0, 1fr); }
+    .nova-compra-linha-cep .nova-compra-secundario { width: 100%; }
+    .nova-compra-sacola-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .nova-compra-sacola-item .nova-compra-remover {
+        grid-column: 1 / -1; justify-self: start; padding-left: 0;
+    }
+    .nova-compra-acoes { flex-direction: column; }
+    .nova-compra-acoes > * { width: 100%; flex-basis: auto; }
+}
+
+/* Entrada pela bio (?entrar=1): formulário de cadastro ou
+   login sobre a página do Clube para quem não está logado. */
+.clube-entrada-overlay {
+    position: fixed; inset: 0; z-index: 1200;
+    display: grid; place-items: center;
+    padding: 16px; overflow-y: auto;
+    background: rgba(53, 77, 62, .55);
+}
+.clube-entrada-cartao {
+    position: relative; width: min(440px, 100%);
+    max-height: calc(100dvh - 32px); overflow-y: auto;
+    background: #fff; border-radius: 18px;
+    padding: 28px 24px 22px; box-sizing: border-box;
+    font-family: "DM Sans", Arial, sans-serif; color: #493e35;
+}
+.clube-entrada-fechar {
+    position: absolute; top: 12px; right: 12px;
+    width: 38px; height: 38px; border: 0; border-radius: 50%;
+    background: #f8f5ed; color: #465f4e; cursor: pointer;
+    display: grid; place-items: center;
+}
+.clube-entrada-selo {
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    background: #eeeade; color: #465f4e;
+    font-size: .82rem; font-weight: 700;
+}
+.clube-entrada-cartao h2 {
+    margin: 12px 0 6px;
+    font-family: "Barlow Condensed", "DM Sans", sans-serif;
+    font-size: 2rem; line-height: 1.1; color: #354d3e;
+}
+.clube-entrada-texto { margin: 0 0 18px; line-height: 1.5; }
+.clube-entrada-campo { margin-bottom: 12px; }
+.clube-entrada-campo label {
+    display: block; margin-bottom: 5px; font-weight: 600;
+    font-size: .92rem;
+}
+.clube-entrada-campo input {
+    width: 100%; box-sizing: border-box; height: 46px;
+    padding: 0 14px; border: 1px solid #d8d2c5; border-radius: 10px;
+    font: inherit; font-size: 16px; color: #493e35; background: #fff;
+}
+.clube-entrada-campo input:focus {
+    outline: 2px solid #465f4e; outline-offset: 1px;
+}
+.clube-entrada-aceite { font-size: .85rem; line-height: 1.5; }
+.clube-entrada-aceite a { color: #465f4e; font-weight: 600; }
+.clube-entrada-enviar {
+    width: 100%; height: 50px; margin-top: 6px; border: 0;
+    border-radius: 12px; background: #465f4e; color: #fff;
+    font: inherit; font-weight: 700; cursor: pointer;
+}
+.clube-entrada-enviar:disabled { opacity: .55; cursor: not-allowed; }
+.clube-entrada-mensagem {
+    margin: 14px 0 0; padding: 12px; border-radius: 10px;
+    background: #f5e6df; color: #8f5743; line-height: 1.5;
+    font-size: .92rem; text-align: center;
+}
+.clube-entrada-mensagem.sucesso {
+    background: #e5eddf; color: #435f4e;
+}
+.clube-entrada-alternar {
+    margin: 16px 0 0; text-align: center; font-size: .95rem;
+}
+.clube-entrada-alternar button {
+    border: 0; background: none; padding: 0; font: inherit;
+    font-weight: 700; color: #465f4e; cursor: pointer;
+    text-decoration: underline;
+}
+@media (max-width: 480px) {
+    .clube-entrada-overlay { padding: 10px; }
+    .clube-entrada-cartao {
+        padding: 24px 18px 18px;
+        max-height: calc(100dvh - 20px);
+    }
+}
+
+/* Sair da conta no cabeçalho, ao lado de Premium e notificações */
+.header-actions {
+    flex-shrink: 0;
+}
+
+.header-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--danger);
+    border-radius: 30px;
+    background: var(--white);
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.header-logout-button:hover {
+    background: #faeeec;
+}
+
+.header-logout-button:focus-visible {
+    outline: 3px solid rgba(183, 125, 91, 0.35);
+    outline-offset: 2px;
+}
+
+.header-logout-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.header-logout-button .icone-svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+}
+
+@media (max-width: 600px) {
+    .clube-header {
+        gap: 6px;
+        padding-inline: 12px;
+    }
+
+    .clube-brand {
+        gap: 7px;
+    }
+
+    .clube-logo img {
+        width: 40px;
+        height: 40px;
+        max-height: 40px;
+    }
+
+    .texto-logo strong {
+        font-size: 21px;
+    }
+
+    .texto-logo small {
+        display: none;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .header-actions .premium-button {
+        max-width: 96px;
+        min-height: 44px;
+        padding: 7px 9px;
+        font-size: 11px;
+        line-height: 1.15;
+        text-align: center;
+    }
+
+    .header-actions .premium-label {
+        max-width: 86px;
+        font-size: 11px;
+        line-height: 1.2;
+    }
+
+    .header-actions .notification-button,
+    .header-logout-button {
+        width: 42px;
+        min-width: 42px;
+        height: 42px;
+        padding: 0;
+        border-radius: 50%;
+        flex: none;
+    }
+
+    .header-logout-text {
+        display: none;
+    }
+}
+
+/* Selo de vacina no card do pet */
+.pet-card-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.selo-vacina{font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.selo-vacina.em-dia{background:#e3efe4;color:#2f6b3a;border:1px solid #b9d6bc}
+.selo-vacina.proxima{background:#fdf0dc;color:#9a6414;border:1px solid #f0d9ae}
+.selo-vacina.atrasada{background:#fbe3e0;color:#a33b2e;border:1px solid #f2c4bd}
+.selo-vacina.sem-registro{background:#f1ede3;color:#7a7263;border:1px solid #e0d8c6}
+
+/* Cards discretos do Clube: abrem no clique */
+.cartao-clicavel-clube { cursor: pointer; }
+.cartao-seta-clube {
+    margin-left: auto;
+    font-size: 1.1rem;
+    color: #8a7a63;
+    transition: transform .2s ease;
+}
+article.aberto .cartao-seta-clube { transform: rotate(180deg); }
+.cartao-corpo-clube { padding-top: .4rem; }
+.pet-card-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.pet-card-cabecalho .pet-card-foto {
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #f3ead9;
+    display: grid;
+    place-items: center;
+}
+.pet-card-cabecalho .pet-card-foto img,
+.pet-card-cabecalho .pet-card-foto svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.pet-card-cabecalho .pet-card-topo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.purchase-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.purchase-card-head .purchase-when { margin: 0; color: #8a7a63; }
+.purchase-card-head .purchase-total { margin: 0 0 0 auto; }
+
+.purchase-card-head .purchase-total {
+    margin-left: auto;
+    min-width: 150px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.purchase-card-head .cartao-seta-clube { margin-left: 0; }
+
+.section-heading-acoes {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.section-heading-acoes button[data-navigate] { margin: 0; }
+.botao-padrao-menor {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: #344a35;
+    color: #fff;
+    font: 600 14px inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.botao-padrao-menor svg { width: 15px; height: 15px; }
+.botao-padrao-menor:hover { background: #243528; }
+
+.teleconsulta-profissionais article { cursor: pointer; }
+.teleconsulta-perfil-conteudo .primary-button { margin-top: 14px; }
+
+/* Cabeçalho do Clube: botões mesma fonte e tamanho */
+#premiumButton, #botao-instalar-app, .notification-button,
+.header-logout-button {
+    height: 44px !important;
+    font-family: "DM Sans", Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-sizing: border-box;
+}
+#premiumButton, #botao-instalar-app, .header-logout-button {
+    padding: 0 20px !important;
+    display: inline-flex; align-items: center; gap: 7px;
+}
+.notification-button { width: 44px !important; }
+
+.schedule-service-form[hidden] { display: none !important; }
+#scheduleServiceButton {
+    height: 44px; padding: 0 20px; border-radius: 999px;
+    font: 600 14px "DM Sans", Arial, sans-serif;
+    display: inline-flex; align-items: center; gap: 7px;
+}
+.agenda-actions { margin-bottom: 18px; }
+
+.agendamento-cabecalho-clube {
+    display: flex; align-items: center; gap: 12px;
+}
+.agendamento-cabecalho-clube h3 { font-size: 16px; margin: 0; }
+.agendamento-cabecalho-clube .appointment-when { margin: 2px 0 0; font-size: 14px; }
+.agendamento-cabecalho-clube .appointment-status { margin-left: auto; }
+.appointment-card { padding: 14px 20px; }
