@@ -698,16 +698,18 @@ function criarRotasAuth({
         }
     });
 
-    // LOGIN DO CLIENTE
+    // LOGIN (cliente pelo Clube; equipe pela Área da equipe)
     router.post('/login', verificarOrigem, limitarLogin, async (req, res) => {
         try {
-            const { email, senha } = req.body || {};
+            const { email, senha, area } = req.body || {};
 
             if (
                 typeof email !== 'string' ||
                 typeof senha !== 'string' ||
                 email.length > 254 ||
-                senha.length > 72
+                senha.length > 72 ||
+                (area !== undefined && area !== 'cliente' &&
+                    area !== 'equipe')
             ) {
                 return res.status(400).json({
                     mensagem: 'Informe um e-mail e uma senha válidos.'
@@ -774,6 +776,30 @@ function criarRotasAuth({
                 return res.status(403).json({
                     mensagem: 'Sua conta não está vinculada a ' +
                         'um veterinário. Fale com a Dengo de Pata.'
+                });
+            }
+
+            // Portas separadas: cliente entra pelo Clube e a
+            // equipe (proprietária, funcionário e veterinário)
+            // pela Área da equipe. A conferência é aqui, no
+            // servidor, antes de criar a sessão — não é só a
+            // tela que separa. Sem "area" (app antigo em cache)
+            // o login segue como antes; as permissões por papel
+            // continuam valendo em todas as rotas.
+            const contaEquipe = ['dono', 'funcionario',
+                'veterinario'].includes(cliente.role);
+            if (area === 'equipe' && !contaEquipe) {
+                return res.status(403).json({
+                    mensagem: 'Esta entrada é só para a equipe ' +
+                        'da loja. Clientes entram pelo Clube Dengo.',
+                    codigo: 'area_incorreta'
+                });
+            }
+            if (area === 'cliente' && contaEquipe) {
+                return res.status(403).json({
+                    mensagem: 'Contas da equipe entram pela ' +
+                        'Área da equipe.',
+                    codigo: 'area_incorreta'
                 });
             }
 

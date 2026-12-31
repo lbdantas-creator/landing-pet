@@ -6172,7 +6172,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const email = document.getElementById('email-login-clube').value.trim();
             const senha = document.getElementById('senha-login-clube').value;
 
-            dados = { email, senha };
+            dados = { email, senha, area: 'cliente' };
         }
 
         const botaoEnviarAuth =
@@ -6423,3 +6423,26 @@ window.addEventListener('pageshow', () => {
         fundoCarrinho.setAttribute('aria-hidden', 'true');
     }
 });
+
+/* Botão flutuante de voltar ao topo: só aparece depois de rolar
+   um bom pedaço da página. */
+(function ligarVoltarAoTopo() {
+    const botao = document.querySelector('.voltar_topo_flutuante');
+    if (!botao) return;
+
+    function atualizar() {
+        botao.classList.toggle('visivel', window.scrollY > 600);
+    }
+
+    window.addEventListener('scroll', atualizar, { passive: true });
+    atualizar();
+
+    botao.addEventListener('click', () => {
+        const reduzirMovimento = window.matchMedia(
+            '(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+            top: 0,
+            behavior: reduzirMovimento ? 'auto' : 'smooth'
+        });
+    });
+})();

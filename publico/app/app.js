@@ -22,6 +22,41 @@
         })
         .catch(() => {});
 
+    // Porta separada também no app: Cliente ou Equipe, lembrando
+    // a última escolha neste aparelho.
+    let area = 'cliente';
+    try {
+        if (localStorage.getItem('dengo-area-login') === 'equipe') {
+            area = 'equipe';
+        }
+    } catch (erro) { /* sem armazenamento, fica Cliente */ }
+
+    const botoesArea = {
+        cliente: document.getElementById('area-cliente'),
+        equipe: document.getElementById('area-equipe')
+    };
+
+    function escolherArea(novaArea) {
+        area = novaArea;
+        Object.entries(botoesArea).forEach(([nome, botaoArea]) => {
+            if (botaoArea) {
+                botaoArea.setAttribute('aria-pressed',
+                    String(nome === area));
+            }
+        });
+        try {
+            localStorage.setItem('dengo-area-login', area);
+        } catch (erro) { /* escolha vale só nesta abertura */ }
+    }
+
+    Object.entries(botoesArea).forEach(([nome, botaoArea]) => {
+        if (botaoArea) {
+            botaoArea.addEventListener('click',
+                () => escolherArea(nome));
+        }
+    });
+    escolherArea(area);
+
     const formulario = document.getElementById('formulario-entrar');
     const erro = document.getElementById('erro');
     const botao = document.getElementById('botao-entrar');
@@ -39,7 +74,8 @@
                 credentials: 'include',
                 body: JSON.stringify({
                     email: document.getElementById('email').value.trim(),
-                    senha: document.getElementById('senha').value
+                    senha: document.getElementById('senha').value,
+                    area
                 })
             });
             const resultado = await resposta.json().catch(() => ({}));

@@ -129,7 +129,7 @@
         mostrarMensagem('Confira os campos do cadastro antes de enviar.'); return;
       }
     } else {
-      dados = { email: valor('clubeEmail'), senha: valor('clubeSenha') };
+      dados = { email: valor('clubeEmail'), senha: valor('clubeSenha'), area: 'cliente' };
       if (!dados.email || !dados.senha) {
         mostrarMensagem('Informe seu e-mail e sua senha para entrar.'); return;
       }
