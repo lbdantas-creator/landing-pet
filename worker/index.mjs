@@ -50,8 +50,8 @@ function preparar(env) {
     }
     pool = new Pool({
         connectionString: process.env.DATABASE_URL,
-        max: 5,
-        idleTimeoutMillis: 10000,
+        max: 10,
+        idleTimeoutMillis: 30000,
         connectionTimeoutMillis: 10000
     });
     pool.on('error', erro =>
@@ -63,6 +63,59 @@ function preparar(env) {
     return app;
 }
 
+
+// Listas públicas (serviços, veterinários, produtos e
+// identidade) mudam pouco e são as mais pedidas: ficam
+// guardadas por 60 segundos no Worker. Se o banco falhar
+// numa renovação, a cópia guardada responde em vez de erro.
+const ROTAS_PUBLICAS_CACHE = new Set([
+    '/api/servicos',
+    '/api/veterinarios',
+    '/api/produtos',
+    '/api/loja/identidade'
+]);
+const cachePublico = new Map();
+
+async function despacharComCache(app, request, url) {
+    if (request.method !== 'GET' ||
+        !ROTAS_PUBLICAS_CACHE.has(url.pathname)) {
+        return despachar(app, request);
+    }
+    const guardado = cachePublico.get(url.pathname);
+    if (guardado && guardado.expira > Date.now()) {
+        return new Response(guardado.corpo, {
+            status: 200, headers: guardado.headers
+        });
+    }
+    try {
+        const resposta = await despachar(app, request);
+        if (resposta.status === 200) {
+            const corpo = await resposta.arrayBuffer();
+            const headers = new Headers(resposta.headers);
+            headers.set('Cache-Control', 'public, max-age=60');
+            headers.delete('set-cookie');
+            cachePublico.set(url.pathname, {
+                corpo, headers,
+                expira: Date.now() + 60000
+            });
+            return new Response(corpo, { status: 200, headers });
+        }
+        if (resposta.status >= 500 && guardado) {
+            return new Response(guardado.corpo, {
+                status: 200, headers: guardado.headers
+            });
+        }
+        return resposta;
+    } catch (erro) {
+        if (guardado) {
+            return new Response(guardado.corpo, {
+                status: 200, headers: guardado.headers
+            });
+        }
+        throw erro;
+    }
+}
+
 export default {
     async fetch(request, env) {
         try {
@@ -72,7 +125,7 @@ export default {
                 return fetch('https://landing-pet-kappa.vercel.app' +
                     url.pathname);
             }
-            return await despachar(preparar(env), request);
+            return await despacharComCache(preparar(env), request, url);
         } catch (erro) {
             console.error('Erro no Worker:', erro.message);
             return new Response(JSON.stringify({

@@ -47,15 +47,18 @@ function criarRotasPontos({ pool, exigirAutenticacao }) {
     // MEUS PONTOS: saldo, pendentes, histórico e regra
     router.get('/', async (req, res) => {
         try {
-            const saldoResultado = await pool.query(
+            const [saldoResultado, comprasPendentesResultado,
+                servicosPendentesResultado, historicoResultado] =
+                await Promise.all([
+                pool.query(
                 `SELECT COALESCE(SUM(pontos), 0)::int AS saldo
                  FROM pontos_movimentos
                  WHERE customer_id = $1`,
                 [req.cliente.id]
             );
 
-            // Compras ainda não concluídas: pontos pendentes.
-            const comprasPendentesResultado = await pool.query(
+                // Compras ainda não concluídas: pontos pendentes.
+                pool.query(
                 `SELECT id, status, total_centavos FROM orders
                  WHERE customer_id = $1
                    AND status = ANY($2::text[])
@@ -67,7 +70,7 @@ function criarRotasPontos({ pool, exigirAutenticacao }) {
             // calculável (consulta pelo valor guardado; demais
             // serviços pelo preço da tabela/porte do pet — a
             // conta é de utils/pontos.js, a mesma da conclusão).
-            const servicosPendentesResultado = await pool.query(
+                pool.query(
                 `SELECT appointments.id, appointments.servico,
                         appointments.status,
                         appointments.valor_consulta_centavos,
@@ -92,7 +95,7 @@ function criarRotasPontos({ pool, exigirAutenticacao }) {
                 [req.cliente.id, STATUS_AGENDAMENTO_PONTOS_PENDENTES]
             );
 
-            const historicoResultado = await pool.query(
+                pool.query(
                 `SELECT id, tipo, pontos, descricao, order_id,
                         appointment_id, created_at
                  FROM pontos_movimentos
@@ -100,7 +103,8 @@ function criarRotasPontos({ pool, exigirAutenticacao }) {
                  ORDER BY created_at DESC, id DESC
                  LIMIT 50`,
                 [req.cliente.id]
-            );
+                )
+                ]);
 
             const pendentesDetalhe = [];
 
