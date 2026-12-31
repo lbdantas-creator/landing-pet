@@ -74,11 +74,28 @@
         temporizadorMensagem = window.setTimeout(limparMensagem, 5500);
     }
     async function chamarApi(caminho, opcoes) {
-        const resposta = await fetch(API_BASE_URL + caminho, {
-            credentials: 'include',
-            headers: { 'Content-Type': 'application/json' },
-            ...(opcoes || {})
-        });
+        const metodo = ((opcoes && opcoes.method) || 'GET')
+            .toUpperCase();
+        let resposta = null;
+        let ultimoErro = null;
+        const tentativas = (metodo === 'GET' ||
+            caminho === '/api/auth/logout') ? 3 : 1;
+        for (let tentativa = 1; tentativa <= tentativas; tentativa++) {
+            try {
+                resposta = await fetch(API_BASE_URL + caminho, {
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    ...(opcoes || {})
+                });
+                if (resposta.status < 500 ||
+                    tentativa === tentativas) break;
+            } catch (erro) {
+                ultimoErro = erro;
+                if (tentativa === tentativas) throw erro;
+            }
+            await new Promise(r => setTimeout(r, 1200));
+        }
+        if (!resposta) throw ultimoErro;
         const resultado = await resposta.json().catch(() => null);
         if (!resposta.ok) {
             const erro = new Error((resultado && resultado.mensagem) ||
