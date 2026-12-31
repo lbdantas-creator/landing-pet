@@ -1,19 +1,11 @@
-/* Botão flutuante de voltar ao topo: só aparece depois de rolar
-   um bom pedaço da página. Arquivo próprio para não depender do
-   script principal da loja. */
+/* Botão flutuante de voltar ao topo, sempre visível acima do
+   WhatsApp, como a Ellen pediu. Arquivo próprio para não
+   depender do script principal da loja. */
 (function ligarVoltarAoTopo() {
     const botao = document.querySelector('.voltar_topo_flutuante');
     if (!botao) return;
 
-    function atualizar() {
-        const rolou = window.scrollY ||
-            document.documentElement.scrollTop || 0;
-        botao.classList.toggle('visivel', rolou > 600);
-    }
-
-    window.addEventListener('scroll', atualizar, { passive: true });
-    document.addEventListener('scroll', atualizar, { passive: true });
-    atualizar();
+    botao.classList.add('visivel');
 
     botao.addEventListener('click', () => {
         const reduzirMovimento = window.matchMedia(
