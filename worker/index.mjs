@@ -48,7 +48,12 @@ function preparar(env) {
         throw new Error('Configuração de produção inválida: ' +
             conferencia.erros.join('; '));
     }
-    pool = new Pool({ connectionString: process.env.DATABASE_URL });
+    pool = new Pool({
+        connectionString: process.env.DATABASE_URL,
+        max: 5,
+        idleTimeoutMillis: 10000,
+        connectionTimeoutMillis: 10000
+    });
     pool.on('error', erro =>
         console.error('Erro no pool Neon:', erro.message));
     app = criarApp({ pool });
