@@ -11,7 +11,7 @@
         const reduzirMovimento = window.matchMedia(
             '(prefers-reduced-motion: reduce)').matches;
         const comportamento = reduzirMovimento ? 'auto' : 'smooth';
-        const topo = document.querySelector('.header') || document.body;
+        const topo = document.getElementById('inicio') || document.body;
 
         if (topo && topo.scrollIntoView) {
             topo.scrollIntoView({ behavior: comportamento, block: 'start' });
