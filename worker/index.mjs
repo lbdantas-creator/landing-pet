@@ -2,7 +2,7 @@
 // Reaproveita o Express inteiro (backend/app.js) via adaptador;
 // o banco continua o mesmo Neon, pelo driver serverless (Pool
 // compatível com o pg, inclusive connect()/transações).
-import { Pool } from '@neondatabase/serverless';
+import { Pool, neon } from '@neondatabase/serverless';
 import adaptador from './adaptador.js';
 import appBackend from '../backend/app.js';
 import configuracaoProducao from '../backend/utils/configuracao-producao.js';
@@ -48,14 +48,35 @@ function preparar(env) {
         throw new Error('Configuração de produção inválida: ' +
             conferencia.erros.join('; '));
     }
-    pool = new Pool({
+    const poolTransacoes = new Pool({
         connectionString: process.env.DATABASE_URL,
         max: 10,
         idleTimeoutMillis: 30000,
         connectionTimeoutMillis: 10000
     });
-    pool.on('error', erro =>
+    poolTransacoes.on('error', erro =>
         console.error('Erro no pool Neon:', erro.message));
+    /* Consulta comum vai pelo caminho HTTP do Neon, bem mais
+       rápido que abrir conexão WebSocket a cada visita.
+       Transação (pool.connect) continua no Pool. */
+    const sqlHttp = neon(process.env.DATABASE_URL,
+        { fullResults: true });
+    const converterParametro = valor => {
+        if (Array.isArray(valor)) {
+            return '{' + valor.map(item =>
+                '"' + String(item).replace(/["\\]/g, '\\$&') + '"'
+            ).join(',') + '}';
+        }
+        if (valor instanceof Date) return valor.toISOString();
+        return valor;
+    };
+    pool = {
+        query: (texto, parametros) => sqlHttp.query(
+            texto, (parametros || []).map(converterParametro)),
+        connect: () => poolTransacoes.connect(),
+        on: () => {},
+        end: () => poolTransacoes.end()
+    };
     app = criarApp({ pool });
     assinaturaEnv = assinatura;
     // Migração de CPFs antigos: idempotente, em segundo plano.
